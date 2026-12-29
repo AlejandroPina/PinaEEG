@@ -1,4 +1,6 @@
-# Propuesta: corte automático de la alimentación de ±2,5 V
+# Descartada: corte automático de la alimentación de ±2,5 V
+
+> Se conserva como historial. La propuesta vigente es [simple.md](simple.md). Fallos conocidos: las entradas de los TPS3700 pueden bajar de −0,3 V, no se vigila la tensión total y puede reencender si se van y vuelven los 3,3 V.
 
 **Estado: propuesta simulada con un modelo propio. No está en el esquema ni en la placa, y nada se ha medido.** Completa [bipolar.md](bipolar.md).
 
