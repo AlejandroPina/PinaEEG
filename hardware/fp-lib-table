@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "pinabio")(type "KiCad")(uri "${KIPRJMOD}/pinabio.pretty")(options "")(descr "Huellas de PinaEEG"))
+)

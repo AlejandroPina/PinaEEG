@@ -1,0 +1,34 @@
+"""Comprobaciones sobre la netlist exportada por KiCad. Uso: python verificar.py <netlist>"""
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from sexp import parse
+
+doc = parse(Path(sys.argv[1]).read_text(encoding="utf8"))
+sec = {x[0]: x for x in doc if isinstance(x, list)}
+nets, part = defaultdict(set), defaultdict(set)
+for x in sec["nets"][1:]:
+    d = [y for y in x if isinstance(y, list)]
+    name = next(y[1] for y in d if y[0] == "name").split("/")[-1]
+    for y in d:
+        if y[0] == "node":
+            ref, pin = y[1][1], y[2][1]
+            nets[name].add((ref, pin))
+            part[ref].add(name)
+EXT = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1"}
+err = []
+missing = EXT - set(nets)
+if missing:
+    err.append(f"no existen las redes externas {missing}")
+cross = {r for r, s in part.items() if s & EXT and {n for n in s if not n.startswith("unconnected")} - EXT}
+if cross != {"U2", "PS1"}:
+    err.append(f"la barrera la cruzan {sorted(cross)}; solo deben U2 y PS1")
+for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5, 6), (3, 4), (1, 2)), 1):
+    for s, pin, r in (("N", n_, 20 + i), ("P", p_, 30 + i)):
+        if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or (f"R{r}", "1") not in nets[f"E{i}{s}"]:
+            err.append(f"cadena de entrada del canal {i}{s}")
+if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
+    err.append("referencia")
+print("componentes", len(part), "redes", len(nets), "cruzan la barrera", sorted(cross))
+sys.exit("ERROR: " + "; ".join(err) if err else 0)

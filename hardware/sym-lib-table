@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "pinabio")(type "KiCad")(uri "${KIPRJMOD}/pinabio.kicad_sym")(options "")(descr "Símbolos de PinaEEG"))
+)

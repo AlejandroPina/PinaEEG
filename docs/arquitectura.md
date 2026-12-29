@@ -1,6 +1,6 @@
 # Arquitectura de PinaEEG
 
-**Aprobado:** aislamiento integrado de datos y alimentación (opción A). El resto es propuesta y nada está probado. Componentes en [`componentes.md`](componentes.md).
+**Aprobado:** aislamiento integrado de datos y alimentación (opción A). El resto es propuesta y nada está probado. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
 
 ## 1. Bloques
 
@@ -39,7 +39,8 @@ Condiciones de la opción A:
 ## 3. Alimentación
 
 - Analógico: el ADS1299 necesita de 4,75 a 5,25 V. El elevador debe dar más de 5 V para que el LDO posterior pueda regular.
-- Digital: 3,3 V en todo el rango de la LiPo, con margen para los picos de radio.
+- Digital: 3,3 V en todo el rango de la LiPo, con margen para los picos de radio. El ADS1299 tiene su propio 3,3 V.
+- Las masas analógica y digital se unen en un solo punto (NT1).
 - Autonomía: 8 h. Con un consumo **supuesto** de 150 mA son 1200 mAh; se propone una celda de 2500 a 3000 mAh. Hay que medir el consumo real.
 
 ## 4. Entradas
@@ -59,4 +60,4 @@ Condiciones de la opción A:
 
 ## 6. Por decidir
 
-1. Puntos pendientes de `componentes.md`.
+1. Puntos pendientes de `componentes.md` y `hardware/README.md`. El principal es la corriente de fallo en los electrodos.

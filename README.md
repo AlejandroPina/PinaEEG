@@ -1,14 +1,21 @@
 # PinaEEG
 
-EEG de 8 canales, inalámbrico, abierto y asequible. Se está diseñando desde cero.
+EEG de 8 canales, inalámbrico, abierto y asequible, para investigación y uso no clínico. Se está diseñando desde cero.
 
-> **Estado: definición de requisitos.** No hay esquema, PCB ni firmware validados. No es un producto sanitario: no conectar a personas.
+> **Estado: primer esquema KiCad (v0.1), sin validar.** No hay PCB, firmware ni prototipo. No es un producto sanitario: no conectar a personas.
 
-- [`docs/requisitos.md`](docs/requisitos.md): requisitos, en borrador.
-- [`docs/arquitectura.md`](docs/arquitectura.md): arquitectura, propuesta.
+- [`docs/requisitos.md`](docs/requisitos.md): requisitos.
+- [`docs/arquitectura.md`](docs/arquitectura.md): bloques, aislamiento y seguridad.
 - [`docs/componentes.md`](docs/componentes.md): componentes, coste y cableado de electrodos.
-- [`referencia/`](referencia/LEEME.md): material previo, no validado.
+- [`docs/certificacion.md`](docs/certificacion.md): qué implicaría una certificación médica futura.
+- [`hardware/`](hardware/README.md): proyecto KiCad 10. [Esquema en PDF](hardware/salidas/PinaEEG_esquema.pdf) y [lista de materiales](hardware/salidas/BOM.csv).
+- [`referencia/`](referencia/LEEME.md): respaldo temporal de material previo; se eliminará.
 
-Fases: requisitos → arquitectura y seguridad → alimentación → entradas EEG → esquema y BOM → PCB → firmware → pruebas de banco → integración con PinaBioNeuro.
+| Fase | Estado |
+|---|---|
+| Requisitos y arquitectura | Propuesta; aislamiento aprobado |
+| Esquema y lista de materiales | Borrador v0.1; ERC sin avisos |
+| Revisión del esquema | Siguiente |
+| PCB, firmware, pruebas de banco e integración con PinaBioNeuro | Sin empezar |
 
-Licencia: por decidir.
+Licencia: por decidir. Hasta entonces, todos los derechos reservados.

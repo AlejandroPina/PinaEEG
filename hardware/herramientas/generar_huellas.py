@@ -1,0 +1,54 @@
+"""Genera las huellas propias de PinaEEG a partir de las cotas de los planos del fabricante."""
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "pinabio.pretty"
+OUT.mkdir(exist_ok=True)
+
+
+def rect(x1, y1, x2, y2, layer, w):
+    return f'  (fp_rect (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f}) (stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))'
+
+
+def line(x1, y1, x2, y2, layer, w):
+    return f'  (fp_line (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f}) (stroke (width {w}) (type solid)) (layer "{layer}"))'
+
+
+def text(kind, t, x, y, layer):
+    return f'  (property "{kind}" "{t}" (at {x:.3f} {y:.3f} 0) (layer "{layer}") (effects (font (size 1 1) (thickness 0.15))))'
+
+
+def write(name, descr, attr, body, box, silk=True, c=0.5):
+    x1, y1, x2, y2 = box
+    out = [f'(footprint "{name}"', '  (version 20241229)', '  (generator "pinaeeg")', '  (layer "F.Cu")', f'  (descr "{descr}")',
+           text("Reference", "REF**", (x1 + x2) / 2, y1 - 1.5, "F.SilkS"), text("Value", name, (x1 + x2) / 2, y2 + 1.5, "F.Fab"),
+           f'  (attr {attr})', rect(x1, y1, x2, y2, "F.Fab", 0.1), rect(x1 - c, y1 - c, x2 + c, y2 + c, "F.CrtYd", 0.05)]
+    if silk:
+        out.append(rect(x1 - .11, y1 - .11, x2 + .11, y2 + .11, "F.SilkS", 0.12))
+    (OUT / f"{name}.kicad_mod").write_text("\n".join(out + body) + "\n)\n", encoding="utf8", newline="\n")
+
+
+# TI DLA0010A, plano 4223750/D (vista superior)
+smd = lambda n, x, y, w: f'  (pad "{n}" smd roundrect (at {x} {y}) (size {w} 0.25) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.2) (solder_mask_margin 0.05))'
+p = [smd(i + 1, -0.9, -1 + 0.5 * i, 0.6) for i in range(5)]
+p += [smd(6, 0.75, 1, 0.9), smd(7, 0.75, 0.5, 0.9), smd(8, 0.55, 0, 1.3), smd(9, 0.75, -0.5, 0.9), smd(10, 0.75, -1, 0.9)]
+p += [line(-1, -1.61, 1, -1.61, "F.SilkS", .12), line(-1, 1.61, 1, 1.61, "F.SilkS", .12),
+      '  (fp_circle (center -1.5 -1.4) (end -1.4 -1.4) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))']
+write("Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm", "TI DLA0010A VSON-HR 10, plano 4223750/D", "smd", p, (-1.2, -1.5, 1.2, 1.5), silk=False, c=0.25)
+
+# Traco THM 3WI: numeración DIP24. 1 y 10 no existen en el modelo estándar.
+p = []
+for n in (2, 11, 14, 16, 22, 23):
+    x, y = (0, 2.54 * (n - 1)) if n <= 12 else (15.24, 2.54 * (24 - n))
+    p.append(f'  (pad "{n}" thru_hole circle (at {x} {y:.2f}) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))')
+p.append(line(-2.52, 12.7, 17.78, 12.7, "Dwgs.User", .15))
+write("Converter_DCDC_TRACO_THM3WI", "Traco THM 3WI, 31.8x20.3x10.5 mm, plano rev. 2026-04-15", "through_hole", p, (-2.52, -2.0, 17.78, 29.8))
+
+# P1 Technologies 36619-50 rev. H. Borde de placa sugerido en x = 12.4: deja 1 mm hasta el cobre de las patillas de sujecion.
+p = ['  (pad "1" thru_hole circle (at 0 0) (size 2.7 2.7) (drill 1.7) (layers "*.Cu" "*.Mask"))']
+for y in (-2.5, 2.5):
+    p.append(f'  (pad "" thru_hole oval (at 10.2 {y}) (size 2.3 1.5) (drill oval 1.5 0.8) (layers "*.Cu" "*.Mask"))')
+p.append(line(12.4, -4, 12.4, 4, "Dwgs.User", .15))
+p.append(line(1.9, -3.31, 11.3, -3.31, "F.SilkS", .12))
+p.append(line(1.9, 3.31, 11.3, 3.31, "F.SilkS", .12))
+write("Touchproof_P1_36619", "Jack touchproof 1.5 mm en angulo, plano 36619-50 rev. H. No apto para soldadura por ola", "through_hole", p, (-1.65, -3.2, 17.4, 3.2), silk=False)
+print("huellas:", len(list(OUT.glob("*.kicad_mod"))))

@@ -11,12 +11,14 @@
 | Aislador USB | TI ISOUSB111**DWR** (LCSC C5216549) | *Full speed* 12 Mbit/s, aislamiento reforzado, 5000 Vrms | 8,4 |
 | DC/DC aislado | Traco THM 3-0511WI | 5 V a 5 V, 3 W, 2 × MOPP, fuga máx. 2 µA, 17 pF máx. | 39 |
 | Cargador | TI BQ24074RGTR (LCSC C54313) | Alimenta el equipo y carga la LiPo a la vez | 3 (estimado) |
-| Medidor de batería | MAX17048G+T10 (LCSC C2682616) | Nivel de carga real | 2,2 |
+| Medida de batería | Divisor de 2 × 1 MΩ al ADC del ESP32-S3 | Nivel aproximado, sin chip dedicado | 0,1 |
 | 3,3 V digital | TI TPS63802DLAR (LCSC C2845237) | Reductor-elevador: mantiene 3,3 V en todo el rango de la LiPo | 1,5 (estimado) |
 | Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a unos 5,3 V | 0,5 (estimado) |
 | LDO de 5 V | TI TPS7A2050PDBVR | Bajo ruido; caída máx. 0,14 V; entrada máx. 6 V | 0,5 (estimado) |
+| LDO de 3,3 V del ADS1299 | TI TPS7A2033PDBVR | Separa el ADS1299 de los picos de la radio | 0,5 (estimado) |
+| Protección ESD de electrodos (4) | TI TPD4E05U06DQAR | Baja capacidad; fuga por valorar | 2 (estimado) |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm, para PCB, en ángulo, varios colores | 64 (unos 5,3 cada uno) |
-| Resto | Pasivos, ESD, USB-C, microSD, botones y conectores | Por detallar en el esquema | 15 (estimado) |
+| Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 15 (estimado) |
 | **Total de componentes** | | | **≈ 195** |
 
 No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. La batería será una LiPo de 2500 a 3000 mAh con protección propia.
@@ -24,6 +26,7 @@ No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electro
 **Avisos**
 
 - Del ISOUSB111 se elige el encapsulado DWR (SOIC-16): según TI, sus certificados están completos; los del DWX (SSOP) figuran como previstos.
+- El *touchproof* 36619 no admite soldadura por ola, según su plano. Los modelos 41828 y 41829 son la alternativa del fabricante.
 - El DC/DC y los conectores no se han localizado en LCSC. Hay que preguntar al montador si los compra él o se le envían.
 - Usar piezas certificadas no certifica el equipo.
 
@@ -56,11 +59,11 @@ Son 8 canales × 3 bytes, sin contar cabeceras. A más frecuencia, más ruido y 
 
 ## 4. Balance de potencia por USB
 
-El DC/DC entrega 5 V y 600 mA. Con 150 mA **supuestos** a 3,7 V para el equipo, queda margen para cargar a unos 300 mA mientras se usa. Una celda de 2500 mAh tardaría en torno a 9 o 10 horas en cargarse así; con el equipo apagado se puede subir la corriente.
+El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 340 mA para no pasar de los 500 mA de un puerto USB normal. Con 150 mA **supuestos** para el equipo, quedan unos 190 mA para cargar mientras se usa: una celda de 2500 mAh tardaría más de 13 horas y el temporizador del cargador podría cortar antes. Con el equipo apagado, unas 8 horas. Lo práctico es cargar con el equipo apagado.
 
 ## 5. Por cerrar
 
-1. Protección ESD de los electrodos: baja fuga y baja capacidad.
+1. Fuga de la protección ESD y su efecto en potenciales lentos.
 2. Resistencias serie según la corriente de fallo admisible.
 3. Consumo real y ruido de los convertidores junto al ADS1299.
 4. Presupuesto de PCB y montaje para 5 unidades.

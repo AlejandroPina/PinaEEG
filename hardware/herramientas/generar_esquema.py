@@ -1,0 +1,415 @@
+"""Genera el esquema KiCad de PinaEEG a partir de la lista de conexiones de este fichero.
+
+Uso: python generar_esquema.py <carpeta symbols de KiCad>
+Falla si algún pin queda sin asignar o si una red tiene un solo pin.
+"""
+import copy
+import sys
+import uuid
+from collections import defaultdict
+from pathlib import Path
+
+from sexp import Q, dump, parse
+
+KISYM = Path(sys.argv[1])
+OUT = Path(__file__).resolve().parent.parent
+PROJ = "PinaEEG"
+NS = uuid.UUID("6f1d3a52-0c7e-4f0e-9a51-0a1b2c3d4e5f")
+VER = "20250114"
+
+
+def uid(*k):
+    return Q(uuid.uuid5(NS, "/".join(map(str, k))))
+
+
+# ------------------------------------------------------------------ biblioteca propia
+def own_symbol(name, w, left, right, desc, ds, fp=""):
+    """left/right: lista de (número, nombre, tipo) o None para dejar hueco."""
+    h = max(len(left), len(right)) * 2.54
+    top = round(h / 2 / 1.27) * 1.27
+    fx = lambda: ["effects", ["font", ["size", "1.27", "1.27"]]]
+    s = ["symbol", Q(name), ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"]]
+    for k, v, y, hide in (("Reference", "U", top + 2.54, 0), ("Value", name, -h + top - 2.54, 0),
+                          ("Footprint", fp, 0, 1), ("Datasheet", ds, 0, 1), ("Description", desc, 0, 1)):
+        e = fx()
+        if hide:
+            e.append(["hide", "yes"])
+        s.append(["property", Q(k), Q(v), ["at", "0", f"{y:.2f}", "0"], e])
+    s.append(["symbol", Q(f"{name}_0_1"),
+              ["rectangle", ["start", f"{-w/2:.2f}", f"{top:.2f}"], ["end", f"{w/2:.2f}", f"{top-h:.2f}"],
+               ["stroke", ["width", "0.254"], ["type", "default"]], ["fill", ["type", "background"]]]])
+    unit = ["symbol", Q(f"{name}_1_1")]
+    for side, pins in ((-1, left), (1, right)):
+        for i, p in enumerate(pins):
+            if p is None:
+                continue
+            num, nm, typ = p
+            y = top - 1.27 - 2.54 * i
+            unit.append(["pin", typ, "line",
+                         ["at", f"{side*(w/2+2.54):.2f}", f"{y:.2f}", "0" if side < 0 else "180"],
+                         ["length", "2.54"], ["name", Q(nm), fx()], ["number", Q(num), fx()]])
+    s.append(unit)
+    return s
+
+
+P, PI, PO, I, OC, NCP = "passive", "power_in", "power_out", "input", "open_collector", "passive"
+OWN = {}
+for a in (
+    ("ISOUSB111DWR", 20.32,
+     [("1", "VBUS1", PI), ("3", "V3P3V1", P), ("4", "NC", NCP), ("5", "NC", NCP), ("6", "UD-", "bidirectional"),
+      ("7", "UD+", "bidirectional"), ("2", "GND1", PI), ("8", "GND1", PI)],
+     [("16", "VBUS2", PI), ("14", "V3P3V2", P), ("13", "NC", NCP), ("12", "PIN", I), ("11", "DD-", "bidirectional"),
+      ("10", "DD+", "bidirectional"), ("15", "GND2", PI), ("9", "GND2", PI)],
+     "Aislador USB 2.0 full speed, reforzado", "https://www.ti.com/lit/ds/symlink/isousb111.pdf",
+     "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"),
+    ("THM3-0511WI", 20.32, [("22", "+VIN", PI), ("23", "+VIN", PI), ("2", "-VIN", PI)],
+     [("14", "+VOUT", PO), ("11", "NC", NCP), ("16", "-VOUT", P)],
+     "DC/DC aislado 5 V a 5 V, 3 W, 2xMOPP", "https://www.tracopower.com/products/thm3wi.pdf",
+     "pinabio:Converter_DCDC_TRACO_THM3WI"),
+    ("TPS63802DLA", 20.32, [("10", "VIN", PI), ("1", "EN", I), ("2", "MODE", I), ("3", "AGND", PI), ("8", "GND", PI)],
+     [("6", "VOUT", PO), ("4", "FB", I), ("5", "PG", OC), ("9", "L1", P), ("7", "L2", P)],
+     "Reductor-elevador 2 A", "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+     "pinabio:Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm"),
+    ("TPS61023DRL", 17.78, [("3", "VIN", PI), ("2", "EN", I), ("4", "GND", PI)],
+     [("6", "VOUT", PO), ("5", "SW", P), ("1", "FB", I)],
+     "Elevador ajustable", "https://www.ti.com/lit/ds/symlink/tps61023.pdf", "Package_TO_SOT_SMD:SOT-563"),
+    ("Touchproof_36619", 7.62, [("1", "E", P)], [], "Jack touchproof 1,5 mm DIN 42802, PCB, en ángulo",
+     "https://catalog.p1tec.com/dash50/36619_dash50.pdf", "pinabio:Touchproof_P1_36619"),
+):
+    OWN[a[0]] = own_symbol(*a)
+_libs = {}
+
+
+def lib_symbol(libid):
+    lib, name = libid.split(":")
+    if lib == "pinabio":
+        return copy.deepcopy(OWN[name])
+    if lib not in _libs:
+        _libs[lib] = {x[1]: x for x in parse((KISYM / f"{lib}.kicad_sym").read_text(encoding="utf8"))
+                      if x[0] == "symbol"}
+    s = copy.deepcopy(_libs[lib][name])
+    ext = [x for x in s if x[0] == "extends"]
+    if ext:
+        base = lib_symbol(f"{lib}:{ext[0][1]}")
+        mine = {x[1]: x for x in s if x[0] == "property"}
+        out = []
+        for x in base:
+            if isinstance(x, list) and x[0] == "property" and x[1] in mine:
+                x = mine[x[1]]
+            elif isinstance(x, list) and x[0] == "symbol":
+                x[1] = Q(name + "_" + "_".join(x[1].split("_")[-2:]))
+            out.append(x)
+        out[1] = Q(name)
+        s = out
+    return s
+
+
+def pins_of(sym):
+    r = {}
+    for u in sym:
+        if u[0] == "symbol":
+            for p in u:
+                if p[0] == "pin":
+                    g = {x[0]: x for x in p if isinstance(x, list)}
+                    r[str(g["number"][1])] = (float(g["at"][1]), float(g["at"][2]), int(float(g["at"][3])), p[1])
+    return r
+
+
+# ------------------------------------------------------------------ diseño
+class Sheet:
+    def __init__(self, file, title):
+        self.file, self.title, self.parts, self.texts = file, title, [], []
+        self.x0 = self.y0 = self.col = self.row = 0
+
+    def add(self, ref, lib, val, x, y, nets, rot=0, fp="", dnp=False, **f):
+        self.parts.append(dict(ref=ref, lib=lib, val=val, x=round(x / 1.27) * 1.27, y=round(y / 1.27) * 1.27, rot=rot,
+                               nets={str(k): v for k, v in nets.items()}, fp=fp, dnp=dnp, f=f))
+
+    def block(self, title, x, y, cols=2):
+        self.texts.append((title, max(x, 16), y))
+        self.x0, self.y0, self.col, self.row, self.cols = x + 20.32, y + 10.16, 0, 0, cols
+
+    def _cell(self):
+        p = self.x0 + self.col * 48.26, self.y0 + self.row * 11.43
+        self.col += 1
+        if self.col >= self.cols:
+            self.col, self.row = 0, self.row + 1
+        return p
+
+    def two(self, ref, val, a, b, fp=None, dnp=False, lib=None, **f):
+        kind = ref.rstrip("0123456789")
+        lib = lib or {"R": "Device:R", "C": "Device:C", "L": "Device:L", "FB": "Device:FerriteBead",
+                      "F": "Device:Polyfuse", "D": "Device:LED"}[kind]
+        fp = fp or {"R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric",
+                    "FB": "Inductor_SMD:L_0603_1608Metric", "D": "LED_SMD:LED_0603_1608Metric",
+                    "F": "Fuse:Fuse_1206_3216Metric"}.get(kind, "")
+        x, y = self._cell()
+        self.add(ref, lib, val, x, y, {1: a, 2: b}, rot=0 if kind in ("D",) else 90, fp=fp, dnp=dnp, **f)
+
+    def flag(self, n, net):
+        x, y = self._cell()
+        self.add(f"#FLG{n:02d}", "power:PWR_FLAG", "PWR_FLAG", x, y, {1: net})
+
+
+C10 = "Capacitor_SMD:C_0805_2012Metric"
+
+# ---- Hoja 1: aislamiento y alimentación
+s1 = Sheet("alimentacion", "Aislamiento y alimentación")
+s1.texts += [("LADO EXTERNO (GND_USB)", 15, 18), ("LADO PACIENTE (GND)", 200, 18)]
+usb = {k: "GND_USB" for k in ("A1", "A12", "B1", "B12", "SH")}
+usb.update({k: "VBUS_IN" for k in ("A4", "A9", "B4", "B9")})
+usb.update({"A5": "CC1", "B5": "CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DN", "B7": "USB_DN", "A8": None, "B8": None})
+s1.add("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", 35, 55, usb,
+       fp="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", MPN="USB4105-GF-A")
+s1.add("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", 100, 40,
+       {1: "USB_DP", 6: "USB_DP", 3: "USB_DN", 4: "USB_DN", 2: "GND_USB", 5: "VBUS_USB"}, MPN="USBLC6-2SC6")
+s1.add("U2", "pinabio:ISOUSB111DWR", "ISOUSB111DWR", 165, 45,
+       {1: "VBUS_USB", 3: "ISO_3V3_1", 4: None, 5: None, 6: "USB_DN", 7: "USB_DP", 2: "GND_USB", 8: "GND_USB",
+        16: "V_ISO", 14: "ISO_3V3_2", 13: None, 12: "ISO_3V3_2", 11: "ESP_DN", 10: "ESP_DP", 15: "GND", 9: "GND"},
+       MPN="ISOUSB111DWR")
+s1.add("PS1", "pinabio:THM3-0511WI", "THM 3-0511WI", 165, 80,
+       {22: "VBUS_USB", 23: "VBUS_USB", 2: "GND_USB", 14: "V_ISO", 11: None, 16: "GND"}, MPN="THM 3-0511WI")
+s1.add("U3", "Battery_Management:BQ24074RGT", "BQ24074RGT", 245, 55,
+       {13: "V_ISO", 8: "GND", 17: "GND", 4: "GND", 5: "V_ISO", 6: "GND", 12: "BQ_ILIM", 14: "BQ_TMR", 15: "BQ_ITERM",
+        16: "BQ_ISET", 1: "BQ_TS", 2: "VBAT", 3: "VBAT", 10: "VSYS", 11: "VSYS", 7: "~{PGOOD}", 9: "~{CHG}"},
+       MPN="BQ24074RGTR")
+s1.add("J2", "Connector_Generic:Conn_01x03", "LiPo con NTC", 300, 45, {1: "VBAT", 2: "BQ_TS", 3: "GND"},
+       fp="Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal", MPN="S3B-PH-SM4-TB")
+s1.add("SW1", "Switch:SW_SPDT", "ENCENDIDO", 300, 75, {1: "VSYS", 2: "PWR_EN", 3: "GND"},
+       fp="Button_Switch_SMD:SW_SPDT_PCM12", MPN="PCM12SMTR")
+s1.add("U4", "pinabio:TPS63802DLA", "TPS63802DLA", 370, 45,
+       {10: "VSYS", 1: "PWR_EN", 2: "PWR_EN", 3: "GND", 8: "GND", 6: "+3V3", 4: "FB_3V3", 5: None, 9: "BB_L1", 7: "BB_L2"},
+       MPN="TPS63802DLAR")
+s1.add("U5", "pinabio:TPS61023DRL", "TPS61023DRL", 370, 80,
+       {3: "VSYS", 2: "AN_EN", 4: "GND", 6: "V5P3", 5: "BST_SW", 1: "FB_5V3"}, MPN="TPS61023DRLR")
+s1.add("U6", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2050PDBVR", 245, 100,
+       {1: "V5P3_F", 2: "GNDA", 3: "V5P3_F", 4: None, 5: "+5VA"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2050PDBVR")
+s1.add("U7", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2033PDBVR", 320, 105,
+       {1: "V5P3", 2: "GND", 3: "V5P3", 4: None, 5: "ADS_DVDD"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2033PDBVR")
+s1.add("NT1", "Device:NetTie_2", "AGND-DGND", 385, 105, {1: "GNDA", 2: "GND"}, fp="NetTie:NetTie-2_SMD_Pad2.0mm")
+
+s1.block("USB y lado externo", 10, 105)
+s1.two("F1", "1A PTC", "VBUS_IN", "VBUS_USB")
+s1.two("R1", "5.1k", "CC1", "GND_USB"); s1.two("R2", "5.1k", "CC2", "GND_USB")
+s1.two("C1", "4.7u 25V", "VBUS_USB", "GND_USB", C10); s1.two("C2", "1u", "VBUS_USB", "GND_USB")
+s1.two("C3", "100n", "VBUS_USB", "GND_USB"); s1.two("C4", "1u", "ISO_3V3_1", "GND_USB")
+s1.two("C5", "100n", "ISO_3V3_1", "GND_USB"); s1.flag(1, "VBUS_USB"); s1.flag(2, "GND_USB")
+s1.block("Salida aislada", 10, 185)
+s1.two("C6", "10u 25V", "V_ISO", "GND", C10); s1.two("C7", "1u", "V_ISO", "GND"); s1.two("C8", "100n", "V_ISO", "GND")
+s1.two("C9", "1u", "ISO_3V3_2", "GND"); s1.two("C10", "100n", "ISO_3V3_2", "GND"); s1.flag(3, "GND")
+s1.block("Cargador: entrada 340 mA, carga máx. 405 mA, 9 h", 110, 125)
+s1.two("R3", "4.7k 1%", "BQ_ILIM", "GND"); s1.two("R4", "2.2k 1%", "BQ_ISET", "GND")
+s1.two("R5", "3k 1%", "BQ_ITERM", "GND"); s1.two("R6", "68k 1%", "BQ_TMR", "GND")
+s1.two("R7", "10k", "BQ_TS", "GND", dnp=True, Nota="Solo si la bateria no lleva NTC")
+s1.two("C11", "10u", "VSYS", "GND", C10); s1.two("C12", "10u", "VBAT", "GND", C10)
+s1.two("R8", "100k", "~{PGOOD}", "+3V3"); s1.two("R9", "100k", "~{CHG}", "+3V3")
+s1.two("R10", "1M 1%", "VBAT", "VBAT_SNS"); s1.two("R11", "1M 1%", "VBAT_SNS", "GND"); s1.two("C13", "100n", "VBAT_SNS", "GND")
+s1.block("3,3 V digital", 210, 125)
+s1.two("L1", "470n 5.4A", "BB_L1", "BB_L2", "Inductor_SMD:L_Coilcraft_XxL4020", MPN="XFL4015-471ME")
+s1.two("R12", "511k 1%", "+3V3", "FB_3V3"); s1.two("R13", "91k 1%", "FB_3V3", "GND")
+s1.two("C14", "10u", "VSYS", "GND", C10); s1.two("C15", "22u", "+3V3", "GND", C10); s1.two("C16", "22u", "+3V3", "GND", C10)
+s1.two("R14", "1M", "PWR_EN", "GND")
+s1.block("5 V analógico: 5,28 V a LDO de 5,0 V", 310, 125)
+s1.two("L2", "1u 3A", "VSYS", "BST_SW", "Inductor_SMD:L_Coilcraft_XxL4020")
+s1.two("R15", "787k 1%", "V5P3", "FB_5V3"); s1.two("R16", "100k 1%", "FB_5V3", "GND")
+s1.two("C17", "10u", "VSYS", "GND", C10); s1.two("C18", "22u", "V5P3", "GND", C10)
+s1.two("FB1", "600R@100MHz", "V5P3", "V5P3_F"); s1.two("C19", "10u", "V5P3_F", "GNDA", C10)
+s1.two("C20", "10u", "+5VA", "GNDA", C10); s1.two("C21", "1u", "V5P3", "GND"); s1.two("C22", "10u", "ADS_DVDD", "GND", C10)
+s1.two("R17", "100k", "AN_EN", "GND"); s1.flag(4, "GNDA"); s1.flag(5, "V5P3_F")
+
+# ---- Hoja 2: entradas y ADS1299
+s2 = Sheet("entradas_ads1299", "Electrodos y ADS1299")
+ads = {60: None, 17: None, 18: "SRB2", 61: "BIASINV", 62: "BIASOUT", 63: "BIASOUT", 64: None, 27: None, 29: None,
+       24: "VREFP", 25: "GNDA", 28: "VCAP1", 30: "VCAP2", 55: "VCAP3", 26: "VCAP4", 31: "GND", 41: "GND",
+       34: "ADS_MOSI", 43: "ADS_MISO", 40: "ADS_SCLK", 39: "~{ADS_CS}", 47: "~{ADS_DRDY}", 38: "ADS_START",
+       36: "~{ADS_RST}", 35: "~{ADS_PWDN}", 52: "ADS_DVDD", 37: "ADS_CLK", 42: "GPIO1", 44: "GPIO2", 45: "GPIO3", 46: "GPIO4"}
+ads.update({p: "+5VA" for p in (19, 21, 22, 54, 56, 59)})
+ads.update({p: "GNDA" for p in (20, 23, 32, 53, 57, 58)})
+ads.update({p: "ADS_DVDD" for p in (48, 50)})
+ads.update({p: "GND" for p in (33, 49, 51)})
+for n in range(1, 9):
+    ads[17 - 2 * n], ads[18 - 2 * n] = f"IN{n}N", f"IN{n}P"
+s2.add("U8", "Analog_ADC:ADS1299", "ADS1299IPAG", 210, 75, ads, MPN="ADS1299IPAGR")
+els = [(f"J{10+n}", f"CH{n}", f"E{n}N", False) for n in range(1, 9)]
+els += [("J19", "REF", "E_REF", False), ("J20", "BIAS", "E_BIAS", False)]
+els += [(f"J{20+n}", f"CH{n}+ (bipolar)", f"E{n}P", n > 2) for n in range(1, 5)]
+for i, (r, v, net, dnp) in enumerate(els):
+    s2.add(r, "pinabio:Touchproof_36619", v, 35 + 45 * (i // 7), 30 + 14 * (i % 7), {1: net}, dnp=dnp, MPN="36619 (8R0036619xxF)")
+for n in range(5, 9):
+    s2.add(f"TP{n}", "Connector:TestPoint", f"CH{n}+", 115 + 25 * ((n - 5) % 2), 40 + 40 * ((n - 5) // 2), {1: f"E{n}P"}, fp="TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
+prot = [e[2] for e in els] + [None, None]
+for k in range(4):
+    a = prot[4 * k:4 * k + 4]
+    s2.add(f"D{k+1}", "Power_Protection:TPD4E05U06DQA", "TPD4E05U06DQA", 290 + 60 * (k % 2), 35 + 45 * (k // 2),
+           {1: a[0], 2: a[1], 4: a[2], 5: a[3], 3: "GNDA", 8: "GNDA", 6: None, 7: None, 9: None, 10: None}, MPN="TPD4E05U06DQAR")
+s2.block("Electrodo activo: a la entrada negativa", 10, 135)
+for n in range(1, 9):
+    s2.two(f"R{20+n}", "4.99k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "1n C0G 5%", f"IN{n}N", "GNDA")
+s2.block("Segundo polo (3 a 8 sin montar)", 110, 135)
+for n in range(1, 9):
+    s2.two(f"R{30+n}", "4.99k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "1n C0G 5%", f"IN{n}P", "GNDA", dnp=n > 2)
+s2.block("Referencia y BIAS", 210, 135)
+s2.two("R39", "4.99k 0.1%", "E_REF", "SRB2"); s2.two("C49", "1n C0G 5%", "SRB2", "GNDA")
+s2.two("R40", "10k", "BIASOUT", "E_BIAS"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "1.5n C0G", "BIASOUT", "BIASINV")
+s2.block("Desacoplos del ADS1299", 310, 135)
+s2.two("C51", "100u 6.3V", "VCAP1", "GNDA", "Capacitor_SMD:C_1210_3225Metric"); s2.two("C52", "1u", "VCAP2", "GNDA")
+s2.two("C53", "1u", "VCAP3", "GNDA"); s2.two("C54", "100n", "VCAP3", "GNDA"); s2.two("C55", "1u", "VCAP4", "GNDA")
+s2.two("C56", "10u", "VREFP", "GNDA", C10); s2.two("C57", "100n", "VREFP", "GNDA")
+for i in range(3):
+    s2.two(f"C{58+2*i}", "1u", "+5VA", "GNDA"); s2.two(f"C{59+2*i}", "100n", "+5VA", "GNDA")
+s2.two("C64", "1u", "ADS_DVDD", "GND"); s2.two("C65", "100n", "ADS_DVDD", "GND")
+s2.block("Niveles fijos y de arranque", 210, 190)
+for i, net in enumerate(("GPIO1", "GPIO2", "GPIO3", "GPIO4", "ADS_CLK", "ADS_START", "~{ADS_RST}", "~{ADS_PWDN}")):
+    s2.two(f"R{42+i}", "10k", net, "GND")
+s2.two("R50", "10k", "~{ADS_CS}", "ADS_DVDD")
+
+# ---- Hoja 3: microcontrolador
+s3 = Sheet("esp32_microsd", "ESP32-S3, microSD y servicio")
+esp = {1: "GND", 40: "GND", 41: "GND", 2: "+3V3", 3: "ESP_EN", 27: "ESP_BOOT", 13: "ESP_DN", 14: "ESP_DP",
+       37: "TXD0", 36: "RXD0", 39: "VBAT_SNS", 4: "TRIG_IN", 8: "~{PGOOD}", 9: "~{CHG}", 10: "AN_EN",
+       11: "~{ADS_PWDN}", 12: "~{ADS_RST}", 17: "ADS_START", 18: "ESP_CS", 19: "ESP_MOSI", 20: "ESP_SCLK", 21: "ADS_MISO",
+       22: "~{ADS_DRDY}", 23: "LED_ST", 31: "SD_CMD", 32: "SD_CLK_R", 33: "SD_D0", 34: "SD_D1", 35: "SD_D2", 24: "SD_D3",
+       25: "SD_DET"}
+esp.update({p: None for p in range(1, 42) if p not in esp})
+s3.add("U9", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N16R8", 90, 70, esp, MPN="ESP32-S3-WROOM-1-N16R8")
+s3.add("J3", "Connector:Micro_SD_Card_Det_Hirose_DM3AT", "microSD", 220, 60,
+       {1: "SD_D2", 2: "SD_D3", 3: "SD_CMD", 4: "+3V3", 5: "SD_CLK", 6: "GND", 7: "SD_D0", 8: "SD_D1", 9: "GND", 10: "SD_DET", "SH": "GND"},
+       fp="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5", MPN="DM3AT-SF-PEJM5")
+s3.add("SW2", "Switch:SW_Push", "RESET", 320, 35, {1: "ESP_EN", 2: "GND"}, fp="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", MPN="TS-1187A-B-A-B")
+s3.add("SW3", "Switch:SW_Push", "BOOT", 320, 50, {1: "ESP_BOOT", 2: "GND"}, fp="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", MPN="TS-1187A-B-A-B")
+s3.add("J4", "Connector_Generic:Conn_01x04", "Depuracion (interno)", 320, 70, {1: "+3V3", 2: "TXD0", 3: "RXD0", 4: "GND"},
+       fp="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", dnp=True)
+s3.add("J5", "Connector_Generic:Conn_01x03", "Marcas ERP (interno, requiere aislador)", 320, 95, {1: "+3V3", 2: "TRIG_IN", 3: "GND"},
+       fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", dnp=True)
+s3.block("ESP32-S3", 10, 125)
+s3.two("R51", "10k", "+3V3", "ESP_EN"); s3.two("C66", "1u", "ESP_EN", "GND"); s3.two("R52", "10k", "+3V3", "ESP_BOOT")
+s3.two("C67", "22u", "+3V3", "GND", C10); s3.two("C68", "100n", "+3V3", "GND"); s3.two("R53", "100k", "TRIG_IN", "GND")
+s3.two("R54", "1k", "LED_ST", "LED_A"); s3.two("D5", "verde", "GND", "LED_A")
+s3.block("SPI: resistencias serie", 125, 125)
+s3.two("R55", "33", "ESP_SCLK", "ADS_SCLK"); s3.two("R56", "33", "ESP_MOSI", "ADS_MOSI"); s3.two("R57", "33", "ESP_CS", "~{ADS_CS}")
+s3.block("microSD (SDMMC de 4 bits)", 240, 125)
+for i, net in enumerate(("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET")):
+    s3.two(f"R{58+i}", "10k", "+3V3", net)
+s3.two("R64", "33", "SD_CLK_R", "SD_CLK"); s3.two("C69", "10u", "+3V3", "GND", C10); s3.two("C70", "100n", "+3V3", "GND")
+
+SHEETS = [s1, s2, s3]
+
+
+# ------------------------------------------------------------------ escritura
+def fx(size=1.27, *extra):
+    return ["effects", ["font", ["size", str(size), str(size)]], *extra]
+
+
+def n(v):
+    return f"{v:.4f}".rstrip("0").rstrip(".")
+
+
+use = defaultdict(set)
+count = defaultdict(int)
+for s in SHEETS:
+    for p in s.parts:
+        for net in set(p["nets"].values()) - {None}:
+            use[net].add(s.file)
+        for net in p["nets"].values():
+            count[net] += 1
+bad = [k for k, v in count.items() if k and v < 2]
+refs = [p["ref"] for s in SHEETS for p in s.parts]
+assert not bad, f"redes con un solo pin: {bad}"
+assert len(refs) == len(set(refs)), [r for r in refs if refs.count(r) > 1]
+ROOT = uid("root")
+
+
+def write_sheet(s, page):
+    libs, body, seen = {}, [], set()
+    path = Q(f"/{ROOT}/{uid('sheet', s.file)}")
+    for p in s.parts:
+        if p["lib"] not in libs:
+            libs[p["lib"]] = lib_symbol(p["lib"])
+        sym = libs[p["lib"]]
+        pins = pins_of(sym)
+        miss, extra = set(pins) - set(p["nets"]), set(p["nets"]) - set(pins)
+        assert not miss and not extra, (p["ref"], "faltan", miss, "sobran", extra)
+        props = {x[1]: x[2] for x in sym if x[0] == "property"}
+        two = p["rot"] == 90 or p["lib"] == "Device:LED"
+        ys = [v[1] for v in pins.values()]
+        ry, vy = (p["y"] - 3.3, p["y"] + 3.3) if two else (p["y"] - max(ys) - 8.89, p["y"] - max(ys) - 6.35)
+        if p["lib"].endswith("36619"):
+            ry, vy = p["y"] - 3.81, p["y"] + 3.81
+        if p["lib"] in ("Analog_ADC:ADS1299", "RF_Module:ESP32-S3-WROOM-1", "Battery_Management:BQ24074RGT", "Connector:USB_C_Receptacle_USB2.0_16P"):
+            ry, vy = p["y"] - 1.27, p["y"] + 1.27
+        fxo = -12.7 if p["ref"] == "U1" else 0
+        flag = p["ref"].startswith("#")
+        inst = ["symbol", ["lib_id", Q(p["lib"])], ["at", n(p["x"]), n(p["y"]), str(p["rot"])], ["unit", "1"],
+                ["exclude_from_sim", "no"], ["in_bom", "no" if flag or p["ref"][:2] in ("TP", "NT") else "yes"],
+                ["on_board", "yes"], ["dnp", "yes" if p["dnp"] else "no"], ["uuid", uid(p["ref"])]]
+        tr = str(p["rot"])
+        fields = [("Reference", p["ref"], ry, flag), ("Value", p["val"], vy, flag),
+                  ("Footprint", p["fp"] or props.get("Footprint", ""), p["y"], True),
+                  ("Datasheet", props.get("Datasheet", "") or "", p["y"], True)]
+        fields += [(k, v, p["y"], True) for k, v in p["f"].items()]
+        for k, v, y, hide in fields:
+            inst.append(["property", Q(k), Q(v), ["at", n(p["x"] + fxo), n(y), tr], fx(1.27, *([["hide", "yes"]] if hide else []))])
+        for num in pins:
+            inst.append(["pin", Q(num), ["uuid", uid(p["ref"], num)]])
+        inst.append(["instances", ["project", Q(PROJ), ["path", path, ["reference", Q(p["ref"])], ["unit", "1"]]]])
+        body.append(inst)
+        at = {}
+        for num, (px, py, ang, _) in pins.items():
+            if p["rot"] == 90:
+                px, py, ang = -py, px, (ang + 90) % 360
+            x, y = p["x"] + px, p["y"] - py
+            net = p["nets"][num]
+            key = (n(x), n(y))
+            if key in at:
+                assert at[key] == net, (p["ref"], num, "pines superpuestos con redes distintas")
+                continue
+            at[key] = net
+            assert key not in seen, (p["ref"], num, "choca con otro componente")
+            seen.add(key)
+            if net is None:
+                body.append(["no_connect", ["at", *key], ["uuid", uid("nc", p["ref"], num)]])
+                continue
+            la = {0: 180, 180: 0, 270: 90, 90: 270}[ang]
+            dx, dy = {0: (2.54, 0), 180: (-2.54, 0), 90: (0, -2.54), 270: (0, 2.54)}[la]
+            end = [n(x + dx), n(y + dy)]
+            body.append(["wire", ["pts", ["xy", *key], ["xy", *end]], ["stroke", ["width", "0"], ["type", "default"]],
+                         ["uuid", uid("w", p["ref"], num)]])
+            just = ["justify", "right" if la in (180, 270) else "left"]
+            if True:  # etiquetas globales en todas las redes: se leen mejor y no se solapan
+                body.append(["global_label", Q(net), ["shape", "passive"], ["at", *end, str(la)], fx(1.27, just),
+                             ["uuid", uid("l", p["ref"], num)]])
+            else:
+                body.append(["label", Q(net), ["at", *end, str(la)], fx(1.27, just + ["bottom"]), ["uuid", uid("l", p["ref"], num)]])
+    for i, (t, x, y) in enumerate(s.texts):
+        body.append(["text", Q(t), ["exclude_from_sim", "no"], ["at", n(x), n(y), "0"], fx(2.2, ["justify", "left"]), ["uuid", uid("t", s.file, i)]])
+    for k, sym in libs.items():
+        sym[1] = Q(k)
+    doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
+           ["paper", Q("A3")], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-29")], ["rev", Q("0.1")],
+                                ["comment", "1", Q("Borrador sin validar. No conectar a personas.")]],
+           ["lib_symbols", *libs.values()], *body]
+    (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
+
+
+for i, s in enumerate(SHEETS):
+    write_sheet(s, i + 2)
+root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A4")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-29")], ["rev", Q("0.1")],
+         ["comment", "1", Q("Borrador sin validar. No conectar a personas.")]], ["lib_symbols"]]
+for i, s in enumerate(SHEETS):
+    x, y = 25.4 + 81.28 * i, 63.5
+    root.append(["sheet", ["at", n(x), n(y)], ["size", "71.12", "38.1"], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "no"],
+                 ["stroke", ["width", "0.1524"], ["type", "solid"]], ["fill", ["color", "0", "0", "0", "0.0000"]], ["uuid", uid("sheet", s.file)],
+                 ["property", Q("Sheetname"), Q(s.title), ["at", n(x), n(y - 0.75), "0"], fx(1.6, ["justify", "left", "bottom"])],
+                 ["property", Q("Sheetfile"), Q(f"{s.file}.kicad_sch"), ["at", n(x), n(y + 38.8), "0"], fx(1.27, ["justify", "left", "top"])],
+                 ["instances", ["project", Q(PROJ), ["path", Q(f"/{ROOT}"), ["page", Q(str(i + 2))]]]]])
+root.append(["sheet_instances", ["path", Q("/"), ["page", Q("1")]]])
+(OUT / f"{PROJ}.kicad_sch").write_text(dump(root) + "\n", encoding="utf8", newline="\n")
+lib = ["kicad_symbol_lib", ["version", "20241209"], ["generator", Q("kicad_symbol_editor")], ["generator_version", Q("9.0")], *OWN.values()]
+(OUT / "pinabio.kicad_sym").write_text(dump(lib) + "\n", encoding="utf8", newline="\n")
+(OUT / "sym-lib-table").write_text('(sym_lib_table\n  (version 7)\n  (lib (name "pinabio")(type "KiCad")(uri "${KIPRJMOD}/pinabio.kicad_sym")(options "")(descr "Símbolos de PinaEEG"))\n)\n', encoding="utf8", newline="\n")
+(OUT / "fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n  (lib (name "pinabio")(type "KiCad")(uri "${KIPRJMOD}/pinabio.pretty")(options "")(descr "Huellas de PinaEEG"))\n)\n', encoding="utf8", newline="\n")
+pro = OUT / f"{PROJ}.kicad_pro"
+if not pro.exists():
+    pro.write_text('{\n  "meta": {"filename": "PinaEEG.kicad_pro", "version": 1}\n}\n', encoding="utf8", newline="\n")
+print("componentes:", len([r for r in refs if not r.startswith("#")]), "redes:", len([k for k in count if k]))
