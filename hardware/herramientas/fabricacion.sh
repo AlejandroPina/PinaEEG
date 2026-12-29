@@ -10,6 +10,6 @@ rm -rf $F/gerbers; mkdir -p $F/gerbers
 "$CLI" pcb drc --severity-all --schematic-parity -o salidas/DRC.rpt PinaEEG.kicad_pcb >/dev/null &
 "$CLI" pcb render --side top -w 2200 --height 1450 --zoom 1.5 -o salidas/PinaEEG_placa_superior.png PinaEEG.kicad_pcb >/dev/null &
 "$CLI" pcb render --side bottom -w 2200 --height 1450 --zoom 1.5 -o salidas/PinaEEG_placa_inferior.png PinaEEG.kicad_pcb >/dev/null &
-"$CLI" pcb export pdf --mode-multipage --include-border-title -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Fab --common-layers Edge.Cuts -o salidas/PinaEEG_placa.pdf PinaEEG.kicad_pcb >/dev/null &
+"$CLI" pcb export pdf --mode-multipage --scale 0 -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Fab --common-layers Edge.Cuts -o salidas/PinaEEG_placa.pdf PinaEEG.kicad_pcb >/dev/null &
 wait
 "$PY" herramientas/presupuesto.py
