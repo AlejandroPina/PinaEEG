@@ -1252,7 +1252,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
+			(property "Footprint" "pinabio:Texas_DW0016B_SOIC-16W_HV"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -4776,7 +4776,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
+		(property "Footprint" "pinabio:Texas_DW0016B_SOIC-16W_HV"
 			(at 165.1 44.45 0)
 			(effects
 				(font

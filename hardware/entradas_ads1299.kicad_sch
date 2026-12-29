@@ -5513,7 +5513,7 @@
 		)
 		(uuid "d7845e78-d107-54e9-8a20-945513a042fd")
 	)
-	(global_label "E1N"
+	(global_label "E_BIAS"
 		(shape passive)
 		(at 274.32 33.02 180)
 		(effects
@@ -5535,7 +5535,7 @@
 		)
 		(uuid "9903eea9-3a68-59fe-8fc1-6d3cd7bef0fe")
 	)
-	(global_label "E2N"
+	(global_label "E8N"
 		(shape passive)
 		(at 274.32 38.1 180)
 		(effects
@@ -5579,7 +5579,7 @@
 		)
 		(uuid "4b141851-a935-5df4-8880-f6ec937c0fb5")
 	)
-	(global_label "E3N"
+	(global_label "E7N"
 		(shape passive)
 		(at 304.8 33.02 0)
 		(effects
@@ -5601,7 +5601,7 @@
 		)
 		(uuid "a39b284b-d120-54d8-a0f5-f7b2aad568e5")
 	)
-	(global_label "E4N"
+	(global_label "E6N"
 		(shape passive)
 		(at 304.8 38.1 0)
 		(effects
@@ -5752,7 +5752,7 @@
 		)
 		(uuid "052b1d32-0e64-5bed-b8f8-6abd9ebb8c23")
 	)
-	(global_label "E6N"
+	(global_label "E4N"
 		(shape passive)
 		(at 335.28 38.1 180)
 		(effects
@@ -5796,7 +5796,7 @@
 		)
 		(uuid "a0b679da-af80-5162-a4e1-8d2e89702ebb")
 	)
-	(global_label "E7N"
+	(global_label "E4P"
 		(shape passive)
 		(at 365.76 33.02 0)
 		(effects
@@ -5818,7 +5818,7 @@
 		)
 		(uuid "d71c1954-db70-5190-997a-66817025e82d")
 	)
-	(global_label "E8N"
+	(global_label "E3N"
 		(shape passive)
 		(at 365.76 38.1 0)
 		(effects
@@ -5947,7 +5947,7 @@
 		)
 		(uuid "a3e07f8f-cff1-5c0c-9539-7aa7daf348d7")
 	)
-	(global_label "E_REF"
+	(global_label "E3P"
 		(shape passive)
 		(at 274.32 77.47 180)
 		(effects
@@ -5969,7 +5969,7 @@
 		)
 		(uuid "aa32db14-636f-5bc8-8c44-38f6f8381cff")
 	)
-	(global_label "E_BIAS"
+	(global_label "E2N"
 		(shape passive)
 		(at 274.32 82.55 180)
 		(effects
@@ -6013,7 +6013,7 @@
 		)
 		(uuid "ac136bb1-c0d4-5f37-9676-35859300e1a1")
 	)
-	(global_label "E1P"
+	(global_label "E2P"
 		(shape passive)
 		(at 304.8 77.47 0)
 		(effects
@@ -6035,7 +6035,7 @@
 		)
 		(uuid "e65863ad-a73a-51e7-9b0e-0c2d302b67c9")
 	)
-	(global_label "E2P"
+	(global_label "E1N"
 		(shape passive)
 		(at 304.8 82.55 0)
 		(effects
@@ -6164,7 +6164,7 @@
 		)
 		(uuid "ffaff76a-a659-5aae-a35f-30aa674efacc")
 	)
-	(global_label "E3P"
+	(global_label "E1P"
 		(shape passive)
 		(at 335.28 77.47 180)
 		(effects
@@ -6186,7 +6186,7 @@
 		)
 		(uuid "8a1deb63-daba-5981-ade4-0c26e0063f66")
 	)
-	(global_label "E4P"
+	(global_label "E_REF"
 		(shape passive)
 		(at 335.28 82.55 180)
 		(effects
@@ -6362,7 +6362,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 148.08 90)
 			(effects
 				(font
@@ -6436,7 +6436,7 @@
 		)
 		(uuid "d61fa7aa-fd9b-587f-b35c-df972a52be72")
 	)
-	(global_label "GNDA"
+	(global_label "IN1P"
 		(shape passive)
 		(at 85.09 144.78 0)
 		(effects
@@ -6566,7 +6566,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 159.51 90)
 			(effects
 				(font
@@ -6640,7 +6640,7 @@
 		)
 		(uuid "6d1bb9ac-fdf4-5b6f-a01c-952e58f53f24")
 	)
-	(global_label "GNDA"
+	(global_label "IN2P"
 		(shape passive)
 		(at 85.09 156.21 0)
 		(effects
@@ -6770,7 +6770,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 170.94 90)
 			(effects
 				(font
@@ -6844,7 +6844,7 @@
 		)
 		(uuid "a1599fea-8d84-5fec-ab26-86992686f259")
 	)
-	(global_label "GNDA"
+	(global_label "IN3P"
 		(shape passive)
 		(at 85.09 167.64 0)
 		(effects
@@ -6974,7 +6974,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 182.37 90)
 			(effects
 				(font
@@ -7048,7 +7048,7 @@
 		)
 		(uuid "5242d22f-124e-53ac-8a3d-aafad97820c6")
 	)
-	(global_label "GNDA"
+	(global_label "IN4P"
 		(shape passive)
 		(at 85.09 179.07 0)
 		(effects
@@ -7178,7 +7178,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 193.8 90)
 			(effects
 				(font
@@ -7252,7 +7252,7 @@
 		)
 		(uuid "328fd2d6-66e6-5fad-8825-926759e1d3f4")
 	)
-	(global_label "GNDA"
+	(global_label "IN5P"
 		(shape passive)
 		(at 85.09 190.5 0)
 		(effects
@@ -7382,7 +7382,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 205.23 90)
 			(effects
 				(font
@@ -7456,7 +7456,7 @@
 		)
 		(uuid "26fed443-a83f-5a7e-a7c5-d84822d6c278")
 	)
-	(global_label "GNDA"
+	(global_label "IN6P"
 		(shape passive)
 		(at 85.09 201.93 0)
 		(effects
@@ -7586,7 +7586,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 216.66 90)
 			(effects
 				(font
@@ -7660,7 +7660,7 @@
 		)
 		(uuid "5ada9efe-2086-5ffe-9eaa-4b8c2afcabde")
 	)
-	(global_label "GNDA"
+	(global_label "IN7P"
 		(shape passive)
 		(at 85.09 213.36 0)
 		(effects
@@ -7790,7 +7790,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "470p C0G 5%"
 			(at 78.74 228.09 90)
 			(effects
 				(font
@@ -7864,7 +7864,7 @@
 		)
 		(uuid "322d98e5-b3ae-569c-8524-fe783ed7a1d5")
 	)
-	(global_label "GNDA"
+	(global_label "IN8P"
 		(shape passive)
 		(at 85.09 224.79 0)
 		(effects
@@ -7984,7 +7984,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6d823ba6-ebb4-5a6b-bf70-e630194231a5")
 		(property "Reference" "C41"
 			(at 179.07 141.48 90)
@@ -7994,7 +7994,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 148.08 90)
 			(effects
 				(font
@@ -8012,6 +8012,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 144.78 90)
 			(effects
 				(font
@@ -8046,7 +8055,7 @@
 		)
 		(uuid "f096a84b-480d-5c39-9391-58f412f6273c")
 	)
-	(global_label "IN1P"
+	(global_label "IN1N"
 		(shape passive)
 		(at 172.72 144.78 180)
 		(effects
@@ -8188,7 +8197,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "035c4da5-a478-59a6-97ab-2bba4e9e97b9")
 		(property "Reference" "C42"
 			(at 179.07 152.91 90)
@@ -8198,7 +8207,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 159.51 90)
 			(effects
 				(font
@@ -8216,6 +8225,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 156.21 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 156.21 90)
 			(effects
 				(font
@@ -8250,7 +8268,7 @@
 		)
 		(uuid "3a96699d-9419-5377-9215-9322d3220d81")
 	)
-	(global_label "IN2P"
+	(global_label "IN2N"
 		(shape passive)
 		(at 172.72 156.21 180)
 		(effects
@@ -8402,7 +8420,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 170.94 90)
 			(effects
 				(font
@@ -8420,6 +8438,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 167.64 90)
 			(effects
 				(font
@@ -8454,7 +8481,7 @@
 		)
 		(uuid "1af79c19-fc51-5073-8496-bc18a5f60d5c")
 	)
-	(global_label "IN3P"
+	(global_label "IN3N"
 		(shape passive)
 		(at 172.72 167.64 180)
 		(effects
@@ -8606,7 +8633,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 182.37 90)
 			(effects
 				(font
@@ -8624,6 +8651,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 179.07 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 179.07 90)
 			(effects
 				(font
@@ -8658,7 +8694,7 @@
 		)
 		(uuid "0df3343d-bac4-5add-8912-a216594232d0")
 	)
-	(global_label "IN4P"
+	(global_label "IN4N"
 		(shape passive)
 		(at 172.72 179.07 180)
 		(effects
@@ -8810,7 +8846,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 193.8 90)
 			(effects
 				(font
@@ -8828,6 +8864,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 190.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 190.5 90)
 			(effects
 				(font
@@ -8862,7 +8907,7 @@
 		)
 		(uuid "dc4dca26-0c27-5984-b546-d0a5aff8f347")
 	)
-	(global_label "IN5P"
+	(global_label "IN5N"
 		(shape passive)
 		(at 172.72 190.5 180)
 		(effects
@@ -9014,7 +9059,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 205.23 90)
 			(effects
 				(font
@@ -9032,6 +9077,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 201.93 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 201.93 90)
 			(effects
 				(font
@@ -9066,7 +9120,7 @@
 		)
 		(uuid "6ca55c7a-18f3-54c5-81ad-5ea1b37462c5")
 	)
-	(global_label "IN6P"
+	(global_label "IN6N"
 		(shape passive)
 		(at 172.72 201.93 180)
 		(effects
@@ -9218,7 +9272,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 216.66 90)
 			(effects
 				(font
@@ -9236,6 +9290,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 213.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 213.36 90)
 			(effects
 				(font
@@ -9270,7 +9333,7 @@
 		)
 		(uuid "53c7e2f7-e59b-54d3-b135-89fc1dec03e1")
 	)
-	(global_label "IN7P"
+	(global_label "IN7N"
 		(shape passive)
 		(at 172.72 213.36 180)
 		(effects
@@ -9422,7 +9485,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 179.07 228.09 90)
 			(effects
 				(font
@@ -9440,6 +9503,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Equilibrado de la referencia tras medir"
 			(at 179.07 224.79 90)
 			(effects
 				(font
@@ -9474,7 +9546,7 @@
 		)
 		(uuid "3dcae8ff-b97c-5047-b9f6-cb8a2b6b69e4")
 	)
-	(global_label "IN8P"
+	(global_label "IN8N"
 		(shape passive)
 		(at 172.72 224.79 180)
 		(effects
@@ -9616,7 +9688,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9bc8955b-b94c-5707-969a-e223e0c31aa9")
 		(property "Reference" "C49"
 			(at 278.13 141.48 90)
@@ -9626,7 +9698,7 @@
 				)
 			)
 		)
-		(property "Value" "1n C0G 5%"
+		(property "Value" "por ajustar"
 			(at 278.13 148.08 90)
 			(effects
 				(font
@@ -9728,7 +9800,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "107k 1%"
 			(at 229.87 159.51 90)
 			(effects
 				(font
@@ -9746,6 +9818,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 229.87 156.21 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Seguridad: limita la corriente de fallo. No reducir"
 			(at 229.87 156.21 90)
 			(effects
 				(font
@@ -12465,7 +12546,7 @@
 		)
 		(uuid "72cdf516-8d60-5c37-b47a-9fe9af7570c4")
 	)
-	(text "Electrodo activo: a la entrada negativa"
+	(text "Electrodo activo y filtro diferencial"
 		(exclude_from_sim no)
 		(at 16 135 0)
 		(effects
@@ -12476,7 +12557,7 @@
 		)
 		(uuid "c0d7be0e-bedb-5cf1-b1eb-72092eea10ad")
 	)
-	(text "Segundo polo (3 a 8 sin montar)"
+	(text "Segundo polo (3 a 8 sin montar) y equilibrado"
 		(exclude_from_sim no)
 		(at 110 135 0)
 		(effects

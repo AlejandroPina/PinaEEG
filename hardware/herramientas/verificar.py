@@ -30,5 +30,11 @@ for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5,
             err.append(f"cadena de entrada del canal {i}{s}")
 if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
     err.append("referencia")
+val = {x[1][1]: next(y[1] for y in x if y[0] == "value") for x in sec["components"][1:]}
+if part["R40"] != {"BIASOUT", "E_BIAS"} or val["R40"] != "107k 1%":
+    err.append("R40 limita la corriente de fallo por BIAS y debe ser de 107k")
+for i in range(1, 9):
+    if part[f"C{30+i}"] != {f"IN{i}N", f"IN{i}P"}:
+        err.append(f"condensador diferencial del canal {i}")
 print("componentes", len(part), "redes", len(nets), "cruzan la barrera", sorted(cross))
 sys.exit("ERROR: " + "; ".join(err) if err else 0)

@@ -61,7 +61,7 @@ for a in (
      [("16", "VBUS2", PI), ("14", "V3P3V2", P), ("13", "NC", NCP), ("12", "PIN", I), ("11", "DD-", "bidirectional"),
       ("10", "DD+", "bidirectional"), ("15", "GND2", PI), ("9", "GND2", PI)],
      "Aislador USB 2.0 full speed, reforzado", "https://www.ti.com/lit/ds/symlink/isousb111.pdf",
-     "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"),
+     "pinabio:Texas_DW0016B_SOIC-16W_HV"),
     ("THM3-0511WI", 20.32, [("22", "+VIN", PI), ("23", "+VIN", PI), ("2", "-VIN", PI)],
      [("14", "+VOUT", PO), ("11", "NC", NCP), ("16", "-VOUT", P)],
      "DC/DC aislado 5 V a 5 V, 3 W, 2xMOPP", "https://www.tracopower.com/products/thm3wi.pdf",
@@ -237,20 +237,21 @@ for i, (r, v, net, dnp) in enumerate(els):
     s2.add(r, "pinabio:Touchproof_36619", v, 35 + 45 * (i // 7), 30 + 14 * (i % 7), {1: net}, dnp=dnp, MPN="36619 (8R0036619xxF)")
 for n in range(5, 9):
     s2.add(f"TP{n}", "Connector:TestPoint", f"CH{n}+", 115 + 25 * ((n - 5) % 2), 40 + 40 * ((n - 5) // 2), {1: f"E{n}P"}, fp="TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-prot = [e[2] for e in els] + [None, None]
+# Agrupados por cercanía a los conectores en la placa
+prot = ["E_BIAS", "E8N", "E7N", "E6N", "E5N", "E4N", "E4P", "E3N", "E3P", "E2N", "E2P", "E1N", "E1P", "E_REF", None, None]
 for k in range(4):
     a = prot[4 * k:4 * k + 4]
     s2.add(f"D{k+1}", "Power_Protection:TPD4E05U06DQA", "TPD4E05U06DQA", 290 + 60 * (k % 2), 35 + 45 * (k // 2),
            {1: a[0], 2: a[1], 4: a[2], 5: a[3], 3: "GNDA", 8: "GNDA", 6: None, 7: None, 9: None, 10: None}, MPN="TPD4E05U06DQAR")
-s2.block("Electrodo activo: a la entrada negativa", 10, 135)
+s2.block("Electrodo activo y filtro diferencial", 10, 135)
 for n in range(1, 9):
-    s2.two(f"R{20+n}", "4.99k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "1n C0G 5%", f"IN{n}N", "GNDA")
-s2.block("Segundo polo (3 a 8 sin montar)", 110, 135)
+    s2.two(f"R{20+n}", "4.99k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "470p C0G 5%", f"IN{n}N", f"IN{n}P")
+s2.block("Segundo polo (3 a 8 sin montar) y equilibrado", 110, 135)
 for n in range(1, 9):
-    s2.two(f"R{30+n}", "4.99k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "1n C0G 5%", f"IN{n}P", "GNDA", dnp=n > 2)
+    s2.two(f"R{30+n}", "4.99k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GNDA", dnp=True, Nota="Equilibrado de la referencia tras medir")
 s2.block("Referencia y BIAS", 210, 135)
-s2.two("R39", "4.99k 0.1%", "E_REF", "SRB2"); s2.two("C49", "1n C0G 5%", "SRB2", "GNDA")
-s2.two("R40", "10k", "BIASOUT", "E_BIAS"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "1.5n C0G", "BIASOUT", "BIASINV")
+s2.two("R39", "4.99k 0.1%", "E_REF", "SRB2"); s2.two("C49", "por ajustar", "SRB2", "GNDA", dnp=True)
+s2.two("R40", "107k 1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "1.5n C0G", "BIASOUT", "BIASINV")
 s2.block("Desacoplos del ADS1299", 310, 135)
 s2.two("C51", "100u 6.3V", "VCAP1", "GNDA", "Capacitor_SMD:C_1210_3225Metric"); s2.two("C52", "1u", "VCAP2", "GNDA")
 s2.two("C53", "1u", "VCAP3", "GNDA"); s2.two("C54", "100n", "VCAP3", "GNDA"); s2.two("C55", "1u", "VCAP4", "GNDA")

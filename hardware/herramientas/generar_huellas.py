@@ -35,6 +35,16 @@ p += [line(-1, -1.61, 1, -1.61, "F.SilkS", .12), line(-1, 1.61, 1, 1.61, "F.Silk
       '  (fp_circle (center -1.5 -1.4) (end -1.4 -1.4) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))']
 write("Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm", "TI DLA0010A VSON-HR 10, plano 4223750/D", "smd", p, (-1.2, -1.5, 1.2, 1.5), silk=False, c=0.25)
 
+# TI DW0016B, plano 4221009/B, opcion HV / ISOLATION: 8,1 mm entre lados (la huella IPC normal deja 7,3 mm)
+p = []
+for i in range(8):
+    y = -4.445 + 1.27 * i
+    for n, x in ((i + 1, -4.875), (16 - i, 4.875)):
+        p.append(f'  (pad "{n}" smd roundrect (at {x} {y:.3f}) (size 1.65 0.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.08))')
+p += [line(-3.75, -5.26, 3.75, -5.26, "F.SilkS", .12), line(-3.75, 5.26, 3.75, 5.26, "F.SilkS", .12),
+      '  (fp_circle (center -6.1 -4.445) (end -5.95 -4.445) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))']
+write("Texas_DW0016B_SOIC-16W_HV", "TI DW0016B SOIC-16 ancho, opcion de alto aislamiento 8.1 mm", "smd", p, (-5.7, -5.15, 5.7, 5.15), silk=False, c=0.25)
+
 # Traco THM 3WI: numeración DIP24. 1 y 10 no existen en el modelo estándar.
 p = []
 for n in (2, 11, 14, 16, 22, 23):
