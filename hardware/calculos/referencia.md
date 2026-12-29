@@ -34,8 +34,8 @@ Rechazo de 50 Hz sin BIAS, con 4 000 combinaciones de tolerancias y 50 pF de cab
 
 | Electrodos | Sin seguidor | OPA387 | OPA376 |
 |---|---|---|---|
-| 2 a 10 kΩ | 42 / 41 dB | **77 / 68 dB** | 74 / 67 dB |
-| 5 a 50 kΩ | 41 / 39 dB | **69 / 61 dB** | 69 / 60 dB |
+| 2 a 10 kΩ | 42 / 41 dB | **78 / 69 dB** | 75 / 68 dB |
+| 5 a 50 kΩ | 41 / 39 dB | **70 / 61 dB** | 69 / 60 dB |
 
 | | Sin seguidor | OPA387 |
 |---|---|---|
