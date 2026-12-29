@@ -1,6 +1,6 @@
 # Corriente de fallo en los electrodos
 
-**En el esquema v0.3: 150 kΩ en cada electrodo, REF y BIAS, con alimentación de ±2,5 V.** El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+**En el esquema v0.4: 150 kΩ en cada electrodo, REF y BIAS, con alimentación de ±2,5 V.** El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
 
 ## Decisión actual (esquemas v0.3 y v0.4)
 
