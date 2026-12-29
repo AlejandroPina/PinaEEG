@@ -1,70 +1,56 @@
-# Arquitectura
+# Arquitectura de Hardware — PinaEEG
 
-Estado: borrador. Recoge el README y el documento previo «PinaEEG-8canales» (en adelante, *documento previo*), y señala dónde se contradicen.
+> **Estado:** Documento de especificación inicial (borrador de diseño). Los valores de componentes, pines y márgenes eléctricos marcados como **PENDIENTE DE DATASHEET** deben confirmarse en el esquema KiCad antes de generar BOM definitiva o Gerbers.
 
-## 1. Dominios
+## 1. Propósito y fronteras del sistema
 
-```text
-   DOMINIO HOST / CARGA        ║        DOMINIO PACIENTE
-                               ║
- USB ── CP2102N ── UART ── [ISO7721] ── ESP32 ── SPI ── ADS1299 ── electrodos
-                               ║          │                │
- GND_USB                       ║        DGND ─ Net Tie ─ AGND
-                               ║          └──── LiPo ──────┘
-```
+**PinaEEG** es un sistema EEG de 8 canales basado en **ADS1299** y **ESP32** con aislamiento galvánico en el enlace USB (**ISO7721** + **CP2102N**). Su objetivo es mantener la seguridad eléctrica del usuario y minimizar el acoplamiento de ruido digital/RF sobre las entradas de microvoltios.
 
-- `GND_USB` no se une nunca a `DGND` ni `AGND`.
-- El ISO7721 tiene dos canales en sentidos opuestos: cubre TX y RX, pero no DTR/RTS. El autorreset para programar exigiría más canales aislados; si no, se usan los botones RESET y BOOT.
-- La carga de la LiPo no debe crear un camino galvánico host-paciente. Falta decidir cómo se garantiza (D4).
+Fronteras explícitas:
+- **Dentro del alcance:** dominio de paciente (analógico + digital aislado), enlace de programación/telemetría por USB aislado, transporte inalámbrico (WiFi/BT según firmware) y gestión de batería LiPo.
+- **Fuera del alcance:** expansiones multicanal de terceros (p. ej. integraciones con FreeEEG32 alpha2) y sensores auxiliares descartados en la base del repo.
 
-## 2. Alimentación
+---
 
-| Rail | Uso | Requisito |
-|---|---|---|
-| AVDD – AVSS | ADS1299 analógico | 4,75 a 5,25 V |
-| DVDD | ADS1299 digital | 1,8 a 3,6 V |
-| 3V3_D | ESP32 | 3,3 V |
+## 2. Dominios de tierra y segregación (AGND / DGND / USB_GND)
 
-El documento previo asigna al ADS1299 un único rail `3V3_A`. **Eso no cumple el requisito de AVDD.** Una LiPo de 3,7 V nominales necesita un elevador seguido de regulación de bajo ruido (5 V, o ±2,5 V).
+Para evitar que corrientes de conmutación (RF del ESP32, carga LiPo o bucles del PC) modulen la referencia de los electrodos, el diseño separa tres dominios:
 
-## 3. Entradas (documento previo)
+| Dominio | Alcance típico | Regla de trazado y plano |
+| :--- | :--- | :--- |
+| **USB_GND** | Conector USB-C, ESD/TVS de bus, lado host del **CP2102N** y lado A (`VCC1`/`GND1`) del **ISO7721**. | Aislado galvánicamente del resto de la placa. Sin puentes de cobre ni planos compartidos con `DGND` o `AGND`. |
+| **DGND** | **ESP32**, lado B (`VCC2`/`GND2`) del **ISO7721**, lógica digital y retornos de radio/SPI. | Plano de referencia continuo en la zona digital; mantener *keep-out* sin cobre bajo la antena del ESP32. |
+| **AGND** | **ADS1299** (referencia analógica), redes RC de entrada de electrodos, desacoplo analógico y retorno del LDO analógico. | Plano continuo bajo las pistas de entrada de señal; no cruzar líneas SPI/reloj digitales sobre `AGND` de canales. |
 
-- Por entrada: conector → TVS → 1 kΩ serie → 4,7 nF a GND (admite 10 nF) → ADS1299.
-- Modos: monopolar con SRB2 y bipolar CH+/CH−.
-- BIAS: salida activa con 1 kΩ en serie; no se usa como referencia de medida.
+### Unión controlada (Star Ground / Net Tie)
+- **AGND** y **DGND** se unen en **un único punto** mediante un componente *Net Tie* (o puente definido en huella/reglas) cerca del nodo de alimentación/batería, evitando caminos cerrados que atraviesen la zona del ADC.
+- Si se emplea fuente *boost* o regulador conmutado para generar rieles analógicos, verificar que el retorno de alta frecuencia no inyecte rizado en el plano `AGND` (priorizar filtrado LC y post-regulación LDO).
 
-## 4. Datos y comandos (documento previo)
+---
 
-- 250 Hz, trama tipo Cyton de 33 bytes: `0xA0`, contador, 8 × 24 bits con signo (MSB primero), 6 bytes AUX a cero y byte final `0xCX`.
-- Carga: 33 × 250 = 8250 B/s. A 115200 baudios 8N1 caben 11520 B/s (ocupación ≈ 72 %).
-- Un solo transporte activo a la vez.
+## 3. Aislamiento galvánico USB (ISO7721)
 
-| Comando | Acción |
-|---|---|
-| `b` / `s` | Iniciar / parar la transmisión |
-| `U` / `W` / `E` / `O` | Salida USB / WiFi / BLE / apagada |
-| `m0X` / `m1X` | Canal X a SRB2 / bipolar (`*` = todos) |
-| `M?` | Modos en JSON |
-| `A` / `J` / `z` | Medir impedancias / leer JSON / cancelar |
-| `R` / `v` / `I?` | Reset a valores Cyton / versión / estado en JSON |
-| `Nssid,pass\n` | Credenciales WiFi |
+- **Topología:** `USB-C` -> protección/filtro de bus -> `CP2102N` (lado host) -> `ISO7721` -> `ESP32` (lado aislado).
+- **Alimentación por lados:** el aislador debe recibir alimentación independiente en cada barrera (`USB_GND` en el lado del host/UART y `DGND` en el lado del ESP32).
+- **Riesgo principal:** un error de referencia (cruzar `GND1` con `DGND` o compartir un cargador/cable con retorno común) anula el aislamiento y puede introducir ruido de red (50/60 Hz) o comprometer la seguridad.
+- **Señales a aislar:** TX/RX UART (y, si aplica, líneas de control de flasheo/reset según el circuito de auto-programación elegido).
 
-## 5. Decisiones abiertas
+---
 
-| Id | Tema | Documento previo | README | Propuesta |
-|---|---|---|---|---|
-| D1 | USB | USB-C CDC directo, sin aislamiento indicado | CP2102N + ISO7721 | README |
-| D2 | MCU | ESP32-S3-WROOM-1 | «ESP32»; la BOM preliminar indica ESP32-WROOM-32E | ESP32-WROOM-32E, coherente con el firmware (Bluetooth clásico) |
-| D3 | WiFi | TCP STA | UDP | Por decidir |
-| D4 | Alimentación | VBUS o VBAT | LiPo, carga separada de los datos | LiPo; definir el aislamiento de la carga |
-| D5 | Rail analógico | 3,3 V | Por revisar | 5 V o ±2,5 V |
-| D6 | Electrodo en modo SRB2 | CH+ | — | Verificar en el datasheet: si SRB2 se conmuta a las entradas positivas, el electrodo debe ir a CH− |
-| D7 | Persistencia de credenciales WiFi | Solo durante la sesión | NVS/Preferences | Por decidir |
-| D8 | Licencia | — | «Código abierto», sin licencia | Por decidir |
-| D9 | Comandos | `b`, `s`, `v`… | El firmware usa `START`, `STOP`, `MODE`… | Admitir los de Cyton para ser compatible |
+## 4. Alimentación por batería LiPo
 
-## Fuentes
+- **Entrada:** celda LiPo nominal ~3,7 V (rango real ~3,0 V descargada a ~4,2 V cargada; confirmar en la celda específica).
+- **Carga y protección:** etapa de carga USB y protección contra subtensión/sobrecarga/cortocircuito; revisar si la carga se bloquea o se aísla durante adquisiciones sensibles.
+- **Rieles previstos:**
+  - **Digital (3,3 V):** LDO o regulador dimensionado para picos de TX WiFi/BT del ESP32 y `VCC2` del `ISO7721`.
+  - **Analógico (ADS1299):** rieles `AVDD`/`AVSS` y `DVDD` según configuración unipolar o bipolar elegida en el esquema, con margen de *dropout* garantizado a 3,0–3,3 V de batería.
 
-- [ADS1299, datasheet de TI](https://www.ti.com/lit/gpn/ADS1299)
-- [ISO7721, datasheet de TI](https://www.ti.com/lit/pdf/SLLSEP3)
-- [Formato de datos de OpenBCI Cyton](https://docs.openbci.com/Cyton/CytonDataFormat/)
+---
+
+## 5. Puntos abiertos a verificar en datasheet (bloqueantes antes de PCBA)
+
+1. **ISO7721:** tiempos de propagación, corriente máxima por canal, requisitos de desacoplo en `VCC1`/`VCC2` y comportamiento ante pérdida de alimentación en uno de los lados.
+2. **ADS1299:** combinaciones válidas de `AVDD`/`AVSS`/`DVDD`, secuencia de encendido/reset, `CLKSEL`, impedancia de entrada con filtros RC de electrodos y límites de modo común/BIAS.
+3. **ESP32 (módulo concreto):** consumo pico en TX WiFi + BLE, pines *strapping* (`GPIO0`/boot, `EN`), *keep-out* mecánico de antena y compatibilidad de UART/SPI con el firmware.
+4. **CP2102N y USB-C:** configuración de pines de control (RTS/DTR si se usa auto-reset), resistencias CC para USB-C y supresión ESD.
+5. **Reguladores y carga LiPo:** *dropout* real a carga máxima, corriente de reposo (*quiescent current*), rizado de salida y compatibilidad con *Net Tie* / *Global Sourcing* en LCSC/JLCPCB.

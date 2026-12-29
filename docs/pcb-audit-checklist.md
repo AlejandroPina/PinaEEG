@@ -1,6 +1,6 @@
 # Lista de comprobación de la PCB
 
-Nada está verificado todavía. Marcar cada punto solo con evidencia (cálculo, informe o medida). Las referencias `Dn` están en [`architecture.md`](architecture.md).
+Nada está verificado todavía. Marcar cada punto solo con evidencia (cálculo, informe o medida). Las referencias `Dn` están en [`decisiones-abiertas.md`](decisiones-abiertas.md).
 
 ## 1. Antes del esquema
 

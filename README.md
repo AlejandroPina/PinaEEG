@@ -13,7 +13,7 @@ Proyecto de hardware y firmware de código abierto en fase de diseño/prototipad
 - **Aislamiento galvánico USB:** Aislador digital **ISO7721** (o equivalente verificado) acoplado a puente USB-UART (**CP2102N**), manteniendo separado el dominio de tierra del host/carga respecto al dominio del paciente.
 - **Alimentación:** Batería LiPo (rango nominal ~3,7 V; revisar margen exacto de carga y caída de LDOs antes de cerrar esquema) con carga separada de la línea de datos y segregación **AGND / DGND** con unión controlada (*Net Tie* / punto único).
 
-El detalle y las decisiones abiertas están en [`docs/architecture.md`](docs/architecture.md).
+El detalle está en [`docs/architecture.md`](docs/architecture.md) y las decisiones pendientes en [`docs/decisiones-abiertas.md`](docs/decisiones-abiertas.md).
 
 ## 2. Estructura prevista del repositorio
 
@@ -23,6 +23,7 @@ PinaEEG/
 ├── CLAUDE.md
 ├── docs/
 │   ├── architecture.md          # Dominios de tierra, alimentación y aislamiento
+│   ├── decisiones-abiertas.md   # Contradicciones entre fuentes y decisiones pendientes
 │   └── pcb-audit-checklist.md   # Verificaciones ERC/DRC y pre-PCBA
 ├── firmware/
 │   └── esp32_cyton_bridge/      # Firmware ESP32 (en saneamiento, sin compilar)
