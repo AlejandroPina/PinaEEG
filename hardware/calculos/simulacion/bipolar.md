@@ -1,6 +1,6 @@
 # Propuesta: alimentación analógica de ±2,5 V
 
-**Estado: propuesta simulada. No está aplicada al esquema ni a la placa, y nada se ha medido.**
+**Estado: propuesta simulada. No está aplicada al esquema ni a la placa, y nada se ha medido.** La protección frente a averías, y los valores que cambian con ella, están en [proteccion.md](proteccion.md).
 
 Sustituye al elevador de 5,33 V (U5), a su bobina y filtro, y a los reguladores U6 y U7. Es la misma idea que usan OpenBCI Cyton (LM2664 + TPS72325 + LP5907) y HackEEG.
 
@@ -8,7 +8,7 @@ Sustituye al elevador de 5,33 V (U5), a su bobina y filtro, y a los reguladores 
 
 ```text
 VSYS (3,3-4,4 V) --+-- 4,7 ohm -- LM2664 (inversor) -- 4,7 ohm -- TPS72325 --> -2,5 V (AVSS)
-                   +-- 2,2 ohm -- TPS79325 --> +2,5 V (AVDD)      [solo si ya hay -2,5 V]
+                   +-- 2,2 ohm -- TPS73225 --> +2,5 V (AVDD)      [solo si ya hay -2,5 V]
                    +------------- TPS7A2030 --> 3,0 V (ADS_DVDD: ADS1299 digital y U10)
 AN_EN enciende el conjunto. Los electrodos trabajan alrededor de 0 V.
 ```
@@ -17,7 +17,7 @@ AN_EN enciende el conjunto. Los electrodos trabajan alrededor de 0 V.
 |---|---|---|---|---|
 | LM2664M6X/NOPB | C108573 | 50 000 o más | desde 0,18 (6 000 uds.) | 40 mA; conmuta siempre, sin modo a ráfagas documentado |
 | TPS72325DBVR | C69932 | 14 116 | 0,97 | −2,5 V |
-| TPS79325DBVR | C14596 | 788 | 0,33 | +2,5 V; ficha completa por revisar |
+| TPS73225DBVR | C2758473 | 816 | 1,70 | +2,5 V. Sustituye al TPS79325, que solo admite 10 µF a la salida |
 | TPS7A2030PDBVR | C963429 | 27 951 | 0,26 | 3,0 V, porque 3,3 V no cabe con VSYS a 3,3 V |
 
 Datos del 29/12/2026 de buscadores, no de la cesta de LCSC. Hay copias de otras marcas con nombres casi iguales (`-TP`, `-HXY`, `(MS)`): no sirven.
@@ -42,7 +42,7 @@ Consumo supuesto de 8 mA. «Peor caso»: inversor a 40 kHz, 8 Ω de interruptore
 
 ## Averías
 
-- **Falta la tensión negativa.** Si el regulador de +2,5 V arranca solo, AVSS sube a unos +2 V; el máximo absoluto del ADS1299 es +0,2 V. Un diodo Schottky lo deja en +0,29 V: tampoco basta. **Solución:** dos transistores que no dejan encender el +2,5 V hasta que existe el −2,5 V. Con ellos todo queda a 0 V. No cubre que la tensión negativa desaparezca en marcha: falta simularlo.
+- **Falta la tensión negativa.** Si el regulador de +2,5 V arranca solo, AVSS sube a unos +2 V; el máximo absoluto del ADS1299 es +0,2 V. Un diodo Schottky lo deja en +0,29 V: tampoco basta. **Solución:** dos transistores que no dejan encender el +2,5 V hasta que existe el −2,5 V. Con ellos todo queda a 0 V. La pérdida de la tensión negativa en marcha se trata en [proteccion.md](proteccion.md).
 - **Regulador negativo en corto.** AVSS bajaría hasta unos −4,4 V. Supera los límites del ADS1299 (−3 V frente a masa y 5,5 V en total) y la corriente por los electrodos sube con la tensión:
 
 | Caso | Tensión | Dos patillas | Peor electrodo | Total |
@@ -51,7 +51,7 @@ Consumo supuesto de 8 mA. «Peor caso»: inversor a 40 kHz, 8 Ω de interruptore
 | v0.2, con U6 en corto | 5,62 V | 46 µA | 83 µA | 263 µA |
 | Regulador negativo en corto, VSYS 4,4 V | 6,94 V | 57 µA | 103 µA | 325 µA |
 
-En esa avería la propuesta es **peor que la v0.2**. Hay que añadir un limitador o un corte, o aumentar las resistencias, antes de conectar a nadie.
+En esa avería la propuesta es **peor que la v0.2**. Lo resuelve el corte de [proteccion.md](proteccion.md).
 
 ## Hasta dónde fiarse
 
@@ -64,9 +64,9 @@ En esa avería la propuesta es **peor que la v0.2**. Hay que añadir un limitado
 
 1. Separar AVSS (−2,5 V) de la masa analógica en todos los condensadores y patillas; revisar uno a uno con la figura 78 del ADS1299.
 2. Cambiar los protectores de electrodo (hoy unidireccionales a masa) por bidireccionales.
-3. Resolver la avería del regulador negativo en corto, y simular la pérdida del −2,5 V en marcha y el apagado.
+3. Incorporar el corte automático y simular el 3,0 V digital.
 4. Repetir la estabilidad de BIAS, y añadir puntos de medida de cada tensión con masa al lado.
-5. Leer la ficha completa del TPS79325 y confirmar existencias en la cesta.
+5. Confirmar precios y existencias en la cesta.
 
 ## Repetirla
 
