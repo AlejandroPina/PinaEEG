@@ -1,10 +1,11 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. Borrador v0.2: esquema y placa completos, sin revisar por un tercero ni fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.3 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
-| `alimentacion` | USB-C, aislador de datos, DC/DC aislado, cargador, 3,3 V digital y 5 V analógico |
+| `alimentacion` | USB-C, aislador de datos, DC/DC aislado, cargador y 3,3 V digital |
+| `alimentacion_analogica` | −2,5 V, +2,5 V y 3,0 V del ADS1299, su orden de encendido y puntos de medida |
 | `entradas_ads1299` | Conectores, protección, filtros, referencia, BIAS y ADS1299 |
 | `esp32_microsd` | ESP32-S3, microSD, botones y conectores internos |
 
@@ -18,6 +19,7 @@ El esquema sale de `herramientas/generar_esquema.py`. **Los cambios hechos a man
 - ERC de KiCad sin errores ni avisos.
 - Solo U2 y PS1 cruzan la barrera de aislamiento.
 - Los 16 caminos de electrodo a ADC llegan al pin correcto.
+- Las piezas de la alimentación analógica, la referencia y las patillas de alimentación del ADS1299 coinciden con sus fichas.
 
 `herramientas/revisar_masas.py` comprueba en la placa que cada señal corre sobre su propia masa, algo que el DRC de KiCad no mira. Falla si no se cumple.
 
@@ -28,18 +30,18 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | Punto | Cálculo | Resultado |
 |---|---|---|
 | 3,3 V | 0,5 V × (1 + 511k/91k) | 3,31 V |
-| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V). **Con poca carga sube más: picos simulados de 5,62 V.** Corrección propuesta y sin aplicar en [`calculos/simulacion`](calculos/simulacion/README.md) |
 | Entrada del cargador | 1525/4,7k | 324 mA típ. |
 | Carga máxima | 890/2,2k | 405 mA |
 | Fin de carga | 0,03 × 3k/2,2k | 41 mA |
 | Tiempo máximo de carga | 10 × 48 × 68 s | 9,1 h |
-| Filtro de cada canal | 1/(2π × 2 × 62k × 47 pF) | 27 kHz |
-| Corriente de fallo por BIAS | 5,25 V/(120k − 1 %) | 44,2 µA |
-| Corriente de fallo entre dos electrodos | 5,25 V/(2 × 62k − 1 %) | 42,8 µA |
+| Filtro de cada canal | 1/(2π × 2 × 150k × 47 pF) | 11 kHz |
+| EN del +2,5 V, con VSYS de 3,7 V | 3,7 × 27/(10 + 27) | 2,7 V (mínimo 1,7 V) |
+| EN del 3,0 V | 2,5/2 | 1,25 V (mínimo 0,9 V) |
+| Corriente de fallo por un electrodo | Calculada en `simple.md` | 35 a 46 µA; ver [seguridad](../docs/seguridad_electrodos.md) |
 
 La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, el equipo no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
 
-## Placa
+## Placa (v0.2, desfasada)
 
 ![Cara superior](salidas/PinaEEG_placa_superior.png)
 
@@ -64,10 +66,17 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
 - Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
+- Avisar o parar la medida cuando VSYS baje de 3,5 V: por debajo no está garantizada la precisión del −2,5 V.
+- Esperar al menos 50 ms tras activar `AN_EN`, y después lo que pide el ADS1299 antes de soltar su reinicio.
+- Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
 - Medir impedancia solo con 6 nA, y releer el registro para comprobarlo.
 - Activar el USB del ESP32 solo si `~PGOOD` indica que hay tensión USB.
 - Q1 anuncia el USB solo si el equipo está encendido y llega tensión por USB.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
+
+## Prueba con fuente externa
+
+Para saber cuánto ruido mete el inversor: retirar R73, R76 y R79, y conectar una fuente silenciosa de ±2,5 V en J6. R73 para el inversor; R76 y R79 separan los reguladores.
 
 ## Huellas propias
 

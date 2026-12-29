@@ -14,7 +14,7 @@
                          ║  cargador      SPI
                          ║     │           │
                          ║   LiPo ──┬── 3,3 V digital
-                         ║          └── elevador → LDO → 5 V analógico
+                         ║          └── ±2,5 V analógico y 3,0 V del ADC
                          ║                 │
                          ║              ADS1299 ── protección y RC ── 12 touchproof (+2)
 ```
@@ -38,8 +38,8 @@ Condiciones de la opción A:
 
 ## 3. Alimentación
 
-- Analógico: el ADS1299 necesita de 4,75 a 5,25 V. El elevador debe dar más de 5 V para que el LDO posterior pueda regular.
-- Digital: 3,3 V en todo el rango de la LiPo, con margen para los picos de radio. El ADS1299 tiene su propio 3,3 V.
+- Analógico: ±2,5 V, como en OpenBCI Cyton. Un inversor y dos reguladores, que se encienden en orden por circuito. Detalle en [`simple.md`](../hardware/calculos/simulacion/simple.md).
+- Digital: 3,3 V en todo el rango de la LiPo, con margen para los picos de radio. La parte digital del ADS1299 tiene sus propios 3,0 V.
 - Las masas analógica y digital se unen en un solo punto (NT1).
 - Autonomía: 8 h. Con un consumo **supuesto** de 150 mA son 1200 mAh; se propone una celda de 2500 a 3000 mAh. Hay que medir el consumo real.
 
@@ -48,6 +48,7 @@ Condiciones de la opción A:
 - 12 *touchproof* montados: 8 canales, referencia, masa (BIAS) y 2 segundos polos. Hueco para otros 2.
 - Referencia común por SRB2, que se activa canal a canal y permite mezclar canales monopolares y bipolares. SRB1 no sirve: se conecta a todos a la vez.
 - SRB2 se conecta al polo positivo (INxP): el electrodo activo va a INxN y el segundo polo a INxP. Ver `componentes.md`.
+- La referencia pasa por un amplificador (U13) antes de llegar a SRB2, para rechazar mejor los 50 Hz. Detalle en [`referencia.md`](../hardware/calculos/referencia.md).
 - Resistencia serie en cada electrodo, incluido BIAS, calculada para limitar la corriente en caso de fallo.
 - Sin filtro paso alto en la placa, para conservar los potenciales lentos.
 

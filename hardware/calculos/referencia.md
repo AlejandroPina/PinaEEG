@@ -1,6 +1,6 @@
-# Propuesta: seguidor de tensión en la referencia
+# Seguidor de tensión en la referencia
 
-**Estado: calculado con un modelo lineal y datos de ficha. No está en el esquema ni en la placa, y nada se ha medido.** Va con la alimentación de [simple.md](simulacion/simple.md).
+**Estado: aplicado al esquema v0.3, no a la placa. Calculado con un modelo lineal y datos de ficha; nada se ha medido.** Va con la alimentación de [simple.md](simulacion/simple.md).
 
 ## Problema
 
@@ -11,10 +11,10 @@ REF entra por SRB2 y carga con las ocho entradas del ADS1299 y sus condensadores
 ```text
 REF -- 150k --+-- +IN  OPA387 (SOT-23-5)  OUT --+-- 220 ohm -- SRB2 (patilla 18)
               |        -IN ---------------------+
-           14 pF C0G a masa    alimentacion: AVDD / AVSS, con 100 nF
+           15 pF C0G a masa    alimentacion: AVDD / AVSS, con 100 nF
 ```
 
-- **14 pF:** junto con los 3 pF del amplificador y la pista igualan los 20 pF de cada canal. Se ajusta al medir.
+- **15 pF (C49):** con los 3 pF del amplificador y la pista, se acerca a los 23 pF que se suponen en cada canal. Se ajusta al medir.
 - **220 Ω:** evita que el amplificador oscile con la capacidad de las ocho entradas.
 - **OPA387DBVR:** C4366709, 11 479 uds., 1,64 USD (buscador, 29/12/2026). El OPA376 en SOT-23 tiene el mismo patillaje y sirve de alternativa.
 
@@ -34,7 +34,7 @@ Rechazo de 50 Hz sin BIAS, con 4 000 combinaciones de tolerancias y 50 pF de cab
 
 | Electrodos | Sin seguidor | OPA387 | OPA376 |
 |---|---|---|---|
-| 2 a 10 kΩ | 42 / 41 dB | **78 / 69 dB** | 75 / 68 dB |
+| 2 a 10 kΩ | 42 / 41 dB | **79 / 71 dB** | 75 / 68 dB |
 | 5 a 50 kΩ | 41 / 39 dB | **70 / 61 dB** | 69 / 60 dB |
 
 | | Sin seguidor | OPA387 |
@@ -65,7 +65,7 @@ Se cambian 3-5 dB de ayuda por estabilidad.
 
 ## Lo que se pierde
 
-La medida de impedancia del ADS1299 **deja de ver el electrodo REF**, porque queda detrás del amplificador; los demás se siguen midiendo. Propuesta sin simular: sustituir 1 pF de los 14 por un condensador de 1 pF desde un GPIO del ADS1299 e inyectar una onda pequeña solo durante la comprobación.
+La medida de impedancia del ADS1299 **deja de ver el electrodo REF**, porque queda detrás del amplificador; los demás se siguen midiendo. Queda previsto un condensador de 1 pF desde GPIO1 (C89, sin montar y sin simular) para inyectar una onda pequeña solo durante la comprobación.
 
 ## Hasta dónde fiarse
 

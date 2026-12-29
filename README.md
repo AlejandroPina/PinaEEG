@@ -2,7 +2,7 @@
 
 EEG de 8 canales, inalámbrico, abierto y asequible, para investigación y uso no clínico. Se está diseñando desde cero.
 
-> **Estado: esquema y placa v0.2 en KiCad, sin revisar ni fabricar.** No hay firmware ni prototipo. No es un producto sanitario: no conectar a personas.
+> **Estado: esquema v0.3 en KiCad, sin revisar. La placa sigue en la v0.2 y NO corresponde al esquema: no fabricar.** No hay firmware ni prototipo. No es un producto sanitario: no conectar a personas.
 
 - [`docs/requisitos.md`](docs/requisitos.md): requisitos.
 - [`docs/arquitectura.md`](docs/arquitectura.md): bloques, aislamiento y seguridad.
@@ -15,10 +15,10 @@ EEG de 8 canales, inalámbrico, abierto y asequible, para investigación y uso n
 | Fase | Estado |
 |---|---|
 | Requisitos y arquitectura | Propuesta; aislamiento y protección de electrodos aprobados |
-| Esquema y lista de materiales | Borrador v0.2; ERC sin avisos |
-| Placa | Borrador v0.2 trazado; DRC sin errores |
-| Lista de compra y presupuesto | [Estimación](hardware/fabricacion/PRESUPUESTO.md): 252 a 304 USD por placa sin IVA, para 5 |
-| Revisión externa del diseño | Siguiente ([dossier](hardware/revision/PinaEEG_revision.md)) |
+| Esquema y lista de materiales | Borrador v0.3; ERC sin avisos |
+| Placa | **Desfasada (v0.2)**: hay que rehacerla con el esquema v0.3 |
+| Lista de compra y presupuesto | [Estimación](hardware/fabricacion/PRESUPUESTO.md): 252 a 304 USD por placa sin IVA, para 5. Es de la v0.2 |
+| Revisión externa del diseño | Pendiente. El [dossier](hardware/revision/PinaEEG_revision.md) es de la v0.2 |
 | Firmware, pruebas de banco e integración con PinaBioNeuro | Sin empezar |
 
 Licencia: por decidir. Hasta entonces, todos los derechos reservados.

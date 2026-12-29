@@ -1,13 +1,13 @@
 """Alimentación de +-2,5 V sin corte automático. Modelo PROPIO con datos de fichas, no modelos de TI.
 
-VSYS -> 4,7 ohm -> LM2664 (lo enciende AN_EN) -> filtro -> TPS72325 -> AVSS; VSYS -> 10 ohm -> TPS73225 -> AVDD,
-habilitado por AN_EN solo si ya hay tension negativa; VSYS -> TPS7A2030 -> DVDD 3,0 V, habilitado desde AVDD.
+VSYS -> 4,7 ohm -> LM2664  -> filtro -> TPS72325 -> AVSS; VSYS -> 10 ohm -> TPS73225 -> AVDD,
+habilitado solo si ya hay tension negativa; VSYS -> TPS7A2030 -> DVDD 3,0 V, habilitado desde AVDD.
 El evento o la avería ocurre en ta.
 """
 
 
-def cir(n, ev="", vsys=3.7, fsw=80e3, rsw=4.0, rex=0.0, i=10e-3, ta=15e-3, fin=40e-3, paso=200, cn=30, cp=15, rf=4.7, rfp=10,
-        rb=2.2e3, vs2=None, salto=0.0, en=None, sch=True, dsch=True, vn=2.5, vp=2.5):
+def cir(n, ev="", vsys=3.7, fsw=80e3, rsw=4.0, rex=0.0, i=10e-3, ta=15e-3, fin=40e-3, paso=200, cn=36, cp=18, ce=8, rf=4.7, rfp=10,
+        rb=2.2e3, vs2=None, salto=0.0, en=None, sch=True, dsch=True, vn=2.5, vp=2.5, cap=3.0, ref=True, dpos=True, den=False, rq=2200):
     T = 1 / fsw; r = rsw / 4
     sw = lambda a, b, c, x: f"S{x} {a} {b} {c} 0 SW\n"
     A = lambda x: f"(time > {ta} ? 1 : 0)" if ev == x else "0"
@@ -34,15 +34,15 @@ RCB CB1 0 5m
 BLS VSYS 0 I = 80m*max(0, min(1, (v(VSYS) - 1.8)*5))
 VEN EN0 0 PWL({ven})
 {'BEN EN 0 V = min(v(EN0), max(0, (v(VSYS)-1.8)*20))' if ev == 'bateria' else 'REN0 EN0 EN 1'}
-* inversor; SD con 10k
+* interruptor de entrada TPS22918 e inversor
 BON ON 0 V = v(EN) > 1 ? 1 : 0
 BSR 0 RA I = v(ON) > 0.5 ? (v(RA) < 5.5 ? 1.72e-6 : 0) : -min(1, max(0, v(RA)))*3e-3
 CRA RA 0 1n
 RRA RA 0 1e9
 BSW VSYS VANA I = max(0, min(5, (min(v(RA), v(VSYS)) - v(VANA))/0.08))
 DSW VANA VSYS DB
-BQO VANA 0 I = v(ON) > 0.5 ? 0 : v(VANA)/245
-CVA VANA CVX 1u
+BQO VANA 0 I = v(ON) > 0.5 ? 0 : v(VANA)/{rq+25}
+CVA VANA CVX 2u
 RCVA CVX 0 5m
 RSD VINV SD 1k
 CSD SD 0 5n
@@ -57,15 +57,15 @@ VQ Q 0 PULSE(0 1 {T/2} 50n 50n {T/2-150e-9} {T})
 BP PA 0 V = v(P)*v(IOK)
 BQ QA 0 V = v(Q)*v(IOK)
 RIN VANA VINV 4.7
-CIN VINV CI1 5u
+CIN VINV CI1 {ce}u
 RCI CI1 0 5m
-{sw('VINV','CP','PA',1)}{sw('CM','0','PA',2)}{sw('CP','0','QA',3)}{sw('CM','NEG','QA',4)}CF CP CF1 5u
+{sw('VINV','CP','PA',1)}{sw('CM','0','PA',2)}{sw('CP','0','QA',3)}{sw('CM','NEG','QA',4)}CF CP CF1 {ce}u
 RCF CF1 CM 5m
-CO NEG CO1 5u
+CO NEG CO1 {ce}u
 RCO CO1 0 5m
 DNEG NEG 0 DB
 RF NEG NIN {rf+rex}
-CNI NIN CN1 5u
+CNI NIN CN1 {ce}u
 RNI CN1 0 5m
 * -2,5 V
 RUN NIN UN 1k
@@ -77,7 +77,7 @@ BN NIN AVSS I = -(1 - {'1' if muerto else A('neg_abierto')})*(v(EN1) > 0.02 ? 1 
 DRN NIN XRN DB
 VRN XRN AVSS 0
 {'DTI NIN AVSS DS' if dsch else ''}
-* permiso del +2,5 V: NPN con emisor en AVSS y divisor 100k/56k (conduce hacia -1,8 V), PNP desde AN_EN, divisor 10k/22k hacia EN
+* permiso del +2,5 V: NPN con emisor en AVSS y divisor 100k/56k (conduce hacia -1,8 V), PNP desde VANA, divisor 10k/27k hacia EN
 RB1 0 B1 100k
 RB3 B1 AVSS 56k
 Q1 C1 B1 AVSS QN
@@ -94,7 +94,7 @@ BPO VPI AVDD I = (v(EN2) > 0.02 ? 1 : 0)*max(0, min(0.4, min(({vp}*v(EN2)-v(AVDD
 DRP AVDD XRP DB
 VRP XRP VPI 0
 RFP VANA VPI {rfp}
-CPI VPI CP1 5u
+CPI VPI CP1 {ce}u
 RPI CP1 0 5m
 CN AVSS CNX {cn}u
 RCN CNX 0 5m
@@ -104,23 +104,47 @@ RBN AVSS 0 {rb}
 RBP AVDD 0 {rb}
 {'DCL AVSS 0 DS' if sch else ''}
 * 3,0 V digital; EN desde AVDD con divisor 10k/10k
-BE3 E3 0 V = v(AVDD) > 1.6 ? 1 : 0
+BE3 E3 0 V = v(ENP) > 0.8 ? 1 : 0
 RE3 E3 EN3 1k
 CE3 EN3 0 0.1u
 BDV VANA DVDD I = (v(EN3) > 0.02 ? 1 : 0)*max(0, min(0.4, min((3.0*v(EN3)-v(DVDD))*5, (v(VANA)-v(DVDD))/0.6)))
 DRD DVDD VANA DB
+DRS DVDD VANA DS
+RBD DVDD 0 2.2k
 BDD DVDD 0 I = v(EN3) > 0.3 ? 0 : max(0, v(DVDD))/150
-CDV DVDD CDX 4u
+CDV DVDD CDX 5u
 RDV CDX 0 5m
 BLD DVDD 0 I = 2m*max(0, min(1, v(DVDD)/1.5))
+* condensadores entre AVDD y AVSS junto al ADS1299, y los de su referencia (hacia AVSS) con los diodos de sus patillas
+CAA AVDD CAX {cap}u
+RAA CAX AVSS 5m
+{'''BRF VRF 0 V = v(AVSS) + min(4.5, max(0, v(AVDD)-v(AVSS)-0.1))
+RRF VRF VREFP 100
+CRF VREFP CRX 10u
+RCR CRX AVSS 5m
+DR1 VREFP AVDD DB
+DR2 AVSS VREFP DB
+BV1 VV1 0 V = v(AVSS) + min(1.2, max(0, v(AVDD)-v(AVSS)))
+RV1 VV1 VCAP1 330
+CV1 VCAP1 CVY 100u
+RVY CVY AVSS 5m
+DV1 VCAP1 AVDD DB
+DV2 AVSS VCAP1 DB''' if ref else ''}
+{'DPOS 0 AVDD DS' if dpos else ''}
+* patilla EN del TPS7A2030, con su diodo hacia VANA
+REN1 AVDD ENP 10k
+REN2 ENP 0 10k
+CEN3 ENP 0 100p
+{'DEN ENP VANA DBAT' if den else ''}
+.model DBAT D(Is=1.5e-7 N=1.03 Rs=2 Cjo=10p)
 {fallo}
 BL AVDD AVSS I = {i}*max(0,min(1,(v(AVDD)-v(AVSS))/2)) + {salto}*(time > {ta} ? (time < {ta+2e-3} ? 1 : 0) : 0)
 .options reltol=1e-3 method=gear itl4=100
-.save v(NIN) v(AVSS) v(AVDD) v(DVDD) v(VSYS) v(VPI) i(VRN) i(VRP) i(VB)
+.save v(NIN) v(AVSS) v(AVDD) v(DVDD) v(VSYS) v(VPI) i(VRN) i(VRP) i(VB) v(VANA) v(ENP)
 .tran 200n {fin} 0 {paso}n uic
 .control
 run
-wrdata {n}.txt v(NIN) v(AVSS) v(AVDD) v(DVDD) v(VSYS) v(VPI) i(VRN) i(VRP) i(VB)
+wrdata {n}.txt v(NIN) v(AVSS) v(AVDD) v(DVDD) v(VSYS) v(VPI) i(VRN) i(VRP) i(VB) v(VANA) v(ENP)
 .endc
 .end
 """); return n + ".cir"
@@ -128,13 +152,16 @@ wrdata {n}.txt v(NIN) v(AVSS) v(AVDD) v(DVDD) v(VSYS) v(VPI) i(VRN) i(VRP) i(VB)
 
 PEOR = dict(fsw=40e3, rsw=8.0, rex=5.0)
 if __name__ == "__main__":
-    L = [cir("n370"), cir("n330_peor", vsys=3.3, salto=10e-3, **PEOR), cir("n315_peor", vsys=3.15, salto=10e-3, **PEOR), cir("n440", vsys=4.4)]
-    L += [cir("n370_fino", paso=50), cir("n315_fino", vsys=3.15, salto=10e-3, paso=50, **PEOR)]
-    L += [cir("b3819", vsys=3.819), cir("b3819_peor", vsys=3.819, salto=10e-3, **PEOR), cir("n340_peor", vsys=3.4, salto=10e-3, **PEOR)]
+    MIN = dict(cn=28, cp=20, ce=5)   # peor reparto y condensadores bajos
+    NOM = dict(cn=44, cp=20, ce=10)  # sin perdida de capacidad
+    ap = dict(ev="apagar", fin=45e-3)
+    L = [cir("n370"), cir("n440", vsys=4.4), cir("n370_fino", paso=50, fin=20e-3)]
+    L += [cir(f"n{int(v*100)}_peor", vsys=v, salto=10e-3, fin=20e-3, **PEOR) for v in (3.15, 3.3, 3.4, 3.5, 3.6)]
+    L += [cir("min_n340", vsys=3.4, salto=10e-3, fin=20e-3, **PEOR, **MIN), cir("nom_n340", vsys=3.4, salto=10e-3, fin=20e-3, **PEOR, **NOM)]
+    for k, c in (("", {}), ("min_", MIN), ("nom_", NOM)):
+        L += [cir(k + "apagar", **ap, **c), cir(k + "ligero", "apagar", i=0.2e-3, fin=60e-3, **c), cir(k + "bateria", "bateria", fin=45e-3, **c)]
+    L += [cir("apagar315", vsys=3.15, **ap), cir("apagar440", vsys=4.4, **ap)]
     L += [cir("usb_sube", vsys=3.15, vs2=4.4), cir("usb_baja", vsys=4.4, vs2=3.15)]
-    L += [cir("apagar", "apagar", fin=60e-3), cir("apagar_ligero", "apagar", i=0.2e-3, fin=90e-3), cir("bateria", "bateria", fin=60e-3),
-          cir("bateria_en_alto", "bateria_en", fin=60e-3), cir("bateria_sin_diodo", "bateria", dsch=False, fin=60e-3)]
     L += [cir(f"rearme_{m}ms", en=f"15m 3.3 15.001m 0 {15+m}m 0 {15+m}.001m 3.3", fin=(30+m)*1e-3) for m in (1, 5, 15, 50)]
-    L += [cir(a, a, vsys=4.4) for a in ("neg_corto", "pos_corto", "neg_abierto", "pos_abierto", "inv_para", "inv_corto", "dig_corto", "neg_muerto", "npn_corto", "pnp_corto")]
-    L += [cir("neg_corto_45", "neg_corto", vsys=4.5)]
+    L += [cir(a, a, vsys=4.4, fin=30e-3) for a in ("neg_corto", "pos_corto", "neg_abierto", "pos_abierto", "inv_para", "inv_corto", "dig_corto", "neg_muerto", "npn_corto", "pnp_corto")]
     print(" ".join(L))

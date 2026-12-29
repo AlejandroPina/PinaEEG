@@ -72,9 +72,12 @@ for a in (
      [("6", "VOUT", PO), ("4", "FB", I), ("5", "PG", OC), ("9", "L1", P), ("7", "L2", P)],
      "Reductor-elevador 2 A", "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
      "pinabio:Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm"),
-    ("TPS61023DRL", 17.78, [("3", "VIN", PI), ("2", "EN", I), ("4", "GND", PI)],
-     [("6", "VOUT", PO), ("5", "SW", P), ("1", "FB", I)],
-     "Elevador ajustable", "https://www.ti.com/lit/ds/symlink/tps61023.pdf", "Package_TO_SOT_SMD:SOT-563"),
+    ("TPS22918DBV", 17.78, [("1", "VIN", PI), ("3", "ON", I), ("2", "GND", PI)], [("6", "VOUT", PO), ("5", "QOD", P), ("4", "CT", P)],
+     "Interruptor de carga con rampa y descarga", "https://www.ti.com/lit/ds/symlink/tps22918.pdf", "Package_TO_SOT_SMD:SOT-23-6"),
+    ("LM2664M6", 17.78, [("5", "V+", PI), ("4", "SD", I), ("1", "GND", PI)], [("2", "OUT", PO), ("6", "CAP+", P), ("3", "CAP-", P)],
+     "Inversor de tensión por condensador, 40 mA. SD en alto = funciona", "https://www.ti.com/lit/ds/symlink/lm2664.pdf", "Package_TO_SOT_SMD:SOT-23-6"),
+    ("TPS73225DBV", 17.78, [("1", "IN", PI), ("3", "EN", I), ("2", "GND", PI)], [("5", "OUT", PO), ("4", "NR", P)],
+     "Regulador de 2,5 V y 250 mA", "https://www.ti.com/lit/ds/symlink/tps732.pdf", "Package_TO_SOT_SMD:SOT-23-5"),
     ("Touchproof_36619", 7.62, [("1", "E", P)], [], "Jack touchproof 1,5 mm DIN 42802, PCB, en ángulo",
      "https://catalog.p1tec.com/dash50/36619_dash50.pdf", "pinabio:Touchproof_P1_36619"),
 ):
@@ -123,7 +126,8 @@ def pins_of(sym):
 
 # ------------------------------------------------------------------ diseño
 class Sheet:
-    def __init__(self, file, title):
+    def __init__(self, file, title, papel="A3"):
+        self.papel = papel
         self.file, self.title, self.parts, self.texts = file, title, [], []
         self.x0 = self.y0 = self.col = self.row = 0
 
@@ -186,12 +190,6 @@ s1.add("SW1", "Switch:SW_SPDT", "ENCENDIDO", 300, 75, {1: "VSYS", 2: "PWR_EN", 3
 s1.add("U4", "pinabio:TPS63802DLA", "TPS63802DLA", 370, 45,
        {10: "VSYS", 1: "PWR_EN", 2: "PWR_EN", 3: "GND", 8: "GND", 6: "+3V3", 4: "FB_3V3", 5: None, 9: "BB_L1", 7: "BB_L2"},
        MPN="TPS63802DLAR")
-s1.add("U5", "pinabio:TPS61023DRL", "TPS61023DRL", 370, 80,
-       {3: "VSYS", 2: "AN_EN", 4: "GND", 6: "V5P3", 5: "BST_SW", 1: "FB_5V3"}, MPN="TPS61023DRLR")
-s1.add("U6", "Regulator_Linear:TPS7A20xxxDQN", "TPS7A2050PDQN", 245, 100,
-       {4: "V5P3_F", 2: "GNDA", 3: "V5P3_F", 5: "GNDA", 1: "+5VA"}, fp="Package_SON:Texas_X2SON-4_1x1mm_P0.65mm", MPN="TPS7A2050PDQNR")
-s1.add("U7", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2033PDBVR", 320, 105,
-       {1: "V5P3", 2: "GND", 3: "V5P3", 4: None, 5: "ADS_DVDD"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2033PDBVR")
 s1.add("NT1", "Device:NetTie_2", "AGND-DGND", 385, 105, {1: "GNDA", 2: "GND"}, fp="NetTie:NetTie-2_SMD_Pad2.0mm")
 
 s1.block("USB y lado externo", 10, 105)
@@ -210,10 +208,10 @@ s1.two("R7", "10k", "BQ_TS", "GND", dnp=True, Nota="Solo si la bateria no lleva 
 s1.two("C11", "10u", "VSYS", "GND", C10); s1.two("C12", "10u", "VBAT", "GND", C10)
 s1.two("R8", "100k", "~{PGOOD}", "+3V3"); s1.two("R9", "100k", "~{CHG}", "+3V3")
 s1.two("R10", "1M 1%", "VBAT", "VBAT_SNS"); s1.two("R11", "1M 1%", "VBAT_SNS", "GND"); s1.two("C13", "100n", "VBAT_SNS", "GND")
-s1.block("El USB se anuncia solo con el equipo encendido", 10, 220)
-s1.add("Q1", "Transistor_FET:AO3401A", "AO3401A", 60, 235, {1: "~{PGOOD}", 2: "+3V3", 3: "USB_PIN"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="AO3401A")
+s1.block("El USB se anuncia solo con el equipo encendido", 10, 232)
+s1.add("Q1", "Transistor_FET:AO3401A", "AO3401A", 85, 255, {1: "~{PGOOD}", 2: "+3V3", 3: "USB_PIN"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="AO3401A")
 s1.two("R71", "100k", "USB_PIN", "GND")
-s1.block("USB: resistencias serie (0 ohm si se monta ISOUSB111)", 110, 190)
+s1.block("USB: resistencias serie (0 ohm si se monta ISOUSB111)", 110, 205)
 s1.two("R65", "24 1%", "USB_DN", "ISO_UDN"); s1.two("R66", "24 1%", "USB_DP", "ISO_UDP")
 s1.two("R67", "24 1%", "ISO_DDN", "ESP_DN"); s1.two("R68", "24 1%", "ISO_DDP", "ESP_DP")
 s1.block("3,3 V digital", 210, 125)
@@ -221,22 +219,60 @@ s1.two("L1", "470n 7.5A", "BB_L1", "BB_L2", "Inductor_SMD:L_Changjiang_FXL0420")
 s1.two("R12", "511k 1%", "+3V3", "FB_3V3"); s1.two("R13", "91k 1%", "FB_3V3", "GND")
 s1.two("C14", "10u", "VSYS", "GND", C10); s1.two("C15", "22u", "+3V3", "GND", C10); s1.two("C16", "22u", "+3V3", "GND", C10)
 s1.two("R14", "1M", "PWR_EN", "GND")
-s1.block("5 V analógico: 5,33 V a LDO de 5,0 V", 310, 125)
-s1.two("L2", "1u 6A", "VSYS", "BST_SW", "Inductor_SMD:L_Changjiang_FXL0420")
-s1.two("R15", "47k 0.1%", "V5P3", "FB_5V3"); s1.two("R16", "5.9k 0.1%", "FB_5V3", "GND")
-s1.two("C17", "10u", "VSYS", "GND", C10); s1.two("C18", "22u", "V5P3", "GND", C10)
-s1.two("FB1", "600R@100MHz", "V5P3", "V5P3_F"); s1.two("C19", "10u", "V5P3_F", "GNDA", C10)
-s1.two("C20", "10u", "+5VA", "GNDA", C10); s1.two("C21", "1u", "V5P3", "GND"); s1.two("C22", "10u", "ADS_DVDD", "GND", C10)
-s1.two("R17", "100k", "AN_EN", "GND"); s1.flag(4, "GNDA"); s1.flag(5, "V5P3_F")
 
-# ---- Hoja 2: entradas y ADS1299
-s2 = Sheet("entradas_ads1299", "Electrodos y ADS1299")
+# ---- Hoja 2: alimentación del ADS1299. Orden: -2,5 V, +2,5 V, 3,0 V. Cálculo en calculos/simulacion/simple.md
+s4 = Sheet("alimentacion_analogica", "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+s4.add("U5", "pinabio:TPS22918DBV", "TPS22918DBV", 60, 35, {1: "VSYS", 3: "AN_EN", 2: "GND", 6: "VANA", 5: "SW_QOD", 4: "SW_CT"}, MPN="TPS22918DBVR")
+s4.add("U11", "pinabio:LM2664M6", "LM2664M6", 165, 35, {5: "INV_IN", 4: "INV_SD", 1: "GND", 2: "VNEG", 6: "INV_CP", 3: "INV_CM"}, MPN="LM2664M6X/NOPB")
+s4.add("U12", "Regulator_Linear:TPS72325DBV", "TPS72325DBV", 265, 38, {1: "GNDA", 2: "VNEG_F", 3: "VANA", 4: "NR_N", 5: "N2V5_REG"}, MPN="TPS72325DBVR")
+s4.add("U6", "pinabio:TPS73225DBV", "TPS73225DBV", 365, 35, {1: "VPOS_IN", 3: "POS_EN", 2: "GNDA", 5: "P2V5_REG", 4: "NR_P"}, MPN="TPS73225DBVR")
+s4.add("U7", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2030PDBVR", 60, 160,
+       {1: "VANA", 2: "GND", 3: "DIG_EN", 4: None, 5: "ADS_DVDD"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2030PDBVR")
+s4.add("Q2", "Transistor_BJT:Q_NPN_BEC", "MMBT3904", 165, 160, {1: "PERM_B", 2: "-2V5A", 3: "PERM_C"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="MMBT3904")
+s4.add("Q3", "Transistor_BJT:Q_PNP_BEC", "MMBT3906", 205, 160, {1: "PERM_PB", 2: "VANA", 3: "PERM_P"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="MMBT3906")
+s4.add("J6", "Connector_Generic:Conn_01x03", "Fuente externa +-2,5 V", 290, 160, {1: "+2V5A", 2: "GNDA", 3: "-2V5A"},
+       fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", dnp=True, Nota="Solo pruebas: retirar antes R73, R76 y R79")
+SCH = dict(lib="Device:D_Schottky", fp="Diode_SMD:D_SOD-123")
+s4.block("Interruptor de entrada", 10, 60)
+s4.two("C17", "10u", "VSYS", "GND", C10); s4.two("C72", "1n", "SW_CT", "GND")
+s4.two("R72", "2.2k 1%", "VANA", "SW_QOD", Nota="Descarga lenta: protege a U7 al apagar"); s4.two("C73", "1u", "VANA", "GND")
+s4.block("Inversor", 110, 60)
+s4.two("R73", "4.7", "VANA", "INV_IN", Nota="Retirar para parar el inversor en pruebas"); s4.two("C74", "10u", "INV_IN", "GND", C10)
+s4.two("R74", "1k", "INV_IN", "INV_SD"); s4.two("C75", "10u", "INV_CP", "INV_CM", C10)
+s4.two("C76", "10u", "GND", "VNEG", C10); s4.two("R75", "4.7", "VNEG", "VNEG_F"); s4.two("C77", "10u", "GNDA", "VNEG_F", C10)
+s4.flag(5, "INV_IN"); s4.flag(6, "VNEG_F")
+s4.block("-2,5 V (AVSS): el doble de condensador que +2,5 V", 210, 60)
+s4.two("C78", "10n", "NR_N", "GNDA"); s4.two("C79", "22u", "GNDA", "N2V5_REG", C10)
+s4.two("R76", "0", "N2V5_REG", "-2V5A", Nota="Retirar para usar J6"); s4.two("C80", "22u", "GNDA", "-2V5A", C10)
+s4.two("R77", "2.2k 1%", "GNDA", "-2V5A"); s4.two("D7", "B5819W", "N2V5_REG", "VNEG_F", **SCH)
+s4.two("D6", "B5819W", "GNDA", "-2V5A", **SCH); s4.flag(7, "-2V5A"); s4.flag(4, "GNDA")
+s4.block("+2,5 V (AVDD)", 310, 60)
+s4.two("R78", "10", "VANA", "VPOS_IN"); s4.two("C81", "10u", "VPOS_IN", "GNDA", C10)
+s4.two("C82", "10n", "NR_P", "GNDA"); s4.two("C83", "10u", "P2V5_REG", "GNDA", C10)
+s4.two("R79", "0", "P2V5_REG", "+2V5A", Nota="Retirar para usar J6"); s4.two("C84", "10u", "+2V5A", "GNDA", C10)
+s4.two("R80", "2.2k 1%", "+2V5A", "GNDA"); s4.two("D8", "B5819W", "+2V5A", "GNDA", **SCH)
+s4.flag(8, "VPOS_IN"); s4.flag(9, "+2V5A")
+s4.block("3,0 V digital del ADS1299 y U10", 10, 185)
+s4.two("C86", "1u", "VANA", "GND"); s4.two("C22", "4.7u 25V", "ADS_DVDD", "GND", C10)
+s4.two("R87", "10k", "+2V5A", "DIG_EN"); s4.two("R88", "10k", "DIG_EN", "GND")
+s4.two("R89", "2.2k 1%", "ADS_DVDD", "GND"); s4.two("D9", "B5819W", "VANA", "ADS_DVDD", **SCH)
+s4.two("R17", "100k", "AN_EN", "GND")
+s4.block("Permiso: +2,5 V solo si ya hay -2,5 V", 110, 185)
+s4.two("R81", "100k", "GNDA", "PERM_B"); s4.two("R82", "56k", "PERM_B", "-2V5A")
+s4.two("R83", "47k", "PERM_C", "PERM_PB"); s4.two("R84", "100k", "VANA", "PERM_PB")
+s4.two("R85", "10k", "PERM_P", "POS_EN"); s4.two("R86", "27k", "POS_EN", "GNDA"); s4.two("C85", "1n", "POS_EN", "GNDA")
+s4.texts.append(("Puntos de medida", 216, 185))
+for i, net in enumerate(("VSYS", "VANA", "VNEG", "VNEG_F", "VPOS_IN", "N2V5_REG", "P2V5_REG", "-2V5A", "+2V5A", "ADS_DVDD", "GNDA", "GNDA", "GND", "GND")):
+    s4.add(f"TP{9+i}", "Connector:TestPoint", net, 225 + 25 * (i % 7), 208 + 25 * (i // 7), {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
+
+# ---- Hoja 3: entradas y ADS1299
+s2 = Sheet("entradas_ads1299", "Electrodos y ADS1299", "A2")
 ads = {60: None, 17: None, 18: "SRB2", 61: "BIASINV", 62: "BIASOUT", 63: "BIASOUT", 64: None, 27: None, 29: None,
-       24: "VREFP", 25: "GNDA", 28: "VCAP1", 30: "VCAP2", 55: "VCAP3", 26: "VCAP4", 31: "GND", 41: "GND",
+       24: "VREFP", 25: "-2V5A", 28: "VCAP1", 30: "VCAP2", 55: "VCAP3", 26: "VCAP4", 31: "GND", 41: "GND",
        34: "ADS_MOSI", 43: "ADS_MISO", 40: "ADS_SCLK", 39: "~{ADS_CS}", 47: "~{ADS_DRDY}", 38: "ADS_START",
        36: "~{ADS_RST}", 35: "~{ADS_PWDN}", 52: "ADS_DVDD", 37: "ADS_CLK", 42: "GPIO1", 44: "GPIO2", 45: "GPIO3", 46: "GPIO4"}
-ads.update({p: "+5VA" for p in (19, 21, 22, 54, 56, 59)})
-ads.update({p: "GNDA" for p in (20, 23, 32, 53, 57, 58)})
+ads.update({p: "+2V5A" for p in (19, 21, 22, 54, 56, 59)})
+ads.update({p: "-2V5A" for p in (20, 23, 32, 53, 57, 58)})
 ads.update({p: "ADS_DVDD" for p in (48, 50)})
 ads.update({p: "GND" for p in (33, 49, 51)})
 for n in range(1, 9):
@@ -253,38 +289,43 @@ for n in range(5, 9):
 prot = ["E_BIAS", "E8N", "E7N", "E6N", "E5N", "E4N", "E4P", "E3N", "E3P", "E2N", "E2P", "E1N", "E1P", "E_REF", None, None]
 for k in range(4):
     a = prot[4 * k:4 * k + 4]
-    s2.add(f"D{k+1}", "Power_Protection:TPD4E05U06DQA", "TPD4E05U06DQA", 290 + 60 * (k % 2), 35 + 45 * (k // 2),
-           {1: a[0], 2: a[1], 4: a[2], 5: a[3], 3: "GNDA", 8: "GNDA", 6: None, 7: None, 9: None, 10: None}, MPN="TPD4E05U06DQAR")
+    s2.add(f"D{k+1}", "Power_Protection:TPD4E02B04DQA", "TPD4E02B04DQA", 290 + 60 * (k % 2), 35 + 45 * (k // 2),
+           {1: a[0], 2: a[1], 4: a[2], 5: a[3], 3: "GNDA", 8: "GNDA", 6: None, 7: None, 9: None, 10: None}, MPN="TPD4E02B04DQAR")
+s2.add("U13", "Amplifier_Operational:OPA376xxDBV", "OPA387DBV", 500, 160, {1: "REF_BUF", 2: "-2V5A", 3: "REF_IN", 4: "REF_BUF", 5: "+2V5A"},
+       fp="Package_TO_SOT_SMD:SOT-23-5", MPN="OPA387DBVR", Nota="Alternativa con el mismo patillaje: OPA376AIDBVR")
+s2.add("TP23", "Connector:TestPoint", "REF_BUF", 540, 150, {1: "REF_BUF"}, fp="TestPoint:TestPoint_Pad_D1.5mm")
 s2.block("Electrodo activo y filtro diferencial", 10, 135)
 for n in range(1, 9):
-    s2.two(f"R{20+n}", "62k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "47p C0G 5%", f"IN{n}N", f"IN{n}P")
+    s2.two(f"R{20+n}", "150k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "47p C0G 5%", f"IN{n}N", f"IN{n}P")
 s2.block("Segundo polo (3 a 8 sin montar) y equilibrado", 110, 135)
 for n in range(1, 9):
-    s2.two(f"R{30+n}", "62k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GNDA", dnp=True, Nota="Equilibrado de la referencia tras medir")
+    s2.two(f"R{30+n}", "150k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GNDA", dnp=True, Nota="Equilibrado de la referencia tras medir")
 s2.block("Referencia y BIAS", 210, 135)
-s2.two("R39", "62k 0.1%", "E_REF", "SRB2"); s2.two("C49", "por ajustar", "SRB2", "GNDA", dnp=True)
-s2.two("R40", "120k 1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "47n C0G", "BIASOUT", "BIASINV", "Capacitor_SMD:C_1206_3216Metric")
+s2.two("R39", "150k 0.1%", "E_REF", "REF_IN"); s2.two("C49", "15p C0G 5%", "REF_IN", "GNDA", Nota="Iguala REF con los canales; ajustar al medir")
+s2.two("R90", "220", "REF_BUF", "SRB2", Nota="Estabilidad de U13"); s2.two("C89", "1p C0G", "GPIO1", "REF_IN", dnp=True, Nota="Comprobar el contacto de REF; sin simular")
+s2.two("C87", "100n", "+2V5A", "GNDA"); s2.two("C88", "100n", "GNDA", "-2V5A")
+s2.two("R40", "150k 0.1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "100n C0G", "BIASOUT", "BIASINV", "Capacitor_SMD:C_1206_3216Metric")
 s2.block("Desacoplos del ADS1299", 310, 135)
-s2.two("C51", "100u 6.3V", "VCAP1", "GNDA", "Capacitor_SMD:C_1210_3225Metric"); s2.two("C52", "1u", "VCAP2", "GNDA")
-s2.two("C53", "1u", "VCAP3", "GNDA"); s2.two("C54", "100n", "VCAP3", "GNDA"); s2.two("C55", "1u", "VCAP4", "GNDA")
-s2.two("C56", "10u", "VREFP", "GNDA", C10); s2.two("C57", "100n", "VREFP", "GNDA")
+s2.two("C51", "100u 6.3V", "VCAP1", "-2V5A", "Capacitor_SMD:C_1210_3225Metric"); s2.two("C52", "1u", "VCAP2", "-2V5A")
+s2.two("C53", "1u", "VCAP3", "-2V5A"); s2.two("C54", "100n", "VCAP3", "-2V5A"); s2.two("C55", "1u", "VCAP4", "-2V5A")
+s2.two("C56", "10u", "VREFP", "-2V5A", C10); s2.two("C57", "100n", "VREFP", "-2V5A")
 for i in range(3):
-    s2.two(f"C{58+2*i}", "1u", "+5VA", "GNDA"); s2.two(f"C{59+2*i}", "100n", "+5VA", "GNDA")
+    s2.two(f"C{58+2*i}", "1u", "+2V5A", "-2V5A"); s2.two(f"C{59+2*i}", "100n", "+2V5A", "-2V5A")
 s2.two("C64", "1u", "ADS_DVDD", "GND"); s2.two("C65", "100n", "ADS_DVDD", "GND")
-s2.block("Niveles fijos y de arranque", 210, 190)
+s2.block("Niveles fijos y de arranque", 210, 205)
 for i, net in enumerate(("GPIO1", "GPIO2", "GPIO3", "GPIO4", "ADS_CLK", "ESP_START", "~{ESP_RST}", "~{ESP_PWDN}")):
     s2.two(f"R{42+i}", "10k", net, "GND")
 s2.two("R50", "10k", "ESP_CS", "+3V3"); s2.two("R69", "10k", "ESP_SCLK", "GND"); s2.two("R70", "10k", "ESP_MOSI", "GND")
 
 # Búfer alimentado por el propio ADS1299: apagado, sus salidas quedan desconectadas
-s2.add("U10", "74xx:74HC244", "SN74LVC244A", 380, 160,
+s2.add("U10", "74xx:74HC244", "SN74LVC244A", 500, 70,
        {1: "GND", 19: "GND", 20: "ADS_DVDD", 10: "GND", 2: "ESP_SCLK", 18: "BUF_SCLK", 4: "ESP_MOSI", 16: "BUF_MOSI", 6: "ESP_CS", 14: "BUF_CS",
         8: "ESP_START", 12: "ADS_START", 17: "~{ESP_RST}", 3: "~{ADS_RST}", 15: "~{ESP_PWDN}", 5: "~{ADS_PWDN}", 13: "GND", 7: None, 11: "GND", 9: None},
        fp="Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm", MPN="SN74LVC244APWR")
-s2.block("Búfer de control", 360, 215)
+s2.block("Búfer de control", 460, 105)
 s2.two("C71", "100n", "ADS_DVDD", "GND")
 
-# ---- Hoja 3: microcontrolador
+# ---- Hoja 4: microcontrolador
 s3 = Sheet("esp32_microsd", "ESP32-S3, microSD y servicio")
 esp = {1: "GND", 40: "GND", 41: "GND", 2: "+3V3", 3: "ESP_EN", 27: "ESP_BOOT", 13: "ESP_DN", 14: "ESP_DP",
        37: "TXD0", 36: "RXD0", 39: "VBAT_SNS", 4: "TRIG_IN", 8: "~{PGOOD}", 9: "~{CHG}", 10: "AN_EN",
@@ -313,7 +354,7 @@ for i, net in enumerate(("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET")
     s3.two(f"R{58+i}", "10k", "+3V3", net)
 s3.two("R64", "33", "SD_CLK_R", "SD_CLK"); s3.two("C69", "10u", "+3V3", "GND", C10); s3.two("C70", "100n", "+3V3", "GND")
 
-SHEETS = [s1, s2, s3]
+SHEETS = [s1, s4, s2, s3]
 
 # Referencias de compra: piezas.csv manda sobre las escritas arriba
 PIEZAS = list(csv.DictReader(open(Path(__file__).with_name("piezas.csv"), encoding="utf8")))
@@ -362,14 +403,14 @@ def write_sheet(s, page):
         miss, extra = set(pins) - set(p["nets"]), set(p["nets"]) - set(pins)
         assert not miss and not extra, (p["ref"], "faltan", miss, "sobran", extra)
         props = {x[1]: x[2] for x in sym if x[0] == "property"}
-        two = p["rot"] == 90 or p["lib"] == "Device:LED"
+        two = p["rot"] == 90 or p["lib"] in ("Device:LED", "Device:D_Schottky")
         ys = [v[1] for v in pins.values()]
         ry, vy = (p["y"] - 3.3, p["y"] + 3.3) if two else (p["y"] - max(ys) - 8.89, p["y"] - max(ys) - 6.35)
         if p["lib"].endswith("36619"):
             ry, vy = p["y"] - 3.81, p["y"] + 3.81
         if p["lib"] in ("Analog_ADC:ADS1299", "RF_Module:ESP32-S3-WROOM-1", "Battery_Management:BQ24074RGT", "Connector:USB_C_Receptacle_USB2.0_16P"):
             ry, vy = p["y"] - 1.27, p["y"] + 1.27
-        fxo = -12.7 if p["ref"] == "U1" else 0
+        fxo = -12.7 if p["ref"] in ("U1", "U10", "U13", "Q1", "Q2", "Q3") else 0
         flag = p["ref"].startswith("#")
         inst = ["symbol", ["lib_id", Q(p["lib"])], ["at", n(p["x"]), n(p["y"]), str(p["rot"])], ["unit", "1"],
                 ["exclude_from_sim", "no"], ["in_bom", "no" if flag or p["ref"][:2] in ("TP", "NT") else "yes"],
@@ -417,7 +458,7 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q("A3")], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-29")], ["rev", Q("0.1")],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-29")], ["rev", Q("0.3")],
                                 ["comment", "1", Q("Borrador sin validar. No conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
@@ -426,10 +467,10 @@ def write_sheet(s, page):
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
 root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A4")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-29")], ["rev", Q("0.1")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-29")], ["rev", Q("0.3")],
          ["comment", "1", Q("Borrador sin validar. No conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
-    x, y = 25.4 + 81.28 * i, 63.5
+    x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)
     root.append(["sheet", ["at", n(x), n(y)], ["size", "71.12", "38.1"], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "no"],
                  ["stroke", ["width", "0.1524"], ["type", "solid"]], ["fill", ["color", "0", "0", "0", "0.0000"]], ["uuid", uid("sheet", s.file)],
                  ["property", Q("Sheetname"), Q(s.title), ["at", n(x), n(y - 0.75), "0"], fx(1.6, ["justify", "left", "bottom"])],

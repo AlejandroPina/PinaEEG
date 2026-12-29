@@ -27,7 +27,7 @@ def salida(r1, r2):
 print("Tensión de U5 (mín / típ / máx). 616 mV en poca carga es SUPUESTO: TI no da máximo")
 print("  Límites: ajuste recomendado hasta 5,5 V; protección por sobretensión desde 5,5 V")
 salida(47, 5.9)
-salida(47, 6.04)                           # cambio propuesto (R16), sin aplicar
+salida(47, 6.04)                           # cambio propuesto (R16), ya no se usa: el esquema v0.3 no lleva U5 elevador
 
 print("Rizado de U5 con poca carga (10 mA), si cada ráfaga fuera de N ciclos")
 VO, L, FSW, I = 5.33, 1e-6, 1e6, 0.010

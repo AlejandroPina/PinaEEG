@@ -1,6 +1,23 @@
 # Corriente de fallo en los electrodos
 
-**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+**En el esquema v0.3: 150 kΩ en cada electrodo, REF y BIAS, con alimentación de ±2,5 V.** El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+
+## Decisión actual (esquema v0.3)
+
+1. **150 kΩ en cada electrodo, en REF y en BIAS.** Cálculo con cuerpo de 0 Ω y resistencias al −1 %:
+
+| Avería | Un electrodo | Suma por el cuerpo |
+|---|---|---|
+| Un protector ESD en corto a masa, con BIAS a ±2,5 V | 17 µA | 17 µA |
+| ADS1299 averiado en muchas patillas a la vez | 35 µA | 113 µA |
+| Lo anterior y además un regulador en corto | 46 µA | 149 µA |
+
+2. **La suma supera los 50 µA** en los dos últimos casos. Un laboratorio debe decir qué corriente cuenta. Es uno de los motivos por los que el prototipo **no se conecta a personas**.
+3. **Medida de impedancia:** usar solo 6 nA. Hay que bloquear 6 y 24 µA y releer el registro; sin resolver por hardware. El ADS1299 ya no puede medir así el electrodo REF, porque queda detrás de U13.
+4. Una fuga de 10 nA en un protector desplazaría la medida hasta 1,5 mV. Es el máximo de la ficha a ±2,5 V; hay que medirla.
+5. **BIAS:** C50 pasa a 100 nF. El modelo da 62° de margen en el uso previsto y 30° en los casos extremos.
+
+Cálculos: [`simple.md`](../hardware/calculos/simulacion/simple.md) y [`referencia.md`](../hardware/calculos/referencia.md). Lo que sigue es el historial de las versiones con 0 y 5 V.
 
 ## Objetivo
 
@@ -23,7 +40,7 @@ Ruido en µVrms de 0 a 65 Hz, con ADC y las dos resistencias. El rechazo de red 
 | Diseño inicial | 4,99 kΩ | 10 kΩ | 354 µA | 530 µA | 531 µA | 0,17 | 73 dB |
 | **A. Resistencia en BIAS** | 4,99 kΩ | 107 kΩ | 47 µA | 50 µA | **531 µA** | 0,17 | 73 dB |
 | B. Repartida | 53,6 kΩ | 107 kΩ | 33 µA | 50 µA | 49 µA | 0,37 | 53 dB |
-| **B+. Aplicada en v0.2** | 62 kΩ | 120 kΩ | 29 µA | 44 µA | 43 µA | 0,39 | 51 dB |
+| **B+. Usada en la v0.2** | 62 kΩ | 120 kΩ | 29 µA | 44 µA | 43 µA | 0,39 | 51 dB |
 | C. 100 kΩ en todos | 100 kΩ | 107 kΩ | 26 µA | 50 µA | 27 µA | 0,49 | 47 dB |
 | D. Cumplir 10 µA incluso averiado | 267 kΩ | 536 kΩ | 7 µA | 10 µA | 10 µA | 0,77 | 39 dB |
 
@@ -31,7 +48,7 @@ Descartadas: condensadores en serie (eliminan los potenciales lentos) y limitado
 
 El rechazo empeora porque la referencia común alimenta 8 entradas y cada canal solo una. Se supone la capacidad típica de 20 pF por entrada, sin tolerancia publicada, así que hay que medirlo.
 
-## Decisión actual (v0.2)
+## Decisión anterior (v0.2)
 
 1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** F1, F2 y F3 quedan bajo 45 µA en el cálculo, sin contar con el firmware.
 2. **Límite de esa cifra:** F3 supone que fallan solo dos patillas. Si el ADC se avería en muchas a la vez, el cálculo da hasta 78 µA por un electrodo y hasta 246 µA en total por el cuerpo. Con 100 kΩ serían 49 y 157 µA. Un laboratorio debe decir qué caso y qué corriente cuentan. **Es uno de los motivos por los que este prototipo no se conecta a personas.**

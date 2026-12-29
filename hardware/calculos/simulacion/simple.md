@@ -1,14 +1,14 @@
-# Propuesta vigente: ±2,5 V sin corte automático
+# Alimentación de ±2,5 V sin corte automático
 
-**Estado: propuesta simulada con un modelo propio. No está en el esquema ni en la placa, y nada se ha medido.** Sustituye a [proteccion.md](proteccion.md), que se descarta por complejidad.
+**Estado: aplicada al esquema v0.3, no a la placa. Simulada con un modelo propio; nada se ha medido.** Sustituye a [proteccion.md](proteccion.md), que se descartó por complejidad.
 
 **Criterio:** a la persona la protegen las resistencias de los electrodos, que actúan siempre. Si falla un regulador, el ADS1299 puede estropearse.
 
 ## Circuito
 
 ```text
-VSYS -- TPS22918 (AN_EN, CT 1 nF) -- VANA --+-- 4,7 ohm -- LM2664 (SD unido a su V+) -- 4,7 ohm -- TPS72325 --> -2,5 V (AVSS, 30 uF)
-                                            +-- 10 ohm --- TPS73225 --> +2,5 V (AVDD, 15 uF)
+VSYS -- TPS22918 (AN_EN, CT 1 nF) -- VANA --+-- 4,7 ohm -- LM2664 (SD unido a su V+) -- 4,7 ohm -- TPS72325 --> -2,5 V (AVSS, 2 x 22 uF)
+                                            +-- 10 ohm --- TPS73225 --> +2,5 V (AVDD, 2 x 10 uF)
                                             +------------- TPS7A2030 --> 3,0 V (DVDD y U10)
 ```
 
@@ -16,29 +16,31 @@ VSYS -- TPS22918 (AN_EN, CT 1 nF) -- VANA --+-- 4,7 ohm -- LM2664 (SD unido a su
 - **Permiso del +2,5 V:** NPN con emisor en AVSS y base en un divisor 100k / 56k entre masa y AVSS: conduce hacia −1,8 V. Activa un PNP desde VANA, y un divisor 10k / 27k lleva la señal al EN del TPS73225. Simulado de 0 a 50 °C con la versión anterior (PNP desde `AN_EN`) y transistores genéricos: actúa entre −1,2 y −1,85 V.
 - **Permiso del 3,0 V:** EN del TPS7A2030 desde el +2,5 V con divisor 10k / 10k.
 - **Descarga:** 2,2 kΩ en cada tensión. AVSS lleva el doble de condensador que AVDD para que, al apagar, no suba por encima de masa.
-- **Interruptor TPS22918:** apaga todo y evita que `AN_EN` supere la tensión de entrada del LM2664 al perder la batería (su pin SD no admite más de V+ + 0,3 V). Descarga QOD con 220 Ω.
+- **Interruptor TPS22918:** apaga todo y evita que `AN_EN` supere la tensión de entrada del LM2664 al perder la batería (su pin SD no admite más de V+ + 0,3 V). Descarga QOD con 2,2 kΩ: con 220 Ω, la salida del TPS7A2030 superaba a su entrada en 0,35 V al apagar, y el máximo es 0,3 V.
 - **Pines NR** de TPS72325 y TPS73225: 10 nF a masa, para reducir su ruido.
-- **Diodos:** Schottky de AVSS a masa y el de corriente inversa que muestra TI en la figura 7-1 del TPS723.
-- **Electrodos, REF y BIAS:** 150 kΩ (ahora 62, 62 y 120 kΩ).
-- Condensadores en valor efectivo.
+- **Diodos Schottky (B5819W):** de AVSS a masa (D6); de corriente inversa del TPS723 (D7, figura 7-1 de TI); de masa a AVDD (D8), porque al encender el −2,5 V arrastra al +2,5 V por debajo de cero; y de DVDD a VANA (D9), para el TPS7A2030.
+- **Electrodos, REF y BIAS:** 150 kΩ (en la v0.2, 62, 62 y 120 kΩ).
 
 ## Funcionamiento normal
 
-Consumo supuesto de 10 mA en ±2,5 V, más las descargas. «Peor inversor»: 40 kHz y resistencias cercanas al máximo de la ficha.
+El modelo incluye los condensadores del ADS1299 entre +2,5 y −2,5 V y los de su referencia interna, que faltaban en la versión anterior. Consumo supuesto de 10 mA, más las descargas. «Peor inversor»: 40 kHz y resistencias cercanas al máximo de la ficha, con un salto de 10 mA. Los márgenes se miden 6 a 10 ms después de encender, con esos condensadores todavía cargándose.
 
-| Caso | Margen −2,5 V | Margen +2,5 V | AVDD − AVSS |
-|---|---|---|---|
-| 3,15 V, peor inversor y salto de 10 mA | 0,28 V | 0,53 V | 5,00 V |
-| 3,3 V, peor inversor y salto de 10 mA | 0,43 V | 0,68 V | 5,00 V |
-| 3,7 V | 0,99 V | 1,08 V | 5,00 V |
-| 4,4 V | 1,69 V | 1,78 V | 5,00 V |
+| Caso | Margen −2,5 V | Margen +2,5 V |
+|---|---|---|
+| 3,15 V, peor inversor | 0,18 V | 0,53 V |
+| 3,3 V, peor inversor | 0,34 V | 0,68 V |
+| 3,4 V, peor inversor | 0,44 V | 0,78 V |
+| **3,5 V, peor inversor** | **0,54 V** | 0,88 V |
+| 3,7 V | 0,94 V | 1,08 V |
+| 4,4 V | 1,64 V | 1,78 V |
 
-- El TPS723 garantiza su precisión con 0,5 V. Por debajo de unos 3,4 V no está garantizada en el peor caso: conviene avisar o parar la medida a esa tensión de batería.
-- Pico de entrada al encender: unos 0,25-0,29 A.
-- Listo en unos 5-5,5 ms con arranques supuestos de los reguladores; TI da hasta 8 ms típicos para el TPS723.
-- AVSS no pasa de 0 V ni se sale de los límites al apagar, quitar la batería, reencender tras 1, 5, 15 y 50 ms, ni al pasar de 3,15 a 4,4 V o al revés.
-- Con paso de cálculo cuatro veces menor, mismo resultado.
-- En estos casos el diodo de TI no llega a hacer falta; se mantiene por prudencia.
+- El TPS723 garantiza su precisión con 0,5 V. **Hay que avisar o parar la medida por debajo de 3,5 V de VSYS.**
+- AVDD − AVSS se queda en 5,00 V en todos los casos normales.
+- Pico de entrada al encender: 0,3 a 0,34 A.
+- Listo en unos 5 a 8 ms con arranques supuestos; TI da hasta 8 ms típicos solo para el TPS723.
+- AVSS no pasa de 0 V al apagar, quitar la batería, reencender tras 1, 5, 15 y 50 ms, ni al pasar de 3,15 a 4,4 V o al revés.
+- Se ha repetido con condensadores un 30-50 % más bajos y con su valor nominal: mismo resultado.
+- **Punto justo:** AVDD baja a −0,29 V al encender, y el TPS732 admite −0,3 V. El modelo del diodo D8 es prudente; hay que medirlo.
 
 ## Averías con VSYS a 4,4 V
 
@@ -49,11 +51,13 @@ Límites absolutos del ADS1299: 5,5 V entre AVDD y AVSS, AVSS de −3 a +0,2 V y
 | Inversor parado, o regulador negativo abierto | se apaga todo; AVSS no pasa de 0 V | sí |
 | Regulador negativo sin arrancar | todo queda a 0 V | sí |
 | Regulador positivo abierto | se apaga la parte digital | sí |
-| NPN o PNP del permiso en corto | sigue funcionando; AVSS llega a +0,07 V al encender | sí, pero la avería queda oculta |
-| Regulador negativo en corto | 6,66 V; AVSS −4,17 V | **no** |
+| NPN o PNP del permiso en corto | sigue funcionando, pero AVSS llega a +0,31 V en cada encendido | **no** |
+| Regulador negativo en corto | 6,64 V; AVSS −4,14 V | **no** |
 | Regulador positivo en corto | 6,76 V | **no** |
-| Inversor en corto con su entrada | AVSS +0,35 V | **no** |
+| Inversor en corto con su entrada | AVSS +0,37 V | **no** |
 | Regulador digital en corto | DVDD 4,39 V | **no** |
+
+La avería del permiso se daba antes por segura (+0,07 V): el modelo no incluía los condensadores entre las dos tensiones.
 
 ## Corriente por los electrodos
 
@@ -68,7 +72,7 @@ Supone que el ADS1299 se avería y une sus patillas con las tensiones más aleja
 
 - Es la corriente por **un** electrodo. La **suma** por el cuerpo, con seis patillas contra seis, llega a 113 y 149 µA con 150 kΩ.
 - Objetivo propio: 50 µA. **Un laboratorio debe confirmar el límite, su edición y si se aplica por electrodo o a la suma.**
-- BIAS con 150 kΩ en todo: margen de fase de 46° en el uso previsto y 20° en los casos extremos (antes 49° y 21°).
+- BIAS con 150 kΩ en todo y C50 de 100 nF: margen de fase de 62° en el uso previsto y 30° en los casos extremos.
 
 ## Ruido del inversor
 
@@ -81,7 +85,7 @@ Propone un segundo TPS63802 a 3,82 V solo para la parte analógica, y encender c
 
 | | Esta propuesta | Con segundo TPS63802 |
 |---|---|---|
-| Margen del −2,5 V, peor inversor | 0,53 V a 3,4 V de VSYS; 0,28 V a 3,15 V | 0,95 V con cualquier batería |
+| Margen del −2,5 V, peor inversor | 0,44 V a 3,4 V de VSYS; 0,18 V a 3,15 V | 0,95 V con cualquier batería |
 | Fuentes conmutadas nuevas junto al EEG | LM2664 | LM2664 y otro convertidor de 1,4-2,1 MHz |
 | Encendido en orden | por circuito | por programa |
 
@@ -103,18 +107,16 @@ BIAS añade 8 a 15 dB con 47 nF. Con 100 nF añade 5 a 10 dB, pero su margen de 
 
 El modelo es propio. Sirve para márgenes, orden y averías; no demuestra estabilidad de reguladores, ruido, temperatura ni efectos de la placa. Los 80 mA del resto del equipo y la capacidad de VSYS son supuestos.
 
-## Al pasarlo al esquema
+## Pendiente en la placa
 
-1. Quitar U5, L2, FB1, U6 y U7; añadir lo de arriba.
-2. Separar AVSS de masa patilla a patilla, según la figura 78 del ADS1299.
-3. Resistencias de 150 kΩ y protectores bidireccionales; mirar su fuga: 10 nA son 1,5 mV con 150 kΩ.
-4. Puntos de medida de VSYS, entrada y salida de cada regulador y 3,0 V, con masa al lado.
-5. Poder desconectar el inversor y meter una fuente externa de ±2,5 V, para la prueba de ruido.
+1. Condensadores pegados a sus patillas y el inversor lejos de los electrodos.
+2. Decidir si la masa analógica y la digital siguen separadas y unidas en NT1, o se usa un solo plano.
+3. Prueba de ruido con fuente externa: retirar R73, R76 y R79 y usar J6.
 
 ## Repetirla
 
 ```powershell
 python casos_simple.py
-python lanza.py 8 n315_peor.cir neg_corto.cir bateria.cir
-python analiza_simple.py n315_peor.txt neg_corto.txt bateria.txt
+python lanza.py 8 n350_peor.cir neg_corto.cir bateria.cir
+python analiza_simple.py n350_peor.txt neg_corto.txt bateria.txt
 ```

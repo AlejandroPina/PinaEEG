@@ -7,12 +7,12 @@
 	(title_block
 		(title "PinaEEG")
 		(date "2026-12-29")
-		(rev "0.1")
+		(rev "0.3")
 		(comment 1 "Borrador sin validar. No conectar a personas.")
 	)
 	(lib_symbols)
 	(sheet
-		(at 25.4 63.5)
+		(at 25.4 40.64)
 		(size 71.12 38.1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -27,7 +27,7 @@
 		)
 		(uuid "53cd900f-2611-5afc-ac62-97fd236f3d3c")
 		(property "Sheetname" "Aislamiento y alimentación"
-			(at 25.4 62.75 0)
+			(at 25.4 39.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38,7 +38,7 @@
 			)
 		)
 		(property "Sheetfile" "alimentacion.kicad_sch"
-			(at 25.4 102.3 0)
+			(at 25.4 79.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -57,7 +57,7 @@
 		)
 	)
 	(sheet
-		(at 187.96 63.5)
+		(at 106.68 101.6)
 		(size 71.12 38.1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -72,7 +72,7 @@
 		)
 		(uuid "6b004e70-974e-5997-ba02-e167abd4816b")
 		(property "Sheetname" "ESP32-S3, microSD y servicio"
-			(at 187.96 62.75 0)
+			(at 106.68 100.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -83,7 +83,7 @@
 			)
 		)
 		(property "Sheetfile" "esp32_microsd.kicad_sch"
-			(at 187.96 102.3 0)
+			(at 106.68 140.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -96,13 +96,58 @@
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
-					(page "4")
+					(page "5")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 106.68 63.5)
+		(at 106.68 40.64)
+		(size 71.12 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dd5a5bf0-1924-5099-8b05-e6163c1fddf5")
+		(property "Sheetname" "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V"
+			(at 106.68 39.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "alimentacion_analogica.kicad_sch"
+			(at 106.68 79.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 101.6)
 		(size 71.12 38.1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -117,7 +162,7 @@
 		)
 		(uuid "e8a66d9e-2a7c-558e-99a2-c440f8ceec2f")
 		(property "Sheetname" "Electrodos y ADS1299"
-			(at 106.68 62.75 0)
+			(at 25.4 100.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -128,7 +173,7 @@
 			)
 		)
 		(property "Sheetfile" "entradas_ads1299.kicad_sch"
-			(at 106.68 102.3 0)
+			(at 25.4 140.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -141,7 +186,7 @@
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
-					(page "3")
+					(page "4")
 				)
 			)
 		)

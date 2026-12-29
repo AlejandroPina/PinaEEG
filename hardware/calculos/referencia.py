@@ -17,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 rng = np.random.default_rng(1)
 R, N = 150e3, 4000
 # nombre: capacidad de entrada, su dispersion supuesta, condensador de ajuste, CMRR minimo, ruido 0,1-10 Hz rms, blanco V, blanco A
-AMP = {"OPA387": (3e-12, 1e-12, 14e-12, 130, 27e-9, 8.5e-9, 70e-15), "OPA376": (13e-12, 4e-12, 4e-12, 76, 0.8e-6 / 6.6, 7.5e-9, 2e-15)}
+AMP = {"OPA387": (3e-12, 1e-12, 15e-12, 130, 27e-9, 8.5e-9, 70e-15), "OPA376": (13e-12, 4e-12, 4e-12, 76, 0.8e-6 / 6.6, 7.5e-9, 2e-15)}
 
 
 def sistema(f, ze, amp=None, rs=220.0, cl=600e-12):

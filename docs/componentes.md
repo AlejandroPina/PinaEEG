@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista para presupuesto (v0.2).** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. Detalle completo en el [presupuesto](../hardware/fabricacion/PRESUPUESTO.md).
+**Lista del esquema v0.3.** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
 
 ## 1. Componentes principales
 
@@ -13,14 +13,17 @@
 | Cargador | TI BQ24074RGTR (LCSC C54313) | Alimenta el equipo y carga la LiPo a la vez | 2,0 |
 | Medida de batería | Divisor de 2 × 1 MΩ al ADC del ESP32-S3 | Nivel aproximado, sin chip dedicado | 0,1 |
 | 3,3 V digital | TI TPS63802DLAR (LCSC C2845237) | Reductor-elevador: mantiene 3,3 V en todo el rango de la LiPo | 0,9 |
-| Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a 5,33 V | 0,2 |
-| LDO de 5 V | TI TPS7A2050PDQNR (LCSC C2866499) | Bajo ruido; caída máx. 0,14 V; entrada máx. 6 V | 0,3 |
-| LDO de 3,3 V del ADS1299 | TI TPS7A2033PDBVR (LCSC C2862740) | Separa el ADS1299 de los picos de la radio | 0,2 |
+| Interruptor de la parte analógica | TI TPS22918DBVR (LCSC C131941) | Enciende con rampa y descarga al apagar | 0,4 |
+| Inversor | TI LM2664M6X/NOPB (LCSC C108573) | Tensión negativa a partir de la batería | 0,3 |
+| Regulador de −2,5 V | TI TPS72325DBVR (LCSC C69932) | AVSS del ADS1299 | 1,0 |
+| Regulador de +2,5 V | TI TPS73225DBVR (LCSC C2758473) | AVDD; quedaban 816 unidades | 1,7 |
+| Regulador de 3,0 V del ADS1299 | TI TPS7A2030PDBVR (LCSC C963429) | Separa el ADS1299 de los picos de la radio | 0,3 |
+| Amplificador de la referencia | TI OPA387DBVR (LCSC C4366709) | Mejora el rechazo de 50 Hz. Alternativa: OPA376AIDBVR | 1,6 |
 | Búfer de control | TI SN74LVC244APWR (LCSC C7668) | Desconecta las señales del ADS1299 cuando está apagado | 0,3 |
-| Protección ESD de electrodos (4) | TI TPD4E05U06DQAR (LCSC C138714) | Baja capacidad; fuga por valorar | 0,3 |
+| Protección ESD de electrodos (4) | TI TPD4E02B04DQAR (LCSC C106794) | Bidireccional, ±3,6 V; fuga máx. 10 nA a ±2,5 V | 1,3 |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm: rojo activos, azul segundo polo, negro REF, verde BIAS | 63,3 |
 | Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 7 |
-| **Total de componentes** | | | **≈ 199** |
+| **Total de componentes** | | | **≈ 205** |
 
 No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. La batería será una LiPo de 2500 a 3000 mAh con protección propia.
 
@@ -28,7 +31,6 @@ No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electro
 
 - El aislador previsto al principio, TI ISOUSB111DWR, estaba agotado en TI y DigiKey. Encaja en la misma placa: basta con poner R65 a R68 de 0 Ω.
 - La versión ADuM4160**BRWZ** es más fácil de conseguir, pero su separación es de 7,8 mm, por debajo de los 8 mm exigidos.
-- El regulador de 5 V pasa al encapsulado X2SON de 1 × 1 mm, porque el SOT-23 estaba agotado.
 - El *touchproof* 36619 no admite soldadura por ola, según su plano: se suelda a mano. El 41828 sí la admite y encaja en la misma huella, pero no se ha localizado con existencias.
 - El DC/DC y los conectores no se han localizado en LCSC. Hay que preguntar al montador si los compra él o se le envían.
 - Usar piezas certificadas no certifica el equipo.
@@ -41,7 +43,7 @@ La figura 18 del [datasheet del ADS1299](https://www.ti.com/lit/ds/symlink/ads12
 |---|---|
 | Electrodo activo de los canales 1 a 8 | INxN |
 | Segundo polo de los canales 1 y 2 (montado), 3 y 4 (preparado), 5 a 8 (puntos internos) | INxP |
-| Referencia común | SRB2 |
+| Referencia común | SRB2, a través del amplificador U13 |
 | Masa activa | BIASOUT, con resistencia limitadora |
 
 - Monopolar: SRB2 cerrado en ese canal. Bipolar: SRB2 abierto.

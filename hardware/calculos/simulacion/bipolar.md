@@ -1,6 +1,6 @@
 # Primer estudio de la alimentación analógica de ±2,5 V
 
-> Elección de piezas y primera simulación. La propuesta vigente es [simple.md](simple.md).
+> Elección de piezas y primera simulación. La solución aplicada en el esquema v0.3 es [simple.md](simple.md).
 
 **Estado: propuesta simulada. No está aplicada al esquema ni a la placa, y nada se ha medido.** La protección frente a averías, y los valores que cambian con ella, están en [proteccion.md](proteccion.md).
 
