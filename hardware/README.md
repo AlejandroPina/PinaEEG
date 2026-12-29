@@ -43,7 +43,7 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 
 La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
 
-**Bloqueo de carga:** Q4 y Q5 reciben 0,36 mA de base con 5 V en `V_ISO`. Q4 debe absorber 0,04 mA y Q5 3,3 mA. Los dejan por debajo de 0,2 V; el TPS63802 se apaga por debajo de 0,4 V y el TPS22918 por debajo de 0,5 V. Actúan desde 1,5 V en `V_ISO`, antes de que el cargador empiece a funcionar. Es cálculo; hay que medirlo.
+**Bloqueo de carga:** Q4 y Q5 reciben 0,36 mA de base con 5 V en `V_ISO`. Q4 debe absorber 0,04 mA y Q5 3,3 mA. Los dejan por debajo de 0,2 V; el TPS63802 se apaga por debajo de 0,4 V y el TPS22918 por debajo de 0,5 V. Simulado: ambos actúan antes de 2 V en `V_ISO`, y el cargador no empieza hasta 3,2 V (ver [respuestas](revision/respuestas_v04.md)). Hay que medirlo.
 
 ## Placa (v0.2, desfasada)
 
