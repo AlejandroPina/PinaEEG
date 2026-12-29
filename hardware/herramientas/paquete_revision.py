@@ -92,7 +92,8 @@ Termina con: respuestas breves a las 10 preguntas, lo que no has podido comproba
 ## Cambios desde la v0.1
 
 - Electrodos y REF de 4,99 a 62 kΩ, BIAS de 107 a 120 kΩ y condensador diferencial de 470 a 47 pF.
-- C50 de 1,5 a 10 nF, por estabilidad de BIAS.
+- C50 de 1,5 a 47 nF, por estabilidad de BIAS.
+- USB del ESP32 en paralelo y lejos de los convertidores; masa digital bajo el lado digital del ADS1299.
 - Q1 y R71: el USB solo se anuncia con el equipo encendido y USB presente.
 - U10 (SN74LVC244A), alimentado por ADS_DVDD: aísla las señales de control con el ADS1299 apagado.
 - Elevador a 5,33 V con resistencias del 0,1 %.
@@ -106,7 +107,7 @@ Busca sobre todo errores introducidos por estos cambios.
 - 8 canales con ADS1299; 2 bipolares montados y otros 2 preparados. Acoplamiento en continua.
 - Bluetooth como vía principal y USB con datos y alimentación aislados dentro del equipo.
 - ESP32-S3, microSD, batería LiPo y conectores *touchproof* de 1,5 mm.
-- Protección por resistencias: 62 kΩ por electrodo y 120 kΩ en BIAS, sin depender del firmware.
+- Protección por resistencias: 62 kΩ por electrodo y 120 kΩ en BIAS. Límites conocidos en la sección 4. Prototipo solo de banco, sin personas.
 - Placa entregada totalmente montada, con un coste orientativo de 300 a 400 €.
 - El firmware no existe todavía.
 
@@ -119,7 +120,8 @@ t = [PIDE, inserta("../docs/arquitectura.md"), inserta("../docs/componentes.md")
      "### 5.3 Redes", "\n".join(f"- **{k}**: {', '.join(sorted(v))}" for k, v in sorted(redes.items())),
      "## 6. Comprobaciones hechas", "- ERC de KiCad: 0 avisos.\n- DRC de KiCad: " + "; ".join(f"{a} {b}" for a, b in drc) + ". Las infracciones son avisos de serigrafía.\n"
      "- La regla de 8 mm salta si se mete una pista en la barrera.\n- El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.\n"
-     "- **Sin hacer:** simulación, medidas, revisión por un especialista y contraste de huellas con piezas reales.",
+     "- BIAS: solo un modelo lineal propio.
+- **Sin hacer:** simulación de los convertidores, medidas, revisión por un especialista y contraste de huellas con piezas reales.",
      "## 7. Presupuesto", inserta("fabricacion/PRESUPUESTO.md")]
 md = "\n\n".join(t) + "\n"
 assert "C:\\" not in md and "Users" not in md and "@" not in md.replace("600R@100MHz", ""), "hay datos personales o rutas"

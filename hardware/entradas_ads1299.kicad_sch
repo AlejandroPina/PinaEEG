@@ -11701,7 +11701,7 @@
 				)
 			)
 		)
-		(property "Value" "10n C0G"
+		(property "Value" "47n C0G"
 			(at 229.87 170.94 90)
 			(effects
 				(font
@@ -11709,7 +11709,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 229.87 167.64 90)
 			(effects
 				(font
@@ -11727,7 +11727,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM1885C1H103JA01D"
+		(property "MPN" "GRM31M5C1H473JA01L"
 			(at 229.87 167.64 90)
 			(effects
 				(font
@@ -11745,7 +11745,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C85973"
+		(property "LCSC" "C21812"
 			(at 229.87 167.64 90)
 			(effects
 				(font

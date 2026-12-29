@@ -1,6 +1,6 @@
 # Corriente de fallo en los electrodos
 
-**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
 
 ## Objetivo
 
@@ -33,11 +33,13 @@ El rechazo empeora porque la referencia común alimenta 8 entradas y cada canal 
 
 ## Decisión actual (v0.2)
 
-1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** Las tres averías quedan bajo 45 µA en el cálculo, sin depender del firmware.
-2. Coste: algo más de ruido y unos 20 dB menos de rechazo de red. Hay que medirlo; los condensadores C41 a C49 permiten equilibrar.
-3. Una fuga de 10 nA en un protector ESD desplaza la medida hasta 0,6 mV. Solo importa si varía durante los potenciales lentos.
-4. **BIAS:** C50 pasa de 1,5 a 10 nF. Con 1,5 nF y 8 canales, el modelo daba solo 5° a 10° de margen de fase; con 10 nF, unos 57°. Con electrodos de 200 kΩ y cables de 1 nF puede seguir oscilando. Modelo: [`estabilidad_bias.py`](../hardware/calculos/estabilidad_bias.py).
-5. Dos averías a la vez, como un protector en corto y el chip averiado, no están cubiertas.
+1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** F1, F2 y F3 quedan bajo 45 µA en el cálculo, sin contar con el firmware.
+2. **Límite de esa cifra:** F3 supone que fallan solo dos patillas. Si el ADC se avería en muchas a la vez, el cálculo da hasta 78 µA por un electrodo y hasta 246 µA en total por el cuerpo. Con 100 kΩ serían 49 y 157 µA. Un laboratorio debe decir qué caso y qué corriente cuentan. **Es uno de los motivos por los que este prototipo no se conecta a personas.**
+3. **Medida de impedancia:** un error de firmware podría pedir 24 µA por canal, y con SRB2 las corrientes se suman en REF. Hay que bloquear 6 y 24 µA, y releer el registro. Sin resolver por hardware.
+4. Coste: algo más de ruido y unos 20 dB menos de rechazo de red. Hay que medirlo; C41 a C49 permiten equilibrar.
+5. Una fuga de 10 nA en un protector ESD desplaza la medida hasta 0,6 mV. Solo importa si varía durante los potenciales lentos.
+6. **BIAS:** C50 pasa de 1,5 a 47 nF. En el peor uso previsto con 8 canales, el modelo da 49° a 58° de margen; con 10 nF daba 23° a 29°. A cambio, BIAS ayuda menos a 50 Hz: 13 a 15 dB. Con electrodos de 200 kΩ y cables largos baja a unos 21°. Modelo: [`estabilidad_bias.py`](../hardware/calculos/estabilidad_bias.py).
+7. Dos averías a la vez no están cubiertas.
 
 ## Decisión anterior (v0.1)
 

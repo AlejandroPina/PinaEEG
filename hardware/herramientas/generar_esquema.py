@@ -263,7 +263,7 @@ for n in range(1, 9):
     s2.two(f"R{30+n}", "62k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GNDA", dnp=True, Nota="Equilibrado de la referencia tras medir")
 s2.block("Referencia y BIAS", 210, 135)
 s2.two("R39", "62k 0.1%", "E_REF", "SRB2"); s2.two("C49", "por ajustar", "SRB2", "GNDA", dnp=True)
-s2.two("R40", "120k 1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "10n C0G", "BIASOUT", "BIASINV")
+s2.two("R40", "120k 1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "47n C0G", "BIASOUT", "BIASINV", "Capacitor_SMD:C_1206_3216Metric")
 s2.block("Desacoplos del ADS1299", 310, 135)
 s2.two("C51", "100u 6.3V", "VCAP1", "GNDA", "Capacitor_SMD:C_1210_3225Metric"); s2.two("C52", "1u", "VCAP2", "GNDA")
 s2.two("C53", "1u", "VCAP3", "GNDA"); s2.two("C54", "100n", "VCAP3", "GNDA"); s2.two("C55", "1u", "VCAP4", "GNDA")

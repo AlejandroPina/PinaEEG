@@ -4,13 +4,13 @@
 
 | Concepto | 5 placas | Por placa |
 |---|---:|---:|
-| Componentes | 996,48 | 199,30 |
+| Componentes | 997,08 | 199,42 |
 | Montaje ([tarifas de JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)) | 170,11 | 34,02 |
 | Placa desnuda de 4 capas (**supuesto**) | 40 a 120 | 8 a 24 |
 | Envíos y portes de proveedores (**supuesto**) | 60 a 140 | 12 a 28 |
 | Mermas y mínimos de compra (**supuesto**) | 0 a 10 % | |
-| **Total sin IVA** | **1267 a 1526** | **253 a 305** |
-| Total con 21 % de IVA | 1533 a 1847 | 307 a 369 |
+| **Total sin IVA** | **1267 a 1527** | **253 a 305** |
+| Total con 21 % de IVA | 1533 a 1848 | 307 a 370 |
 
 No incluye batería, caja, electrodos, cables ni aranceles.
 
@@ -34,7 +34,7 @@ No incluye batería, caja, electrodos, cables ni aranceles.
 | DM3AT-SF-PEJM5 | 1 | 0,89 | 0,89 | LCSC | 2461 |
 | CL21A106KAYNNNE | 10 | 0,07 | 0,69 | LCSC | 9450301 |
 | RT0603BRD0762KL | 11 | 0,05 | 0,53 | LCSC | 34629 |
-| Otras 36 referencias | | | 3,57 | LCSC | |
+| Otras 36 referencias | | | 3,70 | LCSC | |
 
 ## Montaje, partida a partida
 

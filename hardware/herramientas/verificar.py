@@ -51,6 +51,8 @@ for e, s, a in ((2, 18, "SCLK"), (4, 16, "MOSI"), (6, 14, "CS"), (8, 12, "START"
         err.append(f"bufer de {a}")
 if ("U10", "20") not in nets["ADS_DVDD"] or any({"U8", "U9"} <= {r for r, _ in nets[n]} for n in nets if n.startswith(("ADS_S", "ADS_M", "~{ADS_")) and n not in ("ADS_MISO", "~{ADS_DRDY}")):
     err.append("el ESP32 no debe llegar al ADS1299 sin pasar por el bufer")
+if part["C50"] != {"BIASOUT", "BIASINV"} or val["C50"] != "47n C0G":
+    err.append("C50 estabiliza BIAS y debe ser de 47n")
 for i in range(1, 9):
     if part[f"C{30+i}"] != {f"IN{i}N", f"IN{i}P"}:
         err.append(f"condensador diferencial del canal {i}")

@@ -44,7 +44,7 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - 146 × 90 mm, 4 capas: señales, masa, alimentación y señales. Todas las piezas van en la cara superior.
 - Barrera de 8,1 mm sin cobre en ninguna capa. Una regla del DRC exige 8 mm entre ambos lados, y se ha comprobado que salta al incumplirla.
 - El aislador USB (ADuM4160BRIZ o ISOUSB111DWR) usa la huella de alto aislamiento de TI: la normal deja solo 7,3 mm.
-- Masa analógica y digital separadas y unidas en NT1. Una zona impide que las pistas digitales crucen la parte analógica derecha.
+- Masa analógica y digital separadas y unidas en NT1. La masa digital entra bajo el lado digital del ADS1299, y sus señales no cruzan la parte analógica.
 - Los conectores quedan en este orden, de izquierda a derecha: BIAS, CH8 a CH5, CH4, CH4+, CH3, CH3+, CH2, CH2+, CH1, CH1+ y REF. Es el orden de los pines del ADS1299 y evita cruces.
 
 `herramientas/trazar.sh` coloca y traza la placa con Freerouting 2.6.0, e importa el resultado. **Sobrescribe la placa.** Resultado del [DRC](salidas/DRC.rpt): 0 errores, 0 conexiones pendientes y 4 avisos de serigrafía sin efecto eléctrico.
@@ -60,9 +60,10 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - El ADS1299 arranca apagado. `AN_EN` enciende la parte analógica.
 - U10 desconecta las señales de control cuando el ADS1299 está apagado. No activar resistencias internas en MISO ni DRDY.
 - Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
-- Los 8 canales pueden participar en BIAS con C50 = 10 nF; con electrodos muy malos, usar menos (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
+- Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
-- Medir impedancia solo con 6 nA.
+- Medir impedancia solo con 6 nA, y releer el registro para comprobarlo.
+- Activar el USB del ESP32 solo si `~PGOOD` indica que hay tensión USB.
 - Q1 anuncia el USB solo si el equipo está encendido y llega tensión por USB.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
 
@@ -73,10 +74,11 @@ Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.** El trazado es automático: conviene mirar los convertidores (U4 y U5) y las entradas.
-2. **Avería interna del ADS1299:** las resistencias de 62 kΩ la limitan a unos 43 µA, según el cálculo. Ver [`docs/seguridad_electrodos.md`](../docs/seguridad_electrodos.md).
+2. **Avería interna del ADS1299:** con 62 kΩ, unos 43 µA si fallan dos patillas, pero hasta 78 µA por electrodo si fallan muchas. Ver [`docs/seguridad_electrodos.md`](../docs/seguridad_electrodos.md).
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador.
 4. Fuga de los protectores TPD4E05U06 y su efecto en potenciales lentos.
-5. Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
+5. C51 está a unos 8 mm de su patilla y con vías: medir el ruido y acercarlo si influye. Confirmar U9, J1, J3 y Q1 con los planos del fabricante.
+   Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
 6. Descargas ESD entre los dos lados de la barrera.
 7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo en los convertidores. C51 trabaja a cerca de 1,2 V, así que su pérdida debería ser pequeña.
 8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.

@@ -14,25 +14,25 @@ import pcbnew
 path, ses = sys.argv[1:3]
 b = pcbnew.LoadBoard(path)
 PREVIO = ses == "previo"
-fijas = [(t.GetClass() == "PCB_VIA", (t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y), t.GetWidth(pcbnew.F_Cu) if t.GetClass() == "PCB_VIA" else t.GetWidth(), t.GetNetCode())
+fijas = [(t.GetClass() == "PCB_VIA", (t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y), t.GetWidth(pcbnew.F_Cu) if t.GetClass() == "PCB_VIA" else t.GetWidth(), t.GetNetCode(), t.GetLayer())
          for t in b.GetTracks()]
 if not PREVIO:
     assert pcbnew.ImportSpecctraSES(b, ses), "no se pudo importar el trazado"
-    hay = [(t.GetClass() == "PCB_VIA", t.GetStart().x, t.GetStart().y) for t in b.GetTracks()]
-    for esv, p0, p1, w, code in fijas:          # el .ses puede no devolver las vías puestas antes de trazar
-        if any(esv == e and abs(p0[0] - x) < 5000 and abs(p0[1] - y) < 5000 for e, x, y in hay):
+    hay = [(t.GetClass() == "PCB_VIA", t.GetStart().x, t.GetStart().y, t.GetLayer()) for t in b.GetTracks()]
+    for esv, p0, p1, w, code, capa in fijas:          # el .ses puede no devolver las vías puestas antes de trazar
+        if any(esv == e and abs(p0[0] - x) < 5000 and abs(p0[1] - y) < 5000 and (esv or l == capa) for e, x, y, l in hay):
             continue
         t = pcbnew.PCB_VIA(b) if esv else pcbnew.PCB_TRACK(b)
         if esv:
             t.SetPosition(pcbnew.VECTOR2I(*p0)); t.SetDrill(300000)
         else:
-            t.SetStart(pcbnew.VECTOR2I(*p0)); t.SetEnd(pcbnew.VECTOR2I(*p1)); t.SetLayer(pcbnew.F_Cu)
+            t.SetStart(pcbnew.VECTOR2I(*p0)); t.SetEnd(pcbnew.VECTOR2I(*p1)); t.SetLayer(capa)
         t.SetWidth(w); t.SetNetCode(code); b.Add(t)
 
 # --- vías de masa: una junto a cada pad de masa y una malla general, solo donde caben
 MM = 1000000
-ZONAS = {"GND_USB": [(1.2, 1.2, 25.3, 45.3)], "GND": [(34.7, 1.2, 105.8, 45.5), (105.8, 7.2, 144.8, 45.5)],
-         "GNDA": [(34.7, 47.2, 144.8, 88.8), (1.2, 54.8, 34.7, 88.8)]}
+ZONAS = {"GND_USB": [(1.2, 1.2, 25.3, 45.3)], "GND": [(34.7, 1.2, 105.8, 45.5), (105.8, 7.2, 144.8, 45.5), (70.1, 45.0, 78.3, 48.95)],
+         "GNDA": [(34.7, 47.2, 69.0, 88.8), (69.0, 50.05, 79.4, 88.8), (79.4, 47.2, 144.8, 88.8), (1.2, 54.8, 34.7, 88.8)]}
 RV, CL = 0.3, 0.2            # radio de vía y margen, mm
 short = lambda n: n.split("/")[-1]
 obst, hol = [], []           # (caja, objeto, red, capas)
@@ -103,6 +103,18 @@ if PREVIO:
         t = pcbnew.PCB_TRACK(b)
         t.SetStart(pcbnew.VECTOR2I(xa, ya)); t.SetEnd(pcbnew.VECTOR2I(xb, yb)); t.SetWidth(int(0.3 * MM)); t.SetLayer(pcbnew.F_Cu)
         t.SetNetCode(p5.GetNetCode()); b.Add(t); add(t)
+    # USB del ESP32: las dos pistas juntas, por debajo y lejos de los convertidores
+    for ref, pin, pts in (("R67", "13", ((40.3, 18.0), (48.3, 18.0), (48.8, 18.5), (48.8, 31.1), (49.3, 31.6), (118.1, 31.6), (118.6, 31.1), (118.6, 23.2), (119.0, 22.78), (120.0, 22.78))),
+                          ("R68", "14", ((40.3, 19.75), (47.9, 19.75), (48.4, 20.25), (48.4, 31.5), (48.9, 32.0), (118.5, 32.0), (119.0, 31.5), (119.0, 24.5), (119.4, 24.05), (120.0, 24.05)))):
+        ini, fin = b.FindFootprintByReference(ref).FindPadByNumber("2"), b.FindFootprintByReference("U9").FindPadByNumber(pin)
+        assert ini.GetNetCode() == fin.GetNetCode()
+        pts = [pcbnew.VECTOR2I(int(x * MM), int(y * MM)) for x, y in pts]
+        for a, z, l in [(ini.GetPosition(), pts[0], pcbnew.F_Cu), *((p, q, pcbnew.B_Cu) for p, q in zip(pts, pts[1:])), (pts[-1], fin.GetPosition(), pcbnew.F_Cu)]:
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(a); t.SetEnd(z); t.SetWidth(int(0.2 * MM)); t.SetLayer(l); t.SetNetCode(ini.GetNetCode()); b.Add(t); add(t)
+        for q in (pts[0], pts[-1]):
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(q); v.SetWidth(int(0.6 * MM)); v.SetDrill(int(0.3 * MM)); v.SetNetCode(ini.GetNetCode()); b.Add(v); add(v)
     APRETADAS = {"U6": (2,), "U4": (3,), "U7": (2,), "U5": (4,), "U3": (4, 6), "U8": (20, 31, 33, 41, 49, 51), "D1": (3,), "D2": (3,), "D3": (3,), "D4": (3,)}
     mal = []
     for ref, nums in APRETADAS.items():

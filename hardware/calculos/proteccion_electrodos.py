@@ -35,3 +35,8 @@ for n, re, rb in (("Actual", 4990, 10e3), ("A BIAS", 4990, 107e3), ("B Repartida
 for r, c in ((4990, 1e-9), (53.6e3, 1e-9), (53.6e3, 47e-12)):
     print(f"R={r:.0f} C={c*1e12:.0f}p: a masa con 6 % de desajuste CMRR {cmrr(r, 0.06*c):.0f} dB; "
           f"diferencial, corte {1/(2*pi*2*r*c)/1e3:.0f} kHz, diafonia a 100 Hz {2*pi*100*r*c*100:.2f} %")
+
+print("\nAvería del ADC que afecta a varias patillas a la vez (11 electrodos montados y BIAS a 120k), uA")
+for re in (62e3, 100e3):
+    grupo = lambda a, z: V / (0.99 * (re / a + 1 / (z / re + 1 / 120e3))) * 1e6
+    print(f"R={re/1e3:.0f}k: uno a 5 V y los demas a 0 V {grupo(1, 10):.0f}; REF contra 8 canales {V/(0.99*(re+re/8))*1e6:.0f}; total por el cuerpo, 6 contra 5 y BIAS {grupo(6, 5):.0f}")
