@@ -12,7 +12,7 @@
 ## 2. Señal
 
 - [A] 8 canales con referencia común y masa (BIAS).
-- [A] De 2 a 4 canales configurables como bipolares. [P] Cuatro.
+- [A] 2 canales bipolares montados (1 y 2) y otros 2 preparados para soldar (3 y 4). [P] Canales 5 a 8: solo puntos de soldadura internos.
 - [A] Además de EEG, potenciales corticales lentos, ERP y EMG si apenas encarecen el equipo.
 - [P] Acoplamiento en continua, sin filtro paso alto en el hardware.
 - [A] Por USB, más frecuencia de muestreo con PinaBioNeuro. [P] BLE hasta 1000 Hz; USB hasta 4000 Hz, y 16000 Hz por probar.
@@ -31,7 +31,7 @@
 
 ## 4. Conectores
 
-- [A] *Touchproof* para los 8 canales, la referencia, la masa y el segundo polo de los bipolares. [P] DIN 42802 de 1,5 mm: 14 en total con 4 bipolares.
+- [A] *Touchproof* para los 8 canales, la referencia, la masa y el segundo polo de los bipolares. [P] DIN 42802 de 1,5 mm: 12 montados y 2 huecos preparados.
 - [P] Expansión y depuración en conector interno, no accesible con el equipo cerrado.
 
 ## 5. Alimentación y seguridad

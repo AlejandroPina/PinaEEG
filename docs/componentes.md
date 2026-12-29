@@ -15,9 +15,9 @@
 | 3,3 V digital | TI TPS63802DLAR (LCSC C2845237) | Reductor-elevador: mantiene 3,3 V en todo el rango de la LiPo | 1,5 (estimado) |
 | Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a unos 5,3 V | 0,5 (estimado) |
 | LDO de 5 V | TI TPS7A2050PDBVR | Bajo ruido; caída máx. 0,14 V; entrada máx. 6 V | 0,5 (estimado) |
-| Electrodos (14) | P1 Technologies 36619 | *Touchproof* de 1,5 mm, para PCB, en ángulo, varios colores | 74 (unos 5,3 cada uno) |
+| Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm, para PCB, en ángulo, varios colores | 64 (unos 5,3 cada uno) |
 | Resto | Pasivos, ESD, USB-C, microSD, botones y conectores | Por detallar en el esquema | 15 (estimado) |
-| **Total de componentes** | | | **≈ 205** |
+| **Total de componentes** | | | **≈ 195** |
 
 No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. La batería será una LiPo de 2500 a 3000 mAh con protección propia.
 
@@ -34,13 +34,15 @@ La figura 18 del [datasheet del ADS1299](https://www.ti.com/lit/ds/symlink/ads12
 | Señal | Pin |
 |---|---|
 | Electrodo activo de los canales 1 a 8 | INxN |
-| Segundo polo de los canales 1 a 4 | INxP |
+| Segundo polo de los canales 1 y 2 (montado), 3 y 4 (preparado), 5 a 8 (puntos internos) | INxP |
 | Referencia común | SRB2 |
 | Masa activa | BIASOUT, con resistencia limitadora |
 
 - Monopolar: SRB2 cerrado en ese canal. Bipolar: SRB2 abierto.
 - El ADC mide referencia menos electrodo, así que el software debe **invertir el signo**.
 - En modo monopolar, el segundo polo de ese canal debe quedar **sin conectar**: SRB2 lo uniría a la referencia de todos los canales. El programa debe avisarlo.
+- Canales 3 a 8: la resistencia serie del segundo polo se coloca junto al ADC y **no se monta**. Así la pista vacía no actúa como antena sobre la referencia. Para activar el canal hay que montar la resistencia y el conector.
+- Los segundos polos sin *touchproof* no deben ser accesibles desde fuera de la caja.
 
 ## 3. Frecuencias de muestreo
 

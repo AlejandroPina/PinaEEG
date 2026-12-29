@@ -16,7 +16,7 @@
                          ║   LiPo ──┬── 3,3 V digital
                          ║          └── elevador → LDO → 5 V analógico
                          ║                 │
-                         ║              ADS1299 ── protección y RC ── 14 touchproof
+                         ║              ADS1299 ── protección y RC ── 12 touchproof (+2)
 ```
 
 ## 2. Una sola barrera de aislamiento
@@ -44,7 +44,7 @@ Condiciones de la opción A:
 
 ## 4. Entradas
 
-- 14 *touchproof*: 8 canales, referencia, masa (BIAS) y 4 segundos polos.
+- 12 *touchproof* montados: 8 canales, referencia, masa (BIAS) y 2 segundos polos. Hueco para otros 2.
 - Referencia común por SRB2, que se activa canal a canal y permite mezclar canales monopolares y bipolares. SRB1 no sirve: se conecta a todos a la vez.
 - SRB2 se conecta al polo positivo (INxP): el electrodo activo va a INxN y el segundo polo a INxP. Ver `componentes.md`.
 - Resistencia serie en cada electrodo, incluido BIAS, calculada para limitar la corriente en caso de fallo.
