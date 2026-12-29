@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista cerrada para presupuesto (v0.1).** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. Detalle completo en el [presupuesto](../hardware/fabricacion/PRESUPUESTO.md).
+**Lista para presupuesto (v0.2).** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. Detalle completo en el [presupuesto](../hardware/fabricacion/PRESUPUESTO.md).
 
 ## 1. Componentes principales
 
@@ -13,9 +13,10 @@
 | Cargador | TI BQ24074RGTR (LCSC C54313) | Alimenta el equipo y carga la LiPo a la vez | 2,0 |
 | Medida de batería | Divisor de 2 × 1 MΩ al ADC del ESP32-S3 | Nivel aproximado, sin chip dedicado | 0,1 |
 | 3,3 V digital | TI TPS63802DLAR (LCSC C2845237) | Reductor-elevador: mantiene 3,3 V en todo el rango de la LiPo | 0,9 |
-| Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a unos 5,3 V | 0,2 |
+| Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a 5,33 V | 0,2 |
 | LDO de 5 V | TI TPS7A2050PDQNR (LCSC C2866499) | Bajo ruido; caída máx. 0,14 V; entrada máx. 6 V | 0,3 |
 | LDO de 3,3 V del ADS1299 | TI TPS7A2033PDBVR (LCSC C2862740) | Separa el ADS1299 de los picos de la radio | 0,2 |
+| Búfer de control | TI SN74LVC244APWR (LCSC C7668) | Desconecta las señales del ADS1299 cuando está apagado | 0,3 |
 | Protección ESD de electrodos (4) | TI TPD4E05U06DQAR (LCSC C138714) | Baja capacidad; fuga por valorar | 0,3 |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm: rojo activos, azul segundo polo, negro REF, verde BIAS | 63,3 |
 | Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 7 |
@@ -61,7 +62,7 @@ Son 8 canales × 3 bytes, sin contar cabeceras. A más frecuencia, más ruido y 
 
 ## 4. Balance de potencia por USB
 
-El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 340 mA para no pasar de los 500 mA de un puerto USB normal. Con 150 mA **supuestos** para el equipo, quedan unos 190 mA para cargar mientras se usa: una celda de 2500 mAh tardaría más de 13 horas y el temporizador del cargador podría cortar antes. Con el equipo apagado, unas 8 horas. Lo práctico es cargar con el equipo apagado.
+El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 324 mA para no pasar de los 500 mA de un puerto USB normal. Con 150 mA **supuestos** para el equipo, quedan unos 190 mA para cargar mientras se usa: una celda de 2500 mAh tardaría más de 13 horas y el temporizador del cargador podría cortar antes. Con el equipo apagado, unas 8 horas. Lo práctico es cargar con el equipo apagado.
 
 ## 5. Por cerrar
 

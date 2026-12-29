@@ -119,6 +119,8 @@ put("L1", 73.5, 12.0, 270)
 put("U5", 69.0, 27.0, 0)
 put("L2", 69.0, 22.3, 0)
 put("U7", 78.0, 38.0, 90)
+put("U10", 90.0, 38.0, 0)
+put("Q1", 43.5, 19.5, 0)
 put("U6", 58.5, 50.0, 270)
 put("NT1", 62.0, 46.3, 90, box=(60.5, 42.8, 63.5, 49.8))
 put("J3", 92.0, 8.75, 180)
@@ -237,18 +239,20 @@ AUTO = [
     ("C8", ("U2", 16), ("U2", 15)), ("C10", ("U2", 14), ("U2", 15)), ("C9", ("U2", 14), ("U2", 15)), ("C7", ("PS1", 14), ("PS1", 16)),
     ("C6", ("PS1", 14), ("PS1", 16)), ("C3", ("U2", 1), ("U2", 2)), ("C5", ("U2", 3), ("U2", 2)), ("C4", ("U2", 3), ("U2", 2)),
     ("C2", ("PS1", 23), ("PS1", 2)), ("C1", ("PS1", 23), ("PS1", 2)), ("F1", ("J1", "A4"), ("U1", 5)), ("R1", ("J1", "A5"), None), ("R2", ("J1", "B5"), None),
+    ("C71", ("U10", 20), ("U10", 10)), ("R71", ("Q1", 3), None),
     # ESP32 y microSD
     ("C68", ("U9", 2), ("U9", 1)), ("C67", ("U9", 2), ("U9", 1)), ("C66", ("U9", 3), None), ("R51", None, ("U9", 3)), ("R52", None, ("U9", 27)),
     ("C13", ("U9", 39), None), ("R11", ("U9", 39), None), ("R10", None, ("U9", 39)), ("R53", ("U9", 4), None),
-    ("R55", ("U9", 20), None), ("R56", ("U9", 19), None), ("R57", ("U9", 18), None),
+    ("R55", ("U10", 18), None), ("R56", ("U10", 16), None), ("R57", ("U10", 14), None), ("R69", ("U10", 2), None), ("R70", ("U10", 4), None),
     ("C70", ("J3", 4), ("J3", 6)), ("C69", ("J3", 4), ("J3", 6)), ("R64", ("U9", 32), None), ("R58", None, ("J3", 3)), ("R59", None, ("J3", 7)),
     ("R60", None, ("J3", 8)), ("R61", None, ("J3", 1)), ("R62", None, ("J3", 2)), ("R63", None, ("J3", 10)), ("R54", None, ("D5", 2)),
 ]
 for t in AUTO:
     auto(*t)
-for i, net in enumerate(("42", "44", "45", "46", "37", "38", "36", "35")):
+for i, net in enumerate(("42", "44", "45", "46", "37")):
     auto(f"R{42+i}", ("U8", net))
-auto("R50", ("U8", 39))
+for r, p in (("R47", 8), ("R48", 17), ("R49", 15), ("R50", 6)):
+    auto(r, ("U10", p))
 missing = set(fps) - set(placed)
 assert not missing, missing
 
@@ -317,7 +321,9 @@ def label(t, x, y, s=1.2, just=0, layer=pcbnew.F_SilkS):
 
 for r, x in XC.items():
     label(fps[r].GetValue().replace(" (bipolar)", ""), x, 74.9, 1.0)
-label("PinaEEG v0.1  BORRADOR", 122, 60, 1.6)
+for r in "D5 SW1 TP5 TP6 TP7 TP8 U10 U2 U3 U4 U7 U8".split():      # rótulos que pisan pads u otros textos; siguen en la capa de montaje
+    fps[r].Reference().SetVisible(False)
+label("PinaEEG v0.2  BORRADOR", 122, 60, 1.6)
 label("NO CONECTAR A PERSONAS", 122, 63, 1.4)
 label("USB", 5, 9.5, 1.2)
 label("ON/OFF", 62.5, 2.0, 0.9)

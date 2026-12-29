@@ -45,7 +45,7 @@ limpia = lambda t: re.sub(r"!\[[^\]]*\]\([^)]*\)\n*", "", re.sub(r"(?<!!)\[([^\]
 inserta = lambda p: baja(limpia((HW / p).read_text(encoding="utf8"))).strip()
 drc = re.findall(r"\*\* Found (\d+) ([^*]+) \*\*", lee("salidas/DRC.rpt"))
 
-PIDE = """# Revisión del diseño PinaEEG v0.1
+PIDE = """# Revisión del diseño PinaEEG v0.2
 
 ## 1. Instrucciones para quien revisa
 
@@ -70,8 +70,8 @@ Actúa como ingeniero electrónico sénior con experiencia en EEG, señales de m
 **Preguntas concretas**
 
 1. ¿Hay algún pin mal conectado o sin conectar que deba estarlo? Comprueba uno a uno U2 (ADuM4160), U3 (BQ24074), U4 (TPS63802), U5 (TPS61023), U6 y U7 (TPS7A20), U8 (ADS1299), U9 (ESP32-S3) y PS1 (THM 3-0511WI).
-2. ¿Es correcto el uso de SRB2, INxP/INxN y BIAS para mezclar canales monopolares y bipolares? ¿BIASREF interno, R41 y C50 dan un lazo BIAS estable con 107 kΩ en serie con el electrodo?
-3. ¿Son correctos los cálculos de corriente de fallo de la sección 4? ¿Falta alguna avería simple relevante? ¿Qué harías con F3?
+2. ¿Es correcto el uso de SRB2, INxP/INxN y BIAS para mezclar canales monopolares y bipolares? ¿BIASREF interno, R41 y C50 dan un lazo BIAS estable con 120 kΩ en serie con el electrodo?
+3. ¿Son correctos los cálculos de corriente de fallo de la sección 4? ¿Falta alguna avería simple relevante?
 4. ¿La barrera de aislamiento es coherente (8 mm, ADuM4160BRIZ, THM 3-0511WI)? ¿Algo la puentea?
 5. ¿Secuencia de encendido, niveles lógicos y desacoplos del ADS1299 correctos? ¿Es adecuado C51 (100 µF, X5R, 6,3 V) en VCAP1?
 6. ¿Valores de cargador, elevador y reductor-elevador correctos? ¿Son estables con las bobinas y condensadores elegidos?
@@ -89,13 +89,24 @@ Primero, un veredicto: «fabricar», «fabricar tras corregir» o «no fabricar�
 
 Termina con: respuestas breves a las 10 preguntas, lo que no has podido comprobar y los tres cambios que harías primero.
 
+## Cambios desde la v0.1
+
+- Electrodos y REF de 4,99 a 62 kΩ, BIAS de 107 a 120 kΩ y condensador diferencial de 470 a 47 pF.
+- C50 de 1,5 a 10 nF, por estabilidad de BIAS.
+- Q1 y R71: el USB solo se anuncia con el equipo encendido y USB presente.
+- U10 (SN74LVC244A), alimentado por ADS_DVDD: aísla las señales de control con el ADS1299 apagado.
+- Elevador a 5,33 V con resistencias del 0,1 %.
+- Corriente de entrada del cargador corregida: 324 mA típicos.
+
+Busca sobre todo errores introducidos por estos cambios.
+
 ## 2. Decisiones ya tomadas
 
 - Uso no clínico: investigación y neurofeedback. Se diseña sin cerrar la puerta a una certificación futura. Equipo de mesa.
 - 8 canales con ADS1299; 2 bipolares montados y otros 2 preparados. Acoplamiento en continua.
 - Bluetooth como vía principal y USB con datos y alimentación aislados dentro del equipo.
 - ESP32-S3, microSD, batería LiPo y conectores *touchproof* de 1,5 mm.
-- Opción A de protección: 4,99 kΩ por electrodo y 107 kΩ en BIAS. La avería interna del ADC (F3) no queda cubierta por resistencias.
+- Protección por resistencias: 62 kΩ por electrodo y 120 kΩ en BIAS, sin depender del firmware.
 - Placa entregada totalmente montada, con un coste orientativo de 300 a 400 €.
 - El firmware no existe todavía.
 

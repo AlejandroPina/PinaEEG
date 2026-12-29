@@ -1,6 +1,6 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. Borrador v0.1: esquema y placa completos, sin revisar por un tercero ni fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. Borrador v0.2: esquema y placa completos, sin revisar por un tercero ni fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -26,15 +26,16 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | Punto | Cálculo | Resultado |
 |---|---|---|
 | 3,3 V | 0,5 V × (1 + 511k/91k) | 3,31 V |
-| Elevador | 0,595 V × (1 + 787k/100k) | 5,28 V |
-| Entrada del cargador | 1610/4,7k | 343 mA típ. |
+| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V) |
+| Entrada del cargador | 1525/4,7k | 324 mA típ. |
 | Carga máxima | 890/2,2k | 405 mA |
 | Fin de carga | 0,03 × 3k/2,2k | 41 mA |
 | Tiempo máximo de carga | 10 × 48 × 68 s | 9,1 h |
-| Filtro de cada canal | 1/(2π × 2 × 4,99k × 470 pF) | 34 kHz |
-| Corriente de fallo por BIAS | 5,25 V/(107k − 1 %) | 49,6 µA |
+| Filtro de cada canal | 1/(2π × 2 × 62k × 47 pF) | 27 kHz |
+| Corriente de fallo por BIAS | 5,25 V/(120k − 1 %) | 44,2 µA |
+| Corriente de fallo entre dos electrodos | 5,25 V/(2 × 62k − 1 %) | 42,8 µA |
 
-La entrada del cargador se limita a unos 340 mA para que, con las pérdidas del DC/DC, el equipo no pase de los 500 mA de un puerto USB normal (estimado: 430 mA).
+La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, el equipo no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
 
 ## Placa
 
@@ -46,7 +47,7 @@ La entrada del cargador se limita a unos 340 mA para que, con las pérdidas del 
 - Masa analógica y digital separadas y unidas en NT1. Una zona impide que las pistas digitales crucen la parte analógica derecha.
 - Los conectores quedan en este orden, de izquierda a derecha: BIAS, CH8 a CH5, CH4, CH4+, CH3, CH3+, CH2, CH2+, CH1, CH1+ y REF. Es el orden de los pines del ADS1299 y evita cruces.
 
-`herramientas/trazar.sh` coloca y traza la placa con Freerouting 2.6.0, e importa el resultado. **Sobrescribe la placa.** Resultado del [DRC](salidas/DRC.rpt): 0 errores, 0 conexiones pendientes y 19 avisos de serigrafía sin efecto eléctrico.
+`herramientas/trazar.sh` coloca y traza la placa con Freerouting 2.6.0, e importa el resultado. **Sobrescribe la placa.** Resultado del [DRC](salidas/DRC.rpt): 0 errores, 0 conexiones pendientes y 4 avisos de serigrafía sin efecto eléctrico.
 
 ## Fabricación
 
@@ -57,27 +58,30 @@ La entrada del cargador se limita a unos 340 mA para que, con las pérdidas del 
 ## Condiciones para el firmware
 
 - El ADS1299 arranca apagado. `AN_EN` enciende la parte analógica.
-- Con `AN_EN` apagado, SCLK, MOSI, CS, START, RESET y PWDN deben estar a nivel bajo o en alta impedancia, para no alimentar el ADS1299 por sus entradas.
+- U10 desconecta las señales de control cuando el ADS1299 está apagado. No activar resistencias internas en MISO ni DRDY.
+- Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
+- Los 8 canales pueden participar en BIAS con C50 = 10 nF; con electrodos muy malos, usar menos (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
 - Medir impedancia solo con 6 nA.
-- El ADuM4160 conecta el USB en cuanto hay tensión en los dos lados; el firmware no controla ese momento.
+- Q1 anuncia el USB solo si el equipo está encendido y llega tensión por USB.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
 
 ## Huellas propias
 
-Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco THM 3WI, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El ADuM4160BRIZ usa el encapsulado RI-16-2: contrastar con su plano.
+Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco THM 3WI, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El RI-16-2 del ADuM4160BRIZ (10,05 a 10,55 mm entre puntas) encaja, según el [plano de Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM2280_2281_2285_2286.pdf).
 
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.** El trazado es automático: conviene mirar los convertidores (U4 y U5) y las entradas.
-2. **Avería interna del ADS1299:** la resistencia de BIAS no la cubre. Ver [`docs/seguridad_electrodos.md`](../docs/seguridad_electrodos.md).
+2. **Avería interna del ADS1299:** las resistencias de 62 kΩ la limitan a unos 43 µA, según el cálculo. Ver [`docs/seguridad_electrodos.md`](../docs/seguridad_electrodos.md).
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador.
 4. Fuga de los protectores TPD4E05U06 y su efecto en potenciales lentos.
 5. Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
 6. Descargas ESD entre los dos lados de la barrera.
-7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo C51 (100 µF, 6,3 V).
-8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga, salvo que se monte R7.
+7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo en los convertidores. C51 trabaja a cerca de 1,2 V, así que su pérdida debería ser pequeña.
+8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.
 9. Modo del TPS63802: forzado a PWM, con ruido más predecible pero mayor consumo en reposo.
 10. Taladros de 0,2 mm bajo el ESP32-S3: confirmar que el fabricante los acepta sin sobrecoste.
 11. Rotación de cada pieza en el visor del montador.
-12. Vías térmicas bajo U3 y U9: pedir que vayan tapadas.
+12. Consumo USB: la norma limita a 100 mA antes de que el PC configure el equipo y este diseño puede pedir más. Medirlo; muchos puertos lo toleran.
+13. Vías térmicas bajo U3 y U9: pedir que vayan tapadas.

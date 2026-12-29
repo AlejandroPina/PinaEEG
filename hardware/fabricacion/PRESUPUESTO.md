@@ -4,13 +4,13 @@
 
 | Concepto | 5 placas | Por placa |
 |---|---:|---:|
-| Componentes | 993,02 | 198,60 |
-| Montaje ([tarifas de JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)) | 165,52 | 33,10 |
+| Componentes | 996,48 | 199,30 |
+| Montaje ([tarifas de JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)) | 170,11 | 34,02 |
 | Placa desnuda de 4 capas (**supuesto**) | 40 a 120 | 8 a 24 |
 | Envíos y portes de proveedores (**supuesto**) | 60 a 140 | 12 a 28 |
 | Mermas y mínimos de compra (**supuesto**) | 0 a 10 % | |
-| **Total sin IVA** | **1259 a 1518** | **252 a 304** |
-| Total con 21 % de IVA | 1523 a 1837 | 305 a 367 |
+| **Total sin IVA** | **1267 a 1526** | **253 a 305** |
+| Total con 21 % de IVA | 1533 a 1847 | 307 a 369 |
 
 No incluye batería, caja, electrodos, cables ni aranceles.
 
@@ -33,7 +33,8 @@ No incluye batería, caja, electrodos, cables ni aranceles.
 | TPS63802DLAR | 1 | 0,92 | 0,92 | LCSC | 19615 |
 | DM3AT-SF-PEJM5 | 1 | 0,89 | 0,89 | LCSC | 2461 |
 | CL21A106KAYNNNE | 10 | 0,07 | 0,69 | LCSC | 9450301 |
-| Otras 34 referencias | | | 3,41 | LCSC | |
+| RT0603BRD0762KL | 11 | 0,05 | 0,53 | LCSC | 34629 |
+| Otras 36 referencias | | | 3,57 | LCSC | |
 
 ## Montaje, partida a partida
 
@@ -41,7 +42,7 @@ No incluye batería, caja, electrodos, cables ni aranceles.
 |---|---:|
 | Preparación (una cara) | 25,56 |
 | Plantilla | 8,21 |
-| Carga de 44 tipos de pieza × 1,53 | 67,32 |
+| Carga de 47 tipos de pieza × 1,53 | 71,91 |
 | Soldadura SMD (unas 700 uniones × 5 × 0,0016) | 5,60 |
 | Soldadura manual: mano de obra | 3,58 |
 | Soldadura manual: 42 uniones × 5 × 0,0164 | 3,44 |

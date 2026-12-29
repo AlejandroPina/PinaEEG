@@ -31,7 +31,7 @@ for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5,
 if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
     err.append("referencia")
 U2 = {1: "VBUS_USB", 2: "GND_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 8: "GND_USB",
-      9: "GND", 10: "ISO_DDP", 11: "ISO_DDN", 12: "ISO_3V3_2", 13: "ISO_3V3_2", 14: "ISO_3V3_2", 15: "GND", 16: "V_ISO"}
+      9: "GND", 10: "ISO_DDP", 11: "ISO_DDN", 12: "USB_PIN", 13: "ISO_3V3_2", 14: "ISO_3V3_2", 15: "GND", 16: "V_ISO"}
 if any(("U2", str(k)) not in nets[v] for k, v in U2.items()):
     err.append("patillas del aislador USB")
 if any(part[r] != s for r, s in (("R65", {"USB_DN", "ISO_UDN"}), ("R66", {"USB_DP", "ISO_UDP"}), ("R67", {"ISO_DDN", "ESP_DN"}), ("R68", {"ISO_DDP", "ESP_DP"}))):
@@ -39,8 +39,18 @@ if any(part[r] != s for r, s in (("R65", {"USB_DN", "ISO_UDN"}), ("R66", {"USB_D
 if any(("U6", str(k)) not in nets[v] for k, v in {1: "+5VA", 2: "GNDA", 3: "V5P3_F", 4: "V5P3_F"}.items()):
     err.append("patillas del regulador de 5 V")
 val = {x[1][1]: next(y[1] for y in x if y[0] == "value") for x in sec["components"][1:]}
-if part["R40"] != {"BIASOUT", "E_BIAS"} or val["R40"] != "107k 1%":
-    err.append("R40 limita la corriente de fallo por BIAS y debe ser de 107k")
+if part["R40"] != {"BIASOUT", "E_BIAS"} or val["R40"] != "120k 1%":
+    err.append("R40 limita la corriente de fallo por BIAS y debe ser de 120k")
+if {val[f"R{k}"] for k in (*range(21, 29), *range(31, 40))} != {"62k 0.1%"}:
+    err.append("las resistencias de electrodo limitan la corriente de fallo y deben ser de 62k")
+if part["Q1"] != {"~{PGOOD}", "+3V3", "USB_PIN"} or ("Q1", "2") not in nets["+3V3"] or ("Q1", "3") not in nets["USB_PIN"] or part["R71"] != {"USB_PIN", "GND"}:
+    err.append("anuncio USB")
+for e, s, a in ((2, 18, "SCLK"), (4, 16, "MOSI"), (6, 14, "CS"), (8, 12, "START"), (17, 3, "RST"), (15, 5, "PWDN")):
+    ent, sal = [n for n in nets if ("U10", str(e)) in nets[n]], [n for n in nets if ("U10", str(s)) in nets[n]]
+    if a not in ent[0] or "ESP" not in ent[0] or a not in sal[0]:
+        err.append(f"bufer de {a}")
+if ("U10", "20") not in nets["ADS_DVDD"] or any({"U8", "U9"} <= {r for r, _ in nets[n]} for n in nets if n.startswith(("ADS_S", "ADS_M", "~{ADS_")) and n not in ("ADS_MISO", "~{ADS_DRDY}")):
+    err.append("el ESP32 no debe llegar al ADS1299 sin pasar por el bufer")
 for i in range(1, 9):
     if part[f"C{30+i}"] != {f"IN{i}N", f"IN{i}P"}:
         err.append(f"condensador diferencial del canal {i}")

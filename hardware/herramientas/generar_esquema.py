@@ -171,7 +171,7 @@ s1.add("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", 100, 40,
        {1: "USB_DP", 6: "USB_DP", 3: "USB_DN", 4: "USB_DN", 2: "GND_USB", 5: "VBUS_USB"}, MPN="USBLC6-2SC6")
 s1.add("U2", "pinabio:ADuM4160BRIZ", "ADuM4160BRIZ", 165, 45,
        {1: "VBUS_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 2: "GND_USB", 8: "GND_USB",
-        16: "V_ISO", 14: "ISO_3V3_2", 13: "ISO_3V3_2", 12: "ISO_3V3_2", 11: "ISO_DDN", 10: "ISO_DDP", 15: "GND", 9: "GND"},
+        16: "V_ISO", 14: "ISO_3V3_2", 13: "ISO_3V3_2", 12: "USB_PIN", 11: "ISO_DDN", 10: "ISO_DDP", 15: "GND", 9: "GND"},
        MPN="ADUM4160BRIZ-RL")
 s1.add("PS1", "pinabio:THM3-0511WI", "THM 3-0511WI", 165, 80,
        {22: "VBUS_USB", 23: "VBUS_USB", 2: "GND_USB", 14: "V_ISO", 11: None, 16: "GND"}, MPN="THM 3-0511WI")
@@ -203,13 +203,16 @@ s1.two("C5", "100n", "ISO_3V3_1", "GND_USB"); s1.flag(1, "VBUS_USB"); s1.flag(2,
 s1.block("Salida aislada", 10, 185)
 s1.two("C6", "10u 25V", "V_ISO", "GND", C10); s1.two("C7", "1u", "V_ISO", "GND"); s1.two("C8", "100n", "V_ISO", "GND")
 s1.two("C9", "1u", "ISO_3V3_2", "GND"); s1.two("C10", "100n", "ISO_3V3_2", "GND"); s1.flag(3, "GND")
-s1.block("Cargador: entrada 340 mA, carga máx. 405 mA, 9 h", 110, 125)
+s1.block("Cargador: entrada 324 mA, carga máx. 405 mA, 9 h", 110, 125)
 s1.two("R3", "4.7k 1%", "BQ_ILIM", "GND"); s1.two("R4", "2.2k 1%", "BQ_ISET", "GND")
 s1.two("R5", "3k 1%", "BQ_ITERM", "GND"); s1.two("R6", "68k 1%", "BQ_TMR", "GND")
 s1.two("R7", "10k", "BQ_TS", "GND", dnp=True, Nota="Solo si la bateria no lleva NTC")
 s1.two("C11", "10u", "VSYS", "GND", C10); s1.two("C12", "10u", "VBAT", "GND", C10)
 s1.two("R8", "100k", "~{PGOOD}", "+3V3"); s1.two("R9", "100k", "~{CHG}", "+3V3")
 s1.two("R10", "1M 1%", "VBAT", "VBAT_SNS"); s1.two("R11", "1M 1%", "VBAT_SNS", "GND"); s1.two("C13", "100n", "VBAT_SNS", "GND")
+s1.block("El USB se anuncia solo con el equipo encendido", 10, 220)
+s1.add("Q1", "Transistor_FET:AO3401A", "AO3401A", 60, 235, {1: "~{PGOOD}", 2: "+3V3", 3: "USB_PIN"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="AO3401A")
+s1.two("R71", "100k", "USB_PIN", "GND")
 s1.block("USB: resistencias serie (0 ohm si se monta ISOUSB111)", 110, 190)
 s1.two("R65", "24 1%", "USB_DN", "ISO_UDN"); s1.two("R66", "24 1%", "USB_DP", "ISO_UDP")
 s1.two("R67", "24 1%", "ISO_DDN", "ESP_DN"); s1.two("R68", "24 1%", "ISO_DDP", "ESP_DP")
@@ -218,9 +221,9 @@ s1.two("L1", "470n 7.5A", "BB_L1", "BB_L2", "Inductor_SMD:L_Changjiang_FXL0420")
 s1.two("R12", "511k 1%", "+3V3", "FB_3V3"); s1.two("R13", "91k 1%", "FB_3V3", "GND")
 s1.two("C14", "10u", "VSYS", "GND", C10); s1.two("C15", "22u", "+3V3", "GND", C10); s1.two("C16", "22u", "+3V3", "GND", C10)
 s1.two("R14", "1M", "PWR_EN", "GND")
-s1.block("5 V analógico: 5,28 V a LDO de 5,0 V", 310, 125)
+s1.block("5 V analógico: 5,33 V a LDO de 5,0 V", 310, 125)
 s1.two("L2", "1u 6A", "VSYS", "BST_SW", "Inductor_SMD:L_Changjiang_FXL0420")
-s1.two("R15", "787k 1%", "V5P3", "FB_5V3"); s1.two("R16", "100k 1%", "FB_5V3", "GND")
+s1.two("R15", "47k 0.1%", "V5P3", "FB_5V3"); s1.two("R16", "5.9k 0.1%", "FB_5V3", "GND")
 s1.two("C17", "10u", "VSYS", "GND", C10); s1.two("C18", "22u", "V5P3", "GND", C10)
 s1.two("FB1", "600R@100MHz", "V5P3", "V5P3_F"); s1.two("C19", "10u", "V5P3_F", "GNDA", C10)
 s1.two("C20", "10u", "+5VA", "GNDA", C10); s1.two("C21", "1u", "V5P3", "GND"); s1.two("C22", "10u", "ADS_DVDD", "GND", C10)
@@ -254,13 +257,13 @@ for k in range(4):
            {1: a[0], 2: a[1], 4: a[2], 5: a[3], 3: "GNDA", 8: "GNDA", 6: None, 7: None, 9: None, 10: None}, MPN="TPD4E05U06DQAR")
 s2.block("Electrodo activo y filtro diferencial", 10, 135)
 for n in range(1, 9):
-    s2.two(f"R{20+n}", "4.99k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "470p C0G 5%", f"IN{n}N", f"IN{n}P")
+    s2.two(f"R{20+n}", "62k 0.1%", f"E{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "47p C0G 5%", f"IN{n}N", f"IN{n}P")
 s2.block("Segundo polo (3 a 8 sin montar) y equilibrado", 110, 135)
 for n in range(1, 9):
-    s2.two(f"R{30+n}", "4.99k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GNDA", dnp=True, Nota="Equilibrado de la referencia tras medir")
+    s2.two(f"R{30+n}", "62k 0.1%", f"E{n}P", f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GNDA", dnp=True, Nota="Equilibrado de la referencia tras medir")
 s2.block("Referencia y BIAS", 210, 135)
-s2.two("R39", "4.99k 0.1%", "E_REF", "SRB2"); s2.two("C49", "por ajustar", "SRB2", "GNDA", dnp=True)
-s2.two("R40", "107k 1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "1.5n C0G", "BIASOUT", "BIASINV")
+s2.two("R39", "62k 0.1%", "E_REF", "SRB2"); s2.two("C49", "por ajustar", "SRB2", "GNDA", dnp=True)
+s2.two("R40", "120k 1%", "BIASOUT", "E_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "10n C0G", "BIASOUT", "BIASINV")
 s2.block("Desacoplos del ADS1299", 310, 135)
 s2.two("C51", "100u 6.3V", "VCAP1", "GNDA", "Capacitor_SMD:C_1210_3225Metric"); s2.two("C52", "1u", "VCAP2", "GNDA")
 s2.two("C53", "1u", "VCAP3", "GNDA"); s2.two("C54", "100n", "VCAP3", "GNDA"); s2.two("C55", "1u", "VCAP4", "GNDA")
@@ -269,15 +272,23 @@ for i in range(3):
     s2.two(f"C{58+2*i}", "1u", "+5VA", "GNDA"); s2.two(f"C{59+2*i}", "100n", "+5VA", "GNDA")
 s2.two("C64", "1u", "ADS_DVDD", "GND"); s2.two("C65", "100n", "ADS_DVDD", "GND")
 s2.block("Niveles fijos y de arranque", 210, 190)
-for i, net in enumerate(("GPIO1", "GPIO2", "GPIO3", "GPIO4", "ADS_CLK", "ADS_START", "~{ADS_RST}", "~{ADS_PWDN}")):
+for i, net in enumerate(("GPIO1", "GPIO2", "GPIO3", "GPIO4", "ADS_CLK", "ESP_START", "~{ESP_RST}", "~{ESP_PWDN}")):
     s2.two(f"R{42+i}", "10k", net, "GND")
-s2.two("R50", "10k", "~{ADS_CS}", "ADS_DVDD")
+s2.two("R50", "10k", "ESP_CS", "+3V3"); s2.two("R69", "10k", "ESP_SCLK", "GND"); s2.two("R70", "10k", "ESP_MOSI", "GND")
+
+# Búfer alimentado por el propio ADS1299: apagado, sus salidas quedan desconectadas
+s2.add("U10", "74xx:74HC244", "SN74LVC244A", 380, 160,
+       {1: "GND", 19: "GND", 20: "ADS_DVDD", 10: "GND", 2: "ESP_SCLK", 18: "BUF_SCLK", 4: "ESP_MOSI", 16: "BUF_MOSI", 6: "ESP_CS", 14: "BUF_CS",
+        8: "ESP_START", 12: "ADS_START", 17: "~{ESP_RST}", 3: "~{ADS_RST}", 15: "~{ESP_PWDN}", 5: "~{ADS_PWDN}", 13: "GND", 7: None, 11: "GND", 9: None},
+       fp="Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm", MPN="SN74LVC244APWR")
+s2.block("Búfer de control", 360, 215)
+s2.two("C71", "100n", "ADS_DVDD", "GND")
 
 # ---- Hoja 3: microcontrolador
 s3 = Sheet("esp32_microsd", "ESP32-S3, microSD y servicio")
 esp = {1: "GND", 40: "GND", 41: "GND", 2: "+3V3", 3: "ESP_EN", 27: "ESP_BOOT", 13: "ESP_DN", 14: "ESP_DP",
        37: "TXD0", 36: "RXD0", 39: "VBAT_SNS", 4: "TRIG_IN", 8: "~{PGOOD}", 9: "~{CHG}", 10: "AN_EN",
-       11: "~{ADS_PWDN}", 12: "~{ADS_RST}", 17: "ADS_START", 18: "ESP_CS", 19: "ESP_MOSI", 20: "ESP_SCLK", 21: "ADS_MISO",
+       11: "~{ESP_PWDN}", 12: "~{ESP_RST}", 17: "ESP_START", 18: "ESP_CS", 19: "ESP_MOSI", 20: "ESP_SCLK", 21: "ADS_MISO",
        22: "~{ADS_DRDY}", 23: "LED_ST", 31: "SD_CMD", 32: "SD_CLK_R", 33: "SD_D0", 34: "SD_D1", 35: "SD_D2", 24: "SD_D3",
        25: "SD_DET"}
 esp.update({p: None for p in range(1, 42) if p not in esp})
@@ -296,7 +307,7 @@ s3.two("R51", "10k", "+3V3", "ESP_EN"); s3.two("C66", "1u", "ESP_EN", "GND"); s3
 s3.two("C67", "22u", "+3V3", "GND", C10); s3.two("C68", "100n", "+3V3", "GND"); s3.two("R53", "100k", "TRIG_IN", "GND")
 s3.two("R54", "1k", "LED_ST", "LED_A"); s3.two("D5", "verde", "GND", "LED_A")
 s3.block("SPI: resistencias serie", 125, 125)
-s3.two("R55", "33", "ESP_SCLK", "ADS_SCLK"); s3.two("R56", "33", "ESP_MOSI", "ADS_MOSI"); s3.two("R57", "33", "ESP_CS", "~{ADS_CS}")
+s3.two("R55", "33", "BUF_SCLK", "ADS_SCLK"); s3.two("R56", "33", "BUF_MOSI", "ADS_MOSI"); s3.two("R57", "33", "BUF_CS", "~{ADS_CS}")
 s3.block("microSD (SDMMC de 4 bits)", 240, 125)
 for i, net in enumerate(("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET")):
     s3.two(f"R{58+i}", "10k", "+3V3", net)

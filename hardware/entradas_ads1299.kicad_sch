@@ -2569,6 +2569,479 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "74xx:74HC244"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74HC244"
+				(at -7.62 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT244.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "8-bit Buffer/Line Driver 3-state"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "HCMOS BUFFER 3State"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TSSOP*4.4x6.5mm*P0.65mm* SSOP*4.4x6.5mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "74HC244_1_0"
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 1.27)
+						(xy -1.27 -1.27)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input inverted
+					(at -12.7 -10.16 0)
+					(length 5.08)
+					(name "1OE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 12.7 0)
+					(length 5.08)
+					(name "1A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 2.54 180)
+					(length 5.08)
+					(name "2Y0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 10.16 0)
+					(length 5.08)
+					(name "1A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 0 180)
+					(length 5.08)
+					(name "2Y1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 7.62 0)
+					(length 5.08)
+					(name "1A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 -2.54 180)
+					(length 5.08)
+					(name "2Y2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 5.08 0)
+					(length 5.08)
+					(name "1A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 -5.08 180)
+					(length 5.08)
+					(name "2Y3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -20.32 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -5.08 0)
+					(length 5.08)
+					(name "2A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 5.08 180)
+					(length 5.08)
+					(name "1Y3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -2.54 0)
+					(length 5.08)
+					(name "2A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 7.62 180)
+					(length 5.08)
+					(name "1Y2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 0 0)
+					(length 5.08)
+					(name "2A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 10.16 180)
+					(length 5.08)
+					(name "1Y1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(name "2A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 12.7 180)
+					(length 5.08)
+					(name "1Y0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -12.7 -12.7 0)
+					(length 5.08)
+					(name "2OE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 20.32 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74HC244_1_1"
+				(rectangle
+					(start -7.62 15.24)
+					(end 7.62 -15.24)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "Analog_ADC:ADS1299")
@@ -6719,7 +7192,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 148.08 90)
 			(effects
 				(font
@@ -6745,7 +7218,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 144.78 90)
 			(effects
 				(font
@@ -6763,7 +7236,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 144.78 90)
 			(effects
 				(font
@@ -6857,7 +7330,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 148.08 90)
 			(effects
 				(font
@@ -6883,7 +7356,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 144.78 90)
 			(effects
 				(font
@@ -6892,7 +7365,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 144.78 90)
 			(effects
 				(font
@@ -6901,7 +7374,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 144.78 90)
 			(effects
 				(font
@@ -6995,7 +7468,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 159.51 90)
 			(effects
 				(font
@@ -7021,7 +7494,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 156.21 90)
 			(effects
 				(font
@@ -7039,7 +7512,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 156.21 90)
 			(effects
 				(font
@@ -7133,7 +7606,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 159.51 90)
 			(effects
 				(font
@@ -7159,7 +7632,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 156.21 90)
 			(effects
 				(font
@@ -7168,7 +7641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 156.21 90)
 			(effects
 				(font
@@ -7177,7 +7650,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 156.21 90)
 			(effects
 				(font
@@ -7271,7 +7744,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 170.94 90)
 			(effects
 				(font
@@ -7297,7 +7770,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 167.64 90)
 			(effects
 				(font
@@ -7315,7 +7788,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 167.64 90)
 			(effects
 				(font
@@ -7409,7 +7882,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 170.94 90)
 			(effects
 				(font
@@ -7435,7 +7908,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 167.64 90)
 			(effects
 				(font
@@ -7444,7 +7917,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 167.64 90)
 			(effects
 				(font
@@ -7453,7 +7926,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 167.64 90)
 			(effects
 				(font
@@ -7547,7 +8020,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 182.37 90)
 			(effects
 				(font
@@ -7573,7 +8046,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 179.07 90)
 			(effects
 				(font
@@ -7591,7 +8064,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 179.07 90)
 			(effects
 				(font
@@ -7685,7 +8158,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 182.37 90)
 			(effects
 				(font
@@ -7711,7 +8184,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 179.07 90)
 			(effects
 				(font
@@ -7720,7 +8193,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 179.07 90)
 			(effects
 				(font
@@ -7729,7 +8202,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 179.07 90)
 			(effects
 				(font
@@ -7823,7 +8296,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 193.8 90)
 			(effects
 				(font
@@ -7849,7 +8322,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 190.5 90)
 			(effects
 				(font
@@ -7867,7 +8340,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 190.5 90)
 			(effects
 				(font
@@ -7961,7 +8434,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 193.8 90)
 			(effects
 				(font
@@ -7987,7 +8460,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 190.5 90)
 			(effects
 				(font
@@ -7996,7 +8469,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 190.5 90)
 			(effects
 				(font
@@ -8005,7 +8478,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 190.5 90)
 			(effects
 				(font
@@ -8099,7 +8572,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 205.23 90)
 			(effects
 				(font
@@ -8125,7 +8598,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 201.93 90)
 			(effects
 				(font
@@ -8143,7 +8616,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 201.93 90)
 			(effects
 				(font
@@ -8237,7 +8710,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 205.23 90)
 			(effects
 				(font
@@ -8263,7 +8736,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 201.93 90)
 			(effects
 				(font
@@ -8272,7 +8745,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 201.93 90)
 			(effects
 				(font
@@ -8281,7 +8754,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 201.93 90)
 			(effects
 				(font
@@ -8375,7 +8848,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 216.66 90)
 			(effects
 				(font
@@ -8401,7 +8874,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 213.36 90)
 			(effects
 				(font
@@ -8419,7 +8892,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 213.36 90)
 			(effects
 				(font
@@ -8513,7 +8986,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 216.66 90)
 			(effects
 				(font
@@ -8539,7 +9012,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 213.36 90)
 			(effects
 				(font
@@ -8548,7 +9021,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 213.36 90)
 			(effects
 				(font
@@ -8557,7 +9030,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 213.36 90)
 			(effects
 				(font
@@ -8651,7 +9124,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 30.48 228.09 90)
 			(effects
 				(font
@@ -8677,7 +9150,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 30.48 224.79 90)
 			(effects
 				(font
@@ -8695,7 +9168,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 30.48 224.79 90)
 			(effects
 				(font
@@ -8789,7 +9262,7 @@
 				)
 			)
 		)
-		(property "Value" "470p C0G 5%"
+		(property "Value" "47p C0G 5%"
 			(at 78.74 228.09 90)
 			(effects
 				(font
@@ -8815,7 +9288,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CL10C470JB8NNNC"
 			(at 78.74 224.79 90)
 			(effects
 				(font
@@ -8824,7 +9297,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 78.74 224.79 90)
 			(effects
 				(font
@@ -8833,7 +9306,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C1671"
 			(at 78.74 224.79 90)
 			(effects
 				(font
@@ -8927,7 +9400,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 148.08 90)
 			(effects
 				(font
@@ -8953,7 +9426,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 130.81 144.78 90)
 			(effects
 				(font
@@ -8971,7 +9444,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 130.81 144.78 90)
 			(effects
 				(font
@@ -9176,7 +9649,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 159.51 90)
 			(effects
 				(font
@@ -9202,7 +9675,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 130.81 156.21 90)
 			(effects
 				(font
@@ -9220,7 +9693,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 130.81 156.21 90)
 			(effects
 				(font
@@ -9425,7 +9898,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 170.94 90)
 			(effects
 				(font
@@ -9638,7 +10111,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 182.37 90)
 			(effects
 				(font
@@ -9851,7 +10324,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 193.8 90)
 			(effects
 				(font
@@ -10064,7 +10537,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 205.23 90)
 			(effects
 				(font
@@ -10277,7 +10750,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 216.66 90)
 			(effects
 				(font
@@ -10490,7 +10963,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 130.81 228.09 90)
 			(effects
 				(font
@@ -10703,7 +11176,7 @@
 				)
 			)
 		)
-		(property "Value" "4.99k 0.1%"
+		(property "Value" "62k 0.1%"
 			(at 229.87 148.08 90)
 			(effects
 				(font
@@ -10729,7 +11202,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD074K99L"
+		(property "MPN" "RT0603BRD0762KL"
 			(at 229.87 144.78 90)
 			(effects
 				(font
@@ -10747,7 +11220,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723532"
+		(property "LCSC" "C136961"
 			(at 229.87 144.78 90)
 			(effects
 				(font
@@ -10943,7 +11416,7 @@
 				)
 			)
 		)
-		(property "Value" "107k 1%"
+		(property "Value" "120k 1%"
 			(at 229.87 159.51 90)
 			(effects
 				(font
@@ -10978,7 +11451,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1073T5E"
+		(property "MPN" "0603WAF1203T5E"
 			(at 229.87 156.21 90)
 			(effects
 				(font
@@ -10996,7 +11469,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14889"
+		(property "LCSC" "C25808"
 			(at 229.87 156.21 90)
 			(effects
 				(font
@@ -11228,7 +11701,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5n C0G"
+		(property "Value" "10n C0G"
 			(at 229.87 170.94 90)
 			(effects
 				(font
@@ -11254,7 +11727,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN152"
+		(property "MPN" "GRM1885C1H103JA01D"
 			(at 229.87 167.64 90)
 			(effects
 				(font
@@ -11263,7 +11736,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Murata"
 			(at 229.87 167.64 90)
 			(effects
 				(font
@@ -11272,7 +11745,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C107039"
+		(property "LCSC" "C85973"
 			(at 229.87 167.64 90)
 			(effects
 				(font
@@ -14214,7 +14687,7 @@
 		)
 		(uuid "cdd317c7-7ef9-5a26-8863-764bfcb0d847")
 	)
-	(global_label "ADS_START"
+	(global_label "ESP_START"
 		(shape passive)
 		(at 271.78 223.52 180)
 		(effects
@@ -14352,7 +14825,7 @@
 		)
 		(uuid "36b14562-4643-530f-9e21-073d81f201b0")
 	)
-	(global_label "~{ADS_RST}"
+	(global_label "~{ESP_RST}"
 		(shape passive)
 		(at 223.52 234.95 180)
 		(effects
@@ -14490,7 +14963,7 @@
 		)
 		(uuid "2d54b731-e840-56de-b40b-1c34b05e8aa6")
 	)
-	(global_label "~{ADS_PWDN}"
+	(global_label "~{ESP_PWDN}"
 		(shape passive)
 		(at 271.78 234.95 180)
 		(effects
@@ -14628,7 +15101,7 @@
 		)
 		(uuid "e91fee2d-914e-574d-ba95-c7d3c8347794")
 	)
-	(global_label "~{ADS_CS}"
+	(global_label "ESP_CS"
 		(shape passive)
 		(at 223.52 246.38 180)
 		(effects
@@ -14650,7 +15123,7 @@
 		)
 		(uuid "6061d4b4-9778-56c1-aa06-65f90c6968d2")
 	)
-	(global_label "ADS_DVDD"
+	(global_label "+3V3"
 		(shape passive)
 		(at 236.22 246.38 0)
 		(effects
@@ -14660,6 +15133,972 @@
 			(justify left)
 		)
 		(uuid "72cdf516-8d60-5c37-b47a-9fe9af7570c4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 278.13 246.38 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "95d6e93f-aef7-5eed-b848-140f6a6e2f23")
+		(property "Reference" "R69"
+			(at 278.13 243.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 278.13 249.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 278.13 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 278.13 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 278.13 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 278.13 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 278.13 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a3b5d4d8-5a06-574d-8203-5b4b60c15864")
+		)
+		(pin "2"
+			(uuid "b947f029-14d4-57e3-82bc-b2240dde83ae")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R69")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 274.32 246.38)
+			(xy 271.78 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac3b5eca-07bf-54bc-8a05-b1d3c238a7b2")
+	)
+	(global_label "ESP_SCLK"
+		(shape passive)
+		(at 271.78 246.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1024a4c8-14a0-54e9-b793-591a4e9c88a5")
+	)
+	(wire
+		(pts
+			(xy 281.94 246.38)
+			(xy 284.48 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5285ca95-5548-5fea-b311-f747d1b6571f")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 284.48 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5fa534bd-e161-5b8f-93f5-b4868e2322b2")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 229.87 257.81 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7c0d4d94-a617-5365-8a73-56fa7506461a")
+		(property "Reference" "R70"
+			(at 229.87 254.51 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 229.87 261.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 229.87 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 229.87 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 229.87 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 229.87 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 229.87 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "53f80e36-685b-5603-b635-814f5bb75a4d")
+		)
+		(pin "2"
+			(uuid "6d4a9a9e-d648-5863-8cd6-cb074ed928c3")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 226.06 257.81)
+			(xy 223.52 257.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4aeb8cef-f312-52e5-b548-eea76d487f31")
+	)
+	(global_label "ESP_MOSI"
+		(shape passive)
+		(at 223.52 257.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2323becb-985f-56f5-9a60-1f72f749f2a2")
+	)
+	(wire
+		(pts
+			(xy 233.68 257.81)
+			(xy 236.22 257.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0a0561d-ab56-5dcb-a57e-9fd8918898e4")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 257.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "28299a3f-f158-531c-a0fd-587460bd19de")
+	)
+	(symbol
+		(lib_id "74xx:74HC244")
+		(at 379.73 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "19061601-99cb-5f3a-98b9-4b3e39d4f854")
+		(property "Reference" "U10"
+			(at 379.73 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74LVC244A"
+			(at 379.73 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at 379.73 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT244.pdf"
+			(at 379.73 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74LVC244APWR"
+			(at 379.73 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Texas Instruments"
+			(at 379.73 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7668"
+			(at 379.73 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 379.73 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c2e395d9-e3e4-5001-b878-007c58f5c591")
+		)
+		(pin "2"
+			(uuid "1ccf96f5-164c-5e5d-8807-aafd5a6176cb")
+		)
+		(pin "3"
+			(uuid "0138513b-e8bd-5f7b-b1b1-a2c11404ac1a")
+		)
+		(pin "4"
+			(uuid "304b6634-4439-50f4-bd74-28c2875a8986")
+		)
+		(pin "5"
+			(uuid "0361b4b0-94fd-5e64-bf31-601a3db34634")
+		)
+		(pin "6"
+			(uuid "0f96c4fe-a8d3-5c1e-8b18-412b9bebf37a")
+		)
+		(pin "7"
+			(uuid "e09dee2d-b206-536f-9991-d22c74b6d64d")
+		)
+		(pin "8"
+			(uuid "38d2f6a4-1d6e-5451-a5c2-908f0a7a463d")
+		)
+		(pin "9"
+			(uuid "4f796d2e-6e53-540f-9f89-2d27983415d6")
+		)
+		(pin "10"
+			(uuid "dd9ed8aa-65c0-5c30-a8f8-51a8909cc9e9")
+		)
+		(pin "11"
+			(uuid "fa13330f-262c-5aca-9e09-33715867c5e7")
+		)
+		(pin "12"
+			(uuid "fd172611-af80-524d-aeb6-8a99dbf80303")
+		)
+		(pin "13"
+			(uuid "44275e3b-db6d-5a5b-a03e-f173094fe095")
+		)
+		(pin "14"
+			(uuid "c0f20007-315b-5817-83f3-e1baef68f3b3")
+		)
+		(pin "15"
+			(uuid "ff3e4c4c-4f66-527f-9be0-e9fae561dbb3")
+		)
+		(pin "16"
+			(uuid "12e00164-ebff-56d5-b5b1-532d6aaef663")
+		)
+		(pin "17"
+			(uuid "f0db1722-cfaa-5f11-ac9b-783a2b44747e")
+		)
+		(pin "18"
+			(uuid "fd500a57-5274-5a3a-b237-049fb24c5432")
+		)
+		(pin "19"
+			(uuid "c7014a08-0b54-51d5-a91d-f99f7487b334")
+		)
+		(pin "20"
+			(uuid "03f3743e-ea06-5bc4-baa4-7fa5655fefbe")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 367.03 170.18)
+			(xy 364.49 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "051110c1-0b2e-5ec8-8c0a-f526e1438ad2")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 364.49 170.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e721b5e3-fec6-5d14-ba38-64b6f169e84f")
+	)
+	(wire
+		(pts
+			(xy 367.03 147.32)
+			(xy 364.49 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac267af8-5bcf-5a82-96d3-6715176fa6ee")
+	)
+	(global_label "ESP_SCLK"
+		(shape passive)
+		(at 364.49 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c0dc0a0f-a93b-5f41-9a1e-46fbc9481637")
+	)
+	(wire
+		(pts
+			(xy 392.43 157.48)
+			(xy 394.97 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72335b89-70c8-5479-b0f5-2745e9b2ecbc")
+	)
+	(global_label "~{ADS_RST}"
+		(shape passive)
+		(at 394.97 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6d1453c8-2af4-5354-9ad3-43248b41b596")
+	)
+	(wire
+		(pts
+			(xy 367.03 149.86)
+			(xy 364.49 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48eea2fb-b165-5b4f-b0c1-b9f41d5ae0b4")
+	)
+	(global_label "ESP_MOSI"
+		(shape passive)
+		(at 364.49 149.86 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "086d7415-10cf-5613-aafd-2dc98d6af2f9")
+	)
+	(wire
+		(pts
+			(xy 392.43 160.02)
+			(xy 394.97 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f1d617a-1e58-59b1-b371-b74a5d03e370")
+	)
+	(global_label "~{ADS_PWDN}"
+		(shape passive)
+		(at 394.97 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "188f7732-74f7-5ccb-b044-9e33250c1463")
+	)
+	(wire
+		(pts
+			(xy 367.03 152.4)
+			(xy 364.49 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd5c5fc9-8acf-5d24-a592-c8764c28abb7")
+	)
+	(global_label "ESP_CS"
+		(shape passive)
+		(at 364.49 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eaf5b043-5a85-5221-a208-78e54c5dad11")
+	)
+	(no_connect
+		(at 392.43 162.56)
+		(uuid "a1802010-c752-5f73-a36e-23a6516dc76a")
+	)
+	(wire
+		(pts
+			(xy 367.03 154.94)
+			(xy 364.49 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "870cad09-be9a-5b68-be9b-19ff082ce537")
+	)
+	(global_label "ESP_START"
+		(shape passive)
+		(at 364.49 154.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2701f602-145f-51a5-a27e-71ef1e3f9206")
+	)
+	(no_connect
+		(at 392.43 165.1)
+		(uuid "2724cf86-302a-5586-af5a-236474eb5b83")
+	)
+	(wire
+		(pts
+			(xy 379.73 180.34)
+			(xy 379.73 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dda7f4b4-39ce-565e-b909-451cc795ce72")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 379.73 182.88 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7b8744e8-f78e-557e-9027-7c8db614b99e")
+	)
+	(wire
+		(pts
+			(xy 367.03 165.1)
+			(xy 364.49 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d525c239-4f8e-549c-b8e7-9d4ff6053aae")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 364.49 165.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "979633c2-a286-5e7d-96c2-6b2946a808b5")
+	)
+	(wire
+		(pts
+			(xy 392.43 154.94)
+			(xy 394.97 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80c3ebaf-e783-54c0-98d9-b75a4d0df751")
+	)
+	(global_label "ADS_START"
+		(shape passive)
+		(at 394.97 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "26532794-df81-58f4-a04c-297179dc9d3b")
+	)
+	(wire
+		(pts
+			(xy 367.03 162.56)
+			(xy 364.49 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fa50c02-3b93-5891-884c-1997a0ae7d0a")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 364.49 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "46827e69-18cd-54ec-9f1d-a161bb9024a1")
+	)
+	(wire
+		(pts
+			(xy 392.43 152.4)
+			(xy 394.97 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "423926cf-1e35-58e4-bb16-0c7783d68038")
+	)
+	(global_label "BUF_CS"
+		(shape passive)
+		(at 394.97 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "907cb837-6ad4-5be8-955f-e83a56f16608")
+	)
+	(wire
+		(pts
+			(xy 367.03 160.02)
+			(xy 364.49 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a3785f0-1a68-57fc-900a-c0f87909957e")
+	)
+	(global_label "~{ESP_PWDN}"
+		(shape passive)
+		(at 364.49 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "035b9065-b48e-5176-87ee-52b9407287db")
+	)
+	(wire
+		(pts
+			(xy 392.43 149.86)
+			(xy 394.97 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2aa18e72-6d02-5786-8e41-fe4173c0a9d2")
+	)
+	(global_label "BUF_MOSI"
+		(shape passive)
+		(at 394.97 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "df60fee9-d3b6-5417-ab41-2d9bc9a3b0d8")
+	)
+	(wire
+		(pts
+			(xy 367.03 157.48)
+			(xy 364.49 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c35672d-e41f-593a-aeb4-0a0822f189f9")
+	)
+	(global_label "~{ESP_RST}"
+		(shape passive)
+		(at 364.49 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a4f6ebdd-6422-51d1-a86b-346e4e6099ed")
+	)
+	(wire
+		(pts
+			(xy 392.43 147.32)
+			(xy 394.97 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "518100df-fcc6-5b7e-bbe5-94dfd221bd79")
+	)
+	(global_label "BUF_SCLK"
+		(shape passive)
+		(at 394.97 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "48339dc0-5798-5d55-993a-6d6ca4794a89")
+	)
+	(wire
+		(pts
+			(xy 367.03 172.72)
+			(xy 364.49 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d77361f0-cd96-582c-95b0-c8e65f14cbbc")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 364.49 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f857bb19-ad95-50ec-822f-2f97541afd70")
+	)
+	(wire
+		(pts
+			(xy 379.73 139.7)
+			(xy 379.73 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55a89c95-f36d-5fbc-a694-a9ff54040d4c")
+	)
+	(global_label "ADS_DVDD"
+		(shape passive)
+		(at 379.73 137.16 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "63ccc6cf-e7ce-560b-b029-84c7366aa2e4")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 379.73 224.79 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ef93371f-3a14-5139-96ae-34ab52df4902")
+		(property "Reference" "C71"
+			(at 379.73 221.49 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 379.73 228.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 379.73 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 379.73 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 379.73 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 379.73 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 379.73 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 379.73 224.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "65a0301e-229a-56fc-bd4d-76ce8fe7547a")
+		)
+		(pin "2"
+			(uuid "1bd933b9-7e64-5c3a-8e17-44c1d773e701")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "C71")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 375.92 224.79)
+			(xy 373.38 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08a9b32a-cd09-50b1-96c9-6cf88d0b804c")
+	)
+	(global_label "ADS_DVDD"
+		(shape passive)
+		(at 373.38 224.79 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "99681be9-1df2-5d02-b532-033c04d3e714")
+	)
+	(wire
+		(pts
+			(xy 383.54 224.79)
+			(xy 386.08 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb097c9f-ca28-5bdf-a6d6-69d146edda11")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 386.08 224.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6b71e8f2-20a4-5164-8b56-374f90b14acc")
 	)
 	(text "Electrodo activo y filtro diferencial"
 		(exclude_from_sim no)
@@ -14715,5 +16154,16 @@
 			(justify left)
 		)
 		(uuid "8db73aad-0c4e-5d1b-8787-fd7dd43542f2")
+	)
+	(text "Búfer de control"
+		(exclude_from_sim no)
+		(at 360 215 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left)
+		)
+		(uuid "20fbc3df-a50c-5a8e-9a88-8857555d6d9a")
 	)
 )

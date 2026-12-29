@@ -1,6 +1,6 @@
 # Corriente de fallo en los electrodos
 
-**Opción A aprobada y aplicada en el esquema y la placa.** El corte automático depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
 
 ## Objetivo
 
@@ -23,6 +23,7 @@ Ruido en µVrms de 0 a 65 Hz, con ADC y las dos resistencias. El rechazo de red 
 | Diseño inicial | 4,99 kΩ | 10 kΩ | 354 µA | 530 µA | 531 µA | 0,17 | 73 dB |
 | **A. Resistencia en BIAS** | 4,99 kΩ | 107 kΩ | 47 µA | 50 µA | **531 µA** | 0,17 | 73 dB |
 | B. Repartida | 53,6 kΩ | 107 kΩ | 33 µA | 50 µA | 49 µA | 0,37 | 53 dB |
+| **B+. Aplicada en v0.2** | 62 kΩ | 120 kΩ | 29 µA | 44 µA | 43 µA | 0,39 | 51 dB |
 | C. 100 kΩ en todos | 100 kΩ | 107 kΩ | 26 µA | 50 µA | 27 µA | 0,49 | 47 dB |
 | D. Cumplir 10 µA incluso averiado | 267 kΩ | 536 kΩ | 7 µA | 10 µA | 10 µA | 0,77 | 39 dB |
 
@@ -30,7 +31,15 @@ Descartadas: condensadores en serie (eliminan los potenciales lentos) y limitado
 
 El rechazo empeora porque la referencia común alimenta 8 entradas y cada canal solo una. Se supone la capacidad típica de 20 pF por entrada, sin tolerancia publicada, así que hay que medirlo.
 
-## Decisión
+## Decisión actual (v0.2)
+
+1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** Las tres averías quedan bajo 45 µA en el cálculo, sin depender del firmware.
+2. Coste: algo más de ruido y unos 20 dB menos de rechazo de red. Hay que medirlo; los condensadores C41 a C49 permiten equilibrar.
+3. Una fuga de 10 nA en un protector ESD desplaza la medida hasta 0,6 mV. Solo importa si varía durante los potenciales lentos.
+4. **BIAS:** C50 pasa de 1,5 a 10 nF. Con 1,5 nF y 8 canales, el modelo daba solo 5° a 10° de margen de fase; con 10 nF, unos 57°. Con electrodos de 200 kΩ y cables de 1 nF puede seguir oscilando. Modelo: [`estabilidad_bias.py`](../hardware/calculos/estabilidad_bias.py).
+5. Dos averías a la vez, como un protector en corto y el chip averiado, no están cubiertas.
+
+## Decisión anterior (v0.1)
 
 1. **Montar la opción A.** Cubre F1 y F2 sin añadir ruido a la señal.
 2. **Reducir el riesgo de F3 con un corte automático:** si el ADC deja de responder o los canales se saturan de forma anómala, el ESP32-S3 apaga la alimentación analógica (`AN_EN`). Reduce la duración del fallo, pero no limita la corriente ni equivale a cumplir la norma.

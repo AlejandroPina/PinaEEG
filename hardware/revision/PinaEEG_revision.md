@@ -1,4 +1,4 @@
-# Revisión del diseño PinaEEG v0.1
+# Revisión del diseño PinaEEG v0.2
 
 ## 1. Instrucciones para quien revisa
 
@@ -23,8 +23,8 @@ Actúa como ingeniero electrónico sénior con experiencia en EEG, señales de m
 **Preguntas concretas**
 
 1. ¿Hay algún pin mal conectado o sin conectar que deba estarlo? Comprueba uno a uno U2 (ADuM4160), U3 (BQ24074), U4 (TPS63802), U5 (TPS61023), U6 y U7 (TPS7A20), U8 (ADS1299), U9 (ESP32-S3) y PS1 (THM 3-0511WI).
-2. ¿Es correcto el uso de SRB2, INxP/INxN y BIAS para mezclar canales monopolares y bipolares? ¿BIASREF interno, R41 y C50 dan un lazo BIAS estable con 107 kΩ en serie con el electrodo?
-3. ¿Son correctos los cálculos de corriente de fallo de la sección 4? ¿Falta alguna avería simple relevante? ¿Qué harías con F3?
+2. ¿Es correcto el uso de SRB2, INxP/INxN y BIAS para mezclar canales monopolares y bipolares? ¿BIASREF interno, R41 y C50 dan un lazo BIAS estable con 120 kΩ en serie con el electrodo?
+3. ¿Son correctos los cálculos de corriente de fallo de la sección 4? ¿Falta alguna avería simple relevante?
 4. ¿La barrera de aislamiento es coherente (8 mm, ADuM4160BRIZ, THM 3-0511WI)? ¿Algo la puentea?
 5. ¿Secuencia de encendido, niveles lógicos y desacoplos del ADS1299 correctos? ¿Es adecuado C51 (100 µF, X5R, 6,3 V) en VCAP1?
 6. ¿Valores de cargador, elevador y reductor-elevador correctos? ¿Son estables con las bobinas y condensadores elegidos?
@@ -42,13 +42,24 @@ Primero, un veredicto: «fabricar», «fabricar tras corregir» o «no fabricar�
 
 Termina con: respuestas breves a las 10 preguntas, lo que no has podido comprobar y los tres cambios que harías primero.
 
+## Cambios desde la v0.1
+
+- Electrodos y REF de 4,99 a 62 kΩ, BIAS de 107 a 120 kΩ y condensador diferencial de 470 a 47 pF.
+- C50 de 1,5 a 10 nF, por estabilidad de BIAS.
+- Q1 y R71: el USB solo se anuncia con el equipo encendido y USB presente.
+- U10 (SN74LVC244A), alimentado por ADS_DVDD: aísla las señales de control con el ADS1299 apagado.
+- Elevador a 5,33 V con resistencias del 0,1 %.
+- Corriente de entrada del cargador corregida: 324 mA típicos.
+
+Busca sobre todo errores introducidos por estos cambios.
+
 ## 2. Decisiones ya tomadas
 
 - Uso no clínico: investigación y neurofeedback. Se diseña sin cerrar la puerta a una certificación futura. Equipo de mesa.
 - 8 canales con ADS1299; 2 bipolares montados y otros 2 preparados. Acoplamiento en continua.
 - Bluetooth como vía principal y USB con datos y alimentación aislados dentro del equipo.
 - ESP32-S3, microSD, batería LiPo y conectores *touchproof* de 1,5 mm.
-- Opción A de protección: 4,99 kΩ por electrodo y 107 kΩ en BIAS. La avería interna del ADC (F3) no queda cubierta por resistencias.
+- Protección por resistencias: 62 kΩ por electrodo y 120 kΩ en BIAS, sin depender del firmware.
 - Placa entregada totalmente montada, con un coste orientativo de 300 a 400 €.
 - El firmware no existe todavía.
 
@@ -121,7 +132,7 @@ Condiciones de la opción A:
 
 ### Selección de componentes
 
-**Lista cerrada para presupuesto (v0.1).** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. Detalle completo en el presupuesto.
+**Lista para presupuesto (v0.2).** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. Detalle completo en el presupuesto.
 
 #### 1. Componentes principales
 
@@ -134,9 +145,10 @@ Condiciones de la opción A:
 | Cargador | TI BQ24074RGTR (LCSC C54313) | Alimenta el equipo y carga la LiPo a la vez | 2,0 |
 | Medida de batería | Divisor de 2 × 1 MΩ al ADC del ESP32-S3 | Nivel aproximado, sin chip dedicado | 0,1 |
 | 3,3 V digital | TI TPS63802DLAR (LCSC C2845237) | Reductor-elevador: mantiene 3,3 V en todo el rango de la LiPo | 0,9 |
-| Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a unos 5,3 V | 0,2 |
+| Elevador analógico | TI TPS61023DRLR (LCSC C919459) | Ajustable; se fija a 5,33 V | 0,2 |
 | LDO de 5 V | TI TPS7A2050PDQNR (LCSC C2866499) | Bajo ruido; caída máx. 0,14 V; entrada máx. 6 V | 0,3 |
 | LDO de 3,3 V del ADS1299 | TI TPS7A2033PDBVR (LCSC C2862740) | Separa el ADS1299 de los picos de la radio | 0,2 |
+| Búfer de control | TI SN74LVC244APWR (LCSC C7668) | Desconecta las señales del ADS1299 cuando está apagado | 0,3 |
 | Protección ESD de electrodos (4) | TI TPD4E05U06DQAR (LCSC C138714) | Baja capacidad; fuga por valorar | 0,3 |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm: rojo activos, azul segundo polo, negro REF, verde BIAS | 63,3 |
 | Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la lista de materiales | 7 |
@@ -182,7 +194,7 @@ Son 8 canales × 3 bytes, sin contar cabeceras. A más frecuencia, más ruido y 
 
 #### 4. Balance de potencia por USB
 
-El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 340 mA para no pasar de los 500 mA de un puerto USB normal. Con 150 mA **supuestos** para el equipo, quedan unos 190 mA para cargar mientras se usa: una celda de 2500 mAh tardaría más de 13 horas y el temporizador del cargador podría cortar antes. Con el equipo apagado, unas 8 horas. Lo práctico es cargar con el equipo apagado.
+El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 324 mA para no pasar de los 500 mA de un puerto USB normal. Con 150 mA **supuestos** para el equipo, quedan unos 190 mA para cargar mientras se usa: una celda de 2500 mAh tardaría más de 13 horas y el temporizador del cargador podría cortar antes. Con el equipo apagado, unas 8 horas. Lo práctico es cargar con el equipo apagado.
 
 #### 5. Por cerrar
 
@@ -193,7 +205,7 @@ El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 340
 
 ### Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. Borrador v0.1: esquema y placa completos, sin revisar por un tercero ni fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. Borrador v0.2: esquema y placa completos, sin revisar por un tercero ni fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -219,15 +231,16 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | Punto | Cálculo | Resultado |
 |---|---|---|
 | 3,3 V | 0,5 V × (1 + 511k/91k) | 3,31 V |
-| Elevador | 0,595 V × (1 + 787k/100k) | 5,28 V |
-| Entrada del cargador | 1610/4,7k | 343 mA típ. |
+| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V) |
+| Entrada del cargador | 1525/4,7k | 324 mA típ. |
 | Carga máxima | 890/2,2k | 405 mA |
 | Fin de carga | 0,03 × 3k/2,2k | 41 mA |
 | Tiempo máximo de carga | 10 × 48 × 68 s | 9,1 h |
-| Filtro de cada canal | 1/(2π × 2 × 4,99k × 470 pF) | 34 kHz |
-| Corriente de fallo por BIAS | 5,25 V/(107k − 1 %) | 49,6 µA |
+| Filtro de cada canal | 1/(2π × 2 × 62k × 47 pF) | 27 kHz |
+| Corriente de fallo por BIAS | 5,25 V/(120k − 1 %) | 44,2 µA |
+| Corriente de fallo entre dos electrodos | 5,25 V/(2 × 62k − 1 %) | 42,8 µA |
 
-La entrada del cargador se limita a unos 340 mA para que, con las pérdidas del DC/DC, el equipo no pase de los 500 mA de un puerto USB normal (estimado: 430 mA).
+La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, el equipo no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
 
 #### Placa
 
@@ -237,7 +250,7 @@ La entrada del cargador se limita a unos 340 mA para que, con las pérdidas del 
 - Masa analógica y digital separadas y unidas en NT1. Una zona impide que las pistas digitales crucen la parte analógica derecha.
 - Los conectores quedan en este orden, de izquierda a derecha: BIAS, CH8 a CH5, CH4, CH4+, CH3, CH3+, CH2, CH2+, CH1, CH1+ y REF. Es el orden de los pines del ADS1299 y evita cruces.
 
-`herramientas/trazar.sh` coloca y traza la placa con Freerouting 2.6.0, e importa el resultado. **Sobrescribe la placa.** Resultado del DRC: 0 errores, 0 conexiones pendientes y 19 avisos de serigrafía sin efecto eléctrico.
+`herramientas/trazar.sh` coloca y traza la placa con Freerouting 2.6.0, e importa el resultado. **Sobrescribe la placa.** Resultado del DRC: 0 errores, 0 conexiones pendientes y 4 avisos de serigrafía sin efecto eléctrico.
 
 #### Fabricación
 
@@ -248,36 +261,39 @@ La entrada del cargador se limita a unos 340 mA para que, con las pérdidas del 
 #### Condiciones para el firmware
 
 - El ADS1299 arranca apagado. `AN_EN` enciende la parte analógica.
-- Con `AN_EN` apagado, SCLK, MOSI, CS, START, RESET y PWDN deben estar a nivel bajo o en alta impedancia, para no alimentar el ADS1299 por sus entradas.
+- U10 desconecta las señales de control cuando el ADS1299 está apagado. No activar resistencias internas en MISO ni DRDY.
+- Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
+- Los 8 canales pueden participar en BIAS con C50 = 10 nF; con electrodos muy malos, usar menos (ver `estabilidad_bias.py`).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
 - Medir impedancia solo con 6 nA.
-- El ADuM4160 conecta el USB en cuanto hay tensión en los dos lados; el firmware no controla ese momento.
+- Q1 anuncia el USB solo si el equipo está encendido y llega tensión por USB.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
 
 #### Huellas propias
 
-Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco THM 3WI, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El ADuM4160BRIZ usa el encapsulado RI-16-2: contrastar con su plano.
+Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco THM 3WI, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El RI-16-2 del ADuM4160BRIZ (10,05 a 10,55 mm entre puntas) encaja, según el [plano de Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM2280_2281_2285_2286.pdf).
 
 #### Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.** El trazado es automático: conviene mirar los convertidores (U4 y U5) y las entradas.
-2. **Avería interna del ADS1299:** la resistencia de BIAS no la cubre. Ver `docs/seguridad_electrodos.md`.
+2. **Avería interna del ADS1299:** las resistencias de 62 kΩ la limitan a unos 43 µA, según el cálculo. Ver `docs/seguridad_electrodos.md`.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador.
 4. Fuga de los protectores TPD4E05U06 y su efecto en potenciales lentos.
 5. Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
 6. Descargas ESD entre los dos lados de la barrera.
-7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo C51 (100 µF, 6,3 V).
-8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga, salvo que se monte R7.
+7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo en los convertidores. C51 trabaja a cerca de 1,2 V, así que su pérdida debería ser pequeña.
+8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.
 9. Modo del TPS63802: forzado a PWM, con ruido más predecible pero mayor consumo en reposo.
 10. Taladros de 0,2 mm bajo el ESP32-S3: confirmar que el fabricante los acepta sin sobrecoste.
 11. Rotación de cada pieza en el visor del montador.
-12. Vías térmicas bajo U3 y U9: pedir que vayan tapadas.
+12. Consumo USB: la norma limita a 100 mA antes de que el PC configure el equipo y este diseño puede pedir más. Medirlo; muchos puertos lo toleran.
+13. Vías térmicas bajo U3 y U9: pedir que vayan tapadas.
 
 ## 4. Corriente de fallo en los electrodos
 
 ### Corriente de fallo en los electrodos
 
-**Opción A aprobada y aplicada en el esquema y la placa.** El corte automático depende del firmware, que aún no existe. Son cálculos, no medidas: `proteccion_electrodos.py`.
+**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático depende del firmware, que aún no existe. Son cálculos, no medidas: `proteccion_electrodos.py`.
 
 #### Objetivo
 
@@ -300,6 +316,7 @@ Ruido en µVrms de 0 a 65 Hz, con ADC y las dos resistencias. El rechazo de red 
 | Diseño inicial | 4,99 kΩ | 10 kΩ | 354 µA | 530 µA | 531 µA | 0,17 | 73 dB |
 | **A. Resistencia en BIAS** | 4,99 kΩ | 107 kΩ | 47 µA | 50 µA | **531 µA** | 0,17 | 73 dB |
 | B. Repartida | 53,6 kΩ | 107 kΩ | 33 µA | 50 µA | 49 µA | 0,37 | 53 dB |
+| **B+. Aplicada en v0.2** | 62 kΩ | 120 kΩ | 29 µA | 44 µA | 43 µA | 0,39 | 51 dB |
 | C. 100 kΩ en todos | 100 kΩ | 107 kΩ | 26 µA | 50 µA | 27 µA | 0,49 | 47 dB |
 | D. Cumplir 10 µA incluso averiado | 267 kΩ | 536 kΩ | 7 µA | 10 µA | 10 µA | 0,77 | 39 dB |
 
@@ -307,7 +324,15 @@ Descartadas: condensadores en serie (eliminan los potenciales lentos) y limitado
 
 El rechazo empeora porque la referencia común alimenta 8 entradas y cada canal solo una. Se supone la capacidad típica de 20 pF por entrada, sin tolerancia publicada, así que hay que medirlo.
 
-#### Decisión
+#### Decisión actual (v0.2)
+
+1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** Las tres averías quedan bajo 45 µA en el cálculo, sin depender del firmware.
+2. Coste: algo más de ruido y unos 20 dB menos de rechazo de red. Hay que medirlo; los condensadores C41 a C49 permiten equilibrar.
+3. Una fuga de 10 nA en un protector ESD desplaza la medida hasta 0,6 mV. Solo importa si varía durante los potenciales lentos.
+4. **BIAS:** C50 pasa de 1,5 a 10 nF. Con 1,5 nF y 8 canales, el modelo daba solo 5° a 10° de margen de fase; con 10 nF, unos 57°. Con electrodos de 200 kΩ y cables de 1 nF puede seguir oscilando. Modelo: `estabilidad_bias.py`.
+5. Dos averías a la vez, como un protector en corto y el chip averiado, no están cubiertas.
+
+#### Decisión anterior (v0.1)
 
 1. **Montar la opción A.** Cubre F1 y F2 sin añadir ruido a la señal.
 2. **Reducir el riesgo de F3 con un corte automático:** si el ADC deja de responder o los canales se saturan de forma anómala, el ESP32-S3 apaga la alimentación analógica (`AN_EN`). Reduce la duración del fallo, pero no limita la corriente ni equivale a cumplir la norma.
@@ -400,6 +425,9 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 **PS1** — THM 3-0511WI, THM 3-0511WI, Converter_DCDC_TRACO_THM3WI  
 2/-VIN → GND_USB; 11/NC → (sin conectar); 14/+VOUT → V_ISO; 16/-VOUT → GND; 22/+VIN → VBUS_USB; 23/+VIN → VBUS_USB
 
+**Q1** — AO3401A, AO3401A, SOT-23  
+1/G → ~{PGOOD}; 2/S → +3V3; 3/D → USB_PIN
+
 **SW1** — ENCENDIDO, PCM12SMTR, SW_SPDT_PCM12  
 1/A → VSYS; 2/B → PWR_EN; 3/C → GND
 
@@ -419,7 +447,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 1/I/O1 → USB_DP; 2/GND → GND_USB; 3/I/O2 → USB_DN; 4/I/O2 → USB_DN; 5/VBUS → VBUS_USB; 6/I/O1 → USB_DP
 
 **U2** — ADuM4160BRIZ, ADUM4160BRIZ-RL, Texas_DW0016B_SOIC-16W_HV  
-1/VBUS1 → VBUS_USB; 2/GND1 → GND_USB; 3/V3P3V1 → ISO_3V3_1; 4/PDEN → ISO_3V3_1; 5/SPU → ISO_3V3_1; 6/UD- → ISO_UDN; 7/UD+ → ISO_UDP; 8/GND1 → GND_USB; 9/GND2 → GND; 10/DD+ → ISO_DDP; 11/DD- → ISO_DDN; 12/PIN → ISO_3V3_2; 13/SPD → ISO_3V3_2; 14/V3P3V2 → ISO_3V3_2; 15/GND2 → GND; 16/VBUS2 → V_ISO
+1/VBUS1 → VBUS_USB; 2/GND1 → GND_USB; 3/V3P3V1 → ISO_3V3_1; 4/PDEN → ISO_3V3_1; 5/SPU → ISO_3V3_1; 6/UD- → ISO_UDN; 7/UD+ → ISO_UDP; 8/GND1 → GND_USB; 9/GND2 → GND; 10/DD+ → ISO_DDP; 11/DD- → ISO_DDN; 12/PIN → USB_PIN; 13/SPD → ISO_3V3_2; 14/V3P3V2 → ISO_3V3_2; 15/GND2 → GND; 16/VBUS2 → V_ISO
 
 **U3** — BQ24074RGT, BQ24074RGTR, VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm  
 1/TS → BQ_TS; 2/BAT → VBAT; 3/BAT → VBAT; 4/~{CE} → GND; 5/EN2 → V_ISO; 6/EN1 → GND; 7/~{PGOOD} → ~{PGOOD}; 8/VSS → GND; 9/~{CHG} → ~{CHG}; 10/OUT → VSYS; 11/OUT → VSYS; 12/ILIM → BQ_ILIM; 13/IN → V_ISO; 14/TMR → BQ_TMR; 15/ITERM → BQ_ITERM; 16/ISET → BQ_ISET; 17/VSS → GND
@@ -440,7 +468,10 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 1/IN8N → IN8N; 2/IN8P → IN8P; 3/IN7N → IN7N; 4/IN7P → IN7P; 5/IN6N → IN6N; 6/IN6P → IN6P; 7/IN5N → IN5N; 8/IN5P → IN5P; 9/IN4N → IN4N; 10/IN4P → IN4P; 11/IN3N → IN3N; 12/IN3P → IN3P; 13/IN2N → IN2N; 14/IN2P → IN2P; 15/IN1N → IN1N; 16/IN1P → IN1P; 17/SRB1 → (sin conectar); 18/SRB2 → SRB2; 19/AVDD → +5VA; 20/AVSS → GNDA; 21/AVDD → +5VA; 22/AVDD → +5VA; 23/AVSS → GNDA; 24/VREFP → VREFP; 25/VREFN → GNDA; 26/VCAP4 → VCAP4; 27/NC → (sin conectar); 28/VCAP1 → VCAP1; 29/NC → (sin conectar); 30/VCAP2 → VCAP2; 31/RESV1 → GND; 32/AVSS → GNDA; 33/DGND → GND; 34/DIN → ADS_MOSI; 35/~{PWDN} → ~{ADS_PWDN}; 36/~{RESET} → ~{ADS_RST}; 37/CLK → ADS_CLK; 38/START → ADS_START; 39/~{CS} → ~{ADS_CS}; 40/SCLK → ADS_SCLK; 41/DAISY_IN → GND; 42/GPIO1 → GPIO1; 43/DOUT → ADS_MISO; 44/GPIO2 → GPIO2; 45/GPIO3 → GPIO3; 46/GPIO4 → GPIO4; 47/~{DRDY} → ~{ADS_DRDY}; 48/DVDD → ADS_DVDD; 49/DGND → GND; 50/DVDD → ADS_DVDD; 51/DGND → GND; 52/CLKSEL → ADS_DVDD; 53/AVSS1 → GNDA; 54/AVDD1 → +5VA; 55/VCAP3 → VCAP3; 56/AVDD → +5VA; 57/AVSS → GNDA; 58/AVSS → GNDA; 59/AVDD → +5VA; 60/BIASREF → (sin conectar); 61/BIASINV → BIASINV; 62/BIASIN → BIASOUT; 63/BIASOUT → BIASOUT; 64/RESERVED → (sin conectar)
 
 **U9** — ESP32-S3-WROOM-1-N16R8, ESP32-S3-WROOM-1-N16R8, ESP32-S3-WROOM-1  
-1/GND → GND; 2/3V3 → +3V3; 3/EN → ESP_EN; 4/IO4 → TRIG_IN; 5/IO5 → (sin conectar); 6/IO6 → (sin conectar); 7/IO7 → (sin conectar); 8/IO15 → ~{PGOOD}; 9/IO16 → ~{CHG}; 10/IO17 → AN_EN; 11/IO18 → ~{ADS_PWDN}; 12/IO8 → ~{ADS_RST}; 13/USB_D- → ESP_DN; 14/USB_D+ → ESP_DP; 15/IO3 → (sin conectar); 16/IO46 → (sin conectar); 17/IO9 → ADS_START; 18/IO10 → ESP_CS; 19/IO11 → ESP_MOSI; 20/IO12 → ESP_SCLK; 21/IO13 → ADS_MISO; 22/IO14 → ~{ADS_DRDY}; 23/IO21 → LED_ST; 24/IO47 → SD_D3; 25/IO48 → SD_DET; 26/IO45 → (sin conectar); 27/IO0 → ESP_BOOT; 28/IO35 → (sin conectar); 29/IO36 → (sin conectar); 30/IO37 → (sin conectar); 31/IO38 → SD_CMD; 32/IO39 → SD_CLK_R; 33/IO40 → SD_D0; 34/IO41 → SD_D1; 35/IO42 → SD_D2; 36/RXD0 → RXD0; 37/TXD0 → TXD0; 38/IO2 → (sin conectar); 39/IO1 → VBAT_SNS; 40/GND → GND; 41/GND → GND
+1/GND → GND; 2/3V3 → +3V3; 3/EN → ESP_EN; 4/IO4 → TRIG_IN; 5/IO5 → (sin conectar); 6/IO6 → (sin conectar); 7/IO7 → (sin conectar); 8/IO15 → ~{PGOOD}; 9/IO16 → ~{CHG}; 10/IO17 → AN_EN; 11/IO18 → ~{ESP_PWDN}; 12/IO8 → ~{ESP_RST}; 13/USB_D- → ESP_DN; 14/USB_D+ → ESP_DP; 15/IO3 → (sin conectar); 16/IO46 → (sin conectar); 17/IO9 → ESP_START; 18/IO10 → ESP_CS; 19/IO11 → ESP_MOSI; 20/IO12 → ESP_SCLK; 21/IO13 → ADS_MISO; 22/IO14 → ~{ADS_DRDY}; 23/IO21 → LED_ST; 24/IO47 → SD_D3; 25/IO48 → SD_DET; 26/IO45 → (sin conectar); 27/IO0 → ESP_BOOT; 28/IO35 → (sin conectar); 29/IO36 → (sin conectar); 30/IO37 → (sin conectar); 31/IO38 → SD_CMD; 32/IO39 → SD_CLK_R; 33/IO40 → SD_D0; 34/IO41 → SD_D1; 35/IO42 → SD_D2; 36/RXD0 → RXD0; 37/TXD0 → TXD0; 38/IO2 → (sin conectar); 39/IO1 → VBAT_SNS; 40/GND → GND; 41/GND → GND
+
+**U10** — SN74LVC244A, SN74LVC244APWR, TSSOP-20_4.4x6.5mm_P0.65mm  
+1/1OE → GND; 2/1A0 → ESP_SCLK; 3/2Y0 → ~{ADS_RST}; 4/1A1 → ESP_MOSI; 5/2Y1 → ~{ADS_PWDN}; 6/1A2 → ESP_CS; 7/2Y2 → (sin conectar); 8/1A3 → ESP_START; 9/2Y3 → (sin conectar); 10/GND → GND; 11/2A3 → GND; 12/1Y3 → ADS_START; 13/2A2 → GND; 14/1Y2 → BUF_CS; 15/2A1 → ~{ESP_PWDN}; 16/1Y1 → BUF_MOSI; 17/2A0 → ~{ESP_RST}; 18/1Y0 → BUF_SCLK; 19/2OE → GND; 20/VCC → ADS_DVDD
 
 
 ### 5.2 Piezas de dos terminales
@@ -469,14 +500,14 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | C20 | 10u | +5VA | GNDA | CL21A106KAYNNNE |
 | C21 | 1u | V5P3 | GND | CL10A105KB8NNNC |
 | C22 | 10u | ADS_DVDD | GND | CL21A106KAYNNNE |
-| C31 | 470p C0G 5% | IN1N | IN1P | CC0603JRNPO9BN471 |
-| C32 | 470p C0G 5% | IN2N | IN2P | CC0603JRNPO9BN471 |
-| C33 | 470p C0G 5% | IN3N | IN3P | CC0603JRNPO9BN471 |
-| C34 | 470p C0G 5% | IN4N | IN4P | CC0603JRNPO9BN471 |
-| C35 | 470p C0G 5% | IN5N | IN5P | CC0603JRNPO9BN471 |
-| C36 | 470p C0G 5% | IN6N | IN6P | CC0603JRNPO9BN471 |
-| C37 | 470p C0G 5% | IN7N | IN7P | CC0603JRNPO9BN471 |
-| C38 | 470p C0G 5% | IN8N | IN8P | CC0603JRNPO9BN471 |
+| C31 | 47p C0G 5% | IN1N | IN1P | CL10C470JB8NNNC |
+| C32 | 47p C0G 5% | IN2N | IN2P | CL10C470JB8NNNC |
+| C33 | 47p C0G 5% | IN3N | IN3P | CL10C470JB8NNNC |
+| C34 | 47p C0G 5% | IN4N | IN4P | CL10C470JB8NNNC |
+| C35 | 47p C0G 5% | IN5N | IN5P | CL10C470JB8NNNC |
+| C36 | 47p C0G 5% | IN6N | IN6P | CL10C470JB8NNNC |
+| C37 | 47p C0G 5% | IN7N | IN7P | CL10C470JB8NNNC |
+| C38 | 47p C0G 5% | IN8N | IN8P | CL10C470JB8NNNC |
 | C41 | por ajustar **[SIN MONTAR]** | IN1N | GNDA |  |
 | C42 | por ajustar **[SIN MONTAR]** | IN2N | GNDA |  |
 | C43 | por ajustar **[SIN MONTAR]** | IN3N | GNDA |  |
@@ -486,7 +517,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | C47 | por ajustar **[SIN MONTAR]** | IN7N | GNDA |  |
 | C48 | por ajustar **[SIN MONTAR]** | IN8N | GNDA |  |
 | C49 | por ajustar **[SIN MONTAR]** | SRB2 | GNDA |  |
-| C50 | 1.5n C0G | BIASOUT | BIASINV | CC0603JRNPO9BN152 |
+| C50 | 10n C0G | BIASOUT | BIASINV | GRM1885C1H103JA01D |
 | C51 | 100u 6.3V | VCAP1 | GNDA | GRM32ER60J107ME20L |
 | C52 | 1u | VCAP2 | GNDA | CL10A105KB8NNNC |
 | C53 | 1u | VCAP3 | GNDA | CL10A105KB8NNNC |
@@ -507,6 +538,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | C68 | 100n | +3V3 | GND | CC0603KRX7R9BB104 |
 | C69 | 10u | +3V3 | GND | CL21A106KAYNNNE |
 | C70 | 100n | +3V3 | GND | CC0603KRX7R9BB104 |
+| C71 | 100n | ADS_DVDD | GND | CC0603KRX7R9BB104 |
 | D5 | verde | GND | LED_A | KT-0603YG |
 | F1 | 1A PTC | VBUS_IN | VBUS_USB | nSMD100-16V |
 | FB1 | 600R@100MHz | V5P3 | V5P3_F | BLM18KG601SN1D |
@@ -527,44 +559,44 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | R12 | 511k 1% | +3V3 | FB_3V3 | 0603WAF5113T5E |
 | R13 | 91k 1% | FB_3V3 | GND | 0603WAF9102T5E |
 | R14 | 1M | PWR_EN | GND | 0603WAF1004T5E |
-| R15 | 787k 1% | V5P3 | FB_5V3 | 0603WAF7873T5E |
-| R16 | 100k 1% | FB_5V3 | GND | 0603WAF1003T5E |
+| R15 | 47k 0.1% | V5P3 | FB_5V3 | RT0603BRD0747KL |
+| R16 | 5.9k 0.1% | FB_5V3 | GND | RT0603BRD075K9L |
 | R17 | 100k | AN_EN | GND | 0603WAF1003T5E |
-| R21 | 4.99k 0.1% | E1N | IN1N | RT0603BRD074K99L |
-| R22 | 4.99k 0.1% | E2N | IN2N | RT0603BRD074K99L |
-| R23 | 4.99k 0.1% | E3N | IN3N | RT0603BRD074K99L |
-| R24 | 4.99k 0.1% | E4N | IN4N | RT0603BRD074K99L |
-| R25 | 4.99k 0.1% | E5N | IN5N | RT0603BRD074K99L |
-| R26 | 4.99k 0.1% | E6N | IN6N | RT0603BRD074K99L |
-| R27 | 4.99k 0.1% | E7N | IN7N | RT0603BRD074K99L |
-| R28 | 4.99k 0.1% | E8N | IN8N | RT0603BRD074K99L |
-| R31 | 4.99k 0.1% | E1P | IN1P | RT0603BRD074K99L |
-| R32 | 4.99k 0.1% | E2P | IN2P | RT0603BRD074K99L |
-| R33 | 4.99k 0.1% **[SIN MONTAR]** | E3P | IN3P |  |
-| R34 | 4.99k 0.1% **[SIN MONTAR]** | E4P | IN4P |  |
-| R35 | 4.99k 0.1% **[SIN MONTAR]** | E5P | IN5P |  |
-| R36 | 4.99k 0.1% **[SIN MONTAR]** | E6P | IN6P |  |
-| R37 | 4.99k 0.1% **[SIN MONTAR]** | E7P | IN7P |  |
-| R38 | 4.99k 0.1% **[SIN MONTAR]** | E8P | IN8P |  |
-| R39 | 4.99k 0.1% | E_REF | SRB2 | RT0603BRD074K99L |
-| R40 | 107k 1% | BIASOUT | E_BIAS | 0603WAF1073T5E |
+| R21 | 62k 0.1% | E1N | IN1N | RT0603BRD0762KL |
+| R22 | 62k 0.1% | E2N | IN2N | RT0603BRD0762KL |
+| R23 | 62k 0.1% | E3N | IN3N | RT0603BRD0762KL |
+| R24 | 62k 0.1% | E4N | IN4N | RT0603BRD0762KL |
+| R25 | 62k 0.1% | E5N | IN5N | RT0603BRD0762KL |
+| R26 | 62k 0.1% | E6N | IN6N | RT0603BRD0762KL |
+| R27 | 62k 0.1% | E7N | IN7N | RT0603BRD0762KL |
+| R28 | 62k 0.1% | E8N | IN8N | RT0603BRD0762KL |
+| R31 | 62k 0.1% | E1P | IN1P | RT0603BRD0762KL |
+| R32 | 62k 0.1% | E2P | IN2P | RT0603BRD0762KL |
+| R33 | 62k 0.1% **[SIN MONTAR]** | E3P | IN3P |  |
+| R34 | 62k 0.1% **[SIN MONTAR]** | E4P | IN4P |  |
+| R35 | 62k 0.1% **[SIN MONTAR]** | E5P | IN5P |  |
+| R36 | 62k 0.1% **[SIN MONTAR]** | E6P | IN6P |  |
+| R37 | 62k 0.1% **[SIN MONTAR]** | E7P | IN7P |  |
+| R38 | 62k 0.1% **[SIN MONTAR]** | E8P | IN8P |  |
+| R39 | 62k 0.1% | E_REF | SRB2 | RT0603BRD0762KL |
+| R40 | 120k 1% | BIASOUT | E_BIAS | 0603WAF1203T5E |
 | R41 | 1M | BIASOUT | BIASINV | 0603WAF1004T5E |
 | R42 | 10k | GPIO1 | GND | 0603WAF1002T5E |
 | R43 | 10k | GPIO2 | GND | 0603WAF1002T5E |
 | R44 | 10k | GPIO3 | GND | 0603WAF1002T5E |
 | R45 | 10k | GPIO4 | GND | 0603WAF1002T5E |
 | R46 | 10k | ADS_CLK | GND | 0603WAF1002T5E |
-| R47 | 10k | ADS_START | GND | 0603WAF1002T5E |
-| R48 | 10k | ~{ADS_RST} | GND | 0603WAF1002T5E |
-| R49 | 10k | ~{ADS_PWDN} | GND | 0603WAF1002T5E |
-| R50 | 10k | ~{ADS_CS} | ADS_DVDD | 0603WAF1002T5E |
+| R47 | 10k | ESP_START | GND | 0603WAF1002T5E |
+| R48 | 10k | ~{ESP_RST} | GND | 0603WAF1002T5E |
+| R49 | 10k | ~{ESP_PWDN} | GND | 0603WAF1002T5E |
+| R50 | 10k | ESP_CS | +3V3 | 0603WAF1002T5E |
 | R51 | 10k | +3V3 | ESP_EN | 0603WAF1002T5E |
 | R52 | 10k | +3V3 | ESP_BOOT | 0603WAF1002T5E |
 | R53 | 100k | TRIG_IN | GND | 0603WAF1003T5E |
 | R54 | 1k | LED_ST | LED_A | 0603WAF1001T5E |
-| R55 | 33 | ESP_SCLK | ADS_SCLK | 0603WAF330JT5E |
-| R56 | 33 | ESP_MOSI | ADS_MOSI | 0603WAF330JT5E |
-| R57 | 33 | ESP_CS | ~{ADS_CS} | 0603WAF330JT5E |
+| R55 | 33 | BUF_SCLK | ADS_SCLK | 0603WAF330JT5E |
+| R56 | 33 | BUF_MOSI | ADS_MOSI | 0603WAF330JT5E |
+| R57 | 33 | BUF_CS | ~{ADS_CS} | 0603WAF330JT5E |
 | R58 | 10k | +3V3 | SD_CMD | 0603WAF1002T5E |
 | R59 | 10k | +3V3 | SD_D0 | 0603WAF1002T5E |
 | R60 | 10k | +3V3 | SD_D1 | 0603WAF1002T5E |
@@ -576,19 +608,22 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | R66 | 24 1% | USB_DP | ISO_UDP | 0603WAF240JT5E |
 | R67 | 24 1% | ISO_DDN | ESP_DN | 0603WAF240JT5E |
 | R68 | 24 1% | ISO_DDP | ESP_DP | 0603WAF240JT5E |
+| R69 | 10k | ESP_SCLK | GND | 0603WAF1002T5E |
+| R70 | 10k | ESP_MOSI | GND | 0603WAF1002T5E |
+| R71 | 100k | USB_PIN | GND | 0603WAF1003T5E |
 | SW2 | RESET | ESP_EN | GND | TS-1187A-B-A-B |
 | SW3 | BOOT | ESP_BOOT | GND | TS-1187A-B-A-B |
 
 ### 5.3 Redes
 
-- **+3V3**: C15.1, C16.1, C67.1, C68.1, C69.1, C70.1, J3.4, J4.1, J5.1, R12.1, R51.1, R52.1, R58.1, R59.1, R60.1, R61.1, R62.1, R63.1, R8.2, R9.2, U4.6, U9.2
+- **+3V3**: C15.1, C16.1, C67.1, C68.1, C69.1, C70.1, J3.4, J4.1, J5.1, Q1.2, R12.1, R50.2, R51.1, R52.1, R58.1, R59.1, R60.1, R61.1, R62.1, R63.1, R8.2, R9.2, U4.6, U9.2
 - **+5VA**: C20.1, C58.1, C59.1, C60.1, C61.1, C62.1, C63.1, U6.1, U8.19, U8.21, U8.22, U8.54, U8.56, U8.59
 - **ADS_CLK**: R46.1, U8.37
-- **ADS_DVDD**: C22.1, C64.1, C65.1, R50.2, U7.5, U8.48, U8.50, U8.52
+- **ADS_DVDD**: C22.1, C64.1, C65.1, C71.1, U10.20, U7.5, U8.48, U8.50, U8.52
 - **ADS_MISO**: U8.43, U9.21
 - **ADS_MOSI**: R56.2, U8.34
 - **ADS_SCLK**: R55.2, U8.40
-- **ADS_START**: R47.1, U8.38, U9.17
+- **ADS_START**: U10.12, U8.38
 - **AN_EN**: R17.1, U5.2, U9.10
 - **BB_L1**: L1.1, U4.9
 - **BB_L2**: L1.2, U4.7
@@ -600,6 +635,9 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - **BQ_TMR**: R6.1, U3.14
 - **BQ_TS**: J2.2, R7.1, U3.1
 - **BST_SW**: L2.2, U5.5
+- **BUF_CS**: R57.1, U10.14
+- **BUF_MOSI**: R56.1, U10.16
+- **BUF_SCLK**: R55.1, U10.18
 - **CC1**: J1.A5, R1.1
 - **CC2**: J1.B5, R2.1
 - **E1N**: D3.5, J11.1, R21.1
@@ -619,17 +657,18 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - **E8N**: D1.2, J18.1, R28.1
 - **E8P**: R38.1, TP8.1
 - **ESP_BOOT**: R52.2, SW3.1, U9.27
-- **ESP_CS**: R57.1, U9.18
+- **ESP_CS**: R50.1, U10.6, U9.18
 - **ESP_DN**: R67.2, U9.13
 - **ESP_DP**: R68.2, U9.14
 - **ESP_EN**: C66.1, R51.2, SW2.1, U9.3
-- **ESP_MOSI**: R56.1, U9.19
-- **ESP_SCLK**: R55.1, U9.20
+- **ESP_MOSI**: R70.1, U10.4, U9.19
+- **ESP_SCLK**: R69.1, U10.2, U9.20
+- **ESP_START**: R47.1, U10.8, U9.17
 - **E_BIAS**: D1.1, J20.1, R40.2
 - **E_REF**: D4.2, J19.1, R39.1
 - **FB_3V3**: R12.2, R13.1, U4.4
 - **FB_5V3**: R15.2, R16.1, U5.1
-- **GND**: C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, C18.2, C21.2, C22.2, C6.2, C64.2, C65.2, C66.2, C67.2, C68.2, C69.2, C7.2, C70.2, C8.2, C9.2, D5.1, J2.3, J3.6, J3.9, J3.SH, J4.4, J5.3, NT1.2, PS1.16, R11.2, R13.2, R14.2, R16.2, R17.2, R3.2, R4.2, R42.2, R43.2, R44.2, R45.2, R46.2, R47.2, R48.2, R49.2, R5.2, R53.2, R6.2, R7.2, SW1.3, SW2.2, SW3.2, U2.15, U2.9, U3.17, U3.4, U3.6, U3.8, U4.3, U4.8, U5.4, U7.2, U8.31, U8.33, U8.41, U8.49, U8.51, U9.1, U9.40, U9.41
+- **GND**: C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, C18.2, C21.2, C22.2, C6.2, C64.2, C65.2, C66.2, C67.2, C68.2, C69.2, C7.2, C70.2, C71.2, C8.2, C9.2, D5.1, J2.3, J3.6, J3.9, J3.SH, J4.4, J5.3, NT1.2, PS1.16, R11.2, R13.2, R14.2, R16.2, R17.2, R3.2, R4.2, R42.2, R43.2, R44.2, R45.2, R46.2, R47.2, R48.2, R49.2, R5.2, R53.2, R6.2, R69.2, R7.2, R70.2, R71.2, SW1.3, SW2.2, SW3.2, U10.1, U10.10, U10.11, U10.13, U10.19, U2.15, U2.9, U3.17, U3.4, U3.6, U3.8, U4.3, U4.8, U5.4, U7.2, U8.31, U8.33, U8.41, U8.49, U8.51, U9.1, U9.40, U9.41
 - **GNDA**: C19.2, C20.2, C41.2, C42.2, C43.2, C44.2, C45.2, C46.2, C47.2, C48.2, C49.2, C51.2, C52.2, C53.2, C54.2, C55.2, C56.2, C57.2, C58.2, C59.2, C60.2, C61.2, C62.2, C63.2, D1.3, D1.8, D2.3, D2.8, D3.3, D3.8, D4.3, D4.8, NT1.1, U6.2, U6.5, U8.20, U8.23, U8.25, U8.32, U8.53, U8.57, U8.58
 - **GND_USB**: C1.2, C2.2, C3.2, C4.2, C5.2, J1.A1, J1.A12, J1.B1, J1.B12, J1.SH, PS1.2, R1.2, R2.2, U1.2, U2.2, U2.8
 - **GPIO1**: R42.1, U8.42
@@ -653,7 +692,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - **IN8N**: C38.1, C48.1, R28.2, U8.1
 - **IN8P**: C38.2, R38.2, U8.2
 - **ISO_3V3_1**: C4.1, C5.1, U2.3, U2.4, U2.5
-- **ISO_3V3_2**: C10.1, C9.1, U2.12, U2.13, U2.14
+- **ISO_3V3_2**: C10.1, C9.1, U2.13, U2.14
 - **ISO_DDN**: R67.1, U2.11
 - **ISO_DDP**: R68.1, U2.10
 - **ISO_UDN**: R65.2, U2.6
@@ -675,6 +714,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - **TXD0**: J4.2, U9.37
 - **USB_DN**: J1.A7, J1.B7, R65.1, U1.3, U1.4
 - **USB_DP**: J1.A6, J1.B6, R66.1, U1.1, U1.6
+- **USB_PIN**: Q1.3, R71.1, U2.12
 - **V5P3**: C18.1, C21.1, FB1.1, R15.1, U5.6, U7.1, U7.3
 - **V5P3_F**: C19.1, FB1.2, U6.3, U6.4
 - **VBAT**: C12.1, J2.1, R10.1, U3.2, U3.3
@@ -688,17 +728,19 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - **VREFP**: C56.1, C57.1, U8.24
 - **VSYS**: C11.1, C14.1, C17.1, L2.1, SW1.1, U3.10, U3.11, U4.10, U5.3
 - **V_ISO**: C6.1, C7.1, C8.1, PS1.14, U2.16, U3.13, U3.5
-- **~{ADS_CS}**: R50.1, R57.2, U8.39
+- **~{ADS_CS}**: R57.2, U8.39
 - **~{ADS_DRDY}**: U8.47, U9.22
-- **~{ADS_PWDN}**: R49.1, U8.35, U9.11
-- **~{ADS_RST}**: R48.1, U8.36, U9.12
+- **~{ADS_PWDN}**: U10.5, U8.35
+- **~{ADS_RST}**: U10.3, U8.36
 - **~{CHG}**: R9.1, U3.9, U9.9
-- **~{PGOOD}**: R8.1, U3.7, U9.8
+- **~{ESP_PWDN}**: R49.1, U10.15, U9.11
+- **~{ESP_RST}**: R48.1, U10.17, U9.12
+- **~{PGOOD}**: Q1.1, R8.1, U3.7, U9.8
 
 ## 6. Comprobaciones hechas
 
 - ERC de KiCad: 0 avisos.
-- DRC de KiCad: 19 DRC violations; 0 unconnected pads; 0 Footprint errors. Las infracciones son avisos de serigrafía.
+- DRC de KiCad: 4 DRC violations; 0 unconnected pads; 0 Footprint errors. Las infracciones son avisos de serigrafía.
 - La regla de 8 mm salta si se mete una pista en la barrera.
 - El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.
 - **Sin hacer:** simulación, medidas, revisión por un especialista y contraste de huellas con piezas reales.
@@ -711,13 +753,13 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 
 | Concepto | 5 placas | Por placa |
 |---|---:|---:|
-| Componentes | 993,02 | 198,60 |
-| Montaje ([tarifas de JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)) | 165,52 | 33,10 |
+| Componentes | 996,48 | 199,30 |
+| Montaje ([tarifas de JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)) | 170,11 | 34,02 |
 | Placa desnuda de 4 capas (**supuesto**) | 40 a 120 | 8 a 24 |
 | Envíos y portes de proveedores (**supuesto**) | 60 a 140 | 12 a 28 |
 | Mermas y mínimos de compra (**supuesto**) | 0 a 10 % | |
-| **Total sin IVA** | **1259 a 1518** | **252 a 304** |
-| Total con 21 % de IVA | 1523 a 1837 | 305 a 367 |
+| **Total sin IVA** | **1267 a 1526** | **253 a 305** |
+| Total con 21 % de IVA | 1533 a 1847 | 307 a 369 |
 
 No incluye batería, caja, electrodos, cables ni aranceles.
 
@@ -740,7 +782,8 @@ No incluye batería, caja, electrodos, cables ni aranceles.
 | TPS63802DLAR | 1 | 0,92 | 0,92 | LCSC | 19615 |
 | DM3AT-SF-PEJM5 | 1 | 0,89 | 0,89 | LCSC | 2461 |
 | CL21A106KAYNNNE | 10 | 0,07 | 0,69 | LCSC | 9450301 |
-| Otras 34 referencias | | | 3,41 | LCSC | |
+| RT0603BRD0762KL | 11 | 0,05 | 0,53 | LCSC | 34629 |
+| Otras 36 referencias | | | 3,57 | LCSC | |
 
 #### Montaje, partida a partida
 
@@ -748,7 +791,7 @@ No incluye batería, caja, electrodos, cables ni aranceles.
 |---|---:|
 | Preparación (una cara) | 25,56 |
 | Plantilla | 8,21 |
-| Carga de 44 tipos de pieza × 1,53 | 67,32 |
+| Carga de 47 tipos de pieza × 1,53 | 71,91 |
 | Soldadura SMD (unas 700 uniones × 5 × 0,0016) | 5,60 |
 | Soldadura manual: mano de obra | 3,58 |
 | Soldadura manual: 42 uniones × 5 × 0,0164 | 3,44 |

@@ -2758,7 +2758,7 @@
 		)
 		(uuid "59255285-f207-5846-a2c8-23ac0333e085")
 	)
-	(global_label "~{ADS_PWDN}"
+	(global_label "~{ESP_PWDN}"
 		(shape passive)
 		(at 107.95 54.61 0)
 		(effects
@@ -2780,7 +2780,7 @@
 		)
 		(uuid "52ce3614-2077-54fe-b2f1-7622f6ecec01")
 	)
-	(global_label "~{ADS_RST}"
+	(global_label "~{ESP_RST}"
 		(shape passive)
 		(at 72.39 72.39 180)
 		(effects
@@ -2854,7 +2854,7 @@
 		)
 		(uuid "8b121d8c-490e-50a7-bd32-978d91107e3e")
 	)
-	(global_label "ADS_START"
+	(global_label "ESP_START"
 		(shape passive)
 		(at 72.39 74.93 180)
 		(effects
@@ -5386,7 +5386,7 @@
 		)
 		(uuid "ed5361d4-54c6-5608-976a-326c9591a176")
 	)
-	(global_label "ESP_SCLK"
+	(global_label "BUF_SCLK"
 		(shape passive)
 		(at 138.43 134.62 180)
 		(effects
@@ -5524,7 +5524,7 @@
 		)
 		(uuid "08ece688-298b-54d5-aeac-4bad1788b8e0")
 	)
-	(global_label "ESP_MOSI"
+	(global_label "BUF_MOSI"
 		(shape passive)
 		(at 186.69 134.62 180)
 		(effects
@@ -5662,7 +5662,7 @@
 		)
 		(uuid "c0763c10-c01d-592e-954e-af15a60b4767")
 	)
-	(global_label "ESP_CS"
+	(global_label "BUF_CS"
 		(shape passive)
 		(at 138.43 146.05 180)
 		(effects
