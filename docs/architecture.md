@@ -54,13 +54,14 @@ El documento previo asigna al ADS1299 un único rail `3V3_A`. **Eso no cumple el
 | Id | Tema | Documento previo | README | Propuesta |
 |---|---|---|---|---|
 | D1 | USB | USB-C CDC directo, sin aislamiento indicado | CP2102N + ISO7721 | README |
-| D2 | MCU | ESP32-S3-WROOM-1 | «ESP32» | ESP32-S3 (solo BLE, sin Bluetooth clásico) |
+| D2 | MCU | ESP32-S3-WROOM-1 | «ESP32»; el firmware usa Bluetooth clásico | Por decidir: ESP32 clásico, o ESP32-S3 pasando a BLE |
 | D3 | WiFi | TCP STA | UDP | Por decidir |
 | D4 | Alimentación | VBUS o VBAT | LiPo, carga separada de los datos | LiPo; definir el aislamiento de la carga |
 | D5 | Rail analógico | 3,3 V | Por revisar | 5 V o ±2,5 V |
 | D6 | Electrodo en modo SRB2 | CH+ | — | Verificar en el datasheet: si SRB2 se conmuta a las entradas positivas, el electrodo debe ir a CH− |
 | D7 | Persistencia de credenciales WiFi | Solo durante la sesión | NVS/Preferences | Por decidir |
 | D8 | Licencia | — | «Código abierto», sin licencia | Por decidir |
+| D9 | Comandos | `b`, `s`, `v`… | El firmware usa `START`, `STOP`, `MODE`… | Admitir los de Cyton para ser compatible |
 
 ## Fuentes
 
