@@ -58,7 +58,7 @@ Supone que el ADS1299 se avería y une sus patillas con las tensiones más aleja
 
 | Resistencia | Ruido 65 Hz / 100 Hz | Rechazo de 50 Hz sin BIAS (peor / equilibrado) | ADS1299 averiado, 5,6 V | Además, regulador en corto, 7,4 V |
 |---|---|---|---|---|
-| 62 kΩ (v0.2) | 0,39 / 0,49 µV | 51 / 65 dB | 84 µA | 110 µA |
+| 62 kΩ (v0.2) | 0,39 / 0,49 µV | 51 / 65 dB | 83 µA | 110 µA |
 | 120 kΩ | 0,53 / 0,65 µV | 46 / 59 dB | 43 µA | 57 µA |
 | 130 kΩ | 0,55 / 0,68 µV | 45 / 58 dB | 40 µA | 53 µA |
 | **150 kΩ** | **0,59 / 0,73 µV** | **44 / 57 dB** | **35 µA** | **46 µA** |
