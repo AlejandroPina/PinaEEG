@@ -2,7 +2,7 @@
 
 EEG de 8 canales, inalámbrico, abierto y asequible, para investigación y uso no clínico. Se está diseñando desde cero.
 
-> **Estado: esquema v0.3 en KiCad, sin revisar. La placa sigue en la v0.2 y NO corresponde al esquema: no fabricar.** No hay firmware ni prototipo. No es un producto sanitario: no conectar a personas.
+> **Estado: esquema v0.3 en KiCad, sin revisar. La placa sigue en la v0.2 y NO corresponde al esquema: no fabricar.** No hay firmware ni prototipo. Está pensado para usarse con personas, sin fines médicos, pero el prototipo no se conecta a nadie hasta pasar las pruebas de banco.
 
 - [`docs/requisitos.md`](docs/requisitos.md): requisitos.
 - [`docs/arquitectura.md`](docs/arquitectura.md): bloques, aislamiento y seguridad.

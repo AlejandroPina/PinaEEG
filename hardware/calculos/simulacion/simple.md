@@ -71,7 +71,7 @@ Supone que el ADS1299 se avería y une sus patillas con las tensiones más aleja
 | **150 kΩ** | **0,59 / 0,73 µV** | **44 / 57 dB** | **35 µA** | **46 µA** |
 
 - Es la corriente por **un** electrodo. La **suma** por el cuerpo, con seis patillas contra seis, llega a 113 y 149 µA con 150 kΩ.
-- Objetivo propio: 50 µA. **Un laboratorio debe confirmar el límite, su edición y si se aplica por electrodo o a la suma.**
+- Límite: 50 µA en continua con una avería, medido entre un electrodo y todos los demás (IEC 60601-1:2005, tabla 3 y 8.7.4.8). Falta contrastar la edición vigente. Ver [seguridad_electrodos.md](../../../docs/seguridad_electrodos.md).
 - BIAS con 150 kΩ en todo y C50 de 100 nF: margen de fase de 62° en el uso previsto y 30° en los casos extremos.
 
 ## Ruido del inversor

@@ -12,7 +12,8 @@
 | ADS1299 averiado en muchas patillas a la vez | 35 µA | 113 µA |
 | Lo anterior y además un regulador en corto | 46 µA | 149 µA |
 
-2. **La suma supera los 50 µA** en los dos últimos casos. Un laboratorio debe decir qué corriente cuenta. Es uno de los motivos por los que el prototipo **no se conecta a personas**.
+2. **La cifra que se compara con los 50 µA es la de un electrodo.** IEC 60601-1:2005 mide la corriente auxiliar «entre una conexión al paciente y todas las demás» (8.7.4.8, tabla 3): 10 µA en uso normal y 50 µA con una avería, en continua. Por eso 35 y 46 µA quedan dentro, según el cálculo. La suma (113 y 149 µA) no es esa medida. Falta contrastarlo con la edición vigente y medirlo; un laboratorio lo confirmaría si se certifica.
+   El equipo **está pensado para usarse con personas**. El prototipo no se conecta a nadie hasta pasar las pruebas de banco: resistencias, corriente de cada electrodo en uso normal y con averías, y aislamiento del USB.
 3. **Medida de impedancia:** usar solo 6 nA. Hay que bloquear 6 y 24 µA y releer el registro; sin resolver por hardware. El ADS1299 ya no puede medir así el electrodo REF, porque queda detrás de U13.
 4. Una fuga de 10 nA en un protector desplazaría la medida hasta 1,5 mV. Es el máximo de la ficha a ±2,5 V; hay que medirla.
 5. **BIAS:** C50 pasa a 100 nF. El modelo da 62° de margen en el uso previsto y 30° en los casos extremos.
@@ -68,6 +69,20 @@ El rechazo empeora porque la referencia común alimenta 8 entradas y cada canal 
 6. En el firmware, limitar la corriente de medida de impedancia a 6 nA; el ADS1299 permite hasta 24 µA.
 
 El margen de F2 es mínimo: 49,6 µA. Puede convenir subir BIAS a 120 kΩ tras comprobar su estabilidad.
+
+## Qué hacen otras placas
+
+Leído en sus archivos de diseño el 29-12-2026. Corriente entre dos electrodos, uno a cada extremo de 5,25 V, con cuerpo de 0 Ω y resistencias al −1 %. Es un cálculo nuestro.
+
+| Placa | Resistencia por electrodo | Corriente con avería | Aislamiento del USB |
+|---|---|---|---|
+| [OpenBCI Cyton](https://github.com/OpenBCI/V3_Hardware_Design_Files) | 2,2 kΩ | 1.205 µA | Sin USB: solo batería y radio |
+| [Cerelog ESP-EEG v2](https://github.com/Cerelog-ESP-EEG/ESP-EEG) | 2 kΩ | 1.326 µA | No |
+| [HackEEG](https://github.com/starcat-io/hackeeg-shield) | 4,99 kΩ | 531 µA | No comprobado |
+| [FreeEEG32 beta](https://github.com/neuroidss/FreeEEG32-beta) | Ninguna en la placa | No calculada: depende de lo que se conecte | Sí, datos y alimentación |
+| **PinaEEG v0.3** | **150 kΩ** | **18 µA** (tope por electrodo: 35) | Sí, datos y alimentación |
+
+OpenBCI, Cerelog y PiEEG avisan de que no son productos sanitarios. Su protección principal es la batería sin conexión a la red.
 
 ## Precedente
 
