@@ -1,8 +1,12 @@
 ** Drc report for PinaEEG.kicad_pcb **
-** Created on 2026-12-29T10:20:51 **
+** Created on 2026-12-29T10:54:22 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 20 DRC violations **
+** Found 19 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: restricciones de configuración de placa para serigrafía; warning
+    @(0.0000 mm, 0.0000 mm): Segment on Edge.Cuts
+    @(103.0000 mm, 0.1700 mm): Reference field of D5
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: restricciones de configuración de placa para serigrafía; warning
     @(0.0000 mm, 0.0000 mm): Segment on Edge.Cuts
@@ -19,10 +23,6 @@
     Rule: restricciones de configuración de placa para serigrafía; warning
     @(0.0000 mm, 0.0000 mm): Segment on Edge.Cuts
     @(56.9000 mm, 0.6700 mm): Segment of SW1 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: restricciones de configuración de placa para serigrafía; warning
-    @(0.0000 mm, 0.0000 mm): Segment on Edge.Cuts
-    @(103.0000 mm, 0.1700 mm): Reference field of D5
 [silk_overlap]: Silkscreen clearance
     Rule: restricciones de configuración de placa para serigrafía; warning
     @(30.0000 mm, 0.8000 mm): Segment on F.Silkscreen
@@ -33,10 +33,6 @@
     @(75.7350 mm, 37.4887 mm): Segment of C22 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(69.0000 mm, 9.0000 mm): Reference field of U4
-    @(69.7500 mm, 9.2000 mm): Pad 1 [VSYS] of C14 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
     @(55.5000 mm, 5.6000 mm): Reference field of SW1
     @(54.7500 mm, 5.9250 mm): Pad 1 [PWR_EN] of R14 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
@@ -45,44 +41,44 @@
     @(65.0000 mm, 69.4250 mm): Pad 1 [E7P] of R37 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(66.6500 mm, 51.0000 mm): Reference field of U8
-    @(66.2750 mm, 52.0000 mm): Pad 1 [+5VA] of C59 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
     @(61.0000 mm, 70.2020 mm): Reference field of TP8
     @(61.0000 mm, 69.4250 mm): Pad 1 [E8P] of R38 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(66.6500 mm, 51.0000 mm): Reference field of U8
-    @(66.2500 mm, 50.2750 mm): Pad 1 [VCAP3] of C54 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(60.9000 mm, 50.0000 mm): Reference field of U6
-    @(61.2250 mm, 50.7500 mm): Pad 2 [GNDA] of C62 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(53.0000 mm, 18.1700 mm): Reference field of U3
     @(52.2500 mm, 17.8250 mm): Pad 1 [BQ_ISET] of R4 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(75.6000 mm, 38.0000 mm): Reference field of U7
-    @(75.0000 mm, 36.8000 mm): Pad 1 [ADS_DVDD] of C22 on F.Cu
+    @(66.6500 mm, 51.0000 mm): Reference field of U8
+    @(66.2500 mm, 50.2750 mm): Pad 1 [VCAP3] of C54 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(75.6000 mm, 38.0000 mm): Reference field of U7
-    @(75.0000 mm, 38.7000 mm): Pad 2 [GND] of C22 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(73.0000 mm, 70.2020 mm): Reference field of TP5
-    @(73.0000 mm, 69.4250 mm): Pad 1 [E5P] of R35 on F.Cu
+    @(66.6500 mm, 51.0000 mm): Reference field of U8
+    @(66.2750 mm, 52.0000 mm): Pad 1 [+5VA] of C59 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(69.0000 mm, 70.2020 mm): Reference field of TP6
     @(69.0000 mm, 69.4250 mm): Pad 1 [E6P] of R36 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
+    @(73.0000 mm, 70.2020 mm): Reference field of TP5
+    @(73.0000 mm, 69.4250 mm): Pad 1 [E5P] of R35 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
     @(128.0000 mm, 29.7500 mm): Reference field of SW3
     @(128.0000 mm, 29.0750 mm): Pad 2 [ADS_MOSI] of R56 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.6000 mm, 38.0000 mm): Reference field of U7
+    @(75.0000 mm, 38.7000 mm): Pad 2 [GND] of C22 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.6000 mm, 38.0000 mm): Reference field of U7
+    @(75.0000 mm, 36.8000 mm): Pad 1 [ADS_DVDD] of C22 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.0000 mm, 9.0000 mm): Reference field of U4
+    @(69.7500 mm, 9.2000 mm): Pad 1 [VSYS] of C14 on F.Cu
 
 ** Found 0 unconnected pads **
 

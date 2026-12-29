@@ -1232,7 +1232,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pinabio:ISOUSB111DWR"
+		(symbol "pinabio:ADuM4160BRIZ"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1244,7 +1244,7 @@
 					)
 				)
 			)
-			(property "Value" "ISOUSB111DWR"
+			(property "Value" "ADuM4160BRIZ"
 				(at 0 -12.70 0)
 				(effects
 					(font
@@ -1261,7 +1261,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/isousb111.pdf"
+			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4160.pdf"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -1270,7 +1270,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Aislador USB 2.0 full speed, reforzado"
+			(property "Description" "Aislador USB 2.0 full speed, 2 MOPP. Alternativa con la misma huella: ISOUSB111DWR"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -1279,7 +1279,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "ISOUSB111DWR_0_1"
+			(symbol "ADuM4160BRIZ_0_1"
 				(rectangle
 					(start -10.16 10.16)
 					(end 10.16 -10.16)
@@ -1292,7 +1292,7 @@
 					)
 				)
 			)
-			(symbol "ISOUSB111DWR_1_1"
+			(symbol "ADuM4160BRIZ_1_1"
 				(pin power_in line
 					(at -12.70 8.89 0)
 					(length 2.54)
@@ -1329,10 +1329,10 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin input line
 					(at -12.70 3.81 0)
 					(length 2.54)
-					(name "NC"
+					(name "PDEN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1347,10 +1347,10 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin input line
 					(at -12.70 1.27 0)
 					(length 2.54)
-					(name "NC"
+					(name "SPU"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1473,10 +1473,10 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin input line
 					(at 12.70 3.81 180)
 					(length 2.54)
-					(name "NC"
+					(name "SPD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2956,6 +2956,194 @@
 				)
 			)
 		)
+		(symbol "Regulator_Linear:TPS7A20xxxDQN"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -3.81 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS7A20xxxDQN"
+				(at 6.35 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+				(at 0 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, X2SON-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Single Output LDO Texas-Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*X2SON*1x1mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS7A20xxxDQN_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin power_out line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "TPS7A20xxxDQN_1_1"
+				(pin passive line
+					(at 2.54 -7.62 90)
+					(length 2.54)
+					(name "Pad"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Regulator_Linear:TPS7A20xxxDBV"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4274,6 +4462,33 @@
 				(hide yes)
 			)
 		)
+		(property "Fabricante" "GCT"
+			(at 35.56 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C3020560"
+			(at 35.56 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 35.56 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "A1"
 			(uuid "3185f207-95d5-5491-a4dd-2fdf4c5c9363")
 		)
@@ -4592,6 +4807,33 @@
 				(hide yes)
 			)
 		)
+		(property "Fabricante" "STMicroelectronics"
+			(at 87.63 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7519"
+			(at 87.63 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 87.63 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "10a83372-f148-53f9-aafd-bf0e0b6f24e5")
 		)
@@ -4752,7 +4994,7 @@
 		(uuid "ad48acb2-c25a-54f3-921a-bf22eba608b7")
 	)
 	(symbol
-		(lib_id "pinabio:ISOUSB111DWR")
+		(lib_id "pinabio:ADuM4160BRIZ")
 		(at 165.1 44.45 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4768,7 +5010,7 @@
 				)
 			)
 		)
-		(property "Value" "ISOUSB111DWR"
+		(property "Value" "ADuM4160BRIZ"
 			(at 165.1 29.21 0)
 			(effects
 				(font
@@ -4785,7 +5027,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/isousb111.pdf"
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4160.pdf"
 			(at 165.1 44.45 0)
 			(effects
 				(font
@@ -4794,7 +5036,34 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ISOUSB111DWR"
+		(property "MPN" "ADUM4160BRIZ-RL"
+			(at 165.1 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Analog Devices"
+			(at 165.1 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C660968"
+			(at 165.1 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 165.1 44.45 0)
 			(effects
 				(font
@@ -4904,13 +5173,49 @@
 		)
 		(uuid "2d513b3e-2e22-5bac-b992-8e5f3e256530")
 	)
-	(no_connect
-		(at 152.4 40.64)
-		(uuid "5b63524a-abbf-590e-856c-342e1e0d3fdc")
+	(wire
+		(pts
+			(xy 152.4 40.64)
+			(xy 149.86 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98e51cb7-8d79-56f7-b96c-07d7512492ee")
 	)
-	(no_connect
-		(at 152.4 43.18)
-		(uuid "3b3c23f2-7e2d-5f31-a933-32c07da47a30")
+	(global_label "ISO_3V3_1"
+		(shape passive)
+		(at 149.86 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "668c4e1a-75dd-5e79-86af-4f941e8fb85f")
+	)
+	(wire
+		(pts
+			(xy 152.4 43.18)
+			(xy 149.86 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a456a44-0bd7-586b-b1ad-ab169550a5bc")
+	)
+	(global_label "ISO_3V3_1"
+		(shape passive)
+		(at 149.86 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4a55d8d1-af6c-5782-a0c5-02c6148ffe81")
 	)
 	(wire
 		(pts
@@ -4923,7 +5228,7 @@
 		)
 		(uuid "05f754e7-a361-55ad-bb59-29c58e3ddaf3")
 	)
-	(global_label "USB_DN"
+	(global_label "ISO_UDN"
 		(shape passive)
 		(at 149.86 45.72 180)
 		(effects
@@ -4945,7 +5250,7 @@
 		)
 		(uuid "7f91e9a5-d6e7-5ea1-af02-a5638188f414")
 	)
-	(global_label "USB_DP"
+	(global_label "ISO_UDP"
 		(shape passive)
 		(at 149.86 48.26 180)
 		(effects
@@ -5044,9 +5349,27 @@
 		)
 		(uuid "0d51929d-f11e-5ce3-b88d-1b82292dadeb")
 	)
-	(no_connect
-		(at 177.8 40.64)
-		(uuid "8b247678-c274-51b6-a44e-f5c1662d6415")
+	(wire
+		(pts
+			(xy 177.8 40.64)
+			(xy 180.34 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cddb7e8-56f4-5a5d-94c2-0c3d94e71464")
+	)
+	(global_label "ISO_3V3_2"
+		(shape passive)
+		(at 180.34 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "40df8d32-0bb2-5d6c-ac6e-d99e3177ea28")
 	)
 	(wire
 		(pts
@@ -5081,7 +5404,7 @@
 		)
 		(uuid "69917c33-0309-592d-bec1-3ff66a97273d")
 	)
-	(global_label "ESP_DN"
+	(global_label "ISO_DDN"
 		(shape passive)
 		(at 180.34 45.72 0)
 		(effects
@@ -5103,7 +5426,7 @@
 		)
 		(uuid "0ef2ad62-25d1-5cc5-80f2-cf36e0037763")
 	)
-	(global_label "ESP_DP"
+	(global_label "ISO_DDP"
 		(shape passive)
 		(at 180.34 48.26 0)
 		(effects
@@ -5202,6 +5525,33 @@
 			)
 		)
 		(property "MPN" "THM 3-0511WI"
+			(at 165.1 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Traco Power"
+			(at 165.1 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "-"
+			(at 165.1 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "DigiKey"
 			(at 165.1 80.01 0)
 			(effects
 				(font
@@ -5395,6 +5745,33 @@
 			)
 		)
 		(property "MPN" "BQ24074RGTR"
+			(at 245.11 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Texas Instruments"
+			(at 245.11 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C54313"
+			(at 245.11 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 245.11 54.61 0)
 			(effects
 				(font
@@ -5814,7 +6191,34 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "S3B-PH-SM4-TB"
+		(property "MPN" "S3B-PH-SM4-TB(LF)(SN)"
+			(at 299.72 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "JST"
+			(at 299.72 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C265101"
+			(at 299.72 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 299.72 44.45 0)
 			(effects
 				(font
@@ -5959,6 +6363,33 @@
 				(hide yes)
 			)
 		)
+		(property "Fabricante" "C&K"
+			(at 299.72 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C221841"
+			(at 299.72 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 299.72 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "db805e3a-2cd1-5d34-a222-8a4ddad373cc")
 		)
@@ -6087,6 +6518,33 @@
 			)
 		)
 		(property "MPN" "TPS63802DLAR"
+			(at 369.57 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Texas Instruments"
+			(at 369.57 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2845237"
+			(at 369.57 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 369.57 44.45 0)
 			(effects
 				(font
@@ -6388,6 +6846,33 @@
 				(hide yes)
 			)
 		)
+		(property "Fabricante" "Texas Instruments"
+			(at 369.57 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C919459"
+			(at 369.57 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 369.57 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "3"
 			(uuid "59b49b42-2d16-5645-ba29-134108f02366")
 		)
@@ -6548,7 +7033,7 @@
 		(uuid "34f74667-c340-5622-aa6a-40c3c443d5d5")
 	)
 	(symbol
-		(lib_id "Regulator_Linear:TPS7A20xxxDBV")
+		(lib_id "Regulator_Linear:TPS7A20xxxDQN")
 		(at 245.11 100.33 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6564,7 +7049,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2050PDBVR"
+		(property "Value" "TPS7A2050PDQN"
 			(at 245.11 91.44 0)
 			(effects
 				(font
@@ -6572,7 +7057,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
 			(at 245.11 100.33 0)
 			(effects
 				(font
@@ -6590,7 +7075,34 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TPS7A2050PDBVR"
+		(property "MPN" "TPS7A2050PDQNR"
+			(at 245.11 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Texas Instruments"
+			(at 245.11 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2866499"
+			(at 245.11 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 245.11 100.33 0)
 			(effects
 				(font
@@ -6625,8 +7137,8 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 97.79)
-			(xy 234.95 97.79)
+			(xy 252.73 97.79)
+			(xy 255.27 97.79)
 		)
 		(stroke
 			(width 0)
@@ -6634,14 +7146,14 @@
 		)
 		(uuid "58afe2b7-24df-534f-84da-eb3a2219381b")
 	)
-	(global_label "V5P3_F"
+	(global_label "+5VA"
 		(shape passive)
-		(at 234.95 97.79 180)
+		(at 255.27 97.79 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "e0daa54c-d881-5774-8793-bc2fe64c915d")
 	)
@@ -6689,14 +7201,32 @@
 		)
 		(uuid "c504baec-8a21-5bfe-852d-4afba52faf1d")
 	)
-	(no_connect
-		(at 250.19 100.33)
-		(uuid "23b535d0-0591-597c-8196-b51af6b62950")
+	(wire
+		(pts
+			(xy 237.49 97.79)
+			(xy 234.95 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4616ba9-e57d-525c-9aa4-df8754e5dbac")
+	)
+	(global_label "V5P3_F"
+		(shape passive)
+		(at 234.95 97.79 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c8efb030-a177-5d7d-981e-0781f0bb77bf")
 	)
 	(wire
 		(pts
-			(xy 252.73 97.79)
-			(xy 255.27 97.79)
+			(xy 247.65 107.95)
+			(xy 247.65 110.49)
 		)
 		(stroke
 			(width 0)
@@ -6704,14 +7234,14 @@
 		)
 		(uuid "34e0e38a-76fd-5320-b746-2215c21afa72")
 	)
-	(global_label "+5VA"
+	(global_label "GNDA"
 		(shape passive)
-		(at 255.27 97.79 0)
+		(at 247.65 110.49 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "91937011-1e3e-5e77-a19f-bbe9254688bc")
 	)
@@ -6759,6 +7289,33 @@
 			)
 		)
 		(property "MPN" "TPS7A2033PDBVR"
+			(at 320.04 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Texas Instruments"
+			(at 320.04 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2862740"
+			(at 320.04 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 320.04 105.41 0)
 			(effects
 				(font
@@ -7028,6 +7585,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "nSMD100-16V"
+			(at 30.48 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "(ver LCSC)"
+			(at 30.48 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C70082"
+			(at 30.48 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "455e85b6-1d33-523a-937d-590815eed7b8")
 		)
@@ -7122,6 +7715,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 78.74 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 78.74 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 78.74 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 78.74 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 78.74 115.57 90)
 			(effects
 				(font
@@ -7232,6 +7861,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 30.48 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 30.48 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 30.48 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "378042fb-cecb-57fa-8f00-dd887c3d507a")
 		)
@@ -7326,6 +7991,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 78.74 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 78.74 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 78.74 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1779"
+			(at 78.74 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 78.74 127 90)
 			(effects
 				(font
@@ -7436,6 +8137,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 30.48 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 30.48 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 30.48 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "abaf9f12-6d08-5a76-a9f9-b3c4e0cf52e1")
 		)
@@ -7530,6 +8267,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 78.74 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 78.74 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 78.74 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 78.74 138.43 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 78.74 138.43 90)
 			(effects
 				(font
@@ -7640,6 +8413,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 30.48 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 30.48 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 30.48 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "78299e74-d2d7-5efe-bf7a-18814bf328cd")
 		)
@@ -7734,6 +8543,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 78.74 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 78.74 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 78.74 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 78.74 149.86 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 78.74 149.86 90)
 			(effects
 				(font
@@ -8002,6 +8847,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 30.48 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 30.48 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 30.48 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "457b81a0-fd3f-5315-b746-ea515c9d2bf3")
 		)
@@ -8096,6 +8977,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 78.74 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 78.74 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 78.74 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 78.74 195.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 78.74 195.58 90)
 			(effects
 				(font
@@ -8206,6 +9123,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 30.48 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 30.48 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 30.48 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4cfea58e-b900-5627-90d9-767f92451919")
 		)
@@ -8308,6 +9261,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 78.74 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 78.74 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 78.74 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 78.74 207.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1e69e926-7a8f-500c-9e81-fb35d2740ca1")
 		)
@@ -8402,6 +9391,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 30.48 218.44 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 30.48 218.44 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 30.48 218.44 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 30.48 218.44 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 30.48 218.44 90)
 			(effects
 				(font
@@ -8591,6 +9616,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 130.81 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 130.81 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 130.81 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b0e097e1-58a3-581d-a3ba-deb30f84f62b")
 		)
@@ -8685,6 +9746,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2201T5E"
+			(at 179.07 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4190"
+			(at 179.07 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 179.07 134.62 90)
 			(effects
 				(font
@@ -8795,6 +9892,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF3001T5E"
+			(at 130.81 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4211"
+			(at 130.81 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 130.81 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "90bbf1b6-19d6-5a4e-92f9-51c315c2033a")
 		)
@@ -8889,6 +10022,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 179.07 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF6802T5E"
+			(at 179.07 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23231"
+			(at 179.07 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 179.07 146.05 90)
 			(effects
 				(font
@@ -9110,6 +10279,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 179.07 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 179.07 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 179.07 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "dc19d29b-4fb9-591e-a8fb-02dc377c81e3")
 		)
@@ -9204,6 +10409,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 130.81 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 130.81 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 130.81 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 130.81 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 130.81 168.91 90)
 			(effects
 				(font
@@ -9314,6 +10555,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 179.07 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 179.07 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c9ef0e10-acec-5477-ae4c-76ddde75c4ce")
 		)
@@ -9408,6 +10685,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 130.81 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 130.81 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 130.81 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 130.81 180.34 90)
 			(effects
 				(font
@@ -9518,6 +10831,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF1004T5E"
+			(at 179.07 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 179.07 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1cfbf38c-d572-573e-9946-541eec51d01b")
 		)
@@ -9612,6 +10961,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1004T5E"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 130.81 191.77 90)
 			(effects
 				(font
@@ -9722,6 +11107,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b8c8b885-21c7-5e84-8494-3643a723f031")
 		)
@@ -9782,6 +11203,558 @@
 		(uuid "3d06d363-d89c-5817-990e-85800c2ad8c3")
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 130.81 200.66 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2a2eb623-4703-5272-b4ba-9191fec316e6")
+		(property "Reference" "R65"
+			(at 130.81 197.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24 1%"
+			(at 130.81 203.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 130.81 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF240JT5E"
+			(at 130.81 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4198"
+			(at 130.81 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 130.81 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d2d0ed43-7a35-5d9c-9102-d8dba6fca318")
+		)
+		(pin "2"
+			(uuid "b1c8fdc8-d62c-58d7-89ee-5565b0249b94")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R65")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 200.66)
+			(xy 124.46 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84a9070c-fdd4-5fc7-b57a-3fb9c7eb7b3e")
+	)
+	(global_label "USB_DN"
+		(shape passive)
+		(at 124.46 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1b103a14-19cf-5557-82b1-95ce869b53c0")
+	)
+	(wire
+		(pts
+			(xy 134.62 200.66)
+			(xy 137.16 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e65dba6-988e-56f4-8e27-2a381347f7c0")
+	)
+	(global_label "ISO_UDN"
+		(shape passive)
+		(at 137.16 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "38123d11-cc50-54bb-b216-97f915090a4e")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 179.07 200.66 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dce6906c-ac2d-5002-9373-ade8aba27e71")
+		(property "Reference" "R66"
+			(at 179.07 197.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24 1%"
+			(at 179.07 203.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.07 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF240JT5E"
+			(at 179.07 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4198"
+			(at 179.07 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "827c7bae-5635-58c4-abee-36faa8810cac")
+		)
+		(pin "2"
+			(uuid "297eccbe-fbb5-5c78-9e75-de4990a5c28e")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R66")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 175.26 200.66)
+			(xy 172.72 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b01ac218-2b41-56b4-9215-96ac9407b240")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 172.72 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "27703da0-3733-58b6-9566-100547e67cd6")
+	)
+	(wire
+		(pts
+			(xy 182.88 200.66)
+			(xy 185.42 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b679082-351b-5784-9e5a-8565f7936ee7")
+	)
+	(global_label "ISO_UDP"
+		(shape passive)
+		(at 185.42 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5be20fab-3cc9-5ccb-b245-f8aeb9efb8da")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 212.09 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e0e09291-b17b-568b-b3f0-86957b1a5d88")
+		(property "Reference" "R67"
+			(at 130.81 208.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24 1%"
+			(at 130.81 215.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 130.81 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF240JT5E"
+			(at 130.81 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4198"
+			(at 130.81 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 130.81 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3a91c9ae-0255-5b4f-8259-328600afa57e")
+		)
+		(pin "2"
+			(uuid "ef08f1ed-78ad-50b1-8d3a-b48e109c7a4d")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R67")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 212.09)
+			(xy 124.46 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0be17cdc-9f0d-58fe-81b0-443cf79b94b9")
+	)
+	(global_label "ISO_DDN"
+		(shape passive)
+		(at 124.46 212.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7e92de16-3609-51c9-9444-5aeb5c0f784b")
+	)
+	(wire
+		(pts
+			(xy 134.62 212.09)
+			(xy 137.16 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95d8b050-ed3f-5ed2-9ad9-a625c40df1a8")
+	)
+	(global_label "ESP_DN"
+		(shape passive)
+		(at 137.16 212.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "14b4fe5f-20d4-5f09-ac20-3b54f2895b10")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 179.07 212.09 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5ae1e52b-c788-59e2-b7d0-47470f737814")
+		(property "Reference" "R68"
+			(at 179.07 208.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "24 1%"
+			(at 179.07 215.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.07 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF240JT5E"
+			(at 179.07 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4198"
+			(at 179.07 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d1de3677-66b5-5c54-9990-5ab23a24012c")
+		)
+		(pin "2"
+			(uuid "223f8460-f6ee-52fc-84ed-fb350d36630f")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R68")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 175.26 212.09)
+			(xy 172.72 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf636cdc-53b7-5198-87dc-2f5a1d966858")
+	)
+	(global_label "ISO_DDP"
+		(shape passive)
+		(at 172.72 212.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cb85c0fd-b75c-5512-9f7b-ce1d0ac7789e")
+	)
+	(wire
+		(pts
+			(xy 182.88 212.09)
+			(xy 185.42 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ff0c531-97d5-5dff-b381-78e2fddded60")
+	)
+	(global_label "ESP_DP"
+		(shape passive)
+		(at 185.42 212.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a0b10f7a-b659-5bfc-bea2-d2b880392441")
+	)
+	(symbol
 		(lib_id "Device:L")
 		(at 229.87 134.62 90)
 		(unit 1)
@@ -9798,7 +11771,7 @@
 				)
 			)
 		)
-		(property "Value" "470n 5.4A"
+		(property "Value" "470n 7.5A"
 			(at 229.87 137.92 90)
 			(effects
 				(font
@@ -9806,7 +11779,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XxL4020"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL0420"
 			(at 229.87 134.62 90)
 			(effects
 				(font
@@ -9824,7 +11797,34 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "XFL4015-471ME"
+		(property "MPN" "FXL0420-R47-M"
+			(at 229.87 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "cjiang"
+			(at 229.87 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C167200"
+			(at 229.87 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 229.87 134.62 90)
 			(effects
 				(font
@@ -9935,6 +11935,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF5113T5E"
+			(at 278.13 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 278.13 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23194"
+			(at 278.13 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f5057fda-6110-5e37-b314-a6f42d99d5f1")
 		)
@@ -10029,6 +12065,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 229.87 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF9102T5E"
+			(at 229.87 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 229.87 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23265"
+			(at 229.87 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 229.87 146.05 90)
 			(effects
 				(font
@@ -10139,6 +12211,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 278.13 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 278.13 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 278.13 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b1c7808e-5d0a-502c-bf24-342aa9d571a3")
 		)
@@ -10233,6 +12341,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 229.87 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 229.87 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 229.87 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 229.87 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 229.87 157.48 90)
 			(effects
 				(font
@@ -10343,6 +12487,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 278.13 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 278.13 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 278.13 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "bb2baed8-ce7c-51b3-b80b-ab8de32c7c46")
 		)
@@ -10445,6 +12625,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF1004T5E"
+			(at 229.87 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 229.87 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 229.87 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 229.87 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e28a997b-bc75-50a7-8a30-98dc28fdd815")
 		)
@@ -10521,7 +12737,7 @@
 				)
 			)
 		)
-		(property "Value" "1u 3A"
+		(property "Value" "1u 6A"
 			(at 330.2 137.92 90)
 			(effects
 				(font
@@ -10529,7 +12745,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XxL4020"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL0420"
 			(at 330.2 134.62 90)
 			(effects
 				(font
@@ -10539,6 +12755,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 330.2 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "FXL0420-1R0-M"
+			(at 330.2 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "cjiang"
+			(at 330.2 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C167203"
+			(at 330.2 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 330.2 134.62 90)
 			(effects
 				(font
@@ -10649,6 +12901,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "0603WAF7873T5E"
+			(at 378.46 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 378.46 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23245"
+			(at 378.46 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "56bd6bf4-2d61-523c-a9e2-383ea1136444")
 		)
@@ -10743,6 +13031,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 330.2 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 330.2 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 330.2 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 330.2 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 330.2 146.05 90)
 			(effects
 				(font
@@ -10853,6 +13177,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 378.46 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 378.46 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 378.46 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "66639929-1d34-5a44-af06-14bc862d1394")
 		)
@@ -10947,6 +13307,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 330.2 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 330.2 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 330.2 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 330.2 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 330.2 157.48 90)
 			(effects
 				(font
@@ -11057,6 +13453,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "BLM18KG601SN1D"
+			(at 378.46 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Murata"
+			(at 378.46 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C85833"
+			(at 378.46 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7b953ce6-6b6c-5c07-96fa-9b0bd2f132ff")
 		)
@@ -11151,6 +13583,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 330.2 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 330.2 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 330.2 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 330.2 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 330.2 168.91 90)
 			(effects
 				(font
@@ -11261,6 +13729,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 378.46 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 378.46 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 378.46 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 168.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a383dfd5-c668-5b24-b3b9-31bbe9896a8f")
 		)
@@ -11355,6 +13859,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 330.2 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 330.2 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 330.2 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 330.2 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 330.2 180.34 90)
 			(effects
 				(font
@@ -11465,6 +14005,42 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 378.46 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 378.46 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 378.46 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a29ac371-a7c4-5028-812a-89f0325457d2")
 		)
@@ -11559,6 +14135,42 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 330.2 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 330.2 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 330.2 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 330.2 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
 			(at 330.2 191.77 90)
 			(effects
 				(font
@@ -11839,6 +14451,17 @@
 		)
 		(uuid "994c35c9-f8be-5de0-8c21-4cf987c9077d")
 	)
+	(text "USB: resistencias serie (0 ohm si se monta ISOUSB111)"
+		(exclude_from_sim no)
+		(at 110 190 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left)
+		)
+		(uuid "ca2cadbc-4613-572f-b8ac-9f968e0445e1")
+	)
 	(text "3,3 V digital"
 		(exclude_from_sim no)
 		(at 210 125 0)
@@ -11848,7 +14471,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ca2cadbc-4613-572f-b8ac-9f968e0445e1")
+		(uuid "6ababeab-bf47-5021-8def-8ff0e17d952e")
 	)
 	(text "5 V analógico: 5,28 V a LDO de 5,0 V"
 		(exclude_from_sim no)
@@ -11859,6 +14482,6 @@
 			)
 			(justify left)
 		)
-		(uuid "6ababeab-bf47-5021-8def-8ff0e17d952e")
+		(uuid "2d6cdac1-2f56-5e67-bcb9-89b2d6469b4a")
 	)
 )

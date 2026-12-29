@@ -12,4 +12,4 @@ cd ..; mkdir -p salidas
 "$CLI" sch export netlist -o salidas/PinaEEG.net PinaEEG.kicad_sch
 "$PY" herramientas/verificar.py salidas/PinaEEG.net
 "$CLI" sch export pdf -o salidas/PinaEEG_esquema.pdf PinaEEG.kicad_sch
-"$CLI" sch export bom --exclude-dnp --group-by 'Value,Footprint,MPN' --fields 'Reference,${QUANTITY},Value,Footprint,MPN' --labels 'Ref,Cantidad,Valor,Huella,Referencia' -o salidas/BOM.csv PinaEEG.kicad_sch
+"$CLI" sch export bom --exclude-dnp --group-by 'Value,Footprint,MPN' --fields 'Reference,${QUANTITY},Value,Footprint,MPN,Fabricante,Proveedor,LCSC' --labels 'Ref,Cantidad,Valor,Huella,Referencia,Fabricante,Proveedor,LCSC' -o salidas/BOM.csv PinaEEG.kicad_sch

@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "ISOUSB111DWR"
+	(symbol "ADuM4160BRIZ"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -18,7 +18,7 @@
 				)
 			)
 		)
-		(property "Value" "ISOUSB111DWR"
+		(property "Value" "ADuM4160BRIZ"
 			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/isousb111.pdf"
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4160.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50,7 +50,7 @@
 				)
 			)
 		)
-		(property "Description" "Aislador USB 2.0 full speed, reforzado"
+		(property "Description" "Aislador USB 2.0 full speed, 2 MOPP. Alternativa con la misma huella: ISOUSB111DWR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61,7 +61,7 @@
 				)
 			)
 		)
-		(symbol "ISOUSB111DWR_0_1"
+		(symbol "ADuM4160BRIZ_0_1"
 			(rectangle
 				(start -10.16 10.16)
 				(end 10.16 -10.16)
@@ -74,7 +74,7 @@
 				)
 			)
 		)
-		(symbol "ISOUSB111DWR_1_1"
+		(symbol "ADuM4160BRIZ_1_1"
 			(pin power_in line
 				(at -12.7 8.89 0)
 				(length 2.54)
@@ -129,10 +129,10 @@
 					)
 				)
 			)
-			(pin passive line
+			(pin input line
 				(at -12.7 3.81 0)
 				(length 2.54)
-				(name "NC"
+				(name "PDEN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -147,10 +147,10 @@
 					)
 				)
 			)
-			(pin passive line
+			(pin input line
 				(at -12.7 1.27 0)
 				(length 2.54)
-				(name "NC"
+				(name "SPU"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -291,10 +291,10 @@
 					)
 				)
 			)
-			(pin passive line
+			(pin input line
 				(at 12.7 3.81 180)
 				(length 2.54)
-				(name "NC"
+				(name "SPD"
 					(effects
 						(font
 							(size 1.27 1.27)

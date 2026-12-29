@@ -3,3 +3,8 @@
 (rule "Barrera de aislamiento 8 mm"
 	(constraint clearance (min 8mm))
 	(condition "A.hasNetclass('Externo') && !B.hasNetclass('Externo') && B.NetName != ''"))
+
+# El encapsulado X2SON de 1 x 1 mm deja 0,12 mm entre sus propios pads (huella del fabricante)
+(rule "Pads propios de U6"
+	(constraint clearance (min 0.11mm))
+	(condition "A.memberOfFootprint('U6') && B.memberOfFootprint('U6')"))

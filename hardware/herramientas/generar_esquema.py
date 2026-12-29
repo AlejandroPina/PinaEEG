@@ -3,6 +3,8 @@
 Uso: python generar_esquema.py <carpeta symbols de KiCad>
 Falla si algún pin queda sin asignar o si una red tiene un solo pin.
 """
+import csv
+import re
 import copy
 import sys
 import uuid
@@ -55,12 +57,12 @@ def own_symbol(name, w, left, right, desc, ds, fp=""):
 P, PI, PO, I, OC, NCP = "passive", "power_in", "power_out", "input", "open_collector", "passive"
 OWN = {}
 for a in (
-    ("ISOUSB111DWR", 20.32,
-     [("1", "VBUS1", PI), ("3", "V3P3V1", P), ("4", "NC", NCP), ("5", "NC", NCP), ("6", "UD-", "bidirectional"),
+    ("ADuM4160BRIZ", 20.32,
+     [("1", "VBUS1", PI), ("3", "V3P3V1", P), ("4", "PDEN", I), ("5", "SPU", I), ("6", "UD-", "bidirectional"),
       ("7", "UD+", "bidirectional"), ("2", "GND1", PI), ("8", "GND1", PI)],
-     [("16", "VBUS2", PI), ("14", "V3P3V2", P), ("13", "NC", NCP), ("12", "PIN", I), ("11", "DD-", "bidirectional"),
+     [("16", "VBUS2", PI), ("14", "V3P3V2", P), ("13", "SPD", I), ("12", "PIN", I), ("11", "DD-", "bidirectional"),
       ("10", "DD+", "bidirectional"), ("15", "GND2", PI), ("9", "GND2", PI)],
-     "Aislador USB 2.0 full speed, reforzado", "https://www.ti.com/lit/ds/symlink/isousb111.pdf",
+     "Aislador USB 2.0 full speed, 2 MOPP. Alternativa con la misma huella: ISOUSB111DWR", "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4160.pdf",
      "pinabio:Texas_DW0016B_SOIC-16W_HV"),
     ("THM3-0511WI", 20.32, [("22", "+VIN", PI), ("23", "+VIN", PI), ("2", "-VIN", PI)],
      [("14", "+VOUT", PO), ("11", "NC", NCP), ("16", "-VOUT", P)],
@@ -102,6 +104,10 @@ def lib_symbol(libid):
         out[1] = Q(name)
         s = out
     return s
+
+
+def lib_fp(name):
+    return next((x[2] for x in lib_symbol(name) if x[0] == "property" and x[1] == "Footprint"), "")
 
 
 def pins_of(sym):
@@ -163,10 +169,10 @@ s1.add("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", 35, 55, usb,
        fp="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", MPN="USB4105-GF-A")
 s1.add("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", 100, 40,
        {1: "USB_DP", 6: "USB_DP", 3: "USB_DN", 4: "USB_DN", 2: "GND_USB", 5: "VBUS_USB"}, MPN="USBLC6-2SC6")
-s1.add("U2", "pinabio:ISOUSB111DWR", "ISOUSB111DWR", 165, 45,
-       {1: "VBUS_USB", 3: "ISO_3V3_1", 4: None, 5: None, 6: "USB_DN", 7: "USB_DP", 2: "GND_USB", 8: "GND_USB",
-        16: "V_ISO", 14: "ISO_3V3_2", 13: None, 12: "ISO_3V3_2", 11: "ESP_DN", 10: "ESP_DP", 15: "GND", 9: "GND"},
-       MPN="ISOUSB111DWR")
+s1.add("U2", "pinabio:ADuM4160BRIZ", "ADuM4160BRIZ", 165, 45,
+       {1: "VBUS_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 2: "GND_USB", 8: "GND_USB",
+        16: "V_ISO", 14: "ISO_3V3_2", 13: "ISO_3V3_2", 12: "ISO_3V3_2", 11: "ISO_DDN", 10: "ISO_DDP", 15: "GND", 9: "GND"},
+       MPN="ADUM4160BRIZ-RL")
 s1.add("PS1", "pinabio:THM3-0511WI", "THM 3-0511WI", 165, 80,
        {22: "VBUS_USB", 23: "VBUS_USB", 2: "GND_USB", 14: "V_ISO", 11: None, 16: "GND"}, MPN="THM 3-0511WI")
 s1.add("U3", "Battery_Management:BQ24074RGT", "BQ24074RGT", 245, 55,
@@ -182,8 +188,8 @@ s1.add("U4", "pinabio:TPS63802DLA", "TPS63802DLA", 370, 45,
        MPN="TPS63802DLAR")
 s1.add("U5", "pinabio:TPS61023DRL", "TPS61023DRL", 370, 80,
        {3: "VSYS", 2: "AN_EN", 4: "GND", 6: "V5P3", 5: "BST_SW", 1: "FB_5V3"}, MPN="TPS61023DRLR")
-s1.add("U6", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2050PDBVR", 245, 100,
-       {1: "V5P3_F", 2: "GNDA", 3: "V5P3_F", 4: None, 5: "+5VA"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2050PDBVR")
+s1.add("U6", "Regulator_Linear:TPS7A20xxxDQN", "TPS7A2050PDQN", 245, 100,
+       {4: "V5P3_F", 2: "GNDA", 3: "V5P3_F", 5: "GNDA", 1: "+5VA"}, fp="Package_SON:Texas_X2SON-4_1x1mm_P0.65mm", MPN="TPS7A2050PDQNR")
 s1.add("U7", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2033PDBVR", 320, 105,
        {1: "V5P3", 2: "GND", 3: "V5P3", 4: None, 5: "ADS_DVDD"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2033PDBVR")
 s1.add("NT1", "Device:NetTie_2", "AGND-DGND", 385, 105, {1: "GNDA", 2: "GND"}, fp="NetTie:NetTie-2_SMD_Pad2.0mm")
@@ -204,13 +210,16 @@ s1.two("R7", "10k", "BQ_TS", "GND", dnp=True, Nota="Solo si la bateria no lleva 
 s1.two("C11", "10u", "VSYS", "GND", C10); s1.two("C12", "10u", "VBAT", "GND", C10)
 s1.two("R8", "100k", "~{PGOOD}", "+3V3"); s1.two("R9", "100k", "~{CHG}", "+3V3")
 s1.two("R10", "1M 1%", "VBAT", "VBAT_SNS"); s1.two("R11", "1M 1%", "VBAT_SNS", "GND"); s1.two("C13", "100n", "VBAT_SNS", "GND")
+s1.block("USB: resistencias serie (0 ohm si se monta ISOUSB111)", 110, 190)
+s1.two("R65", "24 1%", "USB_DN", "ISO_UDN"); s1.two("R66", "24 1%", "USB_DP", "ISO_UDP")
+s1.two("R67", "24 1%", "ISO_DDN", "ESP_DN"); s1.two("R68", "24 1%", "ISO_DDP", "ESP_DP")
 s1.block("3,3 V digital", 210, 125)
-s1.two("L1", "470n 5.4A", "BB_L1", "BB_L2", "Inductor_SMD:L_Coilcraft_XxL4020", MPN="XFL4015-471ME")
+s1.two("L1", "470n 7.5A", "BB_L1", "BB_L2", "Inductor_SMD:L_Changjiang_FXL0420")
 s1.two("R12", "511k 1%", "+3V3", "FB_3V3"); s1.two("R13", "91k 1%", "FB_3V3", "GND")
 s1.two("C14", "10u", "VSYS", "GND", C10); s1.two("C15", "22u", "+3V3", "GND", C10); s1.two("C16", "22u", "+3V3", "GND", C10)
 s1.two("R14", "1M", "PWR_EN", "GND")
 s1.block("5 V analógico: 5,28 V a LDO de 5,0 V", 310, 125)
-s1.two("L2", "1u 3A", "VSYS", "BST_SW", "Inductor_SMD:L_Coilcraft_XxL4020")
+s1.two("L2", "1u 6A", "VSYS", "BST_SW", "Inductor_SMD:L_Changjiang_FXL0420")
 s1.two("R15", "787k 1%", "V5P3", "FB_5V3"); s1.two("R16", "100k 1%", "FB_5V3", "GND")
 s1.two("C17", "10u", "VSYS", "GND", C10); s1.two("C18", "22u", "V5P3", "GND", C10)
 s1.two("FB1", "600R@100MHz", "V5P3", "V5P3_F"); s1.two("C19", "10u", "V5P3_F", "GNDA", C10)
@@ -294,6 +303,17 @@ for i, net in enumerate(("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET")
 s3.two("R64", "33", "SD_CLK_R", "SD_CLK"); s3.two("C69", "10u", "+3V3", "GND", C10); s3.two("C70", "100n", "+3V3", "GND")
 
 SHEETS = [s1, s2, s3]
+
+# Referencias de compra: piezas.csv manda sobre las escritas arriba
+PIEZAS = list(csv.DictReader(open(Path(__file__).with_name("piezas.csv"), encoding="utf8")))
+for s in SHEETS:
+    for p in s.parts:
+        if p["dnp"] or p["ref"][:2] in ("#F", "TP", "NT"):
+            continue
+        val = {"CH1+ (bipolar)": "CH1+ (bipolar)", "CH2+ (bipolar)": "CH1+ (bipolar)"}.get(p["val"], "CH1" if re.fullmatch(r"CH\d", p["val"]) else p["val"])
+        hit = [z for z in PIEZAS if z["valor"] == val and (z["huella"].lower() in (p["fp"] or lib_fp(p["lib"])).lower())]
+        assert len(hit) == 1, (p["ref"], p["val"], p["fp"], len(hit))
+        p["f"].update(MPN=hit[0]["mpn"], Fabricante=hit[0]["fabricante"], LCSC=hit[0]["lcsc"] or "-", Proveedor=hit[0]["proveedor"])
 
 
 # ------------------------------------------------------------------ escritura

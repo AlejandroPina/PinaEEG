@@ -5,3 +5,5 @@ _autosave-*
 ~*.lck
 __pycache__/
 *.net
+hardware/revision/*.zip
+hardware/fabricacion/gerbers/

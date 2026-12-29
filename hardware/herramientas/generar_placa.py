@@ -69,7 +69,7 @@ for c in doc["components"][1:]:
         f.SetExcludedFromBOM(True)
     f.SetField("Datasheet", (get(c, "datasheet") or [""])[0])
     f.GetField("Datasheet").SetVisible(False)
-    for k in ("MPN", "Nota"):
+    for k in ("MPN", "Nota", "Fabricante", "Proveedor", "LCSC"):
         v = next((get(x, "value")[0] for x in c if isinstance(x, list) and x[0] == "property" and get(x, "name")[0] == k), None)
         if v:
             f.SetField(k, v)
@@ -168,7 +168,7 @@ for x, y in ((4.5, 41.0), (4.5, H - 4.5), (W - 4.5, 46.5), (W - 4.5, H - 4.5)):
 # --- colocación automática del resto: junto a los pines indicados
 def zona(ref):
     ns = {p.GetNetname().split("/")[-1] for p in fps[ref].Pads()}
-    if ns & {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2"}:
+    if ns & {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN"}:
         return (0.7, 0.7, BX1 - 0.3, BY1 - 0.3)
     if ns & {"GNDA"}:
         return (36.0, 46.6, W - 1, 74)
@@ -223,16 +223,17 @@ AUTO = [
     ("C55", ("U8", 26), ("U8", 25)), ("C51", ("U8", 28), ("U8", 32)), ("C60", ("U8", 21), ("U8", 20)),
     ("C58", ("U8", 59), ("U8", 58)), ("C62", ("U8", 54), ("U8", 53)), ("C64", ("U8", 48), ("U8", 49)),
     ("R41", ("U8", 63), ("U8", 61)), ("C50", ("U8", 63), ("U8", 61)), ("R40", ("U8", 63), None),
-    ("C20", ("U6", 5), ("U6", 2)), ("C19", ("U6", 1), ("U6", 2)),
+    ("C20", ("U6", 1), ("U6", 2)), ("C19", ("U6", 4), ("U6", 2)),
     # convertidores
     ("C14", ("U4", 10), ("U4", 8)), ("C15", ("U4", 6), ("U4", 8)), ("C16", ("U4", 6), ("U4", 8)),
     ("R13", ("U4", 4), ("U4", 3)), ("R12", ("U4", 6), ("U4", 4), 1.5),
     ("C17", ("U5", 3), ("U5", 4)), ("C18", ("U5", 6), ("U5", 4)), ("R16", ("U5", 1), ("U5", 4)), ("R15", ("U5", 6), ("U5", 1), 1.5),
-    ("C21", ("U7", 1), ("U7", 2)), ("C22", ("U7", 5), ("U7", 2)), ("FB1", ("U5", 6), ("U6", 1)), ("R17", ("U5", 2), ("U5", 4)),
+    ("C21", ("U7", 1), ("U7", 2)), ("C22", ("U7", 5), ("U7", 2)), ("FB1", ("U5", 6), ("U6", 4)), ("R17", ("U5", 2), ("U5", 4)),
     # cargador
     ("C12", ("U3", 2), None), ("C11", ("U3", 10), None), ("R3", ("U3", 12), None), ("R4", ("U3", 16), None), ("R5", ("U3", 15), None),
     ("R6", ("U3", 14), None), ("R7", ("U3", 1), None), ("R8", ("U3", 7), None), ("R9", ("U3", 9), None), ("R14", ("SW1", 2), None),
     # aislamiento
+    ("R65", None, ("U2", 6)), ("R66", None, ("U2", 7)), ("R67", ("U2", 11), None), ("R68", ("U2", 10), None),
     ("C8", ("U2", 16), ("U2", 15)), ("C10", ("U2", 14), ("U2", 15)), ("C9", ("U2", 14), ("U2", 15)), ("C7", ("PS1", 14), ("PS1", 16)),
     ("C6", ("PS1", 14), ("PS1", 16)), ("C3", ("U2", 1), ("U2", 2)), ("C5", ("U2", 3), ("U2", 2)), ("C4", ("U2", 3), ("U2", 2)),
     ("C2", ("PS1", 23), ("PS1", 2)), ("C1", ("PS1", 23), ("PS1", 2)), ("F1", ("J1", "A4"), ("U1", 5)), ("R1", ("J1", "A5"), None), ("R2", ("J1", "B5"), None),
@@ -330,10 +331,10 @@ label("AISLAMIENTO 8 mm", 13, 50.0, 1.4)
 seg(XB, 0.8, XB, 9.5, pcbnew.F_SilkS, .2)
 
 # --- reglas y clases de red (van en el .kicad_pro)
-EXT = ["GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1"]
+EXT = ["GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1", "ISO_UDP", "ISO_UDN"]
 POT = ["VSYS", "V_ISO", "+3V3", "VBAT", "V5P3", "V5P3_F", "+5VA", "BB_L1", "BB_L2", "BST_SW", "ADS_DVDD"]
 full = lambda n: next(k for k in nets if k.split("/")[-1] == n)
-nc_ext = {p.GetNetname() for r, nums in (("J1", None), ("U2", ("4", "5"))) for p in fps[r].Pads()
+nc_ext = {p.GetNetname() for r, nums in (("J1", None),) for p in fps[r].Pads()
           if p.GetNetname().startswith("unconnected") and (nums is None or p.GetNumber() in nums)}
 cls = lambda n, clr, w, prio: {"name": n, "clearance": clr, "track_width": w, "via_diameter": 0.6, "via_drill": 0.3, "microvia_diameter": 0.3,
                                "microvia_drill": 0.1, "diff_pair_gap": 0.15, "diff_pair_width": 0.2, "diff_pair_via_gap": 0.25, "wire_width": 6,
@@ -346,7 +347,7 @@ pro = json.loads(pro_file.read_text(encoding="utf8"))
 pro["net_settings"] = {"classes": [cls("Default", 0.15, 0.2, 2147483647), cls("Externo", 0.15, 0.25, 0), cls("Potencia", 0.15, 0.3, 1), cls("Electrodo", 0.2, 0.15, 2)],
                        "meta": {"version": 5}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": pat}
 bd = pro.setdefault("board", {}).setdefault("design_settings", {})
-bd["rules"] = {"min_clearance": 0.127, "min_track_width": 0.127, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.2, "min_via_annular_width": 0.1,
+bd["rules"] = {"min_clearance": 0.11, "min_track_width": 0.127, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.2, "min_via_annular_width": 0.1,
                "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.19, "min_hole_to_hole": 0.25, "min_connection": 0.0, "min_resolved_spokes": 1,
                "min_silk_clearance": 0.0, "min_text_height": 0.5, "min_text_thickness": 0.08, "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True}
 

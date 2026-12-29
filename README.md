@@ -17,7 +17,8 @@ EEG de 8 canales, inalámbrico, abierto y asequible, para investigación y uso n
 | Requisitos y arquitectura | Propuesta; aislamiento y protección de electrodos aprobados |
 | Esquema y lista de materiales | Borrador v0.1; ERC sin avisos |
 | Placa | Borrador v0.1 trazado; DRC sin errores |
-| Revisión y presupuesto de fabricación | Siguiente |
+| Lista de compra y presupuesto | [Estimación](hardware/fabricacion/PRESUPUESTO.md): 252 a 304 USD por placa sin IVA, para 5 |
+| Revisión externa del diseño | Siguiente ([dossier](hardware/revision/PinaEEG_revision.md)) |
 | Firmware, pruebas de banco e integración con PinaBioNeuro | Sin empezar |
 
 Licencia: por decidir. Hasta entonces, todos los derechos reservados.

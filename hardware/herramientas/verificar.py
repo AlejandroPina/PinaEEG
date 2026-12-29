@@ -16,7 +16,7 @@ for x in sec["nets"][1:]:
             ref, pin = y[1][1], y[2][1]
             nets[name].add((ref, pin))
             part[ref].add(name)
-EXT = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1"}
+EXT = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1", "ISO_UDP", "ISO_UDN"}
 err = []
 missing = EXT - set(nets)
 if missing:
@@ -30,6 +30,14 @@ for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5,
             err.append(f"cadena de entrada del canal {i}{s}")
 if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
     err.append("referencia")
+U2 = {1: "VBUS_USB", 2: "GND_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 8: "GND_USB",
+      9: "GND", 10: "ISO_DDP", 11: "ISO_DDN", 12: "ISO_3V3_2", 13: "ISO_3V3_2", 14: "ISO_3V3_2", 15: "GND", 16: "V_ISO"}
+if any(("U2", str(k)) not in nets[v] for k, v in U2.items()):
+    err.append("patillas del aislador USB")
+if any(part[r] != s for r, s in (("R65", {"USB_DN", "ISO_UDN"}), ("R66", {"USB_DP", "ISO_UDP"}), ("R67", {"ISO_DDN", "ESP_DN"}), ("R68", {"ISO_DDP", "ESP_DP"}))):
+    err.append("resistencias serie USB")
+if any(("U6", str(k)) not in nets[v] for k, v in {1: "+5VA", 2: "GNDA", 3: "V5P3_F", 4: "V5P3_F"}.items()):
+    err.append("patillas del regulador de 5 V")
 val = {x[1][1]: next(y[1] for y in x if y[0] == "value") for x in sec["components"][1:]}
 if part["R40"] != {"BIASOUT", "E_BIAS"} or val["R40"] != "107k 1%":
     err.append("R40 limita la corriente de fallo por BIAS y debe ser de 107k")
