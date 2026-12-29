@@ -25,7 +25,8 @@
 <!-- PENDIENTE: el texto recibido se corta en el punto 3 de la sección 4. -->
 
 ## Notas del repositorio
-- Documentación en español. Arquitectura en `docs/architecture.md`; decisiones abiertas (`D1`, `D2`…) en `docs/decisiones-abiertas.md`; comprobaciones previas a fabricar en `docs/pcb-audit-checklist.md`.
-- No dar por cerrada una decisión abierta sin que la confirme el autor.
-- Problemas conocidos del firmware en `firmware/esp32_cyton_bridge/AUDITORIA.md`; actualizarla al corregirlos.
+- Documentación en español. El diseño se rehace desde cero: requisitos en `docs/requisitos.md`, donde solo lo marcado [A] viene del autor.
+- `referencia/` es material no validado: no usarlo como diseño vigente.
+- No dar por cerrada una propuesta [P] sin que la confirme el autor.
+- Problemas conocidos del firmware importado en `referencia/firmware/esp32_cyton_bridge/AUDITORIA.md`.
 - No subir credenciales WiFi, claves ni datos de EEG de personas.
