@@ -1,6 +1,6 @@
 # Arquitectura de PinaEEG
 
-**Propuesta, pendiente de aprobación.** Ningún componente está elegido en firme salvo indicación, y nada está probado.
+**Aprobado:** aislamiento integrado de datos y alimentación (opción A). El resto es propuesta y nada está probado. Componentes en [`componentes.md`](componentes.md).
 
 ## 1. Bloques
 
@@ -25,7 +25,7 @@ Un USB-C no permite saber si al otro lado hay una powerbank, un PC o un cargador
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **A. Datos y alimentación aislados (propuesta)** | Un solo USB-C para cargar, usar powerbank, programar y capturar; no depende de accesorios | Más coste; el DC/DC mete ruido que hay que filtrar |
+| **A. Datos y alimentación aislados (aprobada)** | Un solo USB-C para cargar, usar powerbank, programar y capturar; no depende de accesorios | Más coste; el DC/DC mete ruido que hay que filtrar |
 | B. USB sin aislar, captura bloqueada al conectarlo | Más barato | Sin powerbank ni captura por USB; el bloqueo no protege si los electrodos siguen puestos |
 | C. Aislador externo | Placa más sencilla | La seguridad depende de que el usuario lo ponga |
 
@@ -46,7 +46,7 @@ Condiciones de la opción A:
 
 - 14 *touchproof*: 8 canales, referencia, masa (BIAS) y 4 segundos polos.
 - Referencia común por SRB2, que se activa canal a canal y permite mezclar canales monopolares y bipolares. SRB1 no sirve: se conecta a todos a la vez.
-- **Por verificar:** a qué polo del canal se conecta SRB2. De ello depende el cableado de todos los electrodos.
+- SRB2 se conecta al polo positivo (INxP): el electrodo activo va a INxN y el segundo polo a INxP. Ver `componentes.md`.
 - Resistencia serie en cada electrodo, incluido BIAS, calculada para limitar la corriente en caso de fallo.
 - Sin filtro paso alto en la placa, para conservar los potenciales lentos.
 
@@ -59,6 +59,4 @@ Condiciones de la opción A:
 
 ## 6. Por decidir
 
-1. Opción de aislamiento (A, B o C).
-2. Verificación de SRB2.
-3. Modelos concretos de aislador, DC/DC, cargador, elevador y LDO, con precio y stock.
+1. Puntos pendientes de `componentes.md`.

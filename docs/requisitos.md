@@ -15,15 +15,15 @@
 - [A] De 2 a 4 canales configurables como bipolares. [P] Cuatro.
 - [A] Además de EEG, potenciales corticales lentos, ERP y EMG si apenas encarecen el equipo.
 - [P] Acoplamiento en continua, sin filtro paso alto en el hardware.
-- [P] 250, 500 y 1000 Hz; más frecuencia solo si la radio lo permite.
+- [A] Por USB, más frecuencia de muestreo con PinaBioNeuro. [P] BLE hasta 1000 Hz; USB hasta 4000 Hz, y 16000 Hz por probar.
 - [P] ADC ADS1299 y medida de impedancia.
 - [P] Conector previsto para una entrada de marcas aislada (ERP), sin montar al principio.
 
 ## 3. Conexión
 
 - [A] Bluetooth como vía principal.
-- [A] USB posible con aislador externo o fibra. [P] Aislamiento integrado, o captura por USB bloqueada de fábrica.
-- [A] Compatible con BrainFlow si es viable; otros programas no son prioritarios. El dongle queda aplazado.
+- [A] USB con aislamiento integrado de datos y alimentación (aprobado).
+- [A] Lectura directa desde PinaBioNeuro. Una biblioteca para BrainFlow es deseable, pero no prioritaria. El dongle queda aplazado.
 - [A] microSD para guardar una copia de la sesión.
 - [A] Protocolo propio que aproveche el microcontrolador.
 - [P] Dos modos: Cyton (250 Hz, 33 bytes) y Pina (contador amplio, marca de tiempo, CRC, impedancias, batería y eventos).
@@ -37,7 +37,8 @@
 ## 5. Alimentación y seguridad
 
 - [A] Idealmente 8 horas de autonomía, o alimentación externa con powerbank por USB.
-- [P] Batería LiPo. Captura con alimentación externa solo a través de la barrera de aislamiento (ver `arquitectura.md`).
+- [P] Batería LiPo.
+- [A] Captura con alimentación externa solo a través de la barrera de aislamiento (ver `arquitectura.md`).
 - [P] Diseñar teniendo en cuenta IEC 60601-1 e IEC 80601-2-26.
 
 ## 6. Licencia
