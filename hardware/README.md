@@ -28,7 +28,7 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | Punto | Cálculo | Resultado |
 |---|---|---|
 | 3,3 V | 0,5 V × (1 + 511k/91k) | 3,31 V |
-| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V) |
+| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V). **Con poca carga sube más: picos simulados de 5,62 V.** Corrección propuesta y sin aplicar en [`calculos/simulacion`](calculos/simulacion/README.md) |
 | Entrada del cargador | 1525/4,7k | 324 mA típ. |
 | Carga máxima | 890/2,2k | 405 mA |
 | Fin de carga | 0,03 × 3k/2,2k | 41 mA |

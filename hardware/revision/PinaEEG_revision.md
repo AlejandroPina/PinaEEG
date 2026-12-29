@@ -6,7 +6,7 @@ Actúa como ingeniero electrónico sénior con experiencia en EEG, señales de m
 
 **Archivos del paquete**
 
-1. `PinaEEG_revision.md`: este documento. Incluye **todas las conexiones en texto** (sección 5). Si un dibujo y el texto no coinciden, avisa.
+1. `PinaEEG_revision.md`: este documento. Incluye **todas las conexiones en texto** (sección 6). Si un dibujo y el texto no coinciden, avisa.
 2. `PinaEEG_esquema.pdf`: esquema.
 3. `PinaEEG_placa.pdf`: las cuatro capas de cobre y la colocación.
 4. `PinaEEG_placa_superior.png` y `PinaEEG_placa_inferior.png`: vistas 3D.
@@ -27,7 +27,7 @@ Actúa como ingeniero electrónico sénior con experiencia en EEG, señales de m
 3. ¿Son correctos los cálculos de corriente de fallo de la sección 4? ¿Falta alguna avería simple relevante?
 4. ¿La barrera de aislamiento es coherente (8 mm, ADuM4160BRIZ, THM 3-0511WI)? ¿Algo la puentea?
 5. ¿Secuencia de encendido, niveles lógicos y desacoplos del ADS1299 correctos? ¿Es adecuado C51 (100 µF, X5R, 6,3 V) en VCAP1?
-6. ¿Valores de cargador, elevador y reductor-elevador correctos? ¿Son estables con las bobinas y condensadores elegidos?
+6. **La más importante en esta vuelta.** ¿Valores de cargador, elevador y reductor-elevador correctos? Revisa la simulación de U4 y U5 (sección 5): ¿es sólida la conclusión de que U5 pasa de 5,5 V con poca carga? ¿Es correcto el cambio propuesto (C18 pasa a 3 × 22 µF, R16 a 6,04 kΩ y FB1 a 2,2 Ω)? ¿Hay una solución mejor o algún efecto negativo sobre U6, U7 o el ADS1299?
 7. ¿Qué ruido de los convertidores, del ESP32-S3 o de la división de masas puede llegar al EEG? ¿Es mejor un plano de masa único que uno partido y unido en NT1?
 8. ¿La protección ESD (TPD4E05U06) sirve aquí? Valora su fuga en potenciales lentos y que los electrodos pueden ser negativos respecto a masa.
 9. ¿Algún problema de fabricación, montaje, antena o temperatura?
@@ -53,6 +53,8 @@ Termina con: respuestas breves a las 10 preguntas, lo que no has podido comproba
 - Corriente de entrada del cargador corregida: 324 mA típicos.
 
 Busca sobre todo errores introducidos por estos cambios.
+
+**Cambio propuesto y todavía NO aplicado** en el esquema, la placa ni las conexiones de este paquete: el de U5 descrito en la sección 5.
 
 ## 2. Decisiones ya tomadas
 
@@ -234,7 +236,7 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | Punto | Cálculo | Resultado |
 |---|---|---|
 | 3,3 V | 0,5 V × (1 + 511k/91k) | 3,31 V |
-| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V) |
+| Elevador | 0,595 V × (1 + 47k/5,9k) | 5,33 V (5,19 a 5,48 V). **Con poca carga sube más: picos simulados de 5,62 V.** Corrección propuesta y sin aplicar en `calculos/simulacion` |
 | Entrada del cargador | 1525/4,7k | 324 mA típ. |
 | Carga máxima | 890/2,2k | 405 mA |
 | Fin de carga | 0,03 × 3k/2,2k | 41 mA |
@@ -365,11 +367,84 @@ El margen de F2 es mínimo: 49,6 µA. Puede convenir subir BIAS a 120 kΩ tras c
 
 En el [foro de TI](https://e2e.ti.com/support/data-converters-group/data-converters/f/data-converters-forum/934759/ads1299-60601-certification-using-ads1299), otro diseñador con ADS1299 usaba 51 kΩ para quedar bajo 50 µA y advertía de que un laboratorio podría exigir 10 µA, con unos 250 kΩ y mucho más ruido. TI no recomienda valores: remite al laboratorio de ensayo.
 
-## 5. Conexiones completas
+## 5. Simulación de los convertidores
+
+### Simulación de los convertidores (U4 y U5)
+
+**Conclusión:** U4 (3,3 V) se comporta bien. U5 (5,33 V) es estable, pero con poca carga pasa de los 5,5 V recomendados. **Hay un cambio propuesto que todavía no está aplicado en el esquema ni en la placa.**
+
+Es una simulación, no una medida: hay que confirmarla en el prototipo con osciloscopio.
+
+#### U5, elevador de 5,33 V (TPS61023)
+
+Con 10 mA (consumo supuesto), el chip trabaja a ráfagas y su salida sube por encima del valor calculado.
+
+| Batería 3,7 V, condensadores en el peor caso | Diseño actual | Cambio propuesto | Límite |
+|---|---|---|---|
+| Tensión con 10 mA (mín. / máx.) | 5,43 / **5,62 V** | 5,32 / 5,40 V | 5,5 V recomendado; 7 V absoluto |
+| Rizado en la salida de U5 | 193 mVpp | 79 mVpp | |
+| Rizado a la entrada de U6 | 233 mVpp | 56 mVpp | |
+
+**Cambio propuesto**
+
+1. C18: de un condensador de 22 µF a tres iguales en paralelo.
+2. R16: de 5,9 a 6,04 kΩ (0,1 %).
+3. FB1: de ferrita de 600 Ω a 100 MHz a resistencia de 2,2 Ω. La ferrita y C19 resuenan cerca de 80 kHz, justo donde caen las ráfagas. La caída de tensión con 10 mA es de 22 mV.
+
+Con la versión propuesta y baterías de 3,3, 3,7 y 4,4 V:
+
+- Arranque: llega al 95 % entre 0,47 y 0,70 ms después de encender, con un pico de 5,40 V y hasta 1,93 A de entrada.
+- Salto de 10 a 60 mA: entre 5,31 y 5,40 V.
+- Salto de 10 a 310 mA (exagerado, para forzar el lazo): baja a 5,27 V y no oscila de forma creciente.
+
+**Tolerancias:** sumando el margen de la referencia y de las resistencias, el mínimo sería de 5,13 V y el pico máximo de 5,50 V, justo en el límite. El máximo de la referencia con poca carga (616 mV) es supuesto: TI no lo publica. En el extremo bajo, U6 se queda con muy poco margen sobre 5,0 V y filtraría peor.
+
+**Ruido hacia el ADS1299:** 56 mVpp entre unos 27 y 37 kHz, filtrados por U6 con unos 75 dB, dan unos 10 µVpp en +5VA. Es una estimación, no una simulación, y el dato de 75 dB está medido con más margen de tensión del que hay aquí.
+
+#### U4, reductor-elevador de 3,3 V (TPS63802)
+
+PWM forzado, 60 mA de base y salto brusco de 400 mA, similar o mayor que un pico de radio. Solo se cuentan C15 y C16 en el peor caso, salvo donde se indica.
+
+| Batería | Mínimo en el salto | Recuperación a ±10 mV | Máximo al quitarlo | Pico en el arranque |
+|---|---|---|---|---|
+| 3,2 V | 3,25 V | unos 25 µs * | 3,39 V | 3,37 V |
+| 3,4 V | 3,25 V | unos 45 µs * | 3,39 V | 3,37 V |
+| 3,7 V | 3,24 V | 30 µs | 3,38 V | 3,38 V |
+| 4,4 V | 3,24 V | 31 µs | 3,38 V | 3,42 V |
+| 3,7 V, sumando C67 y C69 | 3,25 V | 47 µs | 3,36 V | 3,45 V |
+
+\* Ensayo más corto: el salto llega justo al acabar el arranque y dura 45 µs, así que la recuperación es orientativa.
+
+Todo queda dentro del margen del ESP32-S3 (3,0 a 3,6 V).
+
+La oscilación tras el salto es de un solo rebote de unos 10 mV y se apaga: no hay señales de inestabilidad.
+
+#### Hasta dónde fiarse
+
+- **Contraste con la hoja de datos de U5** (SLVSF14B, figuras 8-4 y 8-7, leídas a ojo). Salto de 0,8 a 1,5 A: TI mide una caída de unos 300 mV y unos 40 µs de recuperación; la simulación, unos 200 mV (con 30 µF efectivos supuestos) y el mismo tiempo. Con 50 mA, TI mide ráfagas de 3 pulsos y 95 mVpp; la simulación da ráfagas de 5 pulsos. Por eso el rizado simulado es **probablemente pesimista**, pero la propia figura muestra picos un 3 % por encima de la tensión nominal: el problema no es del simulador.
+- **U4 no se ha contrastado con figuras de TI**, solo con su tensión y su retardo de arranque.
+- El rizado de U5 depende de detalles del modelo: cambiando sus diodos internos, en el circuito propuesto baja de 56 a 16 mVpp a la entrada de U6. Las comprobaciones de ajuste numérico (`cshunt`) coinciden en unos pocos milivoltios.
+- Los modelos no incluyen la temperatura. Tampoco se han simulado las pistas de la placa, el apagado, los cortocircuitos ni el paso de batería a USB.
+- Los valores de inductancia y resistencia de la ferrita son supuestos.
+
+#### Repetirla
+
+Los modelos son de Texas Instruments y no se incluyen aquí: [TPS61023](https://www.ti.com/lit/zip/SLVMD68) y [TPS63802](https://www.ti.com/lit/zip/SLVMCX1). Hace falta KiCad 10, que trae ngspice.
+
+```powershell
+python adapta.py TPS61023_TRANS.LIB u5.lib
+python adapta.py TPS63802_TRANS.LIB u4.lib
+python casos.py
+python lanza.py 8 prop_37.cir u4_37.cir
+```
+
+`adapta.py` corrige cuatro diferencias entre PSpice y ngspice: `10A` (ngspice lo lee como 10⁻¹⁷), `^` como «o exclusivo», `LIMIT` con los topes invertidos y un bucle lógico sin retardo. Los casos de U4 tardan más de media hora.
+
+## 6. Conexiones completas
 
 Generadas a partir del esquema de KiCad. Formato: pin/función → red. GND_USB es la masa del lado externo; GND y GNDA, las del lado de la persona.
 
-### 5.1 Circuitos integrados, conectores y otros
+### 6.1 Circuitos integrados, conectores y otros
 
 **D1** — TPD4E05U06DQA, TPD4E05U06DQAR, USON-10_2.5x1.0mm_P0.5mm  
 1/D1+ → E_BIAS; 2/D1- → E8N; 3/GND → GNDA; 4/D2+ → E7N; 5/D2- → E6N; 6/NC → (sin conectar); 7/NC → (sin conectar); 8/GND → GNDA; 9/NC → (sin conectar); 10/NC → (sin conectar)
@@ -492,7 +567,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 1/1OE → GND; 2/1A0 → ESP_SCLK; 3/2Y0 → ~{ADS_RST}; 4/1A1 → ESP_MOSI; 5/2Y1 → ~{ADS_PWDN}; 6/1A2 → ESP_CS; 7/2Y2 → (sin conectar); 8/1A3 → ESP_START; 9/2Y3 → (sin conectar); 10/GND → GND; 11/2A3 → GND; 12/1Y3 → ADS_START; 13/2A2 → GND; 14/1Y2 → BUF_CS; 15/2A1 → ~{ESP_PWDN}; 16/1Y1 → BUF_MOSI; 17/2A0 → ~{ESP_RST}; 18/1Y0 → BUF_SCLK; 19/2OE → GND; 20/VCC → ADS_DVDD
 
 
-### 5.2 Piezas de dos terminales
+### 6.2 Piezas de dos terminales
 
 | Ref. | Valor | Terminal 1 | Terminal 2 | Referencia |
 |---|---|---|---|---|
@@ -632,7 +707,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | SW2 | RESET | ESP_EN | GND | TS-1187A-B-A-B |
 | SW3 | BOOT | ESP_BOOT | GND | TS-1187A-B-A-B |
 
-### 5.3 Redes
+### 6.3 Redes
 
 - **+3V3**: C15.1, C16.1, C67.1, C68.1, C69.1, C70.1, J3.4, J4.1, J5.1, Q1.2, R12.1, R50.2, R51.1, R52.1, R58.1, R59.1, R60.1, R61.1, R62.1, R63.1, R8.2, R9.2, U4.6, U9.2
 - **+5VA**: C20.1, C58.1, C59.1, C60.1, C61.1, C62.1, C63.1, U6.1, U8.19, U8.21, U8.22, U8.54, U8.56, U8.59
@@ -755,7 +830,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - **~{ESP_RST}**: R48.1, U10.17, U9.12
 - **~{PGOOD}**: Q1.1, R8.1, U3.7, U9.8
 
-## 6. Comprobaciones hechas
+## 7. Comprobaciones hechas
 
 - ERC de KiCad: 0 avisos.
 - DRC de KiCad: 4 DRC violations; 0 unconnected pads; 0 Footprint errors. Las infracciones son avisos de serigrafía.
@@ -764,9 +839,10 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 - La regla de 8 mm salta si se mete una pista en la barrera.
 - El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.
 - BIAS: solo un modelo lineal propio.
-- **Sin hacer:** simulación de los convertidores, medidas, revisión por un especialista y prueba de las huellas con piezas reales.
+- Convertidores U4 y U5: simulados con los modelos de TI (sección 5), sin medidas reales.
+- **Sin hacer:** medidas, revisión por un especialista y prueba de las huellas con piezas reales.
 
-## 7. Presupuesto
+## 8. Presupuesto
 
 ### Presupuesto estimado: 5 placas montadas
 

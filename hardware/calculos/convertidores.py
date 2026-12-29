@@ -1,6 +1,6 @@
 """Peor caso de U5 (TPS61023, 5,33 V) y U4 (TPS63802, 3,3 V) con datos de hoja de datos.
 
-NO comprueba la estabilidad del lazo ni el arranque: la compensación es interna y hacen falta los modelos de TI.
+La estabilidad, el arranque y los saltos de carga están en simulacion/README.md (modelos de TI con ngspice).
 Fuentes: TPS61023 SLVSF14B (6.3, 6.5, 7.4.2); TPS63802 SLVSEU9D (8.3, 10.2.2); TPS7A20 SBVS338H (5.5);
 Samsung CL21A226MAQNNNE, curva 3, leída a ojo (error de unos 5 puntos). Consumo analógico SUPUESTO: 10 mA.
 """
@@ -27,7 +27,7 @@ def salida(r1, r2):
 print("Tensión de U5 (mín / típ / máx). 616 mV en poca carga es SUPUESTO: TI no da máximo")
 print("  Límites: ajuste recomendado hasta 5,5 V; protección por sobretensión desde 5,5 V")
 salida(47, 5.9)
-salida(46.4, 5.9)
+salida(47, 6.04)                           # cambio propuesto (R16), sin aplicar
 
 print("Rizado de U5 con poca carga (10 mA), si cada ráfaga fuera de N ciclos")
 VO, L, FSW, I = 5.33, 1e-6, 1e6, 0.010

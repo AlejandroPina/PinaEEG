@@ -53,7 +53,7 @@ Actúa como ingeniero electrónico sénior con experiencia en EEG, señales de m
 
 **Archivos del paquete**
 
-1. `PinaEEG_revision.md`: este documento. Incluye **todas las conexiones en texto** (sección 5). Si un dibujo y el texto no coinciden, avisa.
+1. `PinaEEG_revision.md`: este documento. Incluye **todas las conexiones en texto** (sección 6). Si un dibujo y el texto no coinciden, avisa.
 2. `PinaEEG_esquema.pdf`: esquema.
 3. `PinaEEG_placa.pdf`: las cuatro capas de cobre y la colocación.
 4. `PinaEEG_placa_superior.png` y `PinaEEG_placa_inferior.png`: vistas 3D.
@@ -74,7 +74,7 @@ Actúa como ingeniero electrónico sénior con experiencia en EEG, señales de m
 3. ¿Son correctos los cálculos de corriente de fallo de la sección 4? ¿Falta alguna avería simple relevante?
 4. ¿La barrera de aislamiento es coherente (8 mm, ADuM4160BRIZ, THM 3-0511WI)? ¿Algo la puentea?
 5. ¿Secuencia de encendido, niveles lógicos y desacoplos del ADS1299 correctos? ¿Es adecuado C51 (100 µF, X5R, 6,3 V) en VCAP1?
-6. ¿Valores de cargador, elevador y reductor-elevador correctos? ¿Son estables con las bobinas y condensadores elegidos?
+6. **La más importante en esta vuelta.** ¿Valores de cargador, elevador y reductor-elevador correctos? Revisa la simulación de U4 y U5 (sección 5): ¿es sólida la conclusión de que U5 pasa de 5,5 V con poca carga? ¿Es correcto el cambio propuesto (C18 pasa a 3 × 22 µF, R16 a 6,04 kΩ y FB1 a 2,2 Ω)? ¿Hay una solución mejor o algún efecto negativo sobre U6, U7 o el ADS1299?
 7. ¿Qué ruido de los convertidores, del ESP32-S3 o de la división de masas puede llegar al EEG? ¿Es mejor un plano de masa único que uno partido y unido en NT1?
 8. ¿La protección ESD (TPD4E05U06) sirve aquí? Valora su fuga en potenciales lentos y que los electrodos pueden ser negativos respecto a masa.
 9. ¿Algún problema de fabricación, montaje, antena o temperatura?
@@ -101,6 +101,8 @@ Termina con: respuestas breves a las 10 preguntas, lo que no has podido comproba
 
 Busca sobre todo errores introducidos por estos cambios.
 
+**Cambio propuesto y todavía NO aplicado** en el esquema, la placa ni las conexiones de este paquete: el de U5 descrito en la sección 5.
+
 ## 2. Decisiones ya tomadas
 
 - Uso no clínico: investigación y neurofeedback. Se diseña sin cerrar la puerta a una certificación futura. Equipo de mesa.
@@ -114,14 +116,15 @@ Busca sobre todo errores introducidos por estos cambios.
 ## 3. Arquitectura, piezas y placa
 """
 t = [PIDE, inserta("../docs/arquitectura.md"), inserta("../docs/componentes.md"), inserta("README.md"), "## 4. Corriente de fallo en los electrodos", inserta("../docs/seguridad_electrodos.md"),
-     "## 5. Conexiones completas", "Generadas a partir del esquema de KiCad. Formato: pin/función → red. GND_USB es la masa del lado externo; GND y GNDA, las del lado de la persona.",
-     "### 5.1 Circuitos integrados, conectores y otros", "\n".join(varios),
-     "### 5.2 Piezas de dos terminales", "| Ref. | Valor | Terminal 1 | Terminal 2 | Referencia |\n|---|---|---|---|---|\n" + "\n".join(dos),
-     "### 5.3 Redes", "\n".join(f"- **{k}**: {', '.join(sorted(v))}" for k, v in sorted(redes.items())),
-     "## 6. Comprobaciones hechas", "- ERC de KiCad: 0 avisos.\n- DRC de KiCad: " + "; ".join(f"{a} {b}" for a, b in drc) + ". Las infracciones son avisos de serigrafía.\n"
+     "## 5. Simulación de los convertidores", inserta("calculos/simulacion/README.md"),
+     "## 6. Conexiones completas", "Generadas a partir del esquema de KiCad. Formato: pin/función → red. GND_USB es la masa del lado externo; GND y GNDA, las del lado de la persona.",
+     "### 6.1 Circuitos integrados, conectores y otros", "\n".join(varios),
+     "### 6.2 Piezas de dos terminales", "| Ref. | Valor | Terminal 1 | Terminal 2 | Referencia |\n|---|---|---|---|---|\n" + "\n".join(dos),
+     "### 6.3 Redes", "\n".join(f"- **{k}**: {', '.join(sorted(v))}" for k, v in sorted(redes.items())),
+     "## 7. Comprobaciones hechas", "- ERC de KiCad: 0 avisos.\n- DRC de KiCad: " + "; ".join(f"{a} {b}" for a, b in drc) + ". Las infracciones son avisos de serigrafía.\n"
      "- Ninguna señal corre fuera de su masa (`revisar_masas.py`); solo cruza V5P3_F, la alimentación del regulador analógico.\n- Patillas y medidas de U9, J1 y J3, y patillas de Q1, comparadas con el plano del fabricante.\n- La regla de 8 mm salta si se mete una pista en la barrera.\n- El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.\n"
-     "- BIAS: solo un modelo lineal propio.\n- **Sin hacer:** simulación de los convertidores, medidas, revisión por un especialista y prueba de las huellas con piezas reales.",
-     "## 7. Presupuesto", inserta("fabricacion/PRESUPUESTO.md")]
+     "- BIAS: solo un modelo lineal propio.\n- Convertidores U4 y U5: simulados con los modelos de TI (sección 5), sin medidas reales.\n- **Sin hacer:** medidas, revisión por un especialista y prueba de las huellas con piezas reales.",
+     "## 8. Presupuesto", inserta("fabricacion/PRESUPUESTO.md")]
 md = "\n\n".join(t) + "\n"
 assert "C:\\" not in md and "Users" not in md and "@" not in md.replace("600R@100MHz", ""), "hay datos personales o rutas"
 (OUT / "PinaEEG_revision.md").write_text(md, encoding="utf8", newline="\n")
