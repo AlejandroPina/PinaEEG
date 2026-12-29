@@ -1,0 +1,19 @@
+Designator,Component,Manufacturer,MPN,Qty,Package,Status,LCSC_Part_Hint,Datasheet_Notes
+U1,MCU Module,Espressif,ESP32-WROOM-32E,1,SMD_Module_PCB_Ant,UNVERIFIED_STOCK,C701342,Confirm antenna keep-out, strapping pins, and SPI/UART assignment
+U2,24-bit 8-Ch EEG ADC,Texas Instruments,ADS1299IPAG,1,TQFP-64,GLOBAL_SOURCING_PENDING,TBD,Verify AVDD/AVSS/DVDD rails, CLKSEL, and sourcing lead time
+U3,USB-to-UART Bridge,Silicon Labs,CP2102N,1,QFN_PENDING_VARIANT,UNVERIFIED_STOCK,C116503,Confirm exact package variant and USB_GND isolation boundary
+U4,Dual Digital Isolator,Texas Instruments,ISO7721,1,SOIC-8_PENDING_VARIANT,UNVERIFIED_STOCK,C130545,Verify VCC1/VCC2 rails, propagation delay, and decoupling
+U5,LiPo Charger IC,PENDING_VERIFY,TP4056,1,SOP-8_EP,UNVERIFIED_STOCK,C16581,Check charge current resistor and isolation from EEG capture
+U6,3.3V LDO Regulator,PENDING_VERIFY,AP2112K-3.3,1,SOT-23-5,UNVERIFIED_STOCK,C51115,Verify dropout under WiFi/BT TX peaks and ESR limits
+U7,Boost Converter,PENDING_VERIFY,TPS61222,1,SC-70-6,UNVERIFIED_STOCK,C45838,Confirm inductor value, switching noise, and analog post-filtering
+U8,5V Low-Noise LDO,PENDING_VERIFY,LP2985-50,1,SOT-23-5,UNVERIFIED_STOCK,C14582,Verify headroom vs LiPo discharge curve and AGND return
+U9,Battery Protector IC,PENDING_VERIFY,DW01A,1,SOT-23-6,UNVERIFIED_STOCK,C11438,Verify over-discharge threshold and pairing with Q1
+Q1,Dual MOSFET,PENDING_VERIFY,FS8205A,1,TSSOP-8,UNVERIFIED_STOCK,C2955,Confirm RDS(on) and battery protection schematic
+L1,Power Inductor,PENDING_VERIFY,4.7uH_Shielded,1,SMD_Power_TBD,UNVERIFIED_STOCK,C1048,Match saturation current and DCR to U7 datasheet
+FB1-FB2,Ferrite Beads,PENDING_VERIFY,600R_at_100MHz,2,0603_or_0402,UNVERIFIED_STOCK,TBD,Check impedance curve and DC current rating on rails
+C_PWR,Bulk Ceramic Caps,PENDING_VERIFY,10uF_22uF_X5R_X7R,6,0603,UNVERIFIED_STOCK,TBD,Account for DC bias derating on regulator inputs/outputs
+C_DEC,Decoupling Caps,PENDING_VERIFY,0.1uF_1uF_NP0_X7R,15,0402_or_0603,UNVERIFIED_STOCK,TBD,Place adjacent to IC supply pins; check AGND/DGND split
+R_MISC,Resistors Assorted,PENDING_VERIFY,10k_1k_220R_4k99,1,0402_or_0603,UNVERIFIED_STOCK,TBD,Split into individual lines with tolerances before PCBA upload
+J1,USB Type-C Receptacle,PENDING_VERIFY,USB-C_16P,1,SMD_USB_C,UNVERIFIED_STOCK,TBD,Verify CC resistors, shield tie to USB_GND, and mechanical keep-out
+J2,Battery Connector,PENDING_VERIFY,JST-PH_2P_2.0mm,1,TH_or_SMD_2P,UNVERIFIED_STOCK,TBD,Verify polarity silkscreen and Net Tie reference location
+H1,Electrode Header,PENDING_VERIFY,PinHeader_1x10_2.54mm,1,THT_2.54mm,UNVERIFIED_STOCK,TBD,Confirm OpenBCI pinout mapping and RC input filter placement

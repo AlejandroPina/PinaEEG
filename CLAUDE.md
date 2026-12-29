@@ -1,6 +1,6 @@
 # PinaEEG
 
-EEG de 8 canales: ADS1299 + ESP32, con enlace USB aislado. Fase de diseño: aún no hay KiCad ni BOM; el firmware está en saneamiento y no compila (falta `config.h`).
+EEG de 8 canales: ADS1299 + ESP32, con enlace USB aislado. Fase de diseño: aún no hay KiCad; la BOM es preliminar y el firmware está en saneamiento, sin compilar.
 
 - Documentación en español. Arquitectura y decisiones abiertas en `docs/architecture.md`; comprobaciones previas a fabricar en `docs/pcb-audit-checklist.md`.
 - No dar por cerrada una decisión marcada como abierta (`D1`, `D2`…) sin que la confirme el autor. Al cerrarla, actualizar `docs/architecture.md`.

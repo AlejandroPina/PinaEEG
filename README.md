@@ -25,7 +25,7 @@ PinaEEG/
 │   ├── architecture.md          # Dominios de tierra, alimentación y aislamiento
 │   └── pcb-audit-checklist.md   # Verificaciones ERC/DRC y pre-PCBA
 ├── firmware/
-│   └── esp32_cyton_bridge/      # Firmware ESP32 (en saneamiento; falta config.h)
+│   └── esp32_cyton_bridge/      # Firmware ESP32 (en saneamiento, sin compilar)
 ├── hardware/                    # Proyecto KiCad (pendiente de crear)
-└── bom/                         # Listas de materiales y comprobaciones de stock (pendiente)
+└── bom/                         # Lista de materiales preliminar, sin verificar
 ```

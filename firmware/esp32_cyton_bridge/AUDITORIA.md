@@ -1,10 +1,10 @@
 # Auditoría del firmware
 
-Revisión estática del código recibido, que se conserva sin cambios. **No se ha compilado** (falta `config.h`) ni probado en placa. Los puntos sobre registros y tiempos del ADS1299 deben confirmarse con el [datasheet](https://www.ti.com/lit/gpn/ADS1299).
+Revisión estática del código recibido, que se conserva sin cambios. **No se ha compilado** ni probado en placa. Los puntos sobre registros y tiempos del ADS1299 deben confirmarse con el [datasheet](https://www.ti.com/lit/gpn/ADS1299).
 
 ## Bloqueantes
 
-1. **Falta `config.h`.** Debe definir pines, `ADS_SPI_HZ`, `CYTON_PACKET_SIZE`, `MODE_*`, `NVS_*` y `LOG_INFO`.
+1. **Sin compilar.** `config.h` ya está incorporado; falta comprobar que el conjunto compila para ESP32-WROOM-32E.
 2. **`BluetoothSerial` no funciona en el ESP32-S3**, que no tiene Bluetooth clásico. Hay que usar un ESP32 clásico o pasar a BLE (D2).
 3. **Sin referencia común ni BIAS realimentado.** `CHnSET = 0x60` deja SRB2 abierto y no se activa SRB1: los canales quedan en diferencial. `BIAS_SENSP` y `BIAS_SENSN` no se escriben, así que BIAS no deriva de los electrodos.
 4. **Los comandos no son los de Cyton.** Usa `START`/`STOP`, no `b`/`s`/`v`. La trama sí tiene formato Cyton, pero un programa que espere una Cyton no podrá iniciar la captura (D9).
