@@ -47,7 +47,7 @@ Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas
 
 ## Pendiente antes de la PCB
 
-1. **Corriente de fallo en los electrodos.** Con 4,99 kΩ, un fallo interno que ponga 5 V en un electrodo daría hasta 1 mA; por BIAS (10 kΩ), 0,5 mA. IEC 60601-1 fija un orden de 50 µA en continua para primer fallo. Subir las resistencias añade ruido. Hay que decidir la estrategia y confirmarla con la norma.
+1. **Corriente de fallo en los electrodos.** El esquema actual permitiría hasta unos 0,5 mA, unas 10 veces el objetivo. Opciones y recomendación en [`docs/seguridad_electrodos.md`](../docs/seguridad_electrodos.md).
 2. **Montaje del 36619.** El plano indica que no sirve para soldadura por ola y remite a los modelos 41828 y 41829. Hay que consultarlo con el montador.
 3. Fuga de los protectores TPD4E05U06 y su efecto en potenciales lentos.
 4. Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.

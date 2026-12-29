@@ -7,6 +7,7 @@ EEG de 8 canales, inalámbrico, abierto y asequible, para investigación y uso n
 - [`docs/requisitos.md`](docs/requisitos.md): requisitos.
 - [`docs/arquitectura.md`](docs/arquitectura.md): bloques, aislamiento y seguridad.
 - [`docs/componentes.md`](docs/componentes.md): componentes, coste y cableado de electrodos.
+- [`docs/seguridad_electrodos.md`](docs/seguridad_electrodos.md): corriente de fallo, opciones y recomendación.
 - [`docs/certificacion.md`](docs/certificacion.md): qué implicaría una certificación médica futura.
 - [`hardware/`](hardware/README.md): proyecto KiCad 10. [Esquema en PDF](hardware/salidas/PinaEEG_esquema.pdf) y [lista de materiales](hardware/salidas/BOM.csv).
 - [`referencia/`](referencia/LEEME.md): respaldo temporal de material previo; se eliminará.
