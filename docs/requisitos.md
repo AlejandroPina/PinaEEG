@@ -6,7 +6,8 @@
 
 - [A] Prototipo propio que después se pueda compartir o vender como proyecto abierto.
 - [A] Que no cierre la puerta a una certificación clínica futura.
-- [A] Coste orientativo de 300 a 400 € y venta en torno a 600 €. Falta decidir qué incluye el coste.
+- [A] Coste orientativo de 300 a 400 € solo la placa montada, sin ser un límite, y venta en torno a 600 €.
+- [A] Equipo de mesa.
 
 ## 2. Señal
 
@@ -16,13 +17,14 @@
 - [P] Acoplamiento en continua, sin filtro paso alto en el hardware.
 - [P] 250, 500 y 1000 Hz; más frecuencia solo si la radio lo permite.
 - [P] ADC ADS1299 y medida de impedancia.
-- [P] Entrada de marcas externas aislada para ERP.
+- [P] Conector previsto para una entrada de marcas aislada (ERP), sin montar al principio.
 
 ## 3. Conexión
 
 - [A] Bluetooth como vía principal.
 - [A] USB posible con aislador externo o fibra. [P] Aislamiento integrado, o captura por USB bloqueada de fábrica.
 - [A] Compatible con BrainFlow si es viable; otros programas no son prioritarios. El dongle queda aplazado.
+- [A] microSD para guardar una copia de la sesión.
 - [A] Protocolo propio que aproveche el microcontrolador.
 - [P] Dos modos: Cyton (250 Hz, 33 bytes) y Pina (contador amplio, marca de tiempo, CRC, impedancias, batería y eventos).
 - [P] ESP32-S3 con BLE.
@@ -34,7 +36,8 @@
 
 ## 5. Alimentación y seguridad
 
-- [P] Batería LiPo. Sin captura mientras se carga.
+- [A] Idealmente 8 horas de autonomía, o alimentación externa con powerbank por USB.
+- [P] Batería LiPo. Captura con alimentación externa solo a través de la barrera de aislamiento (ver `arquitectura.md`).
 - [P] Diseñar teniendo en cuenta IEC 60601-1 e IEC 80601-2-26.
 
 ## 6. Licencia
@@ -43,4 +46,10 @@
 
 ## 7. Fuera de la primera versión
 
+- [A] Otros sensores (pulso, respiración, GSR): van en PinaBioSensors.
 - [P] 16 canales, dongle y certificación.
+
+## 8. Fabricación
+
+- [A] Placa entregada totalmente soldada; el autor no suelda.
+- [P] Primera tirada de 5 placas montadas.
