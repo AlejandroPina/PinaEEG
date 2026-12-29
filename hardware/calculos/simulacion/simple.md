@@ -97,7 +97,7 @@ Con 150 kΩ y SRB2, la referencia carga con las ocho entradas (160 pF) y cada el
 | 148 pF añadidos en cada electrodo (desajuste del 5 %) | 51 a 80 dB |
 | Amplificador seguidor en la referencia (25 pF supuestos) | 64 a 88 dB |
 
-BIAS añade 8 a 15 dB con 47 nF. Con 100 nF añade 5 a 10 dB, pero su margen de fase sube de 46/20° a 61/30°. El objetivo de 90 dB que propone ChatGPT no se alcanza de forma garantizada en este cálculo. **Pendiente:** elegir y simular el seguidor de la referencia, con su ruido y sus averías.
+BIAS añade 8 a 15 dB con 47 nF. Con 100 nF añade 5 a 10 dB, pero su margen de fase sube de 46/20° a 61/30°. El objetivo de 90 dB que propone ChatGPT no se alcanza de forma garantizada en este cálculo. El seguidor ya está elegido y calculado, con hipótesis más completas, en [referencia.md](../referencia.md).
 
 ## Hasta dónde fiarse
 
