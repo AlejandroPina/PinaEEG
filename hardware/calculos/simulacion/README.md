@@ -1,5 +1,7 @@
 # Simulación de los convertidores (U4 y U5)
 
+> La alternativa que sustituiría a U5 está en [bipolar.md](bipolar.md).
+
 **Conclusión:** U4 (3,3 V) se comporta bien. U5 (5,33 V) es estable, pero con poca carga pasa de los 5,5 V recomendados. **Hay un cambio propuesto que todavía no está aplicado en el esquema ni en la placa.**
 
 Es una simulación, no una medida: hay que confirmarla en el prototipo con osciloscopio.
