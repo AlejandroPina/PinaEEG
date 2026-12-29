@@ -31,8 +31,8 @@ if not PREVIO:
 
 # --- vías de masa: una junto a cada pad de masa y una malla general, solo donde caben
 MM = 1000000
-ZONAS = {"GND_USB": [(1.2, 1.2, 25.3, 45.3)], "GND": [(34.7, 1.2, 105.8, 45.5), (105.8, 7.2, 144.8, 45.5), (70.1, 45.0, 78.3, 48.95)],
-         "GNDA": [(34.7, 47.2, 69.0, 88.8), (69.0, 50.05, 79.4, 88.8), (79.4, 47.2, 144.8, 88.8), (1.2, 54.8, 34.7, 88.8)]}
+ZONAS = {"GND_USB": [(1.2, 1.2, 25.3, 45.3)], "GND": [(34.7, 1.2, 105.8, 45.5), (105.8, 7.2, 144.8, 45.5), (70.1, 45.0, 78.3, 48.95), (65.5, 45.0, 70.1, 47.55)],
+         "GNDA": [(34.7, 47.2, 64.4, 88.8), (64.4, 48.65, 66.0, 88.8), (66.0, 49.7, 69.0, 88.8), (69.0, 50.05, 79.4, 88.8), (79.4, 47.2, 144.8, 88.8), (1.2, 54.8, 34.7, 88.8)]}
 RV, CL = 0.3, 0.2            # radio de vía y margen, mm
 short = lambda n: n.split("/")[-1]
 obst, hol = [], []           # (caja, objeto, red, capas)
@@ -115,6 +115,15 @@ if PREVIO:
         for q in (pts[0], pts[-1]):
             v = pcbnew.PCB_VIA(b)
             v.SetPosition(q); v.SetWidth(int(0.6 * MM)); v.SetDrill(int(0.3 * MM)); v.SetNetCode(ini.GetNetCode()); b.Add(v); add(v)
+    # AVSS (patilla 53): sale recta entre sus vecinas y baja a la masa analógica bajo el chip
+    p = b.FindFootprintByReference("U8").FindPadByNumber("53")
+    c = p.GetPosition()
+    q1, q2 = pcbnew.VECTOR2I(c.x + int(1.15 * MM), c.y), pcbnew.VECTOR2I(c.x + int(2.2 * MM), c.y + int(1.05 * MM))
+    for p0, p1 in ((c, q1), (q1, q2)):
+        t = pcbnew.PCB_TRACK(b)
+        t.SetStart(p0); t.SetEnd(p1); t.SetWidth(int(0.2 * MM)); t.SetLayer(pcbnew.F_Cu); t.SetNetCode(p.GetNetCode()); b.Add(t); add(t)
+    v = pcbnew.PCB_VIA(b)
+    v.SetPosition(q2); v.SetWidth(int(0.5 * MM)); v.SetDrill(int(0.3 * MM)); v.SetNetCode(p.GetNetCode()); b.Add(v); add(v)
     APRETADAS = {"U6": (2,), "U4": (3,), "U7": (2,), "U5": (4,), "U3": (4, 6), "U8": (20, 31, 33, 41, 49, 51), "D1": (3,), "D2": (3,), "D3": (3,), "D4": (3,)}
     mal = []
     for ref, nums in APRETADAS.items():

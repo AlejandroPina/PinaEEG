@@ -300,13 +300,14 @@ zone([(106.5, 0), (W, 0), (W, 6.4), (106.5, 6.4)], ALL, name="ANTENA", keep=True
 zone([(92, 46.4), (145.4, 46.4), (145.4, 64), (92, 64)], (F_Cu, B_Cu), name="SIN_PISTAS_DIGITALES", keep=True, fill_ok=True)
 # El SPI no debe correr sobre la separación de masas
 zone([(80.2, 45.2), (92, 45.2), (92, 46.7), (80.2, 46.7)], (F_Cu, B_Cu), name="RANURA", keep=True, fill_ok=True)
+zone([(78.6, 45.9), (79.3, 45.9), (79.3, 49.7), (78.6, 49.7)], (B_Cu,), name="SIN_PISTAS_DIGITALES", keep=True, fill_ok=True)
 # El trazador no conoce el cobre del puente entre masas: sin esto lo cortocircuita
 zone([(60.7, 43.9), (63.3, 43.9), (63.3, 48.7), (60.7, 48.7)], (F_Cu, B_Cu), name="PUENTE_MASAS", keep=True, fill_ok=True)
 YS = 46.3      # división entre masa digital y analógica
 e = 0.5
 ext = [(e, e), (BX1, e), (BX1, BY1), (e, BY1)]
-dig = [(BX2, e), (W - e, e), (W - e, YS - .15), (78.7, YS - .15), (78.7, 49.35), (69.7, 49.35), (69.7, YS - .15), (BX2, YS - .15)]      # bajo U8, masa digital en su lado digital
-ana = [(BX2, YS + .15), (69.4, YS + .15), (69.4, 49.65), (79, 49.65), (79, YS + .15), (W - e, YS + .15), (W - e, H - e), (e, H - e), (e, BY2), (BX2, BY2)]
+dig = [(BX2, e), (W - e, e), (W - e, YS - .15), (78.7, YS - .15), (78.7, 49.35), (69.7, 49.35), (69.7, 48.98), (66.7, 48.98), (66.7, 47.95), (65.1, 47.95), (65.1, YS - .15), (BX2, YS - .15)]      # bajo U8, masa digital en su lado digital
+ana = [(BX2, YS + .15), (64.8, YS + .15), (64.8, 48.25), (66.4, 48.25), (66.4, 49.28), (69.4, 49.28), (69.4, 49.65), (79, 49.65), (79, YS + .15), (W - e, YS + .15), (W - e, H - e), (e, H - e), (e, BY2), (BX2, BY2)]
 zone(ext, ALL, "GND_USB", "EXTERNO")
 zone(dig, (F_Cu, In1_Cu, B_Cu), "GND", "DIGITAL")
 zone(dig, (In2_Cu,), "+3V3", "3V3")

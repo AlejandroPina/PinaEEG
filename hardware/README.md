@@ -19,6 +19,8 @@ El esquema sale de `herramientas/generar_esquema.py`. **Los cambios hechos a man
 - Solo U2 y PS1 cruzan la barrera de aislamiento.
 - Los 16 caminos de electrodo a ADC llegan al pin correcto.
 
+`herramientas/revisar_masas.py` comprueba en la placa que cada señal corre sobre su propia masa, algo que el DRC de KiCad no mira. Falla si no se cumple.
+
 Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, prototipo y medidas.
 
 ## Valores calculados

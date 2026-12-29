@@ -45,7 +45,8 @@ Termina con: respuestas breves a las 10 preguntas, lo que no has podido comproba
 ## Cambios desde la v0.1
 
 - Electrodos y REF de 4,99 a 62 kΩ, BIAS de 107 a 120 kΩ y condensador diferencial de 470 a 47 pF.
-- C50 de 1,5 a 10 nF, por estabilidad de BIAS.
+- C50 de 1,5 a 47 nF, por estabilidad de BIAS.
+- USB del ESP32 en paralelo y lejos de los convertidores; masa digital bajo el lado digital del ADS1299.
 - Q1 y R71: el USB solo se anuncia con el equipo encendido y USB presente.
 - U10 (SN74LVC244A), alimentado por ADS_DVDD: aísla las señales de control con el ADS1299 apagado.
 - Elevador a 5,33 V con resistencias del 0,1 %.
@@ -59,7 +60,7 @@ Busca sobre todo errores introducidos por estos cambios.
 - 8 canales con ADS1299; 2 bipolares montados y otros 2 preparados. Acoplamiento en continua.
 - Bluetooth como vía principal y USB con datos y alimentación aislados dentro del equipo.
 - ESP32-S3, microSD, batería LiPo y conectores *touchproof* de 1,5 mm.
-- Protección por resistencias: 62 kΩ por electrodo y 120 kΩ en BIAS, sin depender del firmware.
+- Protección por resistencias: 62 kΩ por electrodo y 120 kΩ en BIAS. Límites conocidos en la sección 4. Prototipo solo de banco, sin personas.
 - Placa entregada totalmente montada, con un coste orientativo de 300 a 400 €.
 - El firmware no existe todavía.
 
@@ -224,6 +225,8 @@ El esquema sale de `herramientas/generar_esquema.py`. **Los cambios hechos a man
 - Solo U2 y PS1 cruzan la barrera de aislamiento.
 - Los 16 caminos de electrodo a ADC llegan al pin correcto.
 
+`herramientas/revisar_masas.py` comprueba en la placa que cada señal corre sobre su propia masa, algo que el DRC de KiCad no mira. Falla si no se cumple.
+
 Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, prototipo y medidas.
 
 #### Valores calculados
@@ -247,7 +250,7 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - 146 × 90 mm, 4 capas: señales, masa, alimentación y señales. Todas las piezas van en la cara superior.
 - Barrera de 8,1 mm sin cobre en ninguna capa. Una regla del DRC exige 8 mm entre ambos lados, y se ha comprobado que salta al incumplirla.
 - El aislador USB (ADuM4160BRIZ o ISOUSB111DWR) usa la huella de alto aislamiento de TI: la normal deja solo 7,3 mm.
-- Masa analógica y digital separadas y unidas en NT1. Una zona impide que las pistas digitales crucen la parte analógica derecha.
+- Masa analógica y digital separadas y unidas en NT1. La masa digital entra bajo el lado digital del ADS1299, y sus señales no cruzan la parte analógica.
 - Los conectores quedan en este orden, de izquierda a derecha: BIAS, CH8 a CH5, CH4, CH4+, CH3, CH3+, CH2, CH2+, CH1, CH1+ y REF. Es el orden de los pines del ADS1299 y evita cruces.
 
 `herramientas/trazar.sh` coloca y traza la placa con Freerouting 2.6.0, e importa el resultado. **Sobrescribe la placa.** Resultado del DRC: 0 errores, 0 conexiones pendientes y 4 avisos de serigrafía sin efecto eléctrico.
@@ -263,9 +266,10 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - El ADS1299 arranca apagado. `AN_EN` enciende la parte analógica.
 - U10 desconecta las señales de control cuando el ADS1299 está apagado. No activar resistencias internas en MISO ni DRDY.
 - Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
-- Los 8 canales pueden participar en BIAS con C50 = 10 nF; con electrodos muy malos, usar menos (ver `estabilidad_bias.py`).
+- Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver `estabilidad_bias.py`).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
-- Medir impedancia solo con 6 nA.
+- Medir impedancia solo con 6 nA, y releer el registro para comprobarlo.
+- Activar el USB del ESP32 solo si `~PGOOD` indica que hay tensión USB.
 - Q1 anuncia el USB solo si el equipo está encendido y llega tensión por USB.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
 
@@ -276,10 +280,11 @@ Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas
 #### Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.** El trazado es automático: conviene mirar los convertidores (U4 y U5) y las entradas.
-2. **Avería interna del ADS1299:** las resistencias de 62 kΩ la limitan a unos 43 µA, según el cálculo. Ver `docs/seguridad_electrodos.md`.
+2. **Avería interna del ADS1299:** con 62 kΩ, unos 43 µA si fallan dos patillas, pero hasta 78 µA por electrodo si fallan muchas. Ver `docs/seguridad_electrodos.md`.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador.
 4. Fuga de los protectores TPD4E05U06 y su efecto en potenciales lentos.
-5. Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
+5. C51 está a unos 8 mm de su patilla y con vías: medir el ruido y acercarlo si influye. Confirmar U9, J1, J3 y Q1 con los planos del fabricante.
+   Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
 6. Descargas ESD entre los dos lados de la barrera.
 7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo en los convertidores. C51 trabaja a cerca de 1,2 V, así que su pérdida debería ser pequeña.
 8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.
@@ -293,7 +298,7 @@ Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas
 
 ### Corriente de fallo en los electrodos
 
-**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático depende del firmware, que aún no existe. Son cálculos, no medidas: `proteccion_electrodos.py`.
+**Opción B aplicada en la v0.2, con 62 kΩ por electrodo y 120 kΩ en BIAS.** La v0.1 usaba la opción A. El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: `proteccion_electrodos.py`.
 
 #### Objetivo
 
@@ -326,11 +331,13 @@ El rechazo empeora porque la referencia común alimenta 8 entradas y cada canal 
 
 #### Decisión actual (v0.2)
 
-1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** Las tres averías quedan bajo 45 µA en el cálculo, sin depender del firmware.
-2. Coste: algo más de ruido y unos 20 dB menos de rechazo de red. Hay que medirlo; los condensadores C41 a C49 permiten equilibrar.
-3. Una fuga de 10 nA en un protector ESD desplaza la medida hasta 0,6 mV. Solo importa si varía durante los potenciales lentos.
-4. **BIAS:** C50 pasa de 1,5 a 10 nF. Con 1,5 nF y 8 canales, el modelo daba solo 5° a 10° de margen de fase; con 10 nF, unos 57°. Con electrodos de 200 kΩ y cables de 1 nF puede seguir oscilando. Modelo: `estabilidad_bias.py`.
-5. Dos averías a la vez, como un protector en corto y el chip averiado, no están cubiertas.
+1. **62 kΩ en cada electrodo y en REF, 120 kΩ en BIAS.** F1, F2 y F3 quedan bajo 45 µA en el cálculo, sin contar con el firmware.
+2. **Límite de esa cifra:** F3 supone que fallan solo dos patillas. Si el ADC se avería en muchas a la vez, el cálculo da hasta 78 µA por un electrodo y hasta 246 µA en total por el cuerpo. Con 100 kΩ serían 49 y 157 µA. Un laboratorio debe decir qué caso y qué corriente cuentan. **Es uno de los motivos por los que este prototipo no se conecta a personas.**
+3. **Medida de impedancia:** un error de firmware podría pedir 24 µA por canal, y con SRB2 las corrientes se suman en REF. Hay que bloquear 6 y 24 µA, y releer el registro. Sin resolver por hardware.
+4. Coste: algo más de ruido y unos 20 dB menos de rechazo de red. Hay que medirlo; C41 a C49 permiten equilibrar.
+5. Una fuga de 10 nA en un protector ESD desplaza la medida hasta 0,6 mV. Solo importa si varía durante los potenciales lentos.
+6. **BIAS:** C50 pasa de 1,5 a 47 nF. En el peor uso previsto con 8 canales, el modelo da 49° a 58° de margen; con 10 nF daba 23° a 29°. A cambio, BIAS ayuda menos a 50 Hz: 13 a 15 dB. Con electrodos de 200 kΩ y cables largos baja a unos 21°. Modelo: `estabilidad_bias.py`.
+7. Dos averías a la vez no están cubiertas.
 
 #### Decisión anterior (v0.1)
 
@@ -517,7 +524,7 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 | C47 | por ajustar **[SIN MONTAR]** | IN7N | GNDA |  |
 | C48 | por ajustar **[SIN MONTAR]** | IN8N | GNDA |  |
 | C49 | por ajustar **[SIN MONTAR]** | SRB2 | GNDA |  |
-| C50 | 10n C0G | BIASOUT | BIASINV | GRM1885C1H103JA01D |
+| C50 | 47n C0G | BIASOUT | BIASINV | GRM31M5C1H473JA01L |
 | C51 | 100u 6.3V | VCAP1 | GNDA | GRM32ER60J107ME20L |
 | C52 | 1u | VCAP2 | GNDA | CL10A105KB8NNNC |
 | C53 | 1u | VCAP3 | GNDA | CL10A105KB8NNNC |
@@ -741,9 +748,11 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 
 - ERC de KiCad: 0 avisos.
 - DRC de KiCad: 4 DRC violations; 0 unconnected pads; 0 Footprint errors. Las infracciones son avisos de serigrafía.
+- Ninguna señal corre fuera de su masa (`revisar_masas.py`); solo cruza V5P3_F, la alimentación del regulador analógico.
 - La regla de 8 mm salta si se mete una pista en la barrera.
 - El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.
-- **Sin hacer:** simulación, medidas, revisión por un especialista y contraste de huellas con piezas reales.
+- BIAS: solo un modelo lineal propio.
+- **Sin hacer:** simulación de los convertidores, medidas, revisión por un especialista y contraste de huellas con piezas reales.
 
 ## 7. Presupuesto
 
@@ -753,13 +762,13 @@ A1/GND → GND_USB; A4/VBUS → VBUS_IN; A5/CC1 → CC1; A6/D+ → USB_DP; A7/D-
 
 | Concepto | 5 placas | Por placa |
 |---|---:|---:|
-| Componentes | 996,48 | 199,30 |
+| Componentes | 997,08 | 199,42 |
 | Montaje ([tarifas de JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)) | 170,11 | 34,02 |
 | Placa desnuda de 4 capas (**supuesto**) | 40 a 120 | 8 a 24 |
 | Envíos y portes de proveedores (**supuesto**) | 60 a 140 | 12 a 28 |
 | Mermas y mínimos de compra (**supuesto**) | 0 a 10 % | |
-| **Total sin IVA** | **1267 a 1526** | **253 a 305** |
-| Total con 21 % de IVA | 1533 a 1847 | 307 a 369 |
+| **Total sin IVA** | **1267 a 1527** | **253 a 305** |
+| Total con 21 % de IVA | 1533 a 1848 | 307 a 370 |
 
 No incluye batería, caja, electrodos, cables ni aranceles.
 
@@ -783,7 +792,7 @@ No incluye batería, caja, electrodos, cables ni aranceles.
 | DM3AT-SF-PEJM5 | 1 | 0,89 | 0,89 | LCSC | 2461 |
 | CL21A106KAYNNNE | 10 | 0,07 | 0,69 | LCSC | 9450301 |
 | RT0603BRD0762KL | 11 | 0,05 | 0,53 | LCSC | 34629 |
-| Otras 36 referencias | | | 3,57 | LCSC | |
+| Otras 36 referencias | | | 3,70 | LCSC | |
 
 #### Montaje, partida a partida
 

@@ -119,9 +119,8 @@ t = [PIDE, inserta("../docs/arquitectura.md"), inserta("../docs/componentes.md")
      "### 5.2 Piezas de dos terminales", "| Ref. | Valor | Terminal 1 | Terminal 2 | Referencia |\n|---|---|---|---|---|\n" + "\n".join(dos),
      "### 5.3 Redes", "\n".join(f"- **{k}**: {', '.join(sorted(v))}" for k, v in sorted(redes.items())),
      "## 6. Comprobaciones hechas", "- ERC de KiCad: 0 avisos.\n- DRC de KiCad: " + "; ".join(f"{a} {b}" for a, b in drc) + ". Las infracciones son avisos de serigrafía.\n"
-     "- La regla de 8 mm salta si se mete una pista en la barrera.\n- El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.\n"
-     "- BIAS: solo un modelo lineal propio.
-- **Sin hacer:** simulación de los convertidores, medidas, revisión por un especialista y contraste de huellas con piezas reales.",
+     "- Ninguna señal corre fuera de su masa (`revisar_masas.py`); solo cruza V5P3_F, la alimentación del regulador analógico.\n- La regla de 8 mm salta si se mete una pista en la barrera.\n- El trazado es automático (Freerouting), salvo el nodo de conmutación de U5 y las vías de masa críticas.\n"
+     "- BIAS: solo un modelo lineal propio.\n- **Sin hacer:** simulación de los convertidores, medidas, revisión por un especialista y contraste de huellas con piezas reales.",
      "## 7. Presupuesto", inserta("fabricacion/PRESUPUESTO.md")]
 md = "\n\n".join(t) + "\n"
 assert "C:\\" not in md and "Users" not in md and "@" not in md.replace("600R@100MHz", ""), "hay datos personales o rutas"
