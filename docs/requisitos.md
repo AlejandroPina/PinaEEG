@@ -36,7 +36,9 @@
 
 ## 5. Alimentación y seguridad
 
-- [A] Siempre con batería; idealmente 8 horas de autonomía.
+- [A] Siempre con batería; idealmente 8 horas de autonomía. **Baterías que se cambien con facilidad**; conector o portapilas por elegir.
+- [A] Medir con powerbank era deseable, pero se descarta si complica el diseño: no hay forma fiable de distinguirla de un PC o un cargador, y puede estar a su vez enchufada.
+- [A] La carga se mantiene aislada.
 - [A] USB de carga distinto del de datos. **Con el USB de carga conectado, el equipo no puede funcionar.**
 - [A] Venta inicial con marcado CE y aviso de que no es un producto sanitario.
 - [P] Batería LiPo.

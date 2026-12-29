@@ -70,6 +70,7 @@ El TRV 2-0511M necesita 4,5 V. Con un cable largo o un puerto flojo puede no lle
 
 ## 5. Por cerrar
 
+0. Conector o portapilas para una batería fácil de cambiar. El JST PH actual es interno y no está pensado para cambios frecuentes.
 1. Fuga de la protección ESD y su efecto en potenciales lentos.
 2. Resistencias serie según la corriente de fallo admisible.
 3. Consumo real y ruido de los convertidores junto al ADS1299.
