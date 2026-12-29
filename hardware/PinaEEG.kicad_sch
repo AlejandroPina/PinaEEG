@@ -3,12 +3,12 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "f7d37061-12c3-578b-977f-e967bb18654c")
-	(paper "A4")
+	(paper "A3")
 	(title_block
 		(title "PinaEEG")
 		(date "2026-12-29")
-		(rev "0.3")
-		(comment 1 "Borrador sin validar. No conectar a personas.")
+		(rev "0.4")
+		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols)
 	(sheet
@@ -26,7 +26,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "53cd900f-2611-5afc-ac62-97fd236f3d3c")
-		(property "Sheetname" "Aislamiento y alimentación"
+		(property "Sheetname" "Carga aislada, bloqueo, batería y 3,3 V"
 			(at 25.4 39.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57,7 +57,7 @@
 		)
 	)
 	(sheet
-		(at 106.68 101.6)
+		(at 25.4 162.56)
 		(size 71.12 38.1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -72,7 +72,7 @@
 		)
 		(uuid "6b004e70-974e-5997-ba02-e167abd4816b")
 		(property "Sheetname" "ESP32-S3, microSD y servicio"
-			(at 106.68 100.85 0)
+			(at 25.4 161.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -83,6 +83,96 @@
 			)
 		)
 		(property "Sheetfile" "esp32_microsd.kicad_sch"
+			(at 25.4 201.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 101.6)
+		(size 71.12 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dd5a5bf0-1924-5099-8b05-e6163c1fddf5")
+		(property "Sheetname" "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V"
+			(at 25.4 100.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "alimentacion_analogica.kicad_sch"
+			(at 25.4 140.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 101.6)
+		(size 71.12 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e8a66d9e-2a7c-558e-99a2-c440f8ceec2f")
+		(property "Sheetname" "Electrodos y ADS1299"
+			(at 106.68 100.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "entradas_ads1299.kicad_sch"
 			(at 106.68 140.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -115,8 +205,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "dd5a5bf0-1924-5099-8b05-e6163c1fddf5")
-		(property "Sheetname" "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V"
+		(uuid "f2e02052-02a9-5a24-bf51-a2197b3f000a")
+		(property "Sheetname" "USB de datos aislado"
 			(at 106.68 39.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -127,7 +217,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "alimentacion_analogica.kicad_sch"
+		(property "Sheetfile" "usb_datos.kicad_sch"
 			(at 106.68 79.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -142,51 +232,6 @@
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
 					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 101.6)
-		(size 71.12 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "e8a66d9e-2a7c-558e-99a2-c440f8ceec2f")
-		(property "Sheetname" "Electrodos y ADS1299"
-			(at 25.4 100.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.6 1.6)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "entradas_ads1299.kicad_sch"
-			(at 25.4 140.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "PinaEEG"
-				(path "/f7d37061-12c3-578b-977f-e967bb18654c"
-					(page "4")
 				)
 			)
 		)

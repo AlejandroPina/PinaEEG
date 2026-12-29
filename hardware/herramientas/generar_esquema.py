@@ -64,10 +64,9 @@ for a in (
       ("10", "DD+", "bidirectional"), ("15", "GND2", PI), ("9", "GND2", PI)],
      "Aislador USB 2.0 full speed, 2 MOPP. Alternativa con la misma huella: ISOUSB111DWR", "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4160.pdf",
      "pinabio:Texas_DW0016B_SOIC-16W_HV"),
-    ("THM3-0511WI", 20.32, [("22", "+VIN", PI), ("23", "+VIN", PI), ("2", "-VIN", PI)],
-     [("14", "+VOUT", PO), ("11", "NC", NCP), ("16", "-VOUT", P)],
-     "DC/DC aislado 5 V a 5 V, 3 W, 2xMOPP", "https://www.tracopower.com/products/thm3wi.pdf",
-     "pinabio:Converter_DCDC_TRACO_THM3WI"),
+    ("TRV2-0511M", 20.32, [("1", "+VIN", PI), ("2", "-VIN", PI)], [("9", "+VOUT", PO), ("7", "-VOUT", P)],
+     "DC/DC aislado 5 V a 5 V, 2 W, 2xMOPP, 5 kVAC", "https://www.tracopower.com/sites/default/files/products/datasheets/trv2m_datasheet.pdf",
+     "pinabio:Converter_DCDC_TRACO_TRV2M_Single"),
     ("TPS63802DLA", 20.32, [("10", "VIN", PI), ("1", "EN", I), ("2", "MODE", I), ("3", "AGND", PI), ("8", "GND", PI)],
      [("6", "VOUT", PO), ("4", "FB", I), ("5", "PG", OC), ("9", "L1", P), ("7", "L2", P)],
      "Reductor-elevador 2 A", "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
@@ -163,66 +162,89 @@ class Sheet:
 
 C10 = "Capacitor_SMD:C_0805_2012Metric"
 
-# ---- Hoja 1: aislamiento y alimentación
-s1 = Sheet("alimentacion", "Aislamiento y alimentación")
-s1.texts += [("LADO EXTERNO (GND_USB)", 15, 18), ("LADO PACIENTE (GND)", 200, 18)]
-usb = {k: "GND_USB" for k in ("A1", "A12", "B1", "B12", "SH")}
-usb.update({k: "VBUS_IN" for k in ("A4", "A9", "B4", "B9")})
-usb.update({"A5": "CC1", "B5": "CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DN", "B7": "USB_DN", "A8": None, "B8": None})
-s1.add("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", 35, 55, usb,
-       fp="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", MPN="USB4105-GF-A")
-s1.add("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", 100, 40,
-       {1: "USB_DP", 6: "USB_DP", 3: "USB_DN", 4: "USB_DN", 2: "GND_USB", 5: "VBUS_USB"}, MPN="USBLC6-2SC6")
-s1.add("U2", "pinabio:ADuM4160BRIZ", "ADuM4160BRIZ", 165, 45,
-       {1: "VBUS_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 2: "GND_USB", 8: "GND_USB",
-        16: "V_ISO", 14: "ISO_3V3_2", 13: "ISO_3V3_2", 12: "USB_PIN", 11: "ISO_DDN", 10: "ISO_DDP", 15: "GND", 9: "GND"},
-       MPN="ADUM4160BRIZ-RL")
-s1.add("PS1", "pinabio:THM3-0511WI", "THM 3-0511WI", 165, 80,
-       {22: "VBUS_USB", 23: "VBUS_USB", 2: "GND_USB", 14: "V_ISO", 11: None, 16: "GND"}, MPN="THM 3-0511WI")
+# ---- Hoja 1: carga, batería y bloqueo. El USB de carga (GND_CHG) y el de datos (GND_USB) no comparten nada
+s1 = Sheet("alimentacion", "Carga aislada, bloqueo, batería y 3,3 V")
+s1.texts += [("USB DE CARGA (GND_CHG)", 15, 18), ("LADO PACIENTE (GND)", 200, 18)]
+
+
+def usb_c(gnd, vbus, cc1, cc2, dp, dn):
+    d = {k: gnd for k in ("A1", "A12", "B1", "B12", "SH")}
+    d.update({k: vbus for k in ("A4", "A9", "B4", "B9")})
+    d.update({"A5": cc1, "B5": cc2, "A6": dp, "B6": dp, "A7": dn, "B7": dn, "A8": None, "B8": None})
+    return d
+
+
+FUSB = "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+s1.add("J7", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", 35, 55, usb_c("GND_CHG", "VBUS_CHG", "CHG_CC1", "CHG_CC2", None, None),
+       fp=FUSB, MPN="USB4105-GF-A", Nota="CARGA: sin datos. Con tension aqui el equipo no funciona")
+s1.add("PS1", "pinabio:TRV2-0511M", "TRV 2-0511M", 165, 60, {1: "VCHG", 2: "GND_CHG", 9: "V_ISO", 7: "GND"}, MPN="TRV 2-0511M")
 s1.add("U3", "Battery_Management:BQ24074RGT", "BQ24074RGT", 245, 55,
        {13: "V_ISO", 8: "GND", 17: "GND", 4: "GND", 5: "V_ISO", 6: "GND", 12: "BQ_ILIM", 14: "BQ_TMR", 15: "BQ_ITERM",
         16: "BQ_ISET", 1: "BQ_TS", 2: "VBAT", 3: "VBAT", 10: "VSYS", 11: "VSYS", 7: "~{PGOOD}", 9: "~{CHG}"},
        MPN="BQ24074RGTR")
 s1.add("J2", "Connector_Generic:Conn_01x03", "LiPo con NTC", 300, 45, {1: "VBAT", 2: "BQ_TS", 3: "GND"},
        fp="Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal", MPN="S3B-PH-SM4-TB")
-s1.add("SW1", "Switch:SW_SPDT", "ENCENDIDO", 300, 75, {1: "VSYS", 2: "PWR_EN", 3: "GND"},
+s1.add("SW1", "Switch:SW_SPDT", "ENCENDIDO", 300, 75, {1: "VSYS", 2: "SW_ON", 3: "GND"},
        fp="Button_Switch_SMD:SW_SPDT_PCM12", MPN="PCM12SMTR")
 s1.add("U4", "pinabio:TPS63802DLA", "TPS63802DLA", 370, 45,
        {10: "VSYS", 1: "PWR_EN", 2: "PWR_EN", 3: "GND", 8: "GND", 6: "+3V3", 4: "FB_3V3", 5: None, 9: "BB_L1", 7: "BB_L2"},
        MPN="TPS63802DLAR")
 s1.add("NT1", "Device:NetTie_2", "AGND-DGND", 385, 105, {1: "GNDA", 2: "GND"}, fp="NetTie:NetTie-2_SMD_Pad2.0mm")
 
-s1.block("USB y lado externo", 10, 105)
-s1.two("F1", "1A PTC", "VBUS_IN", "VBUS_USB")
-s1.two("R1", "5.1k", "CC1", "GND_USB"); s1.two("R2", "5.1k", "CC2", "GND_USB")
-s1.two("C1", "4.7u 25V", "VBUS_USB", "GND_USB", C10); s1.two("C2", "1u", "VBUS_USB", "GND_USB")
-s1.two("C3", "100n", "VBUS_USB", "GND_USB"); s1.two("C4", "1u", "ISO_3V3_1", "GND_USB")
-s1.two("C5", "100n", "ISO_3V3_1", "GND_USB"); s1.flag(1, "VBUS_USB"); s1.flag(2, "GND_USB")
-s1.block("Salida aislada", 10, 185)
+s1.block("USB de carga", 10, 105)
+s1.two("F2", "1A PTC", "VBUS_CHG", "VCHG"); s1.two("C92", "100u 25V", "VCHG", "GND_CHG", "Capacitor_SMD:CP_Elec_6.3x7.7", dnp=True, Nota="Solo si al enchufar aparecen picos en VCHG")
+s1.two("R98", "5.1k", "CHG_CC1", "GND_CHG"); s1.two("R99", "5.1k", "CHG_CC2", "GND_CHG")
+s1.two("C90", "4.7u 25V", "VCHG", "GND_CHG", C10); s1.two("C91", "100n", "VCHG", "GND_CHG")
+s1.flag(10, "VCHG"); s1.flag(11, "GND_CHG")
+s1.block("Salida aislada: solo hay tensión al cargar", 10, 165)
 s1.two("C6", "10u 25V", "V_ISO", "GND", C10); s1.two("C7", "1u", "V_ISO", "GND"); s1.two("C8", "100n", "V_ISO", "GND")
-s1.two("C9", "1u", "ISO_3V3_2", "GND"); s1.two("C10", "100n", "ISO_3V3_2", "GND"); s1.flag(3, "GND")
+s1.two("R97", "2.2k 1%", "V_ISO", "LED_CHG"); s1.two("D10", "verde", "~{CHG}", "LED_CHG"); s1.flag(3, "GND")
+s1.block("REGLA: cargando no funciona. Q4 apaga todo; Q5, por separado, la parte analógica", 10, 215)
+s1.add("Q4", "Transistor_BJT:Q_NPN_BEC", "MMBT3904", 130, 245, {1: "BLK_B1", 2: "GND", 3: "PWR_EN"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="MMBT3904")
+s1.add("Q5", "Transistor_BJT:Q_NPN_BEC", "MMBT3904", 175, 245, {1: "BLK_B2", 2: "GND", 3: "AN_ON"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="MMBT3904")
+s1.two("R91", "100k", "SW_ON", "PWR_EN"); s1.two("R96", "1k", "AN_EN", "AN_ON")
+s1.two("R92", "10k", "V_ISO", "BLK_B1"); s1.two("R93", "10k", "BLK_B1", "GND")
+s1.two("R94", "10k", "V_ISO", "BLK_B2"); s1.two("R95", "10k", "BLK_B2", "GND")
 s1.block("Cargador: entrada 324 mA, carga máx. 405 mA, 9 h", 110, 125)
 s1.two("R3", "4.7k 1%", "BQ_ILIM", "GND"); s1.two("R4", "2.2k 1%", "BQ_ISET", "GND")
 s1.two("R5", "3k 1%", "BQ_ITERM", "GND"); s1.two("R6", "68k 1%", "BQ_TMR", "GND")
 s1.two("R7", "10k", "BQ_TS", "GND", dnp=True, Nota="Solo si la bateria no lleva NTC")
 s1.two("C11", "10u", "VSYS", "GND", C10); s1.two("C12", "10u", "VBAT", "GND", C10)
-s1.two("R8", "100k", "~{PGOOD}", "+3V3"); s1.two("R9", "100k", "~{CHG}", "+3V3")
+s1.two("R8", "100k", "~{PGOOD}", "+3V3")
 s1.two("R10", "1M 1%", "VBAT", "VBAT_SNS"); s1.two("R11", "1M 1%", "VBAT_SNS", "GND"); s1.two("C13", "100n", "VBAT_SNS", "GND")
-s1.block("El USB se anuncia solo con el equipo encendido", 10, 232)
-s1.add("Q1", "Transistor_FET:AO3401A", "AO3401A", 85, 255, {1: "~{PGOOD}", 2: "+3V3", 3: "USB_PIN"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="AO3401A")
-s1.two("R71", "100k", "USB_PIN", "GND")
-s1.block("USB: resistencias serie (0 ohm si se monta ISOUSB111)", 110, 205)
-s1.two("R65", "24 1%", "USB_DN", "ISO_UDN"); s1.two("R66", "24 1%", "USB_DP", "ISO_UDP")
-s1.two("R67", "24 1%", "ISO_DDN", "ESP_DN"); s1.two("R68", "24 1%", "ISO_DDP", "ESP_DP")
 s1.block("3,3 V digital", 210, 125)
 s1.two("L1", "470n 7.5A", "BB_L1", "BB_L2", "Inductor_SMD:L_Changjiang_FXL0420")
 s1.two("R12", "511k 1%", "+3V3", "FB_3V3"); s1.two("R13", "91k 1%", "FB_3V3", "GND")
 s1.two("C14", "10u", "VSYS", "GND", C10); s1.two("C15", "22u", "+3V3", "GND", C10); s1.two("C16", "22u", "+3V3", "GND", C10)
 s1.two("R14", "1M", "PWR_EN", "GND")
 
+# ---- USB de datos: el PC alimenta solo su lado del aislador; el otro lado va a los 3,3 V de la batería
+s5 = Sheet("usb_datos", "USB de datos aislado")
+s5.texts += [("LADO DEL PC (GND_USB)", 15, 18), ("LADO PACIENTE (GND)", 200, 18)]
+s5.add("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", 35, 55, usb_c("GND_USB", "VBUS_IN", "CC1", "CC2", "USB_DP", "USB_DN"),
+       fp=FUSB, MPN="USB4105-GF-A", Nota="DATOS: no alimenta ni carga el equipo")
+s5.add("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", 100, 40,
+       {1: "USB_DP", 6: "USB_DP", 3: "USB_DN", 4: "USB_DN", 2: "GND_USB", 5: "VBUS_USB"}, MPN="USBLC6-2SC6")
+s5.add("U2", "pinabio:ADuM4160BRIZ", "ADuM4160BRIZ", 180, 50,
+       {1: "VBUS_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 2: "GND_USB", 8: "GND_USB",
+        16: "+3V3", 14: "+3V3", 13: "+3V3", 12: "USB_PIN", 11: "ISO_DDN", 10: "ISO_DDP", 15: "GND", 9: "GND"},
+       MPN="ADUM4160BRIZ-RL")
+s5.block("Lado del PC", 10, 105)
+s5.two("F1", "1A PTC", "VBUS_IN", "VBUS_USB")
+s5.two("R1", "5.1k", "CC1", "GND_USB"); s5.two("R2", "5.1k", "CC2", "GND_USB")
+s5.two("C1", "4.7u 25V", "VBUS_USB", "GND_USB", C10); s5.two("C2", "1u", "VBUS_USB", "GND_USB")
+s5.two("C3", "100n", "VBUS_USB", "GND_USB"); s5.two("C4", "1u", "ISO_3V3_1", "GND_USB")
+s5.two("C5", "100n", "ISO_3V3_1", "GND_USB")
+s5.two("R65", "24 1%", "USB_DN", "ISO_UDN"); s5.two("R66", "24 1%", "USB_DP", "ISO_UDP")
+s5.flag(1, "VBUS_USB"); s5.flag(2, "GND_USB")
+s5.block("Lado paciente. El ESP32 puede bajar USB_PIN para que el PC lo reconozca de nuevo", 160, 105)
+s5.two("C9", "1u", "+3V3", "GND"); s5.two("C10", "100n", "+3V3", "GND")
+s5.two("R67", "24 1%", "ISO_DDN", "ESP_DN"); s5.two("R68", "24 1%", "ISO_DDP", "ESP_DP")
+s5.two("R71", "10k", "+3V3", "USB_PIN")
+
 # ---- Hoja 2: alimentación del ADS1299. Orden: -2,5 V, +2,5 V, 3,0 V. Cálculo en calculos/simulacion/simple.md
 s4 = Sheet("alimentacion_analogica", "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-s4.add("U5", "pinabio:TPS22918DBV", "TPS22918DBV", 60, 35, {1: "VSYS", 3: "AN_EN", 2: "GND", 6: "VANA", 5: "SW_QOD", 4: "SW_CT"}, MPN="TPS22918DBVR")
+s4.add("U5", "pinabio:TPS22918DBV", "TPS22918DBV", 60, 35, {1: "VSYS", 3: "AN_ON", 2: "GND", 6: "VANA", 5: "SW_QOD", 4: "SW_CT"}, MPN="TPS22918DBVR")
 s4.add("U11", "pinabio:LM2664M6", "LM2664M6", 165, 35, {5: "INV_IN", 4: "INV_SD", 1: "GND", 2: "VNEG", 6: "INV_CP", 3: "INV_CM"}, MPN="LM2664M6X/NOPB")
 s4.add("U12", "Regulator_Linear:TPS72325DBV", "TPS72325DBV", 265, 38, {1: "GNDA", 2: "VNEG_F", 3: "VANA", 4: "NR_N", 5: "N2V5_REG"}, MPN="TPS72325DBVR")
 s4.add("U6", "pinabio:TPS73225DBV", "TPS73225DBV", 365, 35, {1: "VPOS_IN", 3: "POS_EN", 2: "GNDA", 5: "P2V5_REG", 4: "NR_P"}, MPN="TPS73225DBVR")
@@ -328,7 +350,7 @@ s2.two("C71", "100n", "ADS_DVDD", "GND")
 # ---- Hoja 4: microcontrolador
 s3 = Sheet("esp32_microsd", "ESP32-S3, microSD y servicio")
 esp = {1: "GND", 40: "GND", 41: "GND", 2: "+3V3", 3: "ESP_EN", 27: "ESP_BOOT", 13: "ESP_DN", 14: "ESP_DP",
-       37: "TXD0", 36: "RXD0", 39: "VBAT_SNS", 4: "TRIG_IN", 8: "~{PGOOD}", 9: "~{CHG}", 10: "AN_EN",
+       37: "TXD0", 36: "RXD0", 39: "VBAT_SNS", 4: "TRIG_IN", 8: "~{PGOOD}", 9: "USB_PIN", 10: "AN_EN",
        11: "~{ESP_PWDN}", 12: "~{ESP_RST}", 17: "ESP_START", 18: "ESP_CS", 19: "ESP_MOSI", 20: "ESP_SCLK", 21: "ADS_MISO",
        22: "~{ADS_DRDY}", 23: "LED_ST", 31: "SD_CMD", 32: "SD_CLK_R", 33: "SD_D0", 34: "SD_D1", 35: "SD_D2", 24: "SD_D3",
        25: "SD_DET"}
@@ -354,7 +376,7 @@ for i, net in enumerate(("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET")
     s3.two(f"R{58+i}", "10k", "+3V3", net)
 s3.two("R64", "33", "SD_CLK_R", "SD_CLK"); s3.two("C69", "10u", "+3V3", "GND", C10); s3.two("C70", "100n", "+3V3", "GND")
 
-SHEETS = [s1, s4, s2, s3]
+SHEETS = [s1, s5, s4, s2, s3]
 
 # Referencias de compra: piezas.csv manda sobre las escritas arriba
 PIEZAS = list(csv.DictReader(open(Path(__file__).with_name("piezas.csv"), encoding="utf8")))
@@ -410,7 +432,7 @@ def write_sheet(s, page):
             ry, vy = p["y"] - 3.81, p["y"] + 3.81
         if p["lib"] in ("Analog_ADC:ADS1299", "RF_Module:ESP32-S3-WROOM-1", "Battery_Management:BQ24074RGT", "Connector:USB_C_Receptacle_USB2.0_16P"):
             ry, vy = p["y"] - 1.27, p["y"] + 1.27
-        fxo = -12.7 if p["ref"] in ("U1", "U10", "U13", "Q1", "Q2", "Q3") else 0
+        fxo = -12.7 if p["ref"] in ("U1", "U10", "U13", "Q2", "Q3", "Q4", "Q5") else 0
         flag = p["ref"].startswith("#")
         inst = ["symbol", ["lib_id", Q(p["lib"])], ["at", n(p["x"]), n(p["y"]), str(p["rot"])], ["unit", "1"],
                 ["exclude_from_sim", "no"], ["in_bom", "no" if flag or p["ref"][:2] in ("TP", "NT") else "yes"],
@@ -458,17 +480,17 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-29")], ["rev", Q("0.3")],
-                                ["comment", "1", Q("Borrador sin validar. No conectar a personas.")]],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-29")], ["rev", Q("0.4")],
+                                ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
 
 
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
-root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A4")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-29")], ["rev", Q("0.3")],
-         ["comment", "1", Q("Borrador sin validar. No conectar a personas.")]], ["lib_symbols"]]
+root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A3")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-29")], ["rev", Q("0.4")],
+         ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
     x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)
     root.append(["sheet", ["at", n(x), n(y)], ["size", "71.12", "38.1"], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "no"],

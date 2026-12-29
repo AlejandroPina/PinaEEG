@@ -1,10 +1,11 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.3 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.4 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
-| `alimentacion` | USB-C, aislador de datos, DC/DC aislado, cargador y 3,3 V digital |
+| `alimentacion` | USB de carga, DC/DC aislado, cargador, bloqueo de carga y 3,3 V digital |
+| `usb_datos` | USB de datos y su aislador |
 | `alimentacion_analogica` | −2,5 V, +2,5 V y 3,0 V del ADS1299, su orden de encendido y puntos de medida |
 | `entradas_ads1299` | Conectores, protección, filtros, referencia, BIAS y ADS1299 |
 | `esp32_microsd` | ESP32-S3, microSD, botones y conectores internos |
@@ -17,7 +18,8 @@ El esquema sale de `herramientas/generar_esquema.py`. **Los cambios hechos a man
 
 - Ningún pin sin asignar ni red con un solo pin.
 - ERC de KiCad sin errores ni avisos.
-- Solo U2 y PS1 cruzan la barrera de aislamiento.
+- Solo U2 (PC a paciente) y PS1 (cargador a paciente) cruzan la barrera de aislamiento.
+- El bloqueo de carga tiene sus dos caminos, y nada más puede encender el equipo.
 - Los 16 caminos de electrodo a ADC llegan al pin correcto.
 - Las piezas de la alimentación analógica, la referencia y las patillas de alimentación del ADS1299 coinciden con sus fichas.
 
@@ -39,7 +41,9 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | EN del 3,0 V | 2,5/2 | 1,25 V (mínimo 0,9 V) |
 | Corriente de fallo por un electrodo | Calculada en `simple.md` | 35 a 46 µA; ver [seguridad](../docs/seguridad_electrodos.md) |
 
-La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, el equipo no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
+La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
+
+**Bloqueo de carga:** Q4 y Q5 reciben 0,36 mA de base con 5 V en `V_ISO`. Q4 debe absorber 0,04 mA y Q5 3,3 mA. Los dejan por debajo de 0,2 V; el TPS63802 se apaga por debajo de 0,4 V y el TPS22918 por debajo de 0,5 V. Actúan desde 1,5 V en `V_ISO`, antes de que el cargador empiece a funcionar. Es cálculo; hay que medirlo.
 
 ## Placa (v0.2, desfasada)
 
@@ -70,8 +74,9 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - Esperar al menos 50 ms tras activar `AN_EN`, y después lo que pide el ADS1299 antes de soltar su reinicio.
 - Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
 - Medir impedancia solo con 6 nA, y releer el registro para comprobarlo.
-- Activar el USB del ESP32 solo si `~PGOOD` indica que hay tensión USB.
-- Q1 anuncia el USB solo si el equipo está encendido y llega tensión por USB.
+- `~PGOOD` en bajo significa que hay cargador: no medir. Es un aviso adicional al bloqueo por circuito.
+- `USB_PIN` (IO16), en drenador abierto: bajarlo un momento y soltarlo hace que el PC vuelva a reconocer el equipo. Hace falta tras reiniciar el ESP32, porque el ADuM4160 mantiene la conexión.
+- El corte al enchufar el cargador es inmediato: grabar la microSD de modo que un corte no pierda la sesión.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
 
 ## Prueba con fuente externa
@@ -80,7 +85,7 @@ Para saber cuánto ruido mete el inversor: retirar R73, R76 y R79, y conectar un
 
 ## Huellas propias
 
-Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco THM 3WI, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El RI-16-2 del ADuM4160BRIZ (10,05 a 10,55 mm entre puntas) encaja, según el [plano de Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM2280_2281_2285_2286.pdf).
+Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco TRV 2M, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El RI-16-2 del ADuM4160BRIZ (10,05 a 10,55 mm entre puntas) encaja, según el [plano de Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM2280_2281_2285_2286.pdf).
 
 ## Huellas de KiCad contrastadas
 
@@ -107,5 +112,6 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 9. Modo del TPS63802: forzado a PWM, con ruido más predecible pero mayor consumo en reposo.
 10. Taladros de 0,2 mm bajo el ESP32-S3: confirmar que el fabricante los acepta sin sobrecoste.
 11. Rotación de cada pieza en el visor del montador.
-12. Consumo USB: la norma limita a 100 mA antes de que el PC configure el equipo y este diseño puede pedir más. Medirlo; muchos puertos lo toleran.
+12. USB de carga: enchufado a un PC pide unos 410 mA sin negociarlo. Se recomienda un cargador. El USB de datos ya no alimenta el equipo.
+    Con cargadores que dan picos al enchufar, valorar C92.
 13. Vías térmicas bajo U3 y U9: pedir que vayan tapadas.

@@ -45,13 +45,11 @@ p += [line(-3.75, -5.26, 3.75, -5.26, "F.SilkS", .12), line(-3.75, 5.26, 3.75, 5
       '  (fp_circle (center -6.1 -4.445) (end -5.95 -4.445) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))']
 write("Texas_DW0016B_SOIC-16W_HV", "TI DW0016B SOIC-16 ancho, opcion de alto aislamiento 8.1 mm", "smd", p, (-5.7, -5.15, 5.7, 5.15), silk=False, c=0.25)
 
-# Traco THM 3WI: numeración DIP24. 1 y 10 no existen en el modelo estándar.
-p = []
-for n in (2, 11, 14, 16, 22, 23):
-    x, y = (0, 2.54 * (n - 1)) if n <= 12 else (15.24, 2.54 * (24 - n))
-    p.append(f'  (pad "{n}" thru_hole circle (at {x} {y:.2f}) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))')
-p.append(line(-2.52, 12.7, 17.78, 12.7, "Dwgs.User", .15))
-write("Converter_DCDC_TRACO_THM3WI", "Traco THM 3WI, 31.8x20.3x10.5 mm, plano rev. 2026-04-15", "through_hole", p, (-2.52, -2.0, 17.78, 29.8))
+# Traco TRV 2M, SIP9 de una salida, plano rev. 2026-11-06. Visto desde arriba con la patilla 1 a la izquierda; sin patilla 8
+p = [f'  (pad "{n}" thru_hole {"rect" if n == 1 else "circle"} (at {x} 0) (size 1.5 1.5) (drill 0.9) (layers "*.Cu" "*.Mask"))'
+     for n, x in ((1, 0), (2, 2), (7, 12), (9, 16))]
+p.append(line(7, -2.3, 7, 7.6, "Dwgs.User", .15))
+write("Converter_DCDC_TRACO_TRV2M_Single", "Traco TRV 2M SIP9, 19.6x9.9x12.5 mm. 8.5 mm entre lados. No pasar pistas por debajo", "through_hole", p, (-1.8, -2.3, 17.8, 7.6))
 
 # P1 Technologies 36619-50 rev. H. Borde de placa sugerido en x = 12.4: deja 1 mm hasta el cobre de las patillas de sujecion.
 p = ['  (pad "1" thru_hole circle (at 0 0) (size 2.7 2.7) (drill 1.7) (layers "*.Cu" "*.Mask"))']

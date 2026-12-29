@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista del esquema v0.3.** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
+**Lista del esquema v0.4.** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
 
 ## 1. Componentes principales
 
@@ -9,8 +9,8 @@
 | ADC EEG | TI ADS1299IPAGR (LCSC C476817) | 8 canales de 24 bits, 0,14 µVrms a 250 SPS y ganancia 24 | 59,6 |
 | Microcontrolador | Espressif ESP32-S3-WROOM-1-N16R8 (LCSC C2913202) | BLE y USB propio; 8 MB de PSRAM como búfer para la microSD | 5,4 |
 | Aislador USB | Analog Devices ADuM4160**BRIZ** (LCSC C660968) | *Full speed* 12 Mbit/s, 5000 Vrms, 2 MOPP hasta 276 Vrms, 8,7 mm de separación | 12,5 |
-| DC/DC aislado | Traco THM 3-0511WI | 5 V a 5 V, 3 W, 2 × MOPP, fuga máx. 2 µA, 17 pF máx. | 46,8 |
-| Cargador | TI BQ24074RGTR (LCSC C54313) | Alimenta el equipo y carga la LiPo a la vez | 2,0 |
+| DC/DC aislado, solo para cargar | Traco TRV 2-0511M (LCSC C5966504) | 5 V a 5 V, 2 W, 5 kVAC, 2 × MOPP, fuga máx. 2 µA, 20 pF máx. Sustituye al THM 3-0511WI (46,8 USD) | 23,4 |
+| Cargador | TI BQ24074RGTR (LCSC C54313) | Carga la LiPo y da paso a la batería | 2,0 |
 | Medida de batería | Divisor de 2 × 1 MΩ al ADC del ESP32-S3 | Nivel aproximado, sin chip dedicado | 0,1 |
 | 3,3 V digital | TI TPS63802DLAR (LCSC C2845237) | Reductor-elevador: mantiene 3,3 V en todo el rango de la LiPo | 0,9 |
 | Interruptor de la parte analógica | TI TPS22918DBVR (LCSC C131941) | Enciende con rampa y descarga al apagar | 0,4 |
@@ -23,7 +23,7 @@
 | Protección ESD de electrodos (4) | TI TPD4E02B04DQAR (LCSC C106794) | Bidireccional, ±3,6 V; fuga máx. 10 nA a ±2,5 V | 1,3 |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm: rojo activos, azul segundo polo, negro REF, verde BIAS | 63,3 |
 | Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 7 |
-| **Total de componentes** | | | **≈ 205** |
+| **Total de componentes** | | | **≈ 183** |
 
 No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. La batería será una LiPo de 2500 a 3000 mAh con protección propia.
 
@@ -32,7 +32,7 @@ No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electro
 - El aislador previsto al principio, TI ISOUSB111DWR, estaba agotado en TI y DigiKey. Encaja en la misma placa: basta con poner R65 a R68 de 0 Ω.
 - La versión ADuM4160**BRWZ** es más fácil de conseguir, pero su separación es de 7,8 mm, por debajo de los 8 mm exigidos.
 - El *touchproof* 36619 no admite soldadura por ola, según su plano: se suelda a mano. El 41828 sí la admite y encaja en la misma huella, pero no se ha localizado con existencias.
-- El DC/DC y los conectores no se han localizado en LCSC. Hay que preguntar al montador si los compra él o se le envían.
+- Del DC/DC solo había 1 unidad en LCSC, y los conectores no se han localizado allí. Hay que preguntar al montador si los compra él o se le envían.
 - Usar piezas certificadas no certifica el equipo.
 
 ## 2. Cableado de electrodos (verificado en el datasheet)
@@ -62,9 +62,11 @@ La figura 18 del [datasheet del ADS1299](https://www.ti.com/lit/ds/symlink/ads12
 
 Son 8 canales × 3 bytes, sin contar cabeceras. A más frecuencia, más ruido y más datos: 250 o 500 Hz bastan para neurofeedback.
 
-## 4. Balance de potencia por USB
+## 4. Carga
 
-El DC/DC entrega 5 V y 600 mA, pero la entrada del cargador se limita a unos 324 mA para no pasar de los 500 mA de un puerto USB normal. Con 150 mA **supuestos** para el equipo, quedan unos 190 mA para cargar mientras se usa: una celda de 2500 mAh tardaría más de 13 horas y el temporizador del cargador podría cortar antes. Con el equipo apagado, unas 8 horas. Lo práctico es cargar con el equipo apagado.
+Con el equipo siempre apagado al cargar, los 324 mA de la entrada del cargador van a la batería: una celda de 2500 mAh tarda unas 8 a 9 horas, cerca del tiempo máximo del cargador (9,1 h). Una de 3000 mAh podría no completarse: elegir 2500 mAh o subir la corriente. El puerto pide unos 410 mA (estimado).
+
+El TRV 2-0511M necesita 4,5 V. Con un cable largo o un puerto flojo puede no llegar: comprobarlo en el prototipo.
 
 ## 5. Por cerrar
 

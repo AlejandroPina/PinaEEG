@@ -7,8 +7,8 @@
 	(title_block
 		(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
 		(date "2026-12-29")
-		(rev "0.3")
-		(comment 1 "Borrador sin validar. No conectar a personas.")
+		(rev "0.4")
+		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
 		(symbol "pinabio:TPS22918DBV"
@@ -2386,7 +2386,7 @@
 		)
 		(uuid "cfe1558d-ae52-5e0f-8f46-a1386fc276f0")
 	)
-	(global_label "AN_EN"
+	(global_label "AN_ON"
 		(shape passive)
 		(at 45.72 35.56 180)
 		(effects

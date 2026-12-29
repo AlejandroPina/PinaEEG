@@ -7,8 +7,8 @@
 	(title_block
 		(title "PinaEEG - ESP32-S3, microSD y servicio")
 		(date "2026-12-29")
-		(rev "0.3")
-		(comment 1 "Borrador sin validar. No conectar a personas.")
+		(rev "0.4")
+		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
 		(symbol "RF_Module:ESP32-S3-WROOM-1"
@@ -2714,7 +2714,7 @@
 		)
 		(uuid "7e8d4458-5ec5-5796-9bc3-04b38365e629")
 	)
-	(global_label "~{CHG}"
+	(global_label "USB_PIN"
 		(shape passive)
 		(at 72.39 92.71 180)
 		(effects

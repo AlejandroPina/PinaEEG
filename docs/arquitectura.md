@@ -1,47 +1,49 @@
 # Arquitectura de PinaEEG
 
-**Aprobado:** aislamiento integrado de datos y alimentación (opción A). El resto es propuesta y nada está probado. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
+**Regla del autor:** se mide siempre con batería. Un USB para datos, aislado, y otro solo para cargar. Con el de carga conectado, el equipo no funciona. El resto es propuesta y nada está probado. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
 
 ## 1. Bloques
 
 ```text
-      LADO EXTERNO       ║               LADO PACIENTE
-                         ║
-            ┌─ datos ─ [aislador USB] ─── ESP32-S3 ─── BLE
-  USB-C ────┤            ║                 │    │
-            └─ 5 V ── [DC/DC aislado]      │    └── microSD
-                         ║     │           │
-                         ║  cargador      SPI
-                         ║     │           │
-                         ║   LiPo ──┬── 3,3 V digital
-                         ║          └── ±2,5 V analógico y 3,0 V del ADC
-                         ║                 │
-                         ║              ADS1299 ── protección y RC ── 12 touchproof (+2)
+   LADO EXTERNO              ║               LADO PACIENTE
+                             ║
+ USB de datos ──────── [aislador USB] ─── ESP32-S3 ─── BLE y microSD
+ (el PC alimenta solo su lado) ║              │ SPI
+                             ║           ADS1299 ── 150 kΩ y protección ── electrodos
+                             ║              │
+                             ║     3,3 V, ±2,5 V y 3,0 V
+                             ║              │ (se apagan si hay tensión de carga)
+ USB de carga ──────── [DC/DC aislado] ─ cargador ─ LiPo
 ```
 
-## 2. Una sola barrera de aislamiento
+## 2. Dos USB y bloqueo de carga
 
-Un USB-C no permite saber si al otro lado hay una powerbank, un PC o un cargador de pared. Una powerbank tampoco es segura si a su vez está enchufada. Por eso se propone aislar **datos y alimentación** dentro del equipo.
+| Qué está enchufado | Qué ocurre |
+|---|---|
+| Nada | Funciona con batería y Bluetooth |
+| USB de datos | Funciona con batería; los datos pasan por el aislador. No carga |
+| USB de carga | Solo carga. Todo lo demás queda apagado |
+| Los dos | Solo carga |
+| Un cargador en el USB de datos | No pasa nada: ese puerto no alimenta el equipo |
 
-| Opción | A favor | En contra |
-|---|---|---|
-| **A. Datos y alimentación aislados (aprobada)** | Un solo USB-C para cargar, usar powerbank, programar y capturar; no depende de accesorios | Más coste; el DC/DC mete ruido que hay que filtrar |
-| B. USB sin aislar, captura bloqueada al conectarlo | Más barato | Sin powerbank ni captura por USB; el bloqueo no protege si los electrodos siguen puestos |
-| C. Aislador externo | Placa más sencilla | La seguridad depende de que el usuario lo ponga |
+El bloqueo es por circuito, no depende del programa, y tiene dos caminos: Q4 apaga los 3,3 V (y con ellos el ESP32) y Q5 apaga por separado la alimentación analógica. Si falla uno, la medida sigue parada. El ESP32 recibe además `~PGOOD`.
 
-Condiciones de la opción A:
+**El bloqueo no desconecta los electrodos.** Si alguien carga con ellos puestos, lo que lo separa del cargador es el DC/DC aislado. Por eso se conserva, aunque el equipo no funcione al cargar.
 
-- Ningún cobre, blindaje, tornillo ni conector cruza la barrera.
-- Aislador USB válido para *full speed* (12 Mbit/s), la velocidad del ESP32-S3.
-- Aislador y DC/DC con aislamiento reforzado apto para uso médico (2 MOPP), para no rehacer la placa si se busca certificación.
+Condiciones:
+
+- Ningún cobre, blindaje, tornillo ni conector cruza la barrera. Son tres zonas: PC, cargador y paciente; 8 mm entre cada externa y la del paciente. Las dos externas tampoco comparten masa.
+- Aislador de datos: ADuM4160BRIZ, 5 kVrms y 2 MOPP. DC/DC: TRV 2-0511M, 5 kVAC, 2 MOPP y fuga máxima de 2 µA.
 - La microSD y la batería quedan en el lado paciente y no son accesibles durante el uso.
+- Rotular claramente los dos USB en la caja.
+- Al enchufar el cargador el corte es inmediato, igual que con el interruptor: el programa debe grabar en la microSD de forma que un corte no estropee la sesión.
 
 ## 3. Alimentación
 
 - Analógico: ±2,5 V, como en OpenBCI Cyton. Un inversor y dos reguladores, que se encienden en orden por circuito. Detalle en [`simple.md`](../hardware/calculos/simulacion/simple.md).
 - Digital: 3,3 V en todo el rango de la LiPo, con margen para los picos de radio. La parte digital del ADS1299 tiene sus propios 3,0 V.
 - Las masas analógica y digital se unen en un solo punto (NT1).
-- Autonomía: 8 h. Con un consumo **supuesto** de 150 mA son 1200 mAh; se propone una celda de 2500 a 3000 mAh. Hay que medir el consumo real.
+- Autonomía: 8 h, solo con batería: ya no se puede medir con powerbank. Con un consumo **supuesto** de 150 mA son 1200 mAh; se propone una celda de 2500 a 3000 mAh. Hay que medir el consumo real.
 
 ## 4. Entradas
 

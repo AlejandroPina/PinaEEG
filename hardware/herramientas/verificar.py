@@ -16,14 +16,31 @@ for x in sec["nets"][1:]:
             ref, pin = y[1][1], y[2][1]
             nets[name].add((ref, pin))
             part[ref].add(name)
-EXT = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1", "ISO_UDP", "ISO_UDN"}
+# Tres zonas que solo unen los aisladores: PC (datos), cargador y lado paciente
+PC = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1", "ISO_UDP", "ISO_UDN"}
+CARGA = {"GND_CHG", "VBUS_CHG", "VCHG", "CHG_CC1", "CHG_CC2"}
 err = []
-missing = EXT - set(nets)
+missing = (PC | CARGA) - set(nets)
 if missing:
     err.append(f"no existen las redes externas {missing}")
-cross = {r for r, s in part.items() if s & EXT and {n for n in s if not n.startswith("unconnected")} - EXT}
-if cross != {"U2", "PS1"}:
-    err.append(f"la barrera la cruzan {sorted(cross)}; solo deben U2 y PS1")
+zona = lambda n: "pc" if n in PC else "carga" if n in CARGA else "paciente"
+cross = {r: {zona(n) for n in s if not n.startswith("unconnected")} for r, s in part.items()}
+cross = {r: z for r, z in cross.items() if len(z) > 1}
+if cross != {"U2": {"pc", "paciente"}, "PS1": {"carga", "paciente"}}:
+    err.append(f"barrera incorrecta: {cross}")
+# Regla: con tensión en el USB de carga el equipo no funciona. Dos caminos independientes
+REGLA = {"Q4": "BLK_B1 GND PWR_EN", "Q5": "BLK_B2 GND AN_ON", "R91": "SW_ON PWR_EN", "R96": "AN_EN AN_ON", "R92": "V_ISO BLK_B1", "R93": "BLK_B1 GND",
+         "R94": "V_ISO BLK_B2", "R95": "BLK_B2 GND", "SW1": "VSYS SW_ON GND", "D10": "~{CHG} LED_CHG"}
+for ref, ns in REGLA.items():
+    for k, net in enumerate(ns.split(), 1):
+        if (ref, str(k)) not in nets[net]:
+            err.append(f"bloqueo de carga: {ref}.{k} debe ir a {net}")
+if {r for r, _ in nets["PWR_EN"]} != {"Q4", "R91", "R14", "U4"} or {r for r, _ in nets["AN_ON"]} != {"Q5", "R96", "U5"}:
+    err.append("nada mas puede encender el equipo ni la parte analogica")
+if {r for r, _ in nets["VSYS"]} != {"C11", "C14", "C17", "SW1", "TP9", "U3", "U4", "U5"}:
+    err.append("VSYS alimenta algo que el bloqueo no apaga")
+if {r for r, _ in nets["V_ISO"]} != {"C6", "C7", "C8", "PS1", "U3", "R92", "R94", "R97"}:
+    err.append("V_ISO solo debe alimentar el cargador, su LED y el bloqueo")
 for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5, 6), (3, 4), (1, 2)), 1):
     for s, pin, r in (("N", n_, 20 + i), ("P", p_, 30 + i)):
         if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or (f"R{r}", "1") not in nets[f"E{i}{s}"]:
@@ -31,13 +48,13 @@ for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5,
 if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
     err.append("referencia")
 U2 = {1: "VBUS_USB", 2: "GND_USB", 3: "ISO_3V3_1", 4: "ISO_3V3_1", 5: "ISO_3V3_1", 6: "ISO_UDN", 7: "ISO_UDP", 8: "GND_USB",
-      9: "GND", 10: "ISO_DDP", 11: "ISO_DDN", 12: "USB_PIN", 13: "ISO_3V3_2", 14: "ISO_3V3_2", 15: "GND", 16: "V_ISO"}
+      9: "GND", 10: "ISO_DDP", 11: "ISO_DDN", 12: "USB_PIN", 13: "+3V3", 14: "+3V3", 15: "GND", 16: "+3V3"}
 if any(("U2", str(k)) not in nets[v] for k, v in U2.items()):
     err.append("patillas del aislador USB")
 if any(part[r] != s for r, s in (("R65", {"USB_DN", "ISO_UDN"}), ("R66", {"USB_DP", "ISO_UDP"}), ("R67", {"ISO_DDN", "ESP_DN"}), ("R68", {"ISO_DDP", "ESP_DP"}))):
     err.append("resistencias serie USB")
 # Alimentación del ADS1299: patilla a patilla según las fichas de cada pieza (diodos: 1 = cátodo)
-ALIM = {"U5": "VSYS GND AN_EN SW_CT SW_QOD VANA", "U11": "GND VNEG INV_CM INV_SD INV_IN INV_CP", "U12": "GNDA VNEG_F VANA NR_N N2V5_REG",
+ALIM = {"U5": "VSYS GND AN_ON SW_CT SW_QOD VANA", "U11": "GND VNEG INV_CM INV_SD INV_IN INV_CP", "U12": "GNDA VNEG_F VANA NR_N N2V5_REG",
         "U6": "VPOS_IN GNDA POS_EN NR_P P2V5_REG", "U7": "VANA GND DIG_EN - ADS_DVDD", "U13": "REF_BUF -2V5A REF_IN REF_BUF +2V5A",
         "Q2": "PERM_B -2V5A PERM_C", "Q3": "PERM_PB VANA PERM_P", "D6": "GNDA -2V5A", "D7": "N2V5_REG VNEG_F", "D8": "+2V5A GNDA", "D9": "VANA ADS_DVDD"}
 for ref, ns in ALIM.items():
@@ -65,7 +82,7 @@ if part["R40"] != {"BIASOUT", "E_BIAS"} or val["R40"] != "150k 0.1%":
     err.append("R40 limita la corriente de fallo por BIAS y debe ser de 150k")
 if {val[f"R{k}"] for k in (*range(21, 29), *range(31, 40))} != {"150k 0.1%"}:
     err.append("las resistencias de electrodo limitan la corriente de fallo y deben ser de 150k")
-if part["Q1"] != {"~{PGOOD}", "+3V3", "USB_PIN"} or ("Q1", "2") not in nets["+3V3"] or ("Q1", "3") not in nets["USB_PIN"] or part["R71"] != {"USB_PIN", "GND"}:
+if part["R71"] != {"+3V3", "USB_PIN"} or ("U9", "9") not in nets["USB_PIN"]:
     err.append("anuncio USB")
 for e, s, a in ((2, 18, "SCLK"), (4, 16, "MOSI"), (6, 14, "CS"), (8, 12, "START"), (17, 3, "RST"), (15, 5, "PWDN")):
     ent, sal = [n for n in nets if ("U10", str(e)) in nets[n]], [n for n in nets if ("U10", str(s)) in nets[n]]

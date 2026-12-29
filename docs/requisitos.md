@@ -22,7 +22,7 @@
 ## 3. Conexión
 
 - [A] Bluetooth como vía principal.
-- [A] USB con aislamiento integrado de datos y alimentación (aprobado).
+- [A] USB de datos aislado, que no alimenta el equipo.
 - [A] Lectura directa desde PinaBioNeuro. Una biblioteca para BrainFlow es deseable, pero no prioritaria. El dongle queda aplazado.
 - [A] microSD para guardar una copia de la sesión.
 - [A] Protocolo propio que aproveche el microcontrolador.
@@ -36,9 +36,10 @@
 
 ## 5. Alimentación y seguridad
 
-- [A] Idealmente 8 horas de autonomía, o alimentación externa con powerbank por USB.
+- [A] Siempre con batería; idealmente 8 horas de autonomía.
+- [A] USB de carga distinto del de datos. **Con el USB de carga conectado, el equipo no puede funcionar.**
+- [A] Venta inicial con marcado CE y aviso de que no es un producto sanitario.
 - [P] Batería LiPo.
-- [A] Captura con alimentación externa solo a través de la barrera de aislamiento (ver `arquitectura.md`).
 - [P] Diseñar teniendo en cuenta IEC 60601-1 e IEC 80601-2-26.
 
 ## 6. Licencia
