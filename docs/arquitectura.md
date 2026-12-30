@@ -1,6 +1,6 @@
 # Arquitectura de PinaEEG
 
-**Esquema v0.81. Nada está probado.** Decisión del autor: el equipo funciona siempre con cuatro pilas AA NiMH, que se cargan fuera. El USB es aislado y solo lleva datos. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
+**Esquema v0.82. Nada está probado.** Decisión del autor: el equipo funciona siempre con cuatro pilas AA NiMH, que se cargan fuera. El USB es aislado y solo lleva datos. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
 
 ## 1. Bloques
 
@@ -24,7 +24,7 @@ El equipo no tiene cargador ni conector de carga. Las pilas y la microSD quedan 
 2. **Pilas agotadas:** U3 apaga el equipo a unos 4,2 V. Solo vuelve a encender al pulsar ARRANQUE (SW4), que también hay que pulsar tras mover el interruptor o cambiar las pilas.
 3. **Digital:** 3,3 V con un reductor (U4) a 800 kHz, para no interferir con el muestreo del ADS1299.
 4. **Analógico:** 3,85 V con un regulador lineal (U14). De ahí salen −2,5, +2,5 y 3,0 V, en ese orden y por circuito.
-5. **Averías:** si U14 deja pasar toda la tensión, U3 apaga lo analógico. Si los 3,3 V pasan de 3,7 V, U16 apaga todo, aunque el ESP32 puede dañarse antes. Si alguna tensión no se establece en 100 ms, lo apaga el ESP32.
+5. **Averías:** si U14 deja pasar toda la tensión, U3 apaga lo analógico. Si los 3,3 V pasan de 3,7 V, U16 apaga todo, aunque el ESP32 puede dañarse antes. Si +2,5 o −2,5 V se pasan, corta U18. Si alguna tensión no se establece en 100 ms, lo apaga el ESP32.
 6. **Autonomía:** objetivo de 8 h. Con consumos **supuestos** y pilas de 2000 mAh salen unas 14 h; hay que medirlo.
 
 Una sola masa. Detalle y límites en [`respuestas_v081.md`](../hardware/revision/respuestas_v081.md).

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PinaEEG.kicad_sch")
-		(date "2026-12-30T19:49:06")
+		(date "2026-12-30T20:46:49")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "PinaEEG")
 				(company)
-				(rev "0.81")
+				(rev "0.82")
 				(date "2026-12-30")
 				(source "PinaEEG.kicad_sch")
 				(comment
@@ -59,7 +59,7 @@
 			(title_block
 				(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 				(company)
-				(rev "0.81")
+				(rev "0.82")
 				(date "2026-12-30")
 				(source "alimentacion.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "PinaEEG - USB de datos aislado")
 				(company)
-				(rev "0.81")
+				(rev "0.82")
 				(date "2026-12-30")
 				(source "usb_datos.kicad_sch")
 				(comment
@@ -155,7 +155,7 @@
 			(title_block
 				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
 				(company)
-				(rev "0.81")
+				(rev "0.82")
 				(date "2026-12-30")
 				(source "alimentacion_analogica.kicad_sch")
 				(comment
@@ -203,7 +203,7 @@
 			(title_block
 				(title "PinaEEG - Electrodos y ADS1299")
 				(company)
-				(rev "0.81")
+				(rev "0.82")
 				(date "2026-12-30")
 				(source "entradas_ads1299.kicad_sch")
 				(comment
@@ -251,7 +251,7 @@
 			(title_block
 				(title "PinaEEG - ESP32-S3, microSD y servicio")
 				(company)
-				(rev "0.81")
+				(rev "0.82")
 				(date "2026-12-30")
 				(source "esp32_microsd.kicad_sch")
 				(comment
@@ -1082,17 +1082,17 @@
 		)
 		(comp
 			(ref "C97")
-			(value "22n")
+			(value "10n")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "Nota") "Un solo impulso por pulsacion, aunque SW4 quede apretado")
 				(field
-					(name "MPN") "CL10B223KB8NNNC")
+					(name "MPN") "CL10B103KB8NNNC")
 				(field
 					(name "Fabricante") "Samsung")
 				(field
-					(name "LCSC") "C21122")
+					(name "LCSC") "C1589")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -1115,7 +1115,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL10B223KB8NNNC")
+				(value "CL10B103KB8NNNC")
 			)
 			(property
 				(name "Fabricante")
@@ -1123,7 +1123,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C21122")
+				(value "C1589")
 			)
 			(property
 				(name "Proveedor")
@@ -6879,15 +6879,15 @@
 		)
 		(comp
 			(ref "C74")
-			(value "10u")
+			(value "22u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "CL21A106KAYNNNE")
+					(name "MPN") "CL21A226MAQNNNE")
 				(field
 					(name "Fabricante") "Samsung")
 				(field
-					(name "LCSC") "C15850")
+					(name "LCSC") "C45783")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -6906,7 +6906,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL21A106KAYNNNE")
+				(value "CL21A226MAQNNNE")
 			)
 			(property
 				(name "Fabricante")
@@ -6914,7 +6914,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15850")
+				(value "C45783")
 			)
 			(property
 				(name "Proveedor")
@@ -7821,15 +7821,15 @@
 		)
 		(comp
 			(ref "C86")
-			(value "10u")
+			(value "22u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "CL21A106KAYNNNE")
+					(name "MPN") "CL21A226MAQNNNE")
 				(field
 					(name "Fabricante") "Samsung")
 				(field
-					(name "LCSC") "C15850")
+					(name "LCSC") "C45783")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -7848,7 +7848,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL21A106KAYNNNE")
+				(value "CL21A226MAQNNNE")
 			)
 			(property
 				(name "Fabricante")
@@ -7856,7 +7856,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15850")
+				(value "C45783")
 			)
 			(property
 				(name "Proveedor")
@@ -8306,6 +8306,84 @@
 			)
 		)
 		(comp
+			(ref "C107")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "CC0603KRX7R9BB104")
+				(field
+					(name "Fabricante") "Yageo")
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603KRX7R9BB104")
+			)
+			(property
+				(name "Fabricante")
+				(value "Yageo")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "1cdab757-40d4-5cca-964c-cf8d82be13b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D6")
 			(value "B5819W")
 			(footprint "Diode_SMD:D_SOD-123")
@@ -8687,6 +8765,252 @@
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "4595fe2c-3eba-5416-861e-7f7fdb66c996")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D17")
+			(value "BAT54W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "Nota") "NWIN no baja de -0,3 V si VSYS cae antes que -2,5 V")
+				(field
+					(name "MPN") "BAT54W")
+				(field
+					(name "Fabricante") "(ver LCSC)")
+				(field
+					(name "LCSC") "C915628")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "Nota")
+				(value "NWIN no baja de -0,3 V si VSYS cae antes que -2,5 V")
+			)
+			(property
+				(name "MPN")
+				(value "BAT54W")
+			)
+			(property
+				(name "Fabricante")
+				(value "(ver LCSC)")
+			)
+			(property
+				(name "LCSC")
+				(value "C915628")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "e521a9b2-3d24-5e1e-9887-543afcca1bb7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D18")
+			(value "1N4148W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "MPN") "1N4148W")
+				(field
+					(name "Fabricante") "(ver LCSC)")
+				(field
+					(name "LCSC") "C81598")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "MPN")
+				(value "1N4148W")
+			)
+			(property
+				(name "Fabricante")
+				(value "(ver LCSC)")
+			)
+			(property
+				(name "LCSC")
+				(value "C81598")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "42fed4cd-8ded-5776-a4cb-763b5c750178")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D19")
+			(value "1N4148W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "Nota") "No usar Schottky: su fuga moveria el corte de pilas")
+				(field
+					(name "MPN") "1N4148W")
+				(field
+					(name "Fabricante") "(ver LCSC)")
+				(field
+					(name "LCSC") "C81598")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "Nota")
+				(value "No usar Schottky: su fuga moveria el corte de pilas")
+			)
+			(property
+				(name "MPN")
+				(value "1N4148W")
+			)
+			(property
+				(name "Fabricante")
+				(value "(ver LCSC)")
+			)
+			(property
+				(name "LCSC")
+				(value "C81598")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "4e7ef4d3-fe5d-5906-9864-b0b32587fd7b")
 			(units
 				(unit
 					(name "A")
@@ -11307,7 +11631,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "Nota") "EN de U12 admite 5,5 V: limita la corriente si VANA sube un instante")
+					(name "Nota") "Con R150: EN de U12 no pasa de 4,6 V aunque VANA llegue a 6,6")
 				(field
 					(name "MPN") "0603WAF4702T5E")
 				(field
@@ -11332,7 +11656,7 @@
 			)
 			(property
 				(name "Nota")
-				(value "EN de U12 admite 5,5 V: limita la corriente si VANA sube un instante")
+				(value "Con R150: EN de U12 no pasa de 4,6 V aunque VANA llegue a 6,6")
 			)
 			(property
 				(name "MPN")
@@ -11539,6 +11863,396 @@
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "a67dd0f9-25c6-55b3-888b-1301d24a8086")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R150")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "0603WAF1003T5E")
+				(field
+					(name "Fabricante") "UNI-ROYAL")
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1003T5E")
+			)
+			(property
+				(name "Fabricante")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "7439eb7c-7d9d-577b-a923-843227d55e96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R171")
+			(value "57.6k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RT0603BRD0757K6L")
+				(field
+					(name "Fabricante") "Yageo")
+				(field
+					(name "LCSC") "C861476")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RT0603BRD0757K6L")
+			)
+			(property
+				(name "Fabricante")
+				(value "Yageo")
+			)
+			(property
+				(name "LCSC")
+				(value "C861476")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "37100a5d-0b08-535e-9256-25c279048b2d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R172")
+			(value "10k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RT0603BRD0710KL")
+				(field
+					(name "Fabricante") "Yageo")
+				(field
+					(name "LCSC") "C95204")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RT0603BRD0710KL")
+			)
+			(property
+				(name "Fabricante")
+				(value "Yageo")
+			)
+			(property
+				(name "LCSC")
+				(value "C95204")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "11d42f55-cfb5-568e-b5d6-e5fb561d5f64")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R173")
+			(value "80.6k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RT0603BRD0780K6L")
+				(field
+					(name "Fabricante") "Yageo")
+				(field
+					(name "LCSC") "C861568")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RT0603BRD0780K6L")
+			)
+			(property
+				(name "Fabricante")
+				(value "Yageo")
+			)
+			(property
+				(name "LCSC")
+				(value "C861568")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "879b7816-e228-558d-9c1b-6045ba4fddb8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R174")
+			(value "75k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RT0603BRD0775KL")
+				(field
+					(name "Fabricante") "Yageo")
+				(field
+					(name "LCSC") "C723587")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RT0603BRD0775KL")
+			)
+			(property
+				(name "Fabricante")
+				(value "Yageo")
+			)
+			(property
+				(name "LCSC")
+				(value "C723587")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "1f65845e-4bfb-5338-8ced-0ead9cb34ad3")
 			(units
 				(unit
 					(name "A")
@@ -12723,6 +13437,94 @@
 						)
 						(pin
 							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U18")
+			(value "TPS3700DDC")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tps3700.pdf")
+			(fields
+				(field
+					(name "MPN") "TPS3700DDCR")
+				(field
+					(name "Nota") "U6 en corto: apaga todo y enclava. U12 en corto: apaga lo analogico. El ADS1299 admite 5,5 V entre AVDD y AVSS")
+				(field
+					(name "Fabricante") "Texas Instruments")
+				(field
+					(name "LCSC") "C33002")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps3700.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pinabio")
+				(part "TPS3700DDC")
+				(description "Comparador doble con referencia de 0,4 V. OUTA baja si INA+ < 0,4 V; OUTB baja si INB- > 0,4 V")
+			)
+			(property
+				(name "MPN")
+				(value "TPS3700DDCR")
+			)
+			(property
+				(name "Nota")
+				(value "U6 en corto: apaga todo y enclava. U12 en corto: apaga lo analogico. El ADS1299 admite 5,5 V entre AVDD y AVSS")
+			)
+			(property
+				(name "Fabricante")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "LCSC")
+				(value "C33002")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "a0312637-a77a-5018-9b73-9c5bd7534d3b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "6")
 						)
 					)
 				)
@@ -27340,6 +28142,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R171")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R79")
 				(pin "2")
 				(pintype "passive")
@@ -27668,6 +28475,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R174")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R76")
 				(pin "2")
 				(pintype "passive")
@@ -27937,6 +28749,12 @@
 			(name "AN_ON")
 			(class "Default")
 			(node
+				(ref "D18")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R17")
 				(pin "1")
 				(pintype "passive")
@@ -27945,6 +28763,12 @@
 				(ref "R96")
 				(pin "2")
 				(pintype "passive")
+			)
+			(node
+				(ref "U18")
+				(pin "1")
+				(pinfunction "OUTA_1")
+				(pintype "open_collector")
 			)
 			(node
 				(ref "U3")
@@ -28997,6 +29821,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C107")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C12")
 				(pin "2")
 				(pintype "passive")
@@ -29272,6 +30101,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D17")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "D2")
 				(pin "3")
 				(pinfunction "G_3")
@@ -29450,7 +30285,17 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R150")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R172")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -29680,6 +30525,12 @@
 			)
 			(node
 				(ref "U17")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U18")
 				(pin "2")
 				(pinfunction "GND_2")
 				(pintype "power_in")
@@ -30875,6 +31726,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R150")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U12")
 				(pin "3")
 				(pinfunction "EN_3")
@@ -30915,6 +31771,33 @@
 		)
 		(net
 			(code "121")
+			(name "NWIN")
+			(class "Default")
+			(node
+				(ref "D17")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R173")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R174")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U18")
+				(pin "3")
+				(pinfunction "INA+_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "122")
 			(name "OV3")
 			(class "Default")
 			(node
@@ -30940,7 +31823,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "123")
 			(name "OVP")
 			(class "Default")
 			(node
@@ -30966,7 +31849,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "124")
 			(name "OVP_TEST")
 			(class "Default")
 			(node
@@ -30983,7 +31866,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "125")
 			(name "OVT")
 			(class "Default")
 			(node
@@ -30999,7 +31882,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "126")
 			(name "P1N")
 			(class "Default")
 			(node
@@ -31020,7 +31903,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "127")
 			(name "P1P")
 			(class "Default")
 			(node
@@ -31041,7 +31924,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "128")
 			(name "P2N")
 			(class "Default")
 			(node
@@ -31062,7 +31945,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "129")
 			(name "P2P")
 			(class "Default")
 			(node
@@ -31083,7 +31966,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "130")
 			(name "P2V5_REG")
 			(class "Default")
 			(node
@@ -31116,7 +31999,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "131")
 			(name "P3N")
 			(class "Default")
 			(node
@@ -31137,7 +32020,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "132")
 			(name "P3P")
 			(class "Default")
 			(node
@@ -31158,7 +32041,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "133")
 			(name "P4N")
 			(class "Default")
 			(node
@@ -31179,7 +32062,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "134")
 			(name "P4P")
 			(class "Default")
 			(node
@@ -31200,7 +32083,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "135")
 			(name "P5N")
 			(class "Default")
 			(node
@@ -31221,7 +32104,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "136")
 			(name "P6N")
 			(class "Default")
 			(node
@@ -31242,7 +32125,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "137")
 			(name "P7N")
 			(class "Default")
 			(node
@@ -31263,7 +32146,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "138")
 			(name "P8N")
 			(class "Default")
 			(node
@@ -31284,7 +32167,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "139")
 			(name "P25_SNS")
 			(class "Default")
 			(node
@@ -31310,7 +32193,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "140")
 			(name "PERM_B")
 			(class "Default")
 			(node
@@ -31331,7 +32214,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "141")
 			(name "PERM_C")
 			(class "Default")
 			(node
@@ -31347,7 +32230,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "142")
 			(name "PERM_P")
 			(class "Default")
 			(node
@@ -31368,7 +32251,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "143")
 			(name "PERM_PB")
 			(class "Default")
 			(node
@@ -31389,7 +32272,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "144")
 			(name "POS_EN")
 			(class "Default")
 			(node
@@ -31415,9 +32298,36 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "145")
+			(name "PWIN")
+			(class "Default")
+			(node
+				(ref "R171")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R172")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U18")
+				(pin "4")
+				(pinfunction "INB-_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "146")
 			(name "PWR_EN")
 			(class "Default")
+			(node
+				(ref "D19")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
 			(node
 				(ref "R4")
 				(pin "2")
@@ -31454,7 +32364,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "147")
 			(name "PW_CT")
 			(class "Default")
 			(node
@@ -31470,7 +32380,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "148")
 			(name "P_BIAS")
 			(class "Default")
 			(node
@@ -31491,7 +32401,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "149")
 			(name "P_REF")
 			(class "Default")
 			(node
@@ -31512,7 +32422,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "150")
 			(name "REF_BUF")
 			(class "Default")
 			(node
@@ -31539,7 +32449,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "151")
 			(name "REF_IN")
 			(class "Default")
 			(node
@@ -31565,7 +32475,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "152")
 			(name "RXD0")
 			(class "Default")
 			(node
@@ -31582,7 +32492,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "153")
 			(name "SD_CLK")
 			(class "Default")
 			(node
@@ -31598,7 +32508,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "154")
 			(name "SD_CLK_R")
 			(class "Default")
 			(node
@@ -31614,7 +32524,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "155")
 			(name "SD_CMD")
 			(class "Default")
 			(node
@@ -31636,7 +32546,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "156")
 			(name "SD_D0")
 			(class "Default")
 			(node
@@ -31658,7 +32568,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "157")
 			(name "SD_D1")
 			(class "Default")
 			(node
@@ -31680,7 +32590,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "158")
 			(name "SD_D2")
 			(class "Default")
 			(node
@@ -31702,7 +32612,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "159")
 			(name "SD_D3")
 			(class "Default")
 			(node
@@ -31724,7 +32634,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "160")
 			(name "SD_DET")
 			(class "Default")
 			(node
@@ -31746,7 +32656,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "161")
 			(name "SRB2")
 			(class "Electrodo")
 			(node
@@ -31762,7 +32672,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "162")
 			(name "SW_CT")
 			(class "Default")
 			(node
@@ -31778,7 +32688,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "163")
 			(name "SW_DIS")
 			(class "Default")
 			(node
@@ -31794,7 +32704,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "164")
 			(name "SW_QOD")
 			(class "Default")
 			(node
@@ -31810,7 +32720,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "165")
 			(name "TRIG_IN")
 			(class "Default")
 			(node
@@ -31832,7 +32742,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "166")
 			(name "TXD0")
 			(class "Default")
 			(node
@@ -31849,7 +32759,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "167")
 			(name "USB_DN")
 			(class "Externo")
 			(node
@@ -31883,7 +32793,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "168")
 			(name "USB_DP")
 			(class "Externo")
 			(node
@@ -31917,7 +32827,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "169")
 			(name "USB_PIN")
 			(class "Default")
 			(node
@@ -31939,7 +32849,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "170")
 			(name "UV")
 			(class "Default")
 			(node
@@ -31981,7 +32891,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "171")
 			(name "VANA")
 			(class "Default")
 			(node
@@ -32044,7 +32954,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "172")
 			(name "VBAT")
 			(class "Potencia")
 			(node
@@ -32115,7 +33025,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "173")
 			(name "VBAT_M")
 			(class "Default")
 			(node
@@ -32130,7 +33040,7 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "174")
 			(name "VBAT_SNS")
 			(class "Default")
 			(node
@@ -32156,7 +33066,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "175")
 			(name "VBUS_IN")
 			(class "Externo")
 			(node
@@ -32190,7 +33100,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "176")
 			(name "VBUS_USB")
 			(class "Externo")
 			(node
@@ -32227,7 +33137,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "177")
 			(name "VCAP1")
 			(class "Default")
 			(node
@@ -32248,7 +33158,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "178")
 			(name "VCAP2")
 			(class "Default")
 			(node
@@ -32264,7 +33174,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "179")
 			(name "VCAP3")
 			(class "Default")
 			(node
@@ -32285,7 +33195,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "180")
 			(name "VCAP4")
 			(class "Default")
 			(node
@@ -32301,7 +33211,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "181")
 			(name "VNEG")
 			(class "Default")
 			(node
@@ -32328,7 +33238,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "182")
 			(name "VNEG_F")
 			(class "Default")
 			(node
@@ -32361,7 +33271,7 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "183")
 			(name "VPOS_IN")
 			(class "Default")
 			(node
@@ -32388,7 +33298,7 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "184")
 			(name "VPWR")
 			(class "Default")
 			(node
@@ -32445,7 +33355,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "185")
 			(name "VREFP")
 			(class "Default")
 			(node
@@ -32466,9 +33376,14 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "186")
 			(name "VSYS")
 			(class "Potencia")
+			(node
+				(ref "C107")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "C17")
 				(pin "1")
@@ -32496,6 +33411,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R173")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R91")
 				(pin "1")
 				(pintype "passive")
@@ -32513,6 +33433,12 @@
 				(pintype "power_out")
 			)
 			(node
+				(ref "U18")
+				(pin "5")
+				(pinfunction "VDD_5")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U5")
 				(pin "1")
 				(pinfunction "VIN_1")
@@ -32520,7 +33446,30 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "187")
+			(name "WINB")
+			(class "Default")
+			(node
+				(ref "D18")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D19")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U18")
+				(pin "6")
+				(pinfunction "OUTB_6")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "188")
 			(name "unconnected-(D1-NC-Pad6)")
 			(class "Default")
 			(node
@@ -32531,7 +33480,7 @@
 			)
 		)
 		(net
-			(code "186")
+			(code "189")
 			(name "unconnected-(D1-NC-Pad7)")
 			(class "Default")
 			(node
@@ -32542,7 +33491,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "190")
 			(name "unconnected-(D1-NC-Pad9)")
 			(class "Default")
 			(node
@@ -32553,7 +33502,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "191")
 			(name "unconnected-(D1-NC-Pad10)")
 			(class "Default")
 			(node
@@ -32564,7 +33513,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "192")
 			(name "unconnected-(D2-NC-Pad6)")
 			(class "Default")
 			(node
@@ -32575,7 +33524,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "193")
 			(name "unconnected-(D2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -32586,7 +33535,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "194")
 			(name "unconnected-(D2-NC-Pad9)")
 			(class "Default")
 			(node
@@ -32597,7 +33546,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "195")
 			(name "unconnected-(D2-NC-Pad10)")
 			(class "Default")
 			(node
@@ -32608,7 +33557,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "196")
 			(name "unconnected-(D3-NC-Pad6)")
 			(class "Default")
 			(node
@@ -32619,7 +33568,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "197")
 			(name "unconnected-(D3-NC-Pad7)")
 			(class "Default")
 			(node
@@ -32630,7 +33579,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "198")
 			(name "unconnected-(D3-NC-Pad9)")
 			(class "Default")
 			(node
@@ -32641,7 +33590,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "199")
 			(name "unconnected-(D3-NC-Pad10)")
 			(class "Default")
 			(node
@@ -32652,7 +33601,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "200")
 			(name "unconnected-(D4-IO3-Pad4)")
 			(class "Default")
 			(node
@@ -32663,7 +33612,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "201")
 			(name "unconnected-(D4-IO4-Pad5)")
 			(class "Default")
 			(node
@@ -32674,7 +33623,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "202")
 			(name "unconnected-(D4-NC-Pad6)")
 			(class "Default")
 			(node
@@ -32685,7 +33634,7 @@
 			)
 		)
 		(net
-			(code "200")
+			(code "203")
 			(name "unconnected-(D4-NC-Pad7)")
 			(class "Default")
 			(node
@@ -32696,7 +33645,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "204")
 			(name "unconnected-(D4-NC-Pad9)")
 			(class "Default")
 			(node
@@ -32707,7 +33656,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "205")
 			(name "unconnected-(D4-NC-Pad10)")
 			(class "Default")
 			(node
@@ -32718,7 +33667,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "206")
 			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Externo")
 			(node
@@ -32729,7 +33678,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "207")
 			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Externo")
 			(node
@@ -32740,7 +33689,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "208")
 			(name "unconnected-(J4-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -32751,7 +33700,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "209")
 			(name "unconnected-(J5-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -32762,7 +33711,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "210")
 			(name "unconnected-(U4-EN-Pad2)")
 			(class "Default")
 			(node
@@ -32773,7 +33722,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "211")
 			(name "unconnected-(U7-NC-Pad4)")
 			(class "Default")
 			(node
@@ -32784,7 +33733,7 @@
 			)
 		)
 		(net
-			(code "209")
+			(code "212")
 			(name "unconnected-(U8-BIASREF-Pad60)")
 			(class "Default")
 			(node
@@ -32795,7 +33744,7 @@
 			)
 		)
 		(net
-			(code "210")
+			(code "213")
 			(name "unconnected-(U8-NC-Pad27)")
 			(class "Default")
 			(node
@@ -32806,7 +33755,7 @@
 			)
 		)
 		(net
-			(code "211")
+			(code "214")
 			(name "unconnected-(U8-NC-Pad29)")
 			(class "Default")
 			(node
@@ -32817,7 +33766,7 @@
 			)
 		)
 		(net
-			(code "212")
+			(code "215")
 			(name "unconnected-(U8-RESERVED-Pad64)")
 			(class "Default")
 			(node
@@ -32828,7 +33777,7 @@
 			)
 		)
 		(net
-			(code "213")
+			(code "216")
 			(name "unconnected-(U8-SRB1-Pad17)")
 			(class "Default")
 			(node
@@ -32839,7 +33788,7 @@
 			)
 		)
 		(net
-			(code "214")
+			(code "217")
 			(name "unconnected-(U9-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -32850,7 +33799,7 @@
 			)
 		)
 		(net
-			(code "215")
+			(code "218")
 			(name "unconnected-(U9-IO15-Pad8)")
 			(class "Default")
 			(node
@@ -32861,7 +33810,7 @@
 			)
 		)
 		(net
-			(code "216")
+			(code "219")
 			(name "unconnected-(U9-IO35-Pad28)")
 			(class "Default")
 			(node
@@ -32872,7 +33821,7 @@
 			)
 		)
 		(net
-			(code "217")
+			(code "220")
 			(name "unconnected-(U9-IO36-Pad29)")
 			(class "Default")
 			(node
@@ -32883,7 +33832,7 @@
 			)
 		)
 		(net
-			(code "218")
+			(code "221")
 			(name "unconnected-(U9-IO37-Pad30)")
 			(class "Default")
 			(node
@@ -32894,7 +33843,7 @@
 			)
 		)
 		(net
-			(code "219")
+			(code "222")
 			(name "unconnected-(U9-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -32905,7 +33854,7 @@
 			)
 		)
 		(net
-			(code "220")
+			(code "223")
 			(name "unconnected-(U9-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -32916,7 +33865,7 @@
 			)
 		)
 		(net
-			(code "221")
+			(code "224")
 			(name "unconnected-(U10-2Y2-Pad7)")
 			(class "Default")
 			(node
@@ -32927,7 +33876,7 @@
 			)
 		)
 		(net
-			(code "222")
+			(code "225")
 			(name "unconnected-(U10-2Y3-Pad9)")
 			(class "Default")
 			(node
@@ -32938,7 +33887,7 @@
 			)
 		)
 		(net
-			(code "223")
+			(code "226")
 			(name "unconnected-(U16-OUTA-Pad1)")
 			(class "Default")
 			(node
@@ -32949,7 +33898,7 @@
 			)
 		)
 		(net
-			(code "224")
+			(code "227")
 			(name "~{ADS_CS}")
 			(class "Default")
 			(node
@@ -32965,7 +33914,7 @@
 			)
 		)
 		(net
-			(code "225")
+			(code "228")
 			(name "~{ADS_DRDY}")
 			(class "Default")
 			(node
@@ -32987,7 +33936,7 @@
 			)
 		)
 		(net
-			(code "226")
+			(code "229")
 			(name "~{ADS_PWDN}")
 			(class "Default")
 			(node
@@ -33004,7 +33953,7 @@
 			)
 		)
 		(net
-			(code "227")
+			(code "230")
 			(name "~{ADS_RST}")
 			(class "Default")
 			(node
@@ -33021,7 +33970,7 @@
 			)
 		)
 		(net
-			(code "228")
+			(code "231")
 			(name "~{ESP_DRDY}")
 			(class "Default")
 			(node
@@ -33037,7 +33986,7 @@
 			)
 		)
 		(net
-			(code "229")
+			(code "232")
 			(name "~{ESP_PWDN}")
 			(class "Default")
 			(node
@@ -33059,7 +34008,7 @@
 			)
 		)
 		(net
-			(code "230")
+			(code "233")
 			(name "~{ESP_RST}")
 			(class "Default")
 			(node

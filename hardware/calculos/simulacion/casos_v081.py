@@ -7,7 +7,7 @@ Uso: python casos_v081.py   (escribe los .cir y su lista)
 """
 
 def cir(n, v81=True, vb="PWL(0 0 10u 5)", rb=.3, rbt=None, iload=.12, fin=60e-3, paso="20u", btn="0 0", ev="", ta=20e-3, k=1.0, ip=2.1e-6, c96=None, c97=None,
-        an="0 0 12m 0 12.01m 3.3", r14=.05, r4s=.076, u16=True, u3b=True, il=3, cvb=8, hst=0, csys=(9, 8), extra=""):
+        an="0 0 12m 0 12.01m 3.3", r14=.05, r4s=.076, u16=True, u3b=True, il=3, cvb=8, hst=0, csys=(9, 8), cin=8, extra=""):
     f = lambda x: 1 if ev == x else 0
     d = lambda t: f"{t*k*1e6/.693:.4g}"   # kohm con 1 nF: t = 0,693 RC
     v0 = not v81
@@ -123,13 +123,13 @@ DB5 VANA VSYS DB
 BQ5 VANA 0 I = v(HH) > 0.5 ? 0 : v(VANA)/2500
 C73 VANA 0 0.9u
 RI1 VANA INV_IN 4.7
-CI1 INV_IN 0 8u
+CI1 INV_IN 0 {cin}u
 BI1 INV_IN 0 I = 17m*min(1,max(0,v(INV_IN)-1))
 RI2 VANA VPOS_IN 10
 CI2 VPOS_IN 0 8u
 BI2 VPOS_IN 0 I = 10m*min(1,max(0,v(VPOS_IN)-1))
 RI3 VANA U7_IN {4.7 if v81 else '1m'}
-CI3 U7_IN 0 {8 if v81 else 0.9}u
+CI3 U7_IN 0 {cin if v81 else 0.9}u
 BI3 U7_IN 0 I = 5m*min(1,max(0,v(U7_IN)-1))
 {extra}
 .options reltol=1e-3 method=gear itl4=200

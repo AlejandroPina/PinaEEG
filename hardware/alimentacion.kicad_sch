@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 		(date "2026-12-30")
-		(rev "0.81")
+		(rev "0.82")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -6769,7 +6769,7 @@
 				)
 			)
 		)
-		(property "Value" "22n"
+		(property "Value" "10n"
 			(at 193.04 121.41 90)
 			(effects
 				(font
@@ -6804,7 +6804,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B223KB8NNNC"
+		(property "MPN" "CL10B103KB8NNNC"
 			(at 193.04 118.11 90)
 			(effects
 				(font
@@ -6822,7 +6822,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C21122"
+		(property "LCSC" "C1589"
 			(at 193.04 118.11 90)
 			(effects
 				(font
