@@ -29,6 +29,25 @@ Barrido de `V_ISO` de 0 a 5 V con transistores genéricos y batería a 4,2 V (`c
 
 El cargador no empieza hasta 3,2 V, así que el bloqueo siempre actúa antes. Si PS1 o F2 están averiados no llega tensión: ni carga ni bloquea, pero la barrera de PS1 sigue ahí.
 
-## ChatGPT
+## ChatGPT (30-12-2026): «pasar a placa tras corregir»
 
-Pendiente.
+Cita fichas y páginas. Contraste con las fichas, el netlist y la simulación. **Nada de esto está aplicado todavía.**
+
+| Punto | Resultado | Propuesta |
+|---|---|---|
+| 1. Con F2 o PS1 averiados, el bloqueo no ve el cargador | **Tiene razón.** Incumple la regla del autor, aunque PS1 siga aislando | Optoacoplador aislado conectado a J7 antes de F2, que apague `PWR_EN`. Q4 y Q5 siguen como segunda vía |
+| 2a. R10/R11 dejan tensión en IO1 con el ESP32 apagado | **Cierto, pero menor:** 4,2 µA como máximo | Alimentar el divisor desde `VANA`. Se apaga solo y mide la tensión que de verdad importa |
+| 2b. J4 y J5 pueden alimentar `+3V3` desde fuera | **Cierto;** van sin montar | Quitar 3,3 V de J4 y advertirlo en J5 |
+| 2c. MISO y DRDY al apagar | Cierto, también lo dijo Gemini | 220 Ω en serie |
+| 3. Protectores antes de los 150 kΩ | **No impide fabricar:** un protector en corto da 17 µA. Con el ADS1299 averiado además, unos 207 µA por ese electrodo | Repartir en 75 kΩ + protector + 75 kΩ: 32 µA en ese doble fallo. El ruido de las resistencias no cambia |
+| C77 de 10 µF supera los 2,2 µF del TPS723 antiguo | **Tiene razón** (SLVS346E, 5.3) | 2,2 µF. Simulado: mismo margen (0,54 V), rizado en AVSS sin cambio apreciable |
+| Entradas del ADS1299 bajas al encender; R50 sube CS | **Tiene razón** (SBAS499C, 11.1) | R50 a masa |
+| CLKSEL directo a DVDD | **Tiene razón,** la ficha pide 10 kΩ | Resistencia de 10 kΩ |
+| R71 a masa para retrasar el USB | **No aplicar.** El ESP32 nuevo no tiene programa que active esa señal y no se podría programar por USB | Dejarla a 3,3 V |
+| AVDD a -0,29 V al encender | Ya conocido; no cambia con C77 | Medir en el prototipo |
+| Protección contra batería al revés | Razonable, ahora que se cambiará | Pendiente, junto con el conector |
+| Ruido, corrientes, PS1 a 4,5 V, mezclas | Coincide con lo ya calculado | Medir |
+
+La fuga de los protectores: hoy, al ir antes de la resistencia, solo ve la impedancia del electrodo (10 nA con 50 kΩ: 0,5 mV). Repartida vería además 75 kΩ (hasta 1,25 mV con el máximo de la ficha a ±2,5 V). A cerca de 0 V debería ser mucho menor; hay que medirlo.
+
+Un cable de carga enchufado al equipo pero sin tensión no se detecta. No aporta ningún peligro eléctrico.

@@ -15,7 +15,7 @@
 2. **La cifra que se compara con los 50 µA es la de un electrodo.** IEC 60601-1:2005 mide la corriente auxiliar «entre una conexión al paciente y todas las demás» (8.7.4.8, tabla 3): 10 µA en uso normal y 50 µA con una avería, en continua. Por eso 35 y 46 µA quedan dentro, según el cálculo. La suma (113 y 149 µA) no es esa medida. Falta contrastarlo con la edición vigente y medirlo; un laboratorio lo confirmaría si se certifica.
    El equipo **está pensado para usarse con personas**. El prototipo no se conecta a nadie hasta pasar las pruebas de banco: resistencias, corriente de cada electrodo en uso normal y con averías, y aislamiento del USB.
 3. **Medida de impedancia:** usar solo 6 nA. Hay que bloquear 6 y 24 µA y releer el registro; sin resolver por hardware. El ADS1299 ya no puede medir así el electrodo REF, porque queda detrás de U13.
-4. Una fuga de 10 nA en un protector desplazaría la medida hasta 1,5 mV. Es el máximo de la ficha a ±2,5 V; hay que medirla.
+4. Una fuga de 10 nA en un protector desplazaría la medida hasta 0,5 mV con un electrodo de 50 kΩ, porque el protector va antes de la resistencia (antes se indicaba 1,5 mV por error). Es el máximo de la ficha a ±2,5 V; hay que medirla.
 5. **BIAS:** C50 pasa a 100 nF. El modelo da 62° de margen en el uso previsto y 30° en los casos extremos.
 
 Cálculos: [`simple.md`](../hardware/calculos/simulacion/simple.md) y [`referencia.md`](../hardware/calculos/referencia.md). Lo que sigue es el historial de las versiones con 0 y 5 V.
