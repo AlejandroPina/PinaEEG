@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - ESP32-S3, microSD y servicio")
 		(date "2026-12-30")
-		(rev "0.84")
+		(rev "0.85")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols

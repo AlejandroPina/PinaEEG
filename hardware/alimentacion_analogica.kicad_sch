@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 		(date "2026-12-30")
-		(rev "0.84")
+		(rev "0.85")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -4703,7 +4703,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7 1W"
+		(property "Value" "4.7 2W"
 			(at 130.81 73.15 90)
 			(effects
 				(font
@@ -4729,7 +4729,7 @@
 				(hide yes)
 			)
 		)
-		(property "Nota" "Retirar para parar el inversor en pruebas. 1 W: aguanta el inversor en corto"
+		(property "Nota" "Retirar para parar el inversor en pruebas. 2 W: con el inversor en corto y U14 a 620 mA disipa hasta 1,9 W"
 			(at 130.81 69.85 90)
 			(effects
 				(font
@@ -4738,7 +4738,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "25121WF470KT4E"
+		(property "MPN" "CRH2512F4R70E04S"
 			(at 130.81 69.85 90)
 			(effects
 				(font
@@ -4747,7 +4747,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "UNI-ROYAL"
+		(property "Fabricante" "Ever Ohms"
 			(at 130.81 69.85 90)
 			(effects
 				(font
@@ -4756,7 +4756,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C474195"
+		(property "LCSC" "C2897629"
 			(at 130.81 69.85 90)
 			(effects
 				(font
@@ -7469,7 +7469,7 @@
 				)
 			)
 		)
-		(property "Value" "10 1W"
+		(property "Value" "10 2W"
 			(at 330.2 73.15 90)
 			(effects
 				(font
@@ -7495,7 +7495,7 @@
 				(hide yes)
 			)
 		)
-		(property "Nota" "Aguanta sin limite de tiempo que Q7 quede conduciendo"
+		(property "Nota" "2 W: con C81 en corto, o U6 en corto y Q7 conduciendo, disipa hasta 1,6 W"
 			(at 330.2 69.85 90)
 			(effects
 				(font
@@ -7504,7 +7504,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "25121WF100JT4E"
+		(property "MPN" "FRP2512J100 TS"
 			(at 330.2 69.85 90)
 			(effects
 				(font
@@ -7513,7 +7513,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "UNI-ROYAL"
+		(property "Fabricante" "FOJAN"
 			(at 330.2 69.85 90)
 			(effects
 				(font
@@ -7522,7 +7522,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C47019"
+		(property "LCSC" "C3013385"
 			(at 330.2 69.85 90)
 			(effects
 				(font

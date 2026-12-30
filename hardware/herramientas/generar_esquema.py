@@ -266,7 +266,7 @@ s4.block("Interruptor de entrada", 10, 60)
 s4.two("C17", "10u", "VSYS", "GND", C10); s4.two("C72", "22n", "SW_CT", "GND", Nota="Rampa de 2,1 V/ms")
 s4.two("R72", "2.2k 1%", "VANA", "SW_QOD", Nota="Descarga lenta: evita un apagado brusco"); s4.two("C73", "1u", "VANA", "GND")
 s4.block("Inversor", 110, 60)
-s4.two("R73", "4.7 1W", "VANA", "INV_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Retirar para parar el inversor en pruebas. 1 W: aguanta el inversor en corto"); s4.two("C74", "22u", "INV_IN", "GND", C10)
+s4.two("R73", "4.7 2W", "VANA", "INV_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Retirar para parar el inversor en pruebas. 2 W: con el inversor en corto y U14 a 620 mA disipa hasta 1,9 W"); s4.two("C74", "22u", "INV_IN", "GND", C10)
 s4.two("R74", "1k", "INV_IN", "INV_SD"); s4.two("C75", "10u", "INV_CP", "INV_CM", C10)
 s4.two("C76", "10u", "GND", "VNEG", C10); s4.two("R75", "4.7 1W", "VNEG_Q", "VNEG_F", "Resistor_SMD:R_2512_6332Metric"); s4.two("C77", "2.2u 25V", "GND", "VNEG_F", C10, Nota="Maximo 2,2 uF en la version antigua de U12"); s4.two("D20", "SS34", "GND", "VNEG", "Diode_SMD:D_SMA", lib="Device:D_Schottky", Nota="Respaldo de Q9 si el inversor falla en corto"); s4.two("D21", "B5819W", "GND", "VNEG_F", **SCH)
 s4.flag(5, "INV_IN"); s4.flag(6, "VNEG_F")
@@ -276,7 +276,7 @@ s4.two("R76", "0", "N2V5_REG", "-2V5A", Nota="Retirar para usar J6"); s4.two("C8
 s4.two("R77", "2.2k 1%", "GND", "-2V5A"); s4.two("D7", "B5819W", "N2V5_REG", "VNEG_F", **SCH)
 s4.two("D6", "B5819W", "GND", "-2V5A", **SCH); s4.flag(7, "-2V5A")
 s4.block("+2,5 V (AVDD)", 310, 60)
-s4.two("R78", "10 1W", "VANA", "VPOS_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Aguanta sin limite de tiempo que Q7 quede conduciendo"); s4.two("C81", "10u", "VPOS_IN", "GND", C10)
+s4.two("R78", "10 2W", "VANA", "VPOS_IN", "Resistor_SMD:R_2512_6332Metric", Nota="2 W: con C81 en corto, o U6 en corto y Q7 conduciendo, disipa hasta 1,6 W"); s4.two("C81", "10u", "VPOS_IN", "GND", C10)
 s4.two("C82", "10n", "NR_P", "GND"); s4.two("C83", "10u", "P2V5_REG", "GND", C10)
 s4.two("R79", "0", "P2V5_REG", "+2V5A", Nota="Retirar para usar J6"); s4.two("C84", "10u", "+2V5A", "GND", C10)
 s4.two("R80", "2.2k 1%", "+2V5A", "GND"); s4.two("D8", "B5819W", "+2V5A", "GND", **SCH)
@@ -520,7 +520,7 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.84")],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.85")],
                                 ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
@@ -529,7 +529,7 @@ def write_sheet(s, page):
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
 root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A3")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.84")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.85")],
          ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
     x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)

@@ -97,11 +97,26 @@ for e, (j, r) in ENT.items():
     m = {"_REF": "R169", "_BIAS": "R170"}.get(e) or f"R{int(r[1:]) + 30}"
     if r[1] == "1" and (part[r] != {"E" + e, "M" + e} or part[m] != {"M" + e, "P" + e} or {x for x, _ in nets["M" + e]} != {r, m} or not any(x[0] == "D" for x, _ in nets["P" + e])):
         err.append(f"P{e}: cadena de resistencias o protector mal")
+# Variantes: cada camino de electrodo se monta entero o no se monta. Un tramo o un protector de menos dejaria menos de 186k o ninguna proteccion
+nomontado = {x[1][1] for x in sec["components"][1:] if any(y[0] == "property" and y[1][1] == "dnp" for y in x)}
+for k in range(1, 9):
+    if {f"R{b + k}" for b in (20, 120, 150)} & nomontado:
+        err.append(f"canal {k}: falta una resistencia del polo activo")
+if {"R39", "R40", "R139", "R140", "R169", "R170", "D1", "D2", "D3", "D4"} & nomontado:
+    err.append("falta una resistencia de REF o BIAS, o un protector")
+for i in range(1, 9):
+    tramos = {f"R{30 + i}", f"R{130 + i}", f"R{160 + i}"}; faltan = tramos & nomontado
+    if faltan and faltan != tramos:
+        err.append(f"segundo polo {i}: montaje parcial, faltan {sorted(faltan)}")
+    if not faltan and (prot := {x for x, _ in nets[f"P{i}P"] if x[0] == "D"}) & nomontado:
+        err.append(f"segundo polo {i}: montado sin su protector {sorted(prot)}")
+    if faltan and i < 5 and f"J{20 + i}" not in nomontado:
+        err.append(f"segundo polo {i}: conector montado sin sus resistencias")
 if part["R50"] != {"ESP_CS", "GND"} or part["R18"] != {"ADS_DVDD", "ADS_CLKSEL"} or ("U8", "52") not in nets["ADS_CLKSEL"]:
     err.append("CS bajo al encender o CLKSEL")
 # Valores de los que dependen las tensiones, el corte y la seguridad: calculos en revision/respuestas_v081.md
-for ref, v in {"R101": "100", "R107": "100", "Q6": "AO4407A", "SW4": "ARRANQUE", "R141": "100k", "R142": "75k 0.1%", "R143": "10k 0.1%", "R144": "100k", "R145": "100k", "R73": "4.7 1W", "R75": "4.7 1W", "R175": "10 1W", "Q9": "AO3400A", "D20": "SS34", "D21": "B5819W", "R19": "220", "R20": "220", "C108": "1n", "C74": "22u", "R150": "100k", "D18": "1N4148W", "D19": "1N4148W", "R171": "57.6k 0.1%", "R172": "10k 0.1%", "R173": "80.6k 0.1%", "R174": "75k 0.1%", "D17": "BAT54W", "R146": "47k", "D16": "BAT54W", "C99": "10n", "D12": "SMAJ12CA", "Q7": "AO3400A", "SW1": "ENCENDIDO", "R5": "200k 0.1%", "R6": "10k 0.1%", "R7": "88.7k 0.1%", "R4": "100k", "R113": "22k", "R112": "1M", "C97": "10n", "C96": "1n",
-               "R111": "100k", "R114": "10k", "R96": "10k", "R17": "100k", "R12": "31.6k 1%", "R13": "10k", "R14": "26.1k 1%", "L1": "3.3u 6A", "R91": "21k 1%", "R92": "10k", "R78": "10 1W", "C72": "22n",
+for ref, v in {"R101": "100", "R107": "100", "Q6": "AO4407A", "SW4": "ARRANQUE", "R141": "100k", "R142": "75k 0.1%", "R143": "10k 0.1%", "R144": "100k", "R145": "100k", "R73": "4.7 2W", "R75": "4.7 1W", "R175": "10 1W", "Q9": "AO3400A", "D20": "SS34", "D21": "B5819W", "R19": "220", "R20": "220", "C108": "1n", "C74": "22u", "R150": "100k", "D18": "1N4148W", "D19": "1N4148W", "R171": "57.6k 0.1%", "R172": "10k 0.1%", "R173": "80.6k 0.1%", "R174": "75k 0.1%", "D17": "BAT54W", "R146": "47k", "D16": "BAT54W", "C99": "10n", "D12": "SMAJ12CA", "Q7": "AO3400A", "SW1": "ENCENDIDO", "R5": "200k 0.1%", "R6": "10k 0.1%", "R7": "88.7k 0.1%", "R4": "100k", "R113": "22k", "R112": "1M", "C97": "10n", "C96": "1n",
+               "R111": "100k", "R114": "10k", "R96": "10k", "R17": "100k", "R12": "31.6k 1%", "R13": "10k", "R14": "26.1k 1%", "L1": "3.3u 6A", "R91": "21k 1%", "R92": "10k", "R78": "10 2W", "C72": "22n",
                "C51": "100u 6.3V", "C56": "22u 25V", "C15": "22u 25V", "C16": "22u 25V", "R10": "470k 1%", "R149": "470k 1%", "R11": "470k 1%", "R117": "100k", "R118": "75k 0.1%", "R148": "75k 0.1%",
                "C12": "10u 25V", "C93": "10u 25V", "C95": "100n", "R103": "100k", "R104": "47k", "R105": "47k", "R106": "100k"}.items():
     if val[ref] != v:

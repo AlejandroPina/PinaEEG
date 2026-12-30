@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PinaEEG.kicad_sch")
-		(date "2026-12-30T22:37:26")
+		(date "2026-12-30T23:48:54")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "PinaEEG")
 				(company)
-				(rev "0.84")
+				(rev "0.85")
 				(date "2026-12-30")
 				(source "PinaEEG.kicad_sch")
 				(comment
@@ -59,7 +59,7 @@
 			(title_block
 				(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 				(company)
-				(rev "0.84")
+				(rev "0.85")
 				(date "2026-12-30")
 				(source "alimentacion.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "PinaEEG - USB de datos aislado")
 				(company)
-				(rev "0.84")
+				(rev "0.85")
 				(date "2026-12-30")
 				(source "usb_datos.kicad_sch")
 				(comment
@@ -155,7 +155,7 @@
 			(title_block
 				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 				(company)
-				(rev "0.84")
+				(rev "0.85")
 				(date "2026-12-30")
 				(source "alimentacion_analogica.kicad_sch")
 				(comment
@@ -203,7 +203,7 @@
 			(title_block
 				(title "PinaEEG - Electrodos y ADS1299")
 				(company)
-				(rev "0.84")
+				(rev "0.85")
 				(date "2026-12-30")
 				(source "entradas_ads1299.kicad_sch")
 				(comment
@@ -251,7 +251,7 @@
 			(title_block
 				(title "PinaEEG - ESP32-S3, microSD y servicio")
 				(company)
-				(rev "0.84")
+				(rev "0.85")
 				(date "2026-12-30")
 				(source "esp32_microsd.kicad_sch")
 				(comment
@@ -9665,17 +9665,17 @@
 		)
 		(comp
 			(ref "R73")
-			(value "4.7 1W")
+			(value "4.7 2W")
 			(footprint "Resistor_SMD:R_2512_6332Metric")
 			(fields
 				(field
-					(name "Nota") "Retirar para parar el inversor en pruebas. 1 W: aguanta el inversor en corto")
+					(name "Nota") "Retirar para parar el inversor en pruebas. 2 W: con el inversor en corto y U14 a 620 mA disipa hasta 1,9 W")
 				(field
-					(name "MPN") "25121WF470KT4E")
+					(name "MPN") "CRH2512F4R70E04S")
 				(field
-					(name "Fabricante") "UNI-ROYAL")
+					(name "Fabricante") "Ever Ohms")
 				(field
-					(name "LCSC") "C474195")
+					(name "LCSC") "C2897629")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -9694,19 +9694,19 @@
 			)
 			(property
 				(name "Nota")
-				(value "Retirar para parar el inversor en pruebas. 1 W: aguanta el inversor en corto")
+				(value "Retirar para parar el inversor en pruebas. 2 W: con el inversor en corto y U14 a 620 mA disipa hasta 1,9 W")
 			)
 			(property
 				(name "MPN")
-				(value "25121WF470KT4E")
+				(value "CRH2512F4R70E04S")
 			)
 			(property
 				(name "Fabricante")
-				(value "UNI-ROYAL")
+				(value "Ever Ohms")
 			)
 			(property
 				(name "LCSC")
-				(value "C474195")
+				(value "C2897629")
 			)
 			(property
 				(name "Proveedor")
@@ -10067,17 +10067,17 @@
 		)
 		(comp
 			(ref "R78")
-			(value "10 1W")
+			(value "10 2W")
 			(footprint "Resistor_SMD:R_2512_6332Metric")
 			(fields
 				(field
-					(name "Nota") "Aguanta sin limite de tiempo que Q7 quede conduciendo")
+					(name "Nota") "2 W: con C81 en corto, o U6 en corto y Q7 conduciendo, disipa hasta 1,6 W")
 				(field
-					(name "MPN") "25121WF100JT4E")
+					(name "MPN") "FRP2512J100 TS")
 				(field
-					(name "Fabricante") "UNI-ROYAL")
+					(name "Fabricante") "FOJAN")
 				(field
-					(name "LCSC") "C47019")
+					(name "LCSC") "C3013385")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -10096,19 +10096,19 @@
 			)
 			(property
 				(name "Nota")
-				(value "Aguanta sin limite de tiempo que Q7 quede conduciendo")
+				(value "2 W: con C81 en corto, o U6 en corto y Q7 conduciendo, disipa hasta 1,6 W")
 			)
 			(property
 				(name "MPN")
-				(value "25121WF100JT4E")
+				(value "FRP2512J100 TS")
 			)
 			(property
 				(name "Fabricante")
-				(value "UNI-ROYAL")
+				(value "FOJAN")
 			)
 			(property
 				(name "LCSC")
-				(value "C47019")
+				(value "C3013385")
 			)
 			(property
 				(name "Proveedor")

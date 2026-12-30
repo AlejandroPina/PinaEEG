@@ -2,7 +2,7 @@
 
 **186 kΩ en cada electrodo, REF y BIAS (62 kΩ + 62 kΩ + protector + 62 kΩ), con alimentación de ±2,5 V.** Son cálculos, no medidas: [`calculos_v084.py`](../hardware/calculos/calculos_v084.py).
 
-## Decisión actual (esquema v0.84)
+## Decisión actual (esquema v0.85)
 
 La tabla actual, con averías ocultas, está en [`respuestas_v084.md`](../hardware/revision/respuestas_v084.md), apartado 2. La que sigue es la de la v0.8.
 
@@ -86,7 +86,7 @@ Leído en sus archivos de diseño el 29-12-2026. Corriente entre dos electrodos,
 | [Cerelog ESP-EEG v2](https://github.com/Cerelog-ESP-EEG/ESP-EEG) | 2 kΩ | 1.326 µA | No |
 | [HackEEG](https://github.com/starcat-io/hackeeg-shield) | 4,99 kΩ | 531 µA | No comprobado |
 | [FreeEEG32 beta](https://github.com/neuroidss/FreeEEG32-beta) | Ninguna en la placa | No calculada: depende de lo que se conecte | Sí, datos y alimentación |
-| **PinaEEG v0.84** | **186 kΩ** | **14 µA** (tope por electrodo con el ADS1299 averiado: 25) | Sí en datos; sin conexión de carga |
+| **PinaEEG v0.85** | **186 kΩ** | **14 µA** (tope por electrodo con el ADS1299 averiado: 25) | Sí en datos; sin conexión de carga |
 
 OpenBCI, Cerelog y PiEEG avisan de que no son productos sanitarios. Su protección principal es la batería sin conexión a la red.
 
