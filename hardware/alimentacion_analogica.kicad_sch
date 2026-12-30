@@ -3,15 +3,15 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "0dbc0376-0be1-507a-b342-807d6de975cb")
-	(paper "A3")
+	(paper "A2")
 	(title_block
 		(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
 		(date "2026-12-30")
-		(rev "0.7")
+		(rev "0.8")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
-		(symbol "pinabio:TPS22918DBV"
+		(symbol "pinabio:TPS22810DBV"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -23,7 +23,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS22918DBV"
+			(property "Value" "TPS22810DBV"
 				(at 0 -6.35 0)
 				(effects
 					(font
@@ -40,7 +40,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22918.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22810.pdf"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -49,7 +49,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Interruptor de carga con rampa y descarga"
+			(property "Description" "Interruptor de carga hasta 18 V, con rampa y descarga"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -58,7 +58,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "TPS22918DBV_0_1"
+			(symbol "TPS22810DBV_0_1"
 				(rectangle
 					(start -8.89 3.81)
 					(end 8.89 -3.81)
@@ -71,7 +71,7 @@
 					)
 				)
 			)
-			(symbol "TPS22918DBV_1_1"
+			(symbol "TPS22810DBV_1_1"
 				(pin power_in line
 					(at -11.43 2.54 0)
 					(length 2.54)
@@ -93,7 +93,7 @@
 				(pin input line
 					(at -11.43 0.00 0)
 					(length 2.54)
-					(name "ON"
+					(name "EN/UVLO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2567,7 +2567,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pinabio:TPS22918DBV")
+		(lib_id "pinabio:TPS22810DBV")
 		(at 59.69 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2583,7 +2583,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS22918DBV"
+		(property "Value" "TPS22810DBV"
 			(at 59.69 26.67 0)
 			(effects
 				(font
@@ -2600,7 +2600,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22918.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22810.pdf"
 			(at 59.69 35.56 0)
 			(effects
 				(font
@@ -2609,7 +2609,16 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TPS22918DBVR"
+		(property "MPN" "TPS22810DBVR"
+			(at 59.69 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Admite 18 V: aguanta las pilas si U14 falla en corto"
 			(at 59.69 35.56 0)
 			(effects
 				(font
@@ -2627,7 +2636,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C131941"
+		(property "LCSC" "C205990"
 			(at 59.69 35.56 0)
 			(effects
 				(font
@@ -2705,7 +2714,7 @@
 		)
 		(uuid "cfe1558d-ae52-5e0f-8f46-a1386fc276f0")
 	)
-	(global_label "AN_EN"
+	(global_label "AN_ON"
 		(shape passive)
 		(at 45.72 35.56 180)
 		(effects
@@ -3156,7 +3165,7 @@
 		)
 		(uuid "ea5703b1-b135-5de4-810a-aee053fbba5b")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 265.43 48.26 270)
 		(effects
@@ -3413,7 +3422,7 @@
 		)
 		(uuid "3931202f-0a2d-5c4b-bf12-53127045a4a7")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 350.52 38.1 180)
 		(effects
@@ -4092,7 +4101,7 @@
 		)
 		(uuid "9c6f34cd-7056-5747-af38-db5c74857186")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 281.94 160.02 180)
 		(effects
@@ -4280,7 +4289,7 @@
 				)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "22n"
 			(at 78.74 73.15 90)
 			(effects
 				(font
@@ -4306,7 +4315,16 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B102KB8NNNC"
+		(property "Nota" "Rampa de 2,1 V/ms"
+			(at 78.74 69.85 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B223KB8NNNC"
 			(at 78.74 69.85 90)
 			(effects
 				(font
@@ -4324,7 +4342,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1588"
+		(property "LCSC" "C21122"
 			(at 78.74 69.85 90)
 			(effects
 				(font
@@ -5637,7 +5655,7 @@
 		)
 		(uuid "6037adbf-abb7-51ef-809b-845fdbe86a19")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 124.46 104.14 180)
 		(effects
@@ -5955,7 +5973,7 @@
 		)
 		(uuid "f5f4246d-603b-5a55-ba0d-e6b9867e915f")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 236.22 69.85 0)
 		(effects
@@ -6071,7 +6089,7 @@
 		)
 		(uuid "793b8ba1-c46a-57ff-a2c7-8e4a101fe966")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 271.78 69.85 180)
 		(effects
@@ -6356,7 +6374,7 @@
 		)
 		(uuid "e04fb590-d729-50da-a66b-2fc37136e6a8")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 271.78 81.28 180)
 		(effects
@@ -6494,7 +6512,7 @@
 		)
 		(uuid "9ed963af-2046-5286-89c4-b1b300ac3699")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 223.52 92.71 180)
 		(effects
@@ -6770,7 +6788,7 @@
 		)
 		(uuid "d46c2f23-b36f-5cb9-bec0-a78c288ebbd1")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 223.52 104.14 180)
 		(effects
@@ -6883,85 +6901,6 @@
 		(uuid "9ecd0510-6e1e-5733-b350-800e5f2be0b7")
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 229.87 115.57 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "69b6b12b-6d02-5989-886d-d0ec4c4d8998")
-		(property "Reference" "#FLG04"
-			(at 229.87 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 229.87 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 229.87 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4367ea26-b3d1-505f-8e15-145d2709f711")
-		)
-		(instances
-			(project "PinaEEG"
-				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
-					(reference "#FLG04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 229.87 115.57)
-			(xy 229.87 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b58954a-471a-592c-8589-58125e88d116")
-	)
-	(global_label "GNDA"
-		(shape passive)
-		(at 229.87 118.11 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "769cab8a-0872-5cc3-9c43-6a37c320be36")
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 330.2 69.85 90)
 		(unit 1)
@@ -6978,7 +6917,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10 1W"
 			(at 330.2 73.15 90)
 			(effects
 				(font
@@ -6986,7 +6925,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
 			(at 330.2 69.85 90)
 			(effects
 				(font
@@ -7004,7 +6943,16 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF100JT5E"
+		(property "Nota" "Aguanta sin limite de tiempo que Q7 quede conduciendo"
+			(at 330.2 69.85 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "25121WF100JT4E"
 			(at 330.2 69.85 90)
 			(effects
 				(font
@@ -7022,7 +6970,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22859"
+		(property "LCSC" "C47019"
 			(at 330.2 69.85 90)
 			(effects
 				(font
@@ -7226,7 +7174,7 @@
 		)
 		(uuid "ff3ef7fd-196b-51bb-85df-c41fb9485b49")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 384.81 69.85 0)
 		(effects
@@ -7364,7 +7312,7 @@
 		)
 		(uuid "e4249d22-7b8d-58fd-9908-2e291c03a1f8")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 336.55 81.28 0)
 		(effects
@@ -7502,7 +7450,7 @@
 		)
 		(uuid "a8b18900-e836-5c63-9401-7c06e63de1e0")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 384.81 81.28 0)
 		(effects
@@ -7787,7 +7735,7 @@
 		)
 		(uuid "aec10b4d-f3e6-5fb8-8fcd-3bb3fbea6780")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 384.81 92.71 0)
 		(effects
@@ -7925,7 +7873,7 @@
 		)
 		(uuid "743d90c4-d051-5a42-8b95-d6bc88104951")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 336.55 104.14 0)
 		(effects
@@ -8063,7 +8011,7 @@
 		)
 		(uuid "5b304c0a-6147-5ebb-8e85-db3025973311")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 384.81 104.14 0)
 		(effects
@@ -9062,144 +9010,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 30.48 229.87 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d9e4a6c7-12ef-5f05-bc98-99dd11f8de2b")
-		(property "Reference" "R17"
-			(at 30.48 226.57 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100k"
-			(at 30.48 233.17 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 30.48 229.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 229.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0603WAF1003T5E"
-			(at 30.48 229.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fabricante" "UNI-ROYAL"
-			(at 30.48 229.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C25803"
-			(at 30.48 229.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Proveedor" "LCSC"
-			(at 30.48 229.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6065d50b-d309-5ee5-ac48-e86b82502cfa")
-		)
-		(pin "2"
-			(uuid "cb5fe390-fdea-521d-92c7-a1b0e5980ccc")
-		)
-		(instances
-			(project "PinaEEG"
-				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
-					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 26.67 229.87)
-			(xy 24.13 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f9eb423-437b-5095-8e7a-4faf82202152")
-	)
-	(global_label "AN_EN"
-		(shape passive)
-		(at 24.13 229.87 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6f0c2719-150e-530f-b9f8-3aa770d57c41")
-	)
-	(wire
-		(pts
-			(xy 34.29 229.87)
-			(xy 36.83 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afae96a1-5386-516e-b3a3-82c740605614")
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 36.83 229.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "086d0e82-433a-5355-a3d9-3695db8d8d0d")
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 130.81 195.58 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9303,7 +9113,7 @@
 		)
 		(uuid "d172a39f-b25c-52b6-9dd1-6bd52fb89861")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 124.46 195.58 180)
 		(effects
@@ -10015,7 +9825,7 @@
 		)
 		(uuid "a64627f2-a38b-5406-8dcb-7e2f229d5847")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 185.42 218.44 0)
 		(effects
@@ -10153,7 +9963,7 @@
 		)
 		(uuid "9855dbf1-1f56-567a-972e-bc4fddc0bb14")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 137.16 229.87 0)
 		(effects
@@ -10294,7 +10104,7 @@
 		)
 		(uuid "ecbfdb1b-8963-53fc-9d54-00f186a8fbb1")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 167.64 269.24 270)
 		(effects
@@ -10466,7 +10276,7 @@
 		)
 		(uuid "b74e6079-3a67-5b34-9fa4-d589ae01fda2")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 207.01 269.24 270)
 		(effects
@@ -10764,7 +10574,7 @@
 		)
 		(uuid "bec666cf-54db-5f95-8e14-6b324d0063af")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 85.09 250.19 0)
 		(effects
@@ -11040,7 +10850,7 @@
 		)
 		(uuid "47dc4124-ce45-59b7-98c9-06e8cfcab832")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 85.09 261.62 0)
 		(effects
@@ -11316,7 +11126,7 @@
 		)
 		(uuid "6785be0d-cc84-5af7-aab0-df1fd92d4de4")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 85.09 273.05 0)
 		(effects
@@ -11326,6 +11136,843 @@
 			(justify left)
 		)
 		(uuid "f1094b84-90a9-526b-bb09-18e5623d6cff")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 229.87 261.62 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8e450906-ad66-55c3-ab19-eb894cd91a48")
+		(property "Reference" "R115"
+			(at 229.87 258.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 229.87 264.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 229.87 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 229.87 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 229.87 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 229.87 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 229.87 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "56c58168-2d60-52e0-9513-bebbee614dc2")
+		)
+		(pin "2"
+			(uuid "5586237b-31fd-5797-adb4-5926802cfe73")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "R115")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 226.06 261.62)
+			(xy 223.52 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "638044f7-5d0d-51be-8613-b501443a7baf")
+	)
+	(global_label "+2V5A"
+		(shape passive)
+		(at 223.52 261.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "406de81b-f7ce-592d-8a25-dda6691f3f89")
+	)
+	(wire
+		(pts
+			(xy 233.68 261.62)
+			(xy 236.22 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f04e6c2-fbd5-5d9f-8837-1332ea1ff3dc")
+	)
+	(global_label "P25_SNS"
+		(shape passive)
+		(at 236.22 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "75e2fc40-00d4-56c9-b7b3-01f4b050b28a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 278.13 261.62 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc662e31-3adc-5042-8580-6ee37e22ff83")
+		(property "Reference" "R116"
+			(at 278.13 258.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 278.13 264.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 278.13 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 278.13 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 278.13 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 278.13 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 278.13 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b87862f9-f007-5f4d-9c7a-aef401645b6e")
+		)
+		(pin "2"
+			(uuid "b49d58fb-ffd3-5e82-aafa-fd84744b180c")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "R116")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 274.32 261.62)
+			(xy 271.78 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af74f293-a6b3-5691-a8de-05764330b02d")
+	)
+	(global_label "P25_SNS"
+		(shape passive)
+		(at 271.78 261.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7c29a5e7-4709-5fd9-89dd-f3dd565d4bbf")
+	)
+	(wire
+		(pts
+			(xy 281.94 261.62)
+			(xy 284.48 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4cdd20c-6a1e-5df2-80e7-b490b41941d9")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 284.48 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f9881bd9-2537-5c14-b03d-9958bab190bb")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 229.87 273.05 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "12d3bd6d-bfdc-5217-a704-51212effdea8")
+		(property "Reference" "R117"
+			(at 229.87 269.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 229.87 276.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 229.87 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 229.87 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 229.87 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 229.87 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 229.87 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c769b490-e88a-501a-b81d-4cd563cbf2d7")
+		)
+		(pin "2"
+			(uuid "72dc1034-dca0-5dbf-b098-084eee36fa96")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "R117")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 226.06 273.05)
+			(xy 223.52 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7a9140e-27e7-5f50-b604-c4a2f7f79993")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 223.52 273.05 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "893d6bab-f3b3-5488-ac8e-ad02c868b68f")
+	)
+	(wire
+		(pts
+			(xy 233.68 273.05)
+			(xy 236.22 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4877c93-d20e-5a9f-ac40-0e828274c811")
+	)
+	(global_label "N25_SNS"
+		(shape passive)
+		(at 236.22 273.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b99d0a07-214f-505a-ac33-4fd4a498b2fc")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 278.13 273.05 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3e7ae08d-0135-5c40-b2b1-736acbb92561")
+		(property "Reference" "R118"
+			(at 278.13 269.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "150k"
+			(at 278.13 276.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "0,98 V con -2,5 V; 1,98 V con 0 V"
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1503T5E"
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22807"
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 273.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "40eaff02-943f-569d-b719-db829704452f")
+		)
+		(pin "2"
+			(uuid "b2ea46db-e82a-5012-87ae-c21ae2ee3b7b")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "R118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 274.32 273.05)
+			(xy 271.78 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b8d859a-da8c-5947-a971-fecc7499572d")
+	)
+	(global_label "N25_SNS"
+		(shape passive)
+		(at 271.78 273.05 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e3bb2ca8-51cb-5445-9974-daa01c4864a6")
+	)
+	(wire
+		(pts
+			(xy 281.94 273.05)
+			(xy 284.48 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "218a13ef-a0f3-5415-bd96-4195986e36c7")
+	)
+	(global_label "-2V5A"
+		(shape passive)
+		(at 284.48 273.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f3f9520f-66b6-546c-a89a-7da1fa929ab0")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 229.87 284.48 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afc77d0a-5778-5379-aebb-7e9bd9014d8f")
+		(property "Reference" "R119"
+			(at 229.87 281.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 229.87 287.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 229.87 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 229.87 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 229.87 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 229.87 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 229.87 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a5a147f4-70b9-5f43-92b0-9961c024c48b")
+		)
+		(pin "2"
+			(uuid "85a105c7-4d3d-523e-85dd-ed6d3091b525")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "R119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 226.06 284.48)
+			(xy 223.52 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6983129f-9a23-58ff-b235-8f6ef2c51bdf")
+	)
+	(global_label "ADS_DVDD"
+		(shape passive)
+		(at 223.52 284.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9329a154-d08b-5126-adc5-d44252f24e32")
+	)
+	(wire
+		(pts
+			(xy 233.68 284.48)
+			(xy 236.22 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcf725c8-d09a-5a05-b36f-af2d5fe4fd4c")
+	)
+	(global_label "DVDD_SNS"
+		(shape passive)
+		(at 236.22 284.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bf662f67-ab37-5dd1-8e38-57c3403b78a2")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 278.13 284.48 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0af5b94f-7dbe-5c20-b1e1-6ed1b2dabbcc")
+		(property "Reference" "R120"
+			(at 278.13 281.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 278.13 287.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 278.13 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 278.13 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 278.13 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 278.13 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 278.13 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 278.13 284.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c74e6e04-7a10-5bb8-96e4-157722247ef2")
+		)
+		(pin "2"
+			(uuid "ec603257-8751-5918-bd43-de8f9d6a8b1d")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "R120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 274.32 284.48)
+			(xy 271.78 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57029a93-15cc-5610-94c5-188a2d74885f")
+	)
+	(global_label "DVDD_SNS"
+		(shape passive)
+		(at 271.78 284.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8d8ab9c3-64e3-584f-b916-aeb0ba98c530")
+	)
+	(wire
+		(pts
+			(xy 281.94 284.48)
+			(xy 284.48 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d490a50-db3c-5cb0-b702-362d96fc3f2f")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 284.48 284.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "90c72d23-00f2-51ef-aad3-c5f2e859b921")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -12114,7 +12761,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GND"
 			(at 299.72 226.06 0)
 			(effects
 				(font
@@ -12163,7 +12810,7 @@
 		)
 		(uuid "c5297fdb-4b88-5fc4-a1f2-5ccf2fc1eecb")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 299.72 234.95 270)
 		(effects
@@ -12191,7 +12838,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GND"
 			(at 325.12 226.06 0)
 			(effects
 				(font
@@ -12240,7 +12887,7 @@
 		)
 		(uuid "8d064a3e-45c8-5e52-856a-005660f619ac")
 	)
-	(global_label "GNDA"
+	(global_label "GND"
 		(shape passive)
 		(at 325.12 234.95 270)
 		(effects
@@ -12482,6 +13129,17 @@
 		)
 		(uuid "05d32ede-3036-5629-9125-2eeff4c2c908")
 	)
+	(text "El ESP32 mide las tres tensiones y corta AN_EN si no estan bien a los 100 ms"
+		(exclude_from_sim no)
+		(at 210 252 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left)
+		)
+		(uuid "b7f5ffa0-14c0-501c-8d01-d4118242f9bc")
+	)
 	(text "Puntos de medida"
 		(exclude_from_sim no)
 		(at 216 185 0)
@@ -12491,6 +13149,6 @@
 			)
 			(justify left)
 		)
-		(uuid "b7f5ffa0-14c0-501c-8d01-d4118242f9bc")
+		(uuid "424b7eb6-7bde-52ce-b039-4f0de953eee1")
 	)
 )

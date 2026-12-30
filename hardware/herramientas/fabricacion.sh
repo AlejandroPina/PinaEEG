@@ -3,7 +3,7 @@
 set -eo pipefail
 cd "$(dirname "$0")/.."
 PY="${PY:-python}"; KICAD="${KICAD:-C:/Program Files/KiCad/10.0}"; CLI="$KICAD/bin/kicad-cli.exe"; F=fabricacion
-grep -q "TL1963ADCQ" PinaEEG.kicad_pcb || { echo "La placa no corresponde al esquema actual: hay que rehacerla antes de generar la fabricación"; exit 1; }
+grep -q "TPS62933FDRL" PinaEEG.kicad_pcb || { echo "La placa no corresponde al esquema actual: hay que rehacerla antes de generar la fabricación"; exit 1; }
 rm -rf $F/gerbers; mkdir -p $F/gerbers
 "$CLI" pcb export gerbers --no-protel-ext --subtract-soldermask -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts -o $F/gerbers/ PinaEEG.kicad_pcb >/dev/null &
 "$CLI" pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2 -o $F/gerbers/ PinaEEG.kicad_pcb >/dev/null &

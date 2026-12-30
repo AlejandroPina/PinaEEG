@@ -1,19 +1,22 @@
 # Corriente de fallo en los electrodos
 
-**Desde el esquema v0.5: 150 kΩ en cada electrodo, REF y BIAS (75 kΩ + protector + 75 kΩ), con alimentación de ±2,5 V.** El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+**150 kΩ en cada electrodo, REF y BIAS (75 kΩ + protector + 75 kΩ), con alimentación de ±2,5 V.** Son cálculos, no medidas: [`calculos_v08.py`](../hardware/calculos/calculos_v08.py).
 
-## Decisión actual (esquemas v0.5 y v0.6)
+## Decisión actual (esquema v0.8)
 
 1. **150 kΩ en cada electrodo, en REF y en BIAS, repartidos a ambos lados del protector ESD.** Así ningún conector llega al circuito sin resistencia. La primera es de tamaño 1206 para soportar mejor las descargas. Cálculo con cuerpo de 0 Ω y resistencias al −1 %:
 
 | Avería | Un electrodo | Suma por el cuerpo |
 |---|---|---|
 | Un protector ESD en corto a masa, con BIAS a ±2,5 V | 11 µA | 11 µA |
-| ADS1299 averiado en muchas patillas a la vez | 35 µA | 113 µA |
-| Lo anterior y además un regulador en corto | 46 µA | 149 µA |
-| ADS1299 averiado y además un protector en corto (con los 150 kΩ juntos eran 207 µA) | 32 µA | - |
+| U14 en corto: U3 apaga la parte analógica | 0 tras el corte | 0 |
+| ADS1299 averiado en muchas patillas a la vez | 34 µA | 103 µA |
+| Lo anterior y además un regulador en corto | 44 µA | 132 µA |
+| Lo anterior y además los dos reguladores en corto | **53 µA** | 160 µA |
+| Lo anterior, U14 en corto y sin protección (NiMH) | **78 µA** | 234 µA |
+| ADS1299 averiado y además un protector en corto | 32 µA (v0.5, sin recalcular) | - |
 
-2. **La cifra que se compara con los 50 µA es la de un electrodo.** IEC 60601-1:2005 mide la corriente auxiliar «entre una conexión al paciente y todas las demás» (8.7.4.8, tabla 3): 10 µA en uso normal y 50 µA con una avería, en continua. Por eso 35 y 46 µA quedan dentro, según el cálculo. La suma (113 y 149 µA) no es esa medida. Falta contrastarlo con la edición vigente y medirlo; un laboratorio lo confirmaría si se certifica.
+2. **La cifra que se compara con los 50 µA es la de un electrodo.** IEC 60601-1:2005 mide la corriente auxiliar «entre una conexión al paciente y todas las demás» (8.7.4.8, tabla 3): 10 µA en uso normal y 50 µA con una avería, en continua. Con una avería el cálculo queda dentro. Las combinaciones de tres o más averías superan 50 µA y no se cubren. La suma no es esa medida. Falta contrastarlo con la edición vigente y medirlo; un laboratorio lo confirmaría si se certifica.
    El equipo **está pensado para usarse con personas**. El prototipo no se conecta a nadie hasta pasar las pruebas de banco: resistencias, corriente de cada electrodo en uso normal y con averías, y aislamiento del USB.
 3. **Medida de impedancia:** usar solo 6 nA. Hay que bloquear 6 y 24 µA y releer el registro; sin resolver por hardware. El ADS1299 ya no puede medir así el electrodo REF, porque queda detrás de U13.
 4. Una fuga de 10 nA en un protector desplazaría la medida hasta 1,25 mV: 75 kΩ más un electrodo de 50 kΩ. Es el máximo de la ficha a ±2,5 V; hay que medirla.
@@ -81,7 +84,7 @@ Leído en sus archivos de diseño el 29-12-2026. Corriente entre dos electrodos,
 | [Cerelog ESP-EEG v2](https://github.com/Cerelog-ESP-EEG/ESP-EEG) | 2 kΩ | 1.326 µA | No |
 | [HackEEG](https://github.com/starcat-io/hackeeg-shield) | 4,99 kΩ | 531 µA | No comprobado |
 | [FreeEEG32 beta](https://github.com/neuroidss/FreeEEG32-beta) | Ninguna en la placa | No calculada: depende de lo que se conecte | Sí, datos y alimentación |
-| **PinaEEG v0.6** | **150 kΩ** | **18 µA** (tope por electrodo: 35) | Sí, datos y alimentación |
+| **PinaEEG v0.8** | **150 kΩ** | **18 µA** (tope por electrodo con el ADS1299 averiado: 34) | Sí en datos; sin conexión de carga |
 
 OpenBCI, Cerelog y PiEEG avisan de que no son productos sanitarios. Su protección principal es la batería sin conexión a la red.
 

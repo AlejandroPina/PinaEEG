@@ -42,7 +42,7 @@ Para vender equipos terminados en la UE hace falta marcado CE aunque no sean mé
 
 ## Qué se hace ya
 
-- Aislamiento de datos y alimentación con componentes reforzados. El equipo completo tendría que ensayarse igualmente.
+- Aislamiento del USB de datos con un componente reforzado, y sin conexión de carga. El equipo completo tendría que ensayarse igualmente.
 - Registro de decisiones, versiones y cálculos en este repositorio.
 - Nada de afirmaciones clínicas en la documentación.
-- Pendiente: limitar la corriente en los electrodos (ver [`hardware/README.md`](../hardware/README.md)).
+- Corriente en los electrodos limitada por resistencias; falta medirla (ver [`seguridad_electrodos.md`](seguridad_electrodos.md)).

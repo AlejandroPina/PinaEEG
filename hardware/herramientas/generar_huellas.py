@@ -66,4 +66,7 @@ p.append(line(12.4, -4, 12.4, 4, "Dwgs.User", .15))
 p.append(line(1.9, -3.31, 11.3, -3.31, "F.SilkS", .12))
 p.append(line(1.9, 3.31, 11.3, 3.31, "F.SilkS", .12))
 write("Touchproof_P1_36619", "Jack touchproof 1.5 mm en angulo, plano 36619-50 rev. H. No apto para soldadura por ola", "through_hole", p, (-1.65, -3.2, 17.4, 3.2), silk=False)
+# XKB SS-12D10L5, plano X-SS-12D10L5 rev. A1: patillas de 1,3 x 0,8 mm cada 4,70 mm, cuerpo 13,0 x 6,8 mm. Patilla 2 = comun
+p = [f'  (pad "{n}" thru_hole {"rect" if n == 1 else "circle"} (at {x} 0) (size 2.8 2.8) (drill 1.7) (layers "*.Cu" "*.Mask"))' for n, x in ((1, -4.7), (2, 0), (3, 4.7))]
+write("XKB_SS-12D10L5", "Interruptor deslizante SPDT de 3 A, plano XKB X-SS-12D10L5 rev. A1", "through_hole", p, (-6.5, -3.4, 6.5, 3.4))
 print("huellas:", len(list(OUT.glob("*.kicad_mod"))))

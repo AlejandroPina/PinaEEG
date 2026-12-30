@@ -5,5 +5,6 @@ _autosave-*
 ~*.lck
 __pycache__/
 *.net
+!hardware/salidas/PinaEEG.net
 hardware/revision/*.zip
 hardware/fabricacion/gerbers/

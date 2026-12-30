@@ -1,10 +1,10 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.6 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.8 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
-| `alimentacion` | USB de carga, DC/DC aislado, cargador, bloqueo de carga y 3,3 V digital |
+| `alimentacion` | Pilas, corte por agotamiento, interruptor, 3,3 V digital y 3,85 V para lo analógico |
 | `usb_datos` | USB de datos y su aislador |
 | `alimentacion_analogica` | −2,5 V, +2,5 V y 3,0 V del ADS1299, su orden de encendido y puntos de medida |
 | `entradas_ads1299` | Conectores, protección, filtros, referencia, BIAS y ADS1299 |
@@ -18,12 +18,12 @@ El esquema sale de `herramientas/generar_esquema.py`. **Los cambios hechos a man
 
 - Ningún pin sin asignar ni red con un solo pin.
 - ERC de KiCad sin errores ni avisos.
-- Solo U2 (PC a paciente), PS1 y U14 (cargador a paciente) cruzan la barrera de aislamiento.
-- El bloqueo de carga tiene sus tres piezas (U14, Q4 y Q5), y nada más puede encender el equipo.
+- Solo U2 cruza la barrera de aislamiento.
+- La entrada de pilas, el corte, los reguladores y la secuencia tienen sus piezas, valores y conexiones.
 - Los 16 caminos de electrodo a ADC llegan al pin correcto.
 - Las piezas de la alimentación analógica, la referencia y las patillas de alimentación del ADS1299 coinciden con sus fichas.
 
-`herramientas/revisar_masas.py` comprueba en la placa que cada señal corre sobre su propia masa, algo que el DRC de KiCad no mira. Falla si no se cumple.
+`herramientas/revisar_masas.py` y los scripts de colocación y trazado son de la placa v0.2, con masas separadas: hay que adaptarlos a la masa única.
 
 Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, prototipo y medidas.
 
@@ -31,19 +31,17 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 
 | Punto | Cálculo | Resultado |
 |---|---|---|
-| 3,3 V | 0,5 V × (1 + 511k/91k) | 3,31 V |
-| Entrada del cargador | 1525/4,7k | 324 mA típ. |
-| Carga máxima | 890/2,2k | 405 mA |
-| Fin de carga | 0,03 × 3k/2,2k | 41 mA |
-| Tiempo máximo de carga | 10 × 48 × 68 s | 9,1 h |
+| Corte por pilas agotadas | U3, R4 a R7 | 4,22 V (4,13 a 4,30) |
+| 3,3 V | 0,8 V × (1 + 31,6k/10k) | 3,33 V (3,25 a 3,41) |
+| VSYS | 1,24 V × (1 + 21k/10k) | 3,84 V (3,73 a 3,96) |
+| Corte por exceso en VSYS | 0,4 V × 11 | 4,4 V (4,24 a 4,53) |
+| Frecuencia de U4 | R14 = 25,5k, interpolado de la ficha | 800 kHz |
 | Filtro de cada canal | 1/(2π × 2 × 150k × 47 pF) | 11 kHz |
-| EN del +2,5 V, con VSYS de 3,7 V | 3,7 × 27/(10 + 27) | 2,7 V (mínimo 1,7 V) |
+| EN del +2,5 V | 3,85 × 27/(10 + 27) | 2,8 V (mínimo 1,7 V) |
 | EN del 3,0 V | 2,5/2 | 1,25 V (mínimo 0,9 V) |
-| Corriente de fallo por un electrodo | Calculada en `simple.md` | 35 a 46 µA; ver [seguridad](../docs/seguridad_electrodos.md) |
+| Corriente de fallo por un electrodo | `calculos_v08.py` | 11 a 34 µA según la avería; ver [seguridad](../docs/seguridad_electrodos.md) |
 
-La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del DC/DC, no pase de los 500 mA de un puerto USB normal (estimado: 410 mA).
-
-**Bloqueo de carga:** U14 recibe 1,7 mA con 5 V en el conector y actúa desde unos 1,2 V (simulado), aunque fallen F2 o PS1. Q4 y Q5 reciben 0,36 mA de base con 5 V en `V_ISO`. Q4 debe absorber 0,04 mA y Q5 3,3 mA. Los dejan por debajo de 0,2 V; el TPS63802 se apaga por debajo de 0,4 V y el TPS22918 por debajo de 0,5 V. Simulado: ambos actúan antes de 2 V en `V_ISO`, y el cargador no empieza hasta 3,2 V (ver [respuestas](revision/respuestas_v04.md)). Hay que medirlo.
+Detalle y extremos: [`calculos_v08.py`](calculos/calculos_v08.py) y [respuestas v0.8](revision/respuestas_v08.md).
 
 ## Placa (v0.2, desfasada)
 
@@ -70,15 +68,13 @@ La entrada del cargador se limita a unos 324 mA para que, con las pérdidas del 
 - Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
 - Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
-- Avisar o parar la medida cuando VSYS baje de 3,5 V: por debajo no está garantizada la precisión del −2,5 V.
-- Esperar al menos 50 ms tras activar `AN_EN`, y después lo que pide el ADS1299 antes de soltar su reinicio.
+- **Comprobación de arranque:** a los 100 ms de activar `AN_EN`, leer IO5 (+2,5 V, dividido entre 2: 1,25 V), IO6 (−2,5 V: unos 0,98 V; con 0 V serían 1,98 V) e IO7 (3,0 V, dividido entre 2: 1,5 V). Si alguna falla, bajar `AN_EN`, avisar y no reintentar en bucle. Vigilarlas también durante la medida.
+- Después, esperar lo que pide el ADS1299 antes de soltar su reinicio, y solo entonces encender su referencia interna (`PD_REFBUF = 1`): arranca apagada.
 - Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
 - Medir impedancia solo con 6 nA, y releer el registro para comprobarlo.
-- La medida de batería sale de `VANA`: solo es válida con la parte analógica encendida; esperar unos 300 ms.
+- Pilas: IO1 mide VBAT × 0,32. Avisar a unos 4,5 V y cerrar la grabación: a unos 4,2 V el equipo se apaga de golpe.
 - `ESP_CS` arranca en bajo: ponerlo en alto después de estabilizarse el ADS1299 y antes de usar el SPI.
-- `~PGOOD` en bajo significa que hay cargador: no medir. Es un aviso adicional al bloqueo por circuito.
 - `USB_PIN` (IO16), en drenador abierto: bajarlo un momento y soltarlo hace que el PC vuelva a reconocer el equipo. Hace falta tras reiniciar el ESP32, porque el ADuM4160 mantiene la conexión.
-- El corte al enchufar el cargador es inmediato: grabar la microSD de modo que un corte no pierda la sesión.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
 
 ## Prueba con fuente externa
@@ -87,7 +83,7 @@ Para saber cuánto ruido mete el inversor: retirar R73, R76 y R79, y conectar un
 
 ## Huellas propias
 
-Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: Traco TRV 2M, Vishay VOL618A, P1 Technologies 36619, TI DLA0010A (TPS63802) y TI DW0016B de alto aislamiento (U2). El RI-16-2 del ADuM4160BRIZ (10,05 a 10,55 mm entre puntas) encaja, según el [plano de Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM2280_2281_2285_2286.pdf).
+Dibujadas a partir de los planos de fabricante; hay que contrastarlas con piezas reales antes de fabricar: XKB SS-12D10L5 (SW1), P1 Technologies 36619 y TI DW0016B de alto aislamiento (U2). El RI-16-2 del ADuM4160BRIZ (10,05 a 10,55 mm entre puntas) encaja, según el [plano de Analog Devices](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM2280_2281_2285_2286.pdf).
 
 ## Huellas de KiCad contrastadas
 
@@ -98,22 +94,23 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 | U9, ESP32-S3-WROOM-1 | [Espressif v1.8](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), tabla 3-1 y fig. 11-1 | Coincide; 15 mm libres a la izquierda de la antena y borde de placa a la derecha |
 | J1, GCT USB4105 | [Plano rev. B4](https://gct.co/files/drawings/usb4105.pdf) | Coincide; anclajes a 2,65 mm del borde (plano: 2,60) |
 | J3, Hirose DM3AT-SF-PEJM5 | [Catálogo DM3](https://www.tme.com/Document/a83c224b06f959fbd72ccb08c9fbc272/DM3.pdf), p. 3 | Coincide; `SD_DET` baja a 0 con tarjeta |
-| Q6, AO3401A | [AOS rev. 3.1](https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf), p. 1 | Patillas G, S y D correctas |
+| Q6, AO3407A | [AOS rev. 5.1](https://www.aosmd.com/pdfs/datasheet/AO3407A.pdf), p. 1 | Patillas G, S y D correctas |
 
 ## Pendiente antes de fabricar
 
-1. **Revisión por una persona con experiencia en EEG o electrónica médica.** El trazado es automático: conviene mirar los convertidores (U4 y U5) y las entradas.
-2. **Avería interna del ADS1299:** con 62 kΩ, unos 43 µA si fallan dos patillas, pero hasta 78 µA por electrodo si fallan muchas. Ver [`docs/seguridad_electrodos.md`](../docs/seguridad_electrodos.md).
-3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador.
-4. Fuga de los protectores TPD4E05U06 y su efecto en potenciales lentos.
-5. C51 está a unos 8 mm de su patilla y con vías: medir el ruido y acercarlo si influye.
-   Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
-6. Descargas ESD entre los dos lados de la barrera.
-7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo en los convertidores. C51 trabaja a cerca de 1,2 V, así que su pérdida debería ser pequeña.
-8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Q6 protege si se conecta al revés, salvo que el circuito siga cargado: esperar 10 s al cambiarla. Medir en el prototipo cuánto tarda `VBAT` en bajar de 0,5 V, con y sin cargador. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.
-9. Modo del TPS63802: forzado a PWM, con ruido más predecible pero mayor consumo en reposo.
-10. Taladros de 0,2 mm bajo el ESP32-S3: confirmar que el fabricante los acepta sin sobrecoste.
-11. Rotación de cada pieza en el visor del montador.
-12. USB de carga: enchufado a un PC pide unos 410 mA sin negociarlo. Se recomienda un cargador. El USB de datos ya no alimenta el equipo.
-    Con cargadores que dan picos al enchufar, valorar C92.
-13. Vías térmicas bajo U3 y U9: pedir que vayan tapadas.
+1. **Revisión por una persona con experiencia en EEG o electrónica médica.**
+2. Rehacer la placa desde el esquema v0.8: masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
+3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador, igual que SW1, que es de patillas.
+4. Confirmar SW1 en corriente continua.
+5. Taladros bajo U9 y rotación de cada pieza en el visor del montador.
+
+## Pruebas de banco (primer prototipo, sin personas)
+
+1. Antes de montar el ADS1299, o con fuente limitada: orden y valor de −2,5, +2,5 y 3,0 V. AVSS nunca por encima de +0,2 V.
+2. Corte a 4,2 V, sin rearranque, y vuelta al mover el interruptor. Consumo ya cortado.
+3. Pilas al revés, apagado y encendido: corriente, BAT_F y VBAT.
+4. U14 en corto provocado: VANA y tiempo de corte.
+5. Q7 y Q8 averiados: temperatura de R78 y corte del ESP32.
+6. Frecuencia de U4 y ruido del ADS1299 con entradas en corto, con y sin radio, inversor y USB.
+7. Consumo y autonomía reales.
+8. Resistencia de cada electrodo, corriente normal y con averías, fuga de los protectores y aislamiento del USB.

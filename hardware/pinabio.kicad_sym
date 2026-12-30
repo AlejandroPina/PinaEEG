@@ -550,14 +550,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TL1963ADCQ"
+	(symbol "SN74LVC2G125DCU"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 7.62 0)
+			(at 0 10.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -566,8 +566,8 @@
 				)
 			)
 		)
-		(property "Value" "TL1963ADCQ"
-			(at 0 -7.62 0)
+		(property "Value" "SN74LVC2G125DCU"
+			(at 0 -10.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -576,7 +576,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-6"
+		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -587,7 +587,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tl1963a.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g125.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -598,7 +598,7 @@
 				)
 			)
 		)
-		(property "Description" "Regulador lineal ajustable, 1,5 A, entrada hasta 20 V"
+		(property "Description" "Dos búferes de tres estados"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -609,10 +609,10 @@
 				)
 			)
 		)
-		(symbol "TL1963ADCQ_0_1"
+		(symbol "SN74LVC2G125DCU_0_1"
 			(rectangle
-				(start -8.89 5.08)
-				(end 8.89 -5.08)
+				(start -8.89 7.62)
+				(end 8.89 -7.62)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -622,11 +622,11 @@
 				)
 			)
 		)
-		(symbol "TL1963ADCQ_1_1"
+		(symbol "SN74LVC2G125DCU_1_1"
 			(pin input line
-				(at -11.43 1.27 0)
+				(at -11.43 -1.27 0)
 				(length 2.54)
-				(name "~{SHDN}"
+				(name "1~{OE}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -641,10 +641,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin input line
 				(at -11.43 3.81 0)
 				(length 2.54)
-				(name "IN"
+				(name "1A"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -659,10 +659,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -11.43 -1.27 0)
+			(pin tri_state line
+				(at 11.43 3.81 180)
 				(length 2.54)
-				(name "GND"
+				(name "2Y"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -677,10 +677,10 @@
 					)
 				)
 			)
-			(pin power_out line
-				(at 11.43 3.81 180)
+			(pin power_in line
+				(at -11.43 -6.35 0)
 				(length 2.54)
-				(name "OUT"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -696,9 +696,9 @@
 				)
 			)
 			(pin input line
-				(at 11.43 1.27 180)
+				(at -11.43 1.27 0)
 				(length 2.54)
-				(name "ADJ"
+				(name "2A"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -713,10 +713,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -11.43 -3.81 0)
+			(pin tri_state line
+				(at 11.43 6.35 180)
 				(length 2.54)
-				(name "GND"
+				(name "1Y"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -731,10 +731,46 @@
 					)
 				)
 			)
+			(pin input line
+				(at -11.43 -3.81 0)
+				(length 2.54)
+				(name "2~{OE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -11.43 6.35 0)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TPS22918DBV"
+	(symbol "TPS22810DBV"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -750,7 +786,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS22918DBV"
+		(property "Value" "TPS22810DBV"
 			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -771,7 +807,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22918.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22810.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -782,7 +818,7 @@
 				)
 			)
 		)
-		(property "Description" "Interruptor de carga con rampa y descarga"
+		(property "Description" "Interruptor de carga hasta 18 V, con rampa y descarga"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -793,7 +829,7 @@
 				)
 			)
 		)
-		(symbol "TPS22918DBV_0_1"
+		(symbol "TPS22810DBV_0_1"
 			(rectangle
 				(start -8.89 3.81)
 				(end 8.89 -3.81)
@@ -806,7 +842,7 @@
 				)
 			)
 		)
-		(symbol "TPS22918DBV_1_1"
+		(symbol "TPS22810DBV_1_1"
 			(pin power_in line
 				(at -11.43 2.54 0)
 				(length 2.54)
@@ -846,7 +882,7 @@
 			(pin input line
 				(at -11.43 0 0)
 				(length 2.54)
-				(name "ON"
+				(name "EN/UVLO"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -918,14 +954,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TPS63802DLA"
+	(symbol "TPS3700DDC"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 8.89 0)
+			(at 0 7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -934,8 +970,8 @@
 				)
 			)
 		)
-		(property "Value" "TPS63802DLA"
-			(at 0 -8.89 0)
+		(property "Value" "TPS3700DDC"
+			(at 0 -7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -944,7 +980,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pinabio:Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -955,7 +991,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps63802.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3700.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -966,7 +1002,7 @@
 				)
 			)
 		)
-		(property "Description" "Reductor-elevador 2 A"
+		(property "Description" "Comparador doble con referencia de 0,4 V. OUTA baja si INA+ < 0,4 V; OUTB baja si INB- > 0,4 V"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -977,10 +1013,10 @@
 				)
 			)
 		)
-		(symbol "TPS63802DLA_0_1"
+		(symbol "TPS3700DDC_0_1"
 			(rectangle
-				(start -10.16 6.35)
-				(end 10.16 -6.35)
+				(start -8.89 5.08)
+				(end 8.89 -5.08)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -990,11 +1026,11 @@
 				)
 			)
 		)
-		(symbol "TPS63802DLA_1_1"
-			(pin input line
-				(at -12.7 2.54 0)
+		(symbol "TPS3700DDC_1_1"
+			(pin open_collector line
+				(at 11.43 3.81 180)
 				(length 2.54)
-				(name "EN"
+				(name "OUTA"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1009,10 +1045,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -12.7 0 0)
+			(pin power_in line
+				(at -11.43 -3.81 0)
 				(length 2.54)
-				(name "MODE"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1027,10 +1063,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -12.7 -2.54 0)
+			(pin input line
+				(at -11.43 1.27 0)
 				(length 2.54)
-				(name "AGND"
+				(name "INA+"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1046,9 +1082,9 @@
 				)
 			)
 			(pin input line
-				(at 12.7 2.54 180)
+				(at -11.43 -1.27 0)
 				(length 2.54)
-				(name "FB"
+				(name "INB-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1063,10 +1099,10 @@
 					)
 				)
 			)
-			(pin open_collector line
-				(at 12.7 0 180)
+			(pin power_in line
+				(at -11.43 3.81 0)
 				(length 2.54)
-				(name "PG"
+				(name "VDD"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1081,10 +1117,194 @@
 					)
 				)
 			)
-			(pin power_out line
-				(at 12.7 5.08 180)
+			(pin open_collector line
+				(at 11.43 1.27 180)
 				(length 2.54)
-				(name "VOUT"
+				(name "OUTB"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "TPS62933FDRL"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TPS62933FDRL"
+			(at 0 -8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62933.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Reductor de 3 A en PWM fijo, entrada de 3,8 a 30 V"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TPS62933FDRL_0_1"
+			(rectangle
+				(start -8.89 6.35)
+				(end 8.89 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "TPS62933FDRL_1_1"
+			(pin passive line
+				(at -11.43 0 0)
+				(length 2.54)
+				(name "RT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -11.43 2.54 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -11.43 5.08 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -11.43 -5.08 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 11.43 2.54 180)
+				(length 2.54)
+				(name "SW"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 11.43 5.08 180)
+				(length 2.54)
+				(name "BST"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1100,9 +1320,9 @@
 				)
 			)
 			(pin passive line
-				(at 12.7 -5.08 180)
+				(at -11.43 -2.54 0)
 				(length 2.54)
-				(name "L2"
+				(name "SS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1117,10 +1337,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -12.7 -5.08 0)
+			(pin input line
+				(at 11.43 0 180)
 				(length 2.54)
-				(name "GND"
+				(name "FB"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1128,42 +1348,6 @@
 					)
 				)
 				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 12.7 -2.54 180)
-				(length 2.54)
-				(name "L1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -12.7 5.08 0)
-				(length 2.54)
-				(name "VIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1305,6 +1489,172 @@
 				(at 11.43 0 180)
 				(length 2.54)
 				(name "NR"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 11.43 2.54 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "TPS7A2401DBV"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TPS7A2401DBV"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a24.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Regulador lineal ajustable de 200 mA, entrada hasta 18 V"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TPS7A2401DBV_0_1"
+			(rectangle
+				(start -8.89 3.81)
+				(end 8.89 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "TPS7A2401DBV_1_1"
+			(pin power_in line
+				(at -11.43 2.54 0)
+				(length 2.54)
+				(name "IN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -11.43 -2.54 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -11.43 0 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 11.43 0 180)
+				(length 2.54)
+				(name "FB"
 					(effects
 						(font
 							(size 1.27 1.27)

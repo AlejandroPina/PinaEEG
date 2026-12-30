@@ -1,6 +1,6 @@
 # Alimentación de ±2,5 V sin corte automático
 
-**Estado: aplicada al esquema v0.3, no a la placa. Simulada con un modelo propio; nada se ha medido.** Sustituye a [proteccion.md](proteccion.md), que se descartó por complejidad.
+**Historial de las versiones v0.3 a v0.7. La vigente está en [respuestas v0.8](../../revision/respuestas_v08.md) y `casos_v08.py`: añade Q7 y Q8, cambia U5 y VSYS, y corrige el modelo de la referencia interna.** Sustituye a [proteccion.md](proteccion.md), que se descartó por complejidad.
 
 **Criterio:** a la persona la protegen las resistencias de los electrodos, que actúan siempre. Si falla un regulador, el ADS1299 puede estropearse.
 

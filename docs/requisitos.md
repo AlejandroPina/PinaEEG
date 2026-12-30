@@ -36,12 +36,10 @@
 
 ## 5. Alimentación y seguridad
 
-- [A] Siempre con batería; idealmente 8 horas de autonomía. **Baterías que se cambien con facilidad**; conector o portapilas por elegir.
-- [A] Medir con powerbank era deseable, pero se descarta si complica el diseño: no hay forma fiable de distinguirla de un PC o un cargador, y puede estar a su vez enchufada.
-- [A] La carga se mantiene aislada.
-- [A] USB de carga distinto del de datos. **Con el USB de carga conectado, el equipo no puede funcionar.**
-- [A] Venta inicial con marcado CE y aviso de que no es un producto sanitario.
-- [P] Batería LiPo.
+- [A] Cuatro pilas AA NiMH comerciales, sin depender de una marca, fáciles de cambiar y cargadas fuera del equipo. Idealmente 8 horas de autonomía.
+- [A] El equipo no lleva cargador: no se puede medir mientras carga.
+- [A] USB de datos aislado, que no alimenta ni carga.
+- [A] Pensado para usarse con personas, sin fines médicos. Venta inicial con marcado CE y aviso de que no es un producto sanitario.
 - [P] Diseñar teniendo en cuenta IEC 60601-1 e IEC 80601-2-26.
 
 ## 6. Licencia
@@ -56,4 +54,4 @@
 ## 8. Fabricación
 
 - [A] Placa entregada totalmente soldada; el autor no suelda.
-- [P] Primera tirada de 5 placas montadas.
+- [P] Primero 2 placas montadas para medir en banco; la tirada siguiente, después.
