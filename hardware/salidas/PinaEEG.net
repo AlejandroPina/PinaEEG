@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PinaEEG.kicad_sch")
-		(date "2026-12-30T21:46:33")
+		(date "2026-12-30T22:37:26")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "PinaEEG")
 				(company)
-				(rev "0.83")
+				(rev "0.84")
 				(date "2026-12-30")
 				(source "PinaEEG.kicad_sch")
 				(comment
@@ -59,7 +59,7 @@
 			(title_block
 				(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 				(company)
-				(rev "0.83")
+				(rev "0.84")
 				(date "2026-12-30")
 				(source "alimentacion.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "PinaEEG - USB de datos aislado")
 				(company)
-				(rev "0.83")
+				(rev "0.84")
 				(date "2026-12-30")
 				(source "usb_datos.kicad_sch")
 				(comment
@@ -155,7 +155,7 @@
 			(title_block
 				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 				(company)
-				(rev "0.83")
+				(rev "0.84")
 				(date "2026-12-30")
 				(source "alimentacion_analogica.kicad_sch")
 				(comment
@@ -203,7 +203,7 @@
 			(title_block
 				(title "PinaEEG - Electrodos y ADS1299")
 				(company)
-				(rev "0.83")
+				(rev "0.84")
 				(date "2026-12-30")
 				(source "entradas_ads1299.kicad_sch")
 				(comment
@@ -251,7 +251,7 @@
 			(title_block
 				(title "PinaEEG - ESP32-S3, microSD y servicio")
 				(company)
-				(rev "0.83")
+				(rev "0.84")
 				(date "2026-12-30")
 				(source "esp32_microsd.kicad_sch")
 				(comment
@@ -8959,7 +8959,7 @@
 			(footprint "Diode_SMD:D_SMA")
 			(fields
 				(field
-					(name "Nota") "Con D21 y D6: AVSS no pasa de +0,2 V si el inversor falla en corto")
+					(name "Nota") "Respaldo de Q9 si el inversor falla en corto")
 				(field
 					(name "MPN") "SS34")
 				(field
@@ -8985,7 +8985,7 @@
 			)
 			(property
 				(name "Nota")
-				(value "Con D21 y D6: AVSS no pasa de +0,2 V si el inversor falla en corto")
+				(value "Respaldo de Q9 si el inversor falla en corto")
 			)
 			(property
 				(name "MPN")
@@ -9479,6 +9479,89 @@
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "6fbcb227-e8d0-5203-b39a-c178ecdb3eb9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q9")
+			(value "AO3400A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN") "AO3400A")
+				(field
+					(name "Nota") "Une el inversor con U12 solo si su salida es negativa: si falla en corto, corta")
+				(field
+					(name "Fabricante") "AOS")
+				(field
+					(name "LCSC") "C20917")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_NMOS_GSD")
+				(description "N-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "MPN")
+				(value "AO3400A")
+			)
+			(property
+				(name "Nota")
+				(value "Une el inversor con U12 solo si su salida es negativa: si falla en corto, corta")
+			)
+			(property
+				(name "Fabricante")
+				(value "AOS")
+			)
+			(property
+				(name "LCSC")
+				(value "C20917")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor NMOS N-MOS N-MOSFET")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "90605686-212b-5c59-a181-1c018a0c6915")
 			(units
 				(unit
 					(name "A")
@@ -12048,21 +12131,21 @@
 		)
 		(comp
 			(ref "R175")
-			(value "10")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(value "10 1W")
+			(footprint "Resistor_SMD:R_2512_6332Metric")
 			(fields
 				(field
-					(name "Nota") "DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido")
+					(name "Nota") "1 W: aguanta DVDD en corto a masa. DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido")
 				(field
-					(name "MPN") "0603WAF100JT5E")
+					(name "MPN") "25121WF100JT4E")
 				(field
 					(name "Fabricante") "UNI-ROYAL")
 				(field
-					(name "LCSC") "C22859")
+					(name "LCSC") "C47019")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+					(name "Footprint") "Resistor_SMD:R_2512_6332Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -12077,11 +12160,11 @@
 			)
 			(property
 				(name "Nota")
-				(value "DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido")
+				(value "1 W: aguanta DVDD en corto a masa. DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido")
 			)
 			(property
 				(name "MPN")
-				(value "0603WAF100JT5E")
+				(value "25121WF100JT4E")
 			)
 			(property
 				(name "Fabricante")
@@ -12089,7 +12172,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C22859")
+				(value "C47019")
 			)
 			(property
 				(name "Proveedor")
@@ -16697,6 +16780,99 @@
 			)
 		)
 		(comp
+			(ref "D22")
+			(value "TPD4E02B04DQA")
+			(footprint "Package_SON:USON-10_2.5x1.0mm_P0.5mm")
+			(datasheet "http://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf")
+			(fields
+				(field
+					(name "MPN") "TPD4E02B04DQAR")
+				(field
+					(name "Nota") "Segundo polo de 5 a 8: sin montar")
+				(field
+					(name "Footprint") "Package_SON:USON-10_2.5x1.0mm_P0.5mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Power_Protection")
+				(part "TPD4E02B04DQA")
+				(description "4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10")
+			)
+			(property
+				(name "MPN")
+				(value "TPD4E02B04DQAR")
+			)
+			(property
+				(name "Nota")
+				(value "Segundo polo de 5 a 8: sin montar")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "ESD protection USB HDMI")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "USON*2.5x1.0mm*P0.5mm*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "c08f9967-d6f0-5f76-8c93-7bbf8fd62ecc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "J11")
 			(value "CH1")
 			(footprint "pinabio:Touchproof_P1_36619")
@@ -17684,15 +17860,15 @@
 		)
 		(comp
 			(ref "R21")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -17711,7 +17887,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -17719,7 +17895,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -17762,15 +17938,15 @@
 		)
 		(comp
 			(ref "R22")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -17789,7 +17965,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -17797,7 +17973,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -17840,15 +18016,15 @@
 		)
 		(comp
 			(ref "R23")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -17867,7 +18043,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -17875,7 +18051,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -17918,15 +18094,15 @@
 		)
 		(comp
 			(ref "R24")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -17945,7 +18121,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -17953,7 +18129,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -17996,15 +18172,15 @@
 		)
 		(comp
 			(ref "R25")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18023,7 +18199,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18031,7 +18207,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18074,15 +18250,15 @@
 		)
 		(comp
 			(ref "R26")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18101,7 +18277,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18109,7 +18285,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18152,15 +18328,15 @@
 		)
 		(comp
 			(ref "R27")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18179,7 +18355,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18187,7 +18363,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18230,15 +18406,15 @@
 		)
 		(comp
 			(ref "R28")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18257,7 +18433,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18265,7 +18441,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18308,15 +18484,15 @@
 		)
 		(comp
 			(ref "R31")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18335,7 +18511,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18343,7 +18519,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18386,15 +18562,15 @@
 		)
 		(comp
 			(ref "R32")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18413,7 +18589,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18421,7 +18597,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18464,7 +18640,7 @@
 		)
 		(comp
 			(ref "R33")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -18521,7 +18697,7 @@
 		)
 		(comp
 			(ref "R34")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -18578,7 +18754,7 @@
 		)
 		(comp
 			(ref "R35")
-			(value "150k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -18635,7 +18811,7 @@
 		)
 		(comp
 			(ref "R36")
-			(value "150k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -18692,7 +18868,7 @@
 		)
 		(comp
 			(ref "R37")
-			(value "150k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -18749,7 +18925,7 @@
 		)
 		(comp
 			(ref "R38")
-			(value "150k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -18806,15 +18982,15 @@
 		)
 		(comp
 			(ref "R39")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18833,7 +19009,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18841,7 +19017,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -18884,17 +19060,17 @@
 		)
 		(comp
 			(ref "R40")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "Nota") "Seguridad: limita la corriente de fallo. No reducir")
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -18917,7 +19093,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -18925,7 +19101,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -19994,15 +20170,15 @@
 		)
 		(comp
 			(ref "R121")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20021,7 +20197,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20029,7 +20205,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20072,15 +20248,15 @@
 		)
 		(comp
 			(ref "R122")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20099,7 +20275,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20107,7 +20283,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20150,15 +20326,15 @@
 		)
 		(comp
 			(ref "R123")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20177,7 +20353,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20185,7 +20361,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20228,15 +20404,15 @@
 		)
 		(comp
 			(ref "R124")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20255,7 +20431,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20263,7 +20439,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20306,15 +20482,15 @@
 		)
 		(comp
 			(ref "R125")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20333,7 +20509,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20341,7 +20517,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20384,15 +20560,15 @@
 		)
 		(comp
 			(ref "R126")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20411,7 +20587,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20419,7 +20595,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20462,15 +20638,15 @@
 		)
 		(comp
 			(ref "R127")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20489,7 +20665,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20497,7 +20673,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20540,15 +20716,15 @@
 		)
 		(comp
 			(ref "R128")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20567,7 +20743,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20575,7 +20751,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20618,15 +20794,15 @@
 		)
 		(comp
 			(ref "R131")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20645,7 +20821,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20653,7 +20829,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20696,15 +20872,15 @@
 		)
 		(comp
 			(ref "R132")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20723,7 +20899,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20731,7 +20907,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20774,7 +20950,7 @@
 		)
 		(comp
 			(ref "R133")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
@@ -20831,7 +21007,7 @@
 		)
 		(comp
 			(ref "R134")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
@@ -20887,16 +21063,244 @@
 			)
 		)
 		(comp
-			(ref "R139")
-			(value "51k 0.1%")
+			(ref "R135")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "b2893ff0-0115-5819-98b4-53ea97d26dba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R136")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "82b9d5b6-8551-58d8-ad12-38f510925292")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R137")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "2ae9ffd3-1316-5b74-b0de-ec73b744f5ef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R138")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "bce14e4c-c191-5feb-903a-09fb9d6fcbca")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R139")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20915,7 +21319,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -20923,7 +21327,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -20966,15 +21370,15 @@
 		)
 		(comp
 			(ref "R140")
-			(value "51k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "MPN") "RT1206BRD0751KL")
+					(name "MPN") "RT1206BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C870779")
+					(name "LCSC") "C870834")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -20993,7 +21397,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT1206BRD0751KL")
+				(value "RT1206BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21001,7 +21405,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C870779")
+				(value "C870834")
 			)
 			(property
 				(name "Proveedor")
@@ -21044,15 +21448,15 @@
 		)
 		(comp
 			(ref "R151")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21071,7 +21475,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21079,7 +21483,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21122,15 +21526,15 @@
 		)
 		(comp
 			(ref "R152")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21149,7 +21553,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21157,7 +21561,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21200,15 +21604,15 @@
 		)
 		(comp
 			(ref "R153")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21227,7 +21631,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21235,7 +21639,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21278,15 +21682,15 @@
 		)
 		(comp
 			(ref "R154")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21305,7 +21709,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21313,7 +21717,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21356,15 +21760,15 @@
 		)
 		(comp
 			(ref "R155")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21383,7 +21787,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21391,7 +21795,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21434,15 +21838,15 @@
 		)
 		(comp
 			(ref "R156")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21461,7 +21865,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21469,7 +21873,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21512,15 +21916,15 @@
 		)
 		(comp
 			(ref "R157")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21539,7 +21943,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21547,7 +21951,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21590,15 +21994,15 @@
 		)
 		(comp
 			(ref "R158")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21617,7 +22021,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21625,7 +22029,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21668,15 +22072,15 @@
 		)
 		(comp
 			(ref "R161")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21695,7 +22099,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21703,7 +22107,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21746,15 +22150,15 @@
 		)
 		(comp
 			(ref "R162")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21773,7 +22177,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21781,7 +22185,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -21824,7 +22228,7 @@
 		)
 		(comp
 			(ref "R163")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -21881,7 +22285,7 @@
 		)
 		(comp
 			(ref "R164")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -21937,16 +22341,244 @@
 			)
 		)
 		(comp
-			(ref "R169")
-			(value "49.9k 0.1%")
+			(ref "R165")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "286b242a-cfe2-5cda-b763-a0c5bb9ef323")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R166")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "261480fc-4e66-567f-aa1c-0a36d71b9a70")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R167")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "6f12b8ef-8c33-583d-adf8-a9615fde9ac5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R168")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Electrodos y ADS1299")
+			)
+			(property
+				(name "Sheetfile")
+				(value "entradas_ads1299.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Electrodos y ADS1299/")
+				(tstamps "/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f/")
+			)
+			(tstamps "253b736e-d681-5ef1-825c-441e230b9ddb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R169")
+			(value "62k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -21965,7 +22597,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -21973,7 +22605,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -22016,15 +22648,15 @@
 		)
 		(comp
 			(ref "R170")
-			(value "49.9k 0.1%")
+			(value "62k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "RT0603BRD0749K9L")
+					(name "MPN") "RT0603BRD0762KL")
 				(field
 					(name "Fabricante") "Yageo")
 				(field
-					(name "LCSC") "C705780")
+					(name "LCSC") "C136961")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -22043,7 +22675,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "RT0603BRD0749K9L")
+				(value "RT0603BRD0762KL")
 			)
 			(property
 				(name "Fabricante")
@@ -22051,7 +22683,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705780")
+				(value "C136961")
 			)
 			(property
 				(name "Proveedor")
@@ -29078,7 +29710,7 @@
 			(name "E5P")
 			(class "Electrodo")
 			(node
-				(ref "R35")
+				(ref "R135")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -29110,7 +29742,7 @@
 			(name "E6P")
 			(class "Electrodo")
 			(node
-				(ref "R36")
+				(ref "R136")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -29142,7 +29774,7 @@
 			(name "E7P")
 			(class "Electrodo")
 			(node
-				(ref "R37")
+				(ref "R137")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -29174,7 +29806,7 @@
 			(name "E8P")
 			(class "Electrodo")
 			(node
-				(ref "R38")
+				(ref "R138")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -29799,6 +30431,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D22")
+				(pin "3")
+				(pinfunction "G_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "D22")
+				(pin "8")
+				(pinfunction "G_8")
+				(pintype "passive")
+			)
+			(node
 				(ref "D3")
 				(pin "3")
 				(pinfunction "G_3")
@@ -29893,6 +30537,12 @@
 				(pin "2")
 				(pinfunction "E_2")
 				(pintype "passive")
+			)
+			(node
+				(ref "Q9")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
 			)
 			(node
 				(ref "R101")
@@ -31227,6 +31877,21 @@
 		)
 		(net
 			(code "108")
+			(name "M5P")
+			(class "Default")
+			(node
+				(ref "R135")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R165")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "109")
 			(name "M6N")
 			(class "Default")
 			(node
@@ -31241,7 +31906,22 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "110")
+			(name "M6P")
+			(class "Default")
+			(node
+				(ref "R136")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R166")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "111")
 			(name "M7N")
 			(class "Default")
 			(node
@@ -31256,7 +31936,22 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "112")
+			(name "M7P")
+			(class "Default")
+			(node
+				(ref "R137")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R167")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "113")
 			(name "M8N")
 			(class "Default")
 			(node
@@ -31271,7 +31966,22 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "114")
+			(name "M8P")
+			(class "Default")
+			(node
+				(ref "R138")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R168")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "115")
 			(name "M_BIAS")
 			(class "Default")
 			(node
@@ -31286,7 +31996,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "116")
 			(name "M_REF")
 			(class "Default")
 			(node
@@ -31301,7 +32011,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "117")
 			(name "N2V5_REG")
 			(class "Default")
 			(node
@@ -31334,7 +32044,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "118")
 			(name "N25_M")
 			(class "Default")
 			(node
@@ -31349,7 +32059,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "119")
 			(name "N25_SNS")
 			(class "Default")
 			(node
@@ -31381,7 +32091,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "120")
 			(name "NEG_EN")
 			(class "Default")
 			(node
@@ -31402,7 +32112,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "121")
 			(name "NR_N")
 			(class "Default")
 			(node
@@ -31418,7 +32128,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "122")
 			(name "NR_P")
 			(class "Default")
 			(node
@@ -31434,7 +32144,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "123")
 			(name "NWIN")
 			(class "Default")
 			(node
@@ -31461,7 +32171,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "124")
 			(name "OV3")
 			(class "Default")
 			(node
@@ -31487,7 +32197,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "125")
 			(name "OVP")
 			(class "Default")
 			(node
@@ -31513,7 +32223,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "126")
 			(name "OVP_TEST")
 			(class "Default")
 			(node
@@ -31530,7 +32240,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "127")
 			(name "OVT")
 			(class "Default")
 			(node
@@ -31546,7 +32256,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "128")
 			(name "P1N")
 			(class "Default")
 			(node
@@ -31567,7 +32277,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "129")
 			(name "P1P")
 			(class "Default")
 			(node
@@ -31588,7 +32298,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "130")
 			(name "P2N")
 			(class "Default")
 			(node
@@ -31609,7 +32319,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "131")
 			(name "P2P")
 			(class "Default")
 			(node
@@ -31630,7 +32340,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "132")
 			(name "P2V5_REG")
 			(class "Default")
 			(node
@@ -31663,7 +32373,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "133")
 			(name "P3N")
 			(class "Default")
 			(node
@@ -31684,7 +32394,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "134")
 			(name "P3P")
 			(class "Default")
 			(node
@@ -31705,7 +32415,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "135")
 			(name "P4N")
 			(class "Default")
 			(node
@@ -31726,7 +32436,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "136")
 			(name "P4P")
 			(class "Default")
 			(node
@@ -31747,7 +32457,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "137")
 			(name "P5N")
 			(class "Default")
 			(node
@@ -31768,7 +32478,28 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "138")
+			(name "P5P")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "1")
+				(pinfunction "IO1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R165")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "139")
 			(name "P6N")
 			(class "Default")
 			(node
@@ -31789,7 +32520,28 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "140")
+			(name "P6P")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "2")
+				(pinfunction "IO2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R166")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "141")
 			(name "P7N")
 			(class "Default")
 			(node
@@ -31810,7 +32562,28 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "142")
+			(name "P7P")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "4")
+				(pinfunction "IO3_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R167")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "143")
 			(name "P8N")
 			(class "Default")
 			(node
@@ -31831,7 +32604,28 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "144")
+			(name "P8P")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "5")
+				(pinfunction "IO4_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R168")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "145")
 			(name "P25_SNS")
 			(class "Default")
 			(node
@@ -31857,7 +32651,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "146")
 			(name "PERM_B")
 			(class "Default")
 			(node
@@ -31878,7 +32672,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "147")
 			(name "PERM_C")
 			(class "Default")
 			(node
@@ -31894,7 +32688,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "148")
 			(name "PERM_P")
 			(class "Default")
 			(node
@@ -31915,7 +32709,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "149")
 			(name "PERM_PB")
 			(class "Default")
 			(node
@@ -31936,7 +32730,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "150")
 			(name "POS_EN")
 			(class "Default")
 			(node
@@ -31962,7 +32756,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "151")
 			(name "PWIN")
 			(class "Default")
 			(node
@@ -31988,7 +32782,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "152")
 			(name "PWR_EN")
 			(class "Default")
 			(node
@@ -32033,7 +32827,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "153")
 			(name "PW_CT")
 			(class "Default")
 			(node
@@ -32049,7 +32843,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "154")
 			(name "P_BIAS")
 			(class "Default")
 			(node
@@ -32070,7 +32864,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "155")
 			(name "P_REF")
 			(class "Default")
 			(node
@@ -32091,7 +32885,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "156")
 			(name "REF_BUF")
 			(class "Default")
 			(node
@@ -32118,7 +32912,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "157")
 			(name "REF_IN")
 			(class "Default")
 			(node
@@ -32144,7 +32938,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "158")
 			(name "RXD0")
 			(class "Default")
 			(node
@@ -32161,7 +32955,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "159")
 			(name "SD_CLK")
 			(class "Default")
 			(node
@@ -32177,7 +32971,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "160")
 			(name "SD_CLK_R")
 			(class "Default")
 			(node
@@ -32193,7 +32987,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "161")
 			(name "SD_CMD")
 			(class "Default")
 			(node
@@ -32215,7 +33009,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "162")
 			(name "SD_D0")
 			(class "Default")
 			(node
@@ -32237,7 +33031,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "163")
 			(name "SD_D1")
 			(class "Default")
 			(node
@@ -32259,7 +33053,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "164")
 			(name "SD_D2")
 			(class "Default")
 			(node
@@ -32281,7 +33075,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "165")
 			(name "SD_D3")
 			(class "Default")
 			(node
@@ -32303,7 +33097,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "166")
 			(name "SD_DET")
 			(class "Default")
 			(node
@@ -32325,7 +33119,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "167")
 			(name "SRB2")
 			(class "Electrodo")
 			(node
@@ -32341,7 +33135,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "168")
 			(name "SW_CT")
 			(class "Default")
 			(node
@@ -32357,7 +33151,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "169")
 			(name "SW_DIS")
 			(class "Default")
 			(node
@@ -32373,7 +33167,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "170")
 			(name "SW_QOD")
 			(class "Default")
 			(node
@@ -32389,7 +33183,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "171")
 			(name "TRIG_IN")
 			(class "Default")
 			(node
@@ -32411,7 +33205,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "172")
 			(name "TXD0")
 			(class "Default")
 			(node
@@ -32428,7 +33222,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "173")
 			(name "USB_DN")
 			(class "Externo")
 			(node
@@ -32462,7 +33256,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "174")
 			(name "USB_DP")
 			(class "Externo")
 			(node
@@ -32496,7 +33290,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "175")
 			(name "USB_PIN")
 			(class "Default")
 			(node
@@ -32518,7 +33312,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "176")
 			(name "UV")
 			(class "Default")
 			(node
@@ -32560,7 +33354,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "177")
 			(name "VANA")
 			(class "Default")
 			(node
@@ -32618,7 +33412,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "178")
 			(name "VBAT")
 			(class "Potencia")
 			(node
@@ -32689,7 +33483,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "179")
 			(name "VBAT_M")
 			(class "Default")
 			(node
@@ -32704,7 +33498,7 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "180")
 			(name "VBAT_SNS")
 			(class "Default")
 			(node
@@ -32730,7 +33524,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "181")
 			(name "VBUS_IN")
 			(class "Externo")
 			(node
@@ -32764,7 +33558,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "182")
 			(name "VBUS_USB")
 			(class "Externo")
 			(node
@@ -32801,7 +33595,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "183")
 			(name "VCAP1")
 			(class "Default")
 			(node
@@ -32822,7 +33616,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "184")
 			(name "VCAP2")
 			(class "Default")
 			(node
@@ -32838,7 +33632,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "185")
 			(name "VCAP3")
 			(class "Default")
 			(node
@@ -32859,7 +33653,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "186")
 			(name "VCAP4")
 			(class "Default")
 			(node
@@ -32875,7 +33669,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "187")
 			(name "VNEG")
 			(class "Default")
 			(node
@@ -32890,8 +33684,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R75")
-				(pin "1")
+				(ref "Q9")
+				(pin "3")
+				(pinfunction "D_3")
 				(pintype "passive")
 			)
 			(node
@@ -32908,7 +33703,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "188")
 			(name "VNEG_F")
 			(class "Default")
 			(node
@@ -32947,7 +33742,23 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "189")
+			(name "VNEG_Q")
+			(class "Default")
+			(node
+				(ref "Q9")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R75")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "190")
 			(name "VPOS_IN")
 			(class "Default")
 			(node
@@ -32974,7 +33785,7 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "191")
 			(name "VPWR")
 			(class "Default")
 			(node
@@ -33031,7 +33842,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "192")
 			(name "VREFP")
 			(class "Default")
 			(node
@@ -33052,7 +33863,7 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "193")
 			(name "VSYS")
 			(class "Potencia")
 			(node
@@ -33122,7 +33933,7 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "194")
 			(name "WINB")
 			(class "Default")
 			(node
@@ -33145,7 +33956,7 @@
 			)
 		)
 		(net
-			(code "186")
+			(code "195")
 			(name "unconnected-(D1-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33156,7 +33967,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "196")
 			(name "unconnected-(D1-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33167,7 +33978,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "197")
 			(name "unconnected-(D1-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33178,7 +33989,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "198")
 			(name "unconnected-(D1-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33189,7 +34000,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "199")
 			(name "unconnected-(D2-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33200,7 +34011,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "200")
 			(name "unconnected-(D2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33211,7 +34022,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "201")
 			(name "unconnected-(D2-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33222,7 +34033,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "202")
 			(name "unconnected-(D2-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33233,7 +34044,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "203")
 			(name "unconnected-(D3-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33244,7 +34055,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "204")
 			(name "unconnected-(D3-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33255,7 +34066,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "205")
 			(name "unconnected-(D3-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33266,7 +34077,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "206")
 			(name "unconnected-(D3-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33277,7 +34088,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "207")
 			(name "unconnected-(D4-IO3-Pad4)")
 			(class "Default")
 			(node
@@ -33288,7 +34099,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "208")
 			(name "unconnected-(D4-IO4-Pad5)")
 			(class "Default")
 			(node
@@ -33299,7 +34110,7 @@
 			)
 		)
 		(net
-			(code "200")
+			(code "209")
 			(name "unconnected-(D4-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33310,7 +34121,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "210")
 			(name "unconnected-(D4-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33321,7 +34132,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "211")
 			(name "unconnected-(D4-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33332,7 +34143,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "212")
 			(name "unconnected-(D4-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33343,7 +34154,51 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "213")
+			(name "unconnected-(D22-NC-Pad6)")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "6")
+				(pinfunction "NC_6")
+				(pintype "free+no_connect")
+			)
+		)
+		(net
+			(code "214")
+			(name "unconnected-(D22-NC-Pad7)")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "7")
+				(pinfunction "NC_7")
+				(pintype "free+no_connect")
+			)
+		)
+		(net
+			(code "215")
+			(name "unconnected-(D22-NC-Pad9)")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "9")
+				(pinfunction "NC_9")
+				(pintype "free+no_connect")
+			)
+		)
+		(net
+			(code "216")
+			(name "unconnected-(D22-NC-Pad10)")
+			(class "Default")
+			(node
+				(ref "D22")
+				(pin "10")
+				(pinfunction "NC_10")
+				(pintype "free+no_connect")
+			)
+		)
+		(net
+			(code "217")
 			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Externo")
 			(node
@@ -33354,7 +34209,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "218")
 			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Externo")
 			(node
@@ -33365,7 +34220,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "219")
 			(name "unconnected-(J4-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -33376,7 +34231,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "220")
 			(name "unconnected-(J5-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -33387,7 +34242,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "221")
 			(name "unconnected-(U4-EN-Pad2)")
 			(class "Default")
 			(node
@@ -33398,7 +34253,7 @@
 			)
 		)
 		(net
-			(code "209")
+			(code "222")
 			(name "unconnected-(U8-BIASREF-Pad60)")
 			(class "Default")
 			(node
@@ -33409,7 +34264,7 @@
 			)
 		)
 		(net
-			(code "210")
+			(code "223")
 			(name "unconnected-(U8-NC-Pad27)")
 			(class "Default")
 			(node
@@ -33420,7 +34275,7 @@
 			)
 		)
 		(net
-			(code "211")
+			(code "224")
 			(name "unconnected-(U8-NC-Pad29)")
 			(class "Default")
 			(node
@@ -33431,7 +34286,7 @@
 			)
 		)
 		(net
-			(code "212")
+			(code "225")
 			(name "unconnected-(U8-RESERVED-Pad64)")
 			(class "Default")
 			(node
@@ -33442,7 +34297,7 @@
 			)
 		)
 		(net
-			(code "213")
+			(code "226")
 			(name "unconnected-(U8-SRB1-Pad17)")
 			(class "Default")
 			(node
@@ -33453,7 +34308,7 @@
 			)
 		)
 		(net
-			(code "214")
+			(code "227")
 			(name "unconnected-(U9-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -33464,7 +34319,7 @@
 			)
 		)
 		(net
-			(code "215")
+			(code "228")
 			(name "unconnected-(U9-IO15-Pad8)")
 			(class "Default")
 			(node
@@ -33475,7 +34330,7 @@
 			)
 		)
 		(net
-			(code "216")
+			(code "229")
 			(name "unconnected-(U9-IO35-Pad28)")
 			(class "Default")
 			(node
@@ -33486,7 +34341,7 @@
 			)
 		)
 		(net
-			(code "217")
+			(code "230")
 			(name "unconnected-(U9-IO36-Pad29)")
 			(class "Default")
 			(node
@@ -33497,7 +34352,7 @@
 			)
 		)
 		(net
-			(code "218")
+			(code "231")
 			(name "unconnected-(U9-IO37-Pad30)")
 			(class "Default")
 			(node
@@ -33508,7 +34363,7 @@
 			)
 		)
 		(net
-			(code "219")
+			(code "232")
 			(name "unconnected-(U9-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -33519,7 +34374,7 @@
 			)
 		)
 		(net
-			(code "220")
+			(code "233")
 			(name "unconnected-(U9-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -33530,7 +34385,7 @@
 			)
 		)
 		(net
-			(code "221")
+			(code "234")
 			(name "unconnected-(U10-2Y2-Pad7)")
 			(class "Default")
 			(node
@@ -33541,7 +34396,7 @@
 			)
 		)
 		(net
-			(code "222")
+			(code "235")
 			(name "unconnected-(U10-2Y3-Pad9)")
 			(class "Default")
 			(node
@@ -33552,7 +34407,7 @@
 			)
 		)
 		(net
-			(code "223")
+			(code "236")
 			(name "unconnected-(U16-OUTA-Pad1)")
 			(class "Default")
 			(node
@@ -33563,7 +34418,7 @@
 			)
 		)
 		(net
-			(code "224")
+			(code "237")
 			(name "~{ADS_CS}")
 			(class "Default")
 			(node
@@ -33579,7 +34434,7 @@
 			)
 		)
 		(net
-			(code "225")
+			(code "238")
 			(name "~{ADS_DRDY}")
 			(class "Default")
 			(node
@@ -33601,7 +34456,7 @@
 			)
 		)
 		(net
-			(code "226")
+			(code "239")
 			(name "~{ADS_PWDN}")
 			(class "Default")
 			(node
@@ -33618,7 +34473,7 @@
 			)
 		)
 		(net
-			(code "227")
+			(code "240")
 			(name "~{ADS_RST}")
 			(class "Default")
 			(node
@@ -33635,7 +34490,7 @@
 			)
 		)
 		(net
-			(code "228")
+			(code "241")
 			(name "~{ESP_DRDY}")
 			(class "Default")
 			(node
@@ -33651,7 +34506,7 @@
 			)
 		)
 		(net
-			(code "229")
+			(code "242")
 			(name "~{ESP_PWDN}")
 			(class "Default")
 			(node
@@ -33673,7 +34528,7 @@
 			)
 		)
 		(net
-			(code "230")
+			(code "243")
 			(name "~{ESP_RST}")
 			(class "Default")
 			(node

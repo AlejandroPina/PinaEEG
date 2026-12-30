@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 		(date "2026-12-30")
-		(rev "0.83")
+		(rev "0.84")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -5490,7 +5490,7 @@
 		)
 		(uuid "826e9aec-ab50-53ff-b215-7340660e0abe")
 	)
-	(global_label "VNEG"
+	(global_label "VNEG_Q"
 		(shape passive)
 		(at 172.72 92.71 180)
 		(effects
@@ -5713,7 +5713,7 @@
 				(hide yes)
 			)
 		)
-		(property "Nota" "Con D21 y D6: AVSS no pasa de +0,2 V si el inversor falla en corto"
+		(property "Nota" "Respaldo de Q9 si el inversor falla en corto"
 			(at 179.07 104.14 0)
 			(effects
 				(font
@@ -8749,7 +8749,7 @@
 				)
 			)
 		)
-		(property "Value" "10"
+		(property "Value" "10 1W"
 			(at 30.48 198.88 90)
 			(effects
 				(font
@@ -8757,7 +8757,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
 			(at 30.48 195.58 90)
 			(effects
 				(font
@@ -8775,7 +8775,7 @@
 				(hide yes)
 			)
 		)
-		(property "Nota" "DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido"
+		(property "Nota" "1 W: aguanta DVDD en corto a masa. DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido"
 			(at 30.48 195.58 90)
 			(effects
 				(font
@@ -8784,7 +8784,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF100JT5E"
+		(property "MPN" "25121WF100JT4E"
 			(at 30.48 195.58 90)
 			(effects
 				(font
@@ -8802,7 +8802,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22859"
+		(property "LCSC" "C47019"
 			(at 30.48 195.58 90)
 			(effects
 				(font
@@ -9982,6 +9982,178 @@
 			(justify left)
 		)
 		(uuid "1409b86c-5924-589f-a359-c727511255de")
+	)
+	(symbol
+		(lib_id "Transistor_FET:Q_NMOS_GSD")
+		(at 59.69 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90605686-212b-5c59-a181-1c018a0c6915")
+		(property "Reference" "Q9"
+			(at 46.99 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 46.99 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Une el inversor con U12 solo si su salida es negativa: si falla en corto, corta"
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "AOS"
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C20917"
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 46.99 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "dd2346fa-c154-5b65-a042-6c6cb9d022d7")
+		)
+		(pin "2"
+			(uuid "fce4f622-d3d1-54e1-a438-ee13fc7c83e5")
+		)
+		(pin "3"
+			(uuid "79670187-09b3-55e6-8a8a-9e8e49b0b6fa")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "Q9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 54.61 160.02)
+			(xy 52.07 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de16440c-980b-5f23-88e6-39134f55b308")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 52.07 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "739d432f-df27-5ed3-add4-184562aa7d35")
+	)
+	(wire
+		(pts
+			(xy 62.23 165.1)
+			(xy 62.23 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6395759-bf4c-53b7-b5a3-01551f4e11a6")
+	)
+	(global_label "VNEG_Q"
+		(shape passive)
+		(at 62.23 167.64 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "69579cc0-14dc-588f-82e7-8cb0806edab7")
+	)
+	(wire
+		(pts
+			(xy 62.23 154.94)
+			(xy 62.23 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69278648-afbf-55f4-bc84-ed6616aca9c5")
+	)
+	(global_label "VNEG"
+		(shape passive)
+		(at 62.23 152.4 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b4247ac2-1219-535f-90f1-f68e4e28688e")
 	)
 	(symbol
 		(lib_id "Transistor_FET:Q_NMOS_GSD")

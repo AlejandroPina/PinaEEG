@@ -35,7 +35,7 @@ PILAS = {"J2": "BAT_IN GND", "F2": "BAT_IN BAT_F", "D12": "BAT_F GND", "Q6": "BA
          "U4": "BK_RT - VPWR GND BK_SW BK_BST BK_SS FB_3V3", "L1": "BK_SW +3V3", "C6": "BK_BST BK_SW", "R12": "+3V3 FB_3V3", "R13": "FB_3V3 GND", "R14": "BK_RT GND", "C7": "BK_SS GND",
          "U14": "VPWR GND VPWR FB_A VSYS", "R91": "VSYS FB_A", "R92": "FB_A GND", "C98": "VSYS FB_A", "D10": "VPWR VSYS", "R10": "VBAT VBAT_M", "R11": "VBAT_SNS GND",
          "R78": "VANA VPOS_IN", "R115": "+2V5A P25_SNS", "R116": "P25_SNS GND", "R117": "+3V3 N25_SNS", "R118": "N25_SNS N25_M", "R119": "ADS_DVDD DVDD_SNS", "R120": "DVDD_SNS GND",
-         "Q7": "CL_G GND P2V5_REG", "Q8": "CL_B GND CL_G", "R103": "VANA CL_G", "R104": "PERM_P CL_T", "R105": "CL_T CL_B", "R106": "CL_B GND", "C94": "CL_G GND", "C95": "CL_T GND"}
+         "Q9": "GND VNEG_Q VNEG", "R75": "VNEG_Q VNEG_F", "Q7": "CL_G GND P2V5_REG", "Q8": "CL_B GND CL_G", "R103": "VANA CL_G", "R104": "PERM_P CL_T", "R105": "CL_T CL_B", "R106": "CL_B GND", "C94": "CL_G GND", "C95": "CL_T GND"}
 for ref, ns in PILAS.items():
     for k, net in enumerate(ns.split(), 1):
         if net != "-" and (ref, str(k)) not in nets[net]:
@@ -49,7 +49,7 @@ for net, rs in SOLO.items():
         err.append(f"{net} solo debe unir {rs}")
 for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5, 6), (3, 4), (1, 2)), 1):
     for s, pin, r in (("N", n_, 20 + i), ("P", p_, 30 + i)):
-        if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or part[f"R{r}"] != {f"IN{i}{s}", f"{'E' if s == 'P' and i > 4 else 'P'}{i}{s}"}:
+        if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or part[f"R{r}"] != {f"IN{i}{s}", f"P{i}{s}"}:
             err.append(f"cadena de entrada del canal {i}{s}")
 if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
     err.append("referencia")
@@ -80,17 +80,17 @@ for n in ("VREFP", "VCAP1", "VCAP2", "VCAP3", "VCAP4"):
             err.append(f"{r}: {n} se desacopla a -2V5A")
 if part["R39"] != {"P_REF", "REF_IN"} or part["R90"] != {"REF_BUF", "SRB2"}:
     err.append("camino de la referencia")
-for d in ("D1", "D2", "D3", "D4"):
+for d in ("D1", "D2", "D3", "D4", "D22"):
     if any((d, k) not in nets["GND"] for k in "38"):
         err.append(f"{d}: protector a GND")
 val = {x[1][1]: next(y[1] for y in x if y[0] == "value") for x in sec["components"][1:]}
-# 150,8k repartidos: conector, 51k, 49,9k, protector, 49,9k: una en corto deja 100k. Ningun conector de electrodo toca otra cosa que su resistencia
+# 186k repartidos: conector, 62k, 62k, protector, 62k: una en corto deja 124k. Los 16 caminos y BIAS y REF son iguales, montados o no. Ningun conector de electrodo toca otra cosa que su resistencia
 if part["R40"] != {"BIASOUT", "P_BIAS"}:
     err.append("R40 limita la corriente de fallo por BIAS")
-if {val[f"R{k}"] for k in (*range(21, 29), *range(31, 35), 39, 40, *range(151, 159), *range(161, 165), 169, 170)} != {"49.9k 0.1%"} or {val[f"R{k}"] for k in (*range(121, 129), *range(131, 135), 139, 140)} != {"51k 0.1%"} or {val[f"R{k}"] for k in range(35, 39)} != {"150k 0.1%"}:
-    err.append("las resistencias de electrodo limitan la corriente de fallo: 51k + 49,9k + 49,9k")
+if {val[f"R{k}"] for k in (*range(21, 29), *range(31, 41), *range(121, 129), *range(131, 141), *range(151, 159), *range(161, 171))} != {"62k 0.1%"}:
+    err.append("las resistencias de electrodo limitan la corriente de fallo: 62k + 62k + 62k")
 ENT = {**{f"{i}N": (f"J{10+i}", f"R{120+i}") for i in range(1, 9)}, **{f"{i}P": (f"J{20+i}", f"R{130+i}") for i in range(1, 5)},
-       **{f"{i}P": (f"TP{i}", f"R{30+i}") for i in range(5, 9)}, "_REF": ("J19", "R139"), "_BIAS": ("J20", "R140")}
+       **{f"{i}P": (f"TP{i}", f"R{130+i}") for i in range(5, 9)}, "_REF": ("J19", "R139"), "_BIAS": ("J20", "R140")}
 for e, (j, r) in ENT.items():
     if {x for x, _ in nets["E" + e]} != {j, r}:
         err.append(f"E{e}: algo toca el electrodo antes de su resistencia")
@@ -100,7 +100,7 @@ for e, (j, r) in ENT.items():
 if part["R50"] != {"ESP_CS", "GND"} or part["R18"] != {"ADS_DVDD", "ADS_CLKSEL"} or ("U8", "52") not in nets["ADS_CLKSEL"]:
     err.append("CS bajo al encender o CLKSEL")
 # Valores de los que dependen las tensiones, el corte y la seguridad: calculos en revision/respuestas_v081.md
-for ref, v in {"R101": "100", "R107": "100", "Q6": "AO4407A", "SW4": "ARRANQUE", "R141": "100k", "R142": "75k 0.1%", "R143": "10k 0.1%", "R144": "100k", "R145": "100k", "R73": "4.7 1W", "R75": "4.7 1W", "R175": "10", "D20": "SS34", "D21": "B5819W", "R19": "220", "R20": "220", "C108": "1n", "C74": "22u", "R150": "100k", "D18": "1N4148W", "D19": "1N4148W", "R171": "57.6k 0.1%", "R172": "10k 0.1%", "R173": "80.6k 0.1%", "R174": "75k 0.1%", "D17": "BAT54W", "R146": "47k", "D16": "BAT54W", "C99": "10n", "D12": "SMAJ12CA", "Q7": "AO3400A", "SW1": "ENCENDIDO", "R5": "200k 0.1%", "R6": "10k 0.1%", "R7": "88.7k 0.1%", "R4": "100k", "R113": "22k", "R112": "1M", "C97": "10n", "C96": "1n",
+for ref, v in {"R101": "100", "R107": "100", "Q6": "AO4407A", "SW4": "ARRANQUE", "R141": "100k", "R142": "75k 0.1%", "R143": "10k 0.1%", "R144": "100k", "R145": "100k", "R73": "4.7 1W", "R75": "4.7 1W", "R175": "10 1W", "Q9": "AO3400A", "D20": "SS34", "D21": "B5819W", "R19": "220", "R20": "220", "C108": "1n", "C74": "22u", "R150": "100k", "D18": "1N4148W", "D19": "1N4148W", "R171": "57.6k 0.1%", "R172": "10k 0.1%", "R173": "80.6k 0.1%", "R174": "75k 0.1%", "D17": "BAT54W", "R146": "47k", "D16": "BAT54W", "C99": "10n", "D12": "SMAJ12CA", "Q7": "AO3400A", "SW1": "ENCENDIDO", "R5": "200k 0.1%", "R6": "10k 0.1%", "R7": "88.7k 0.1%", "R4": "100k", "R113": "22k", "R112": "1M", "C97": "10n", "C96": "1n",
                "R111": "100k", "R114": "10k", "R96": "10k", "R17": "100k", "R12": "31.6k 1%", "R13": "10k", "R14": "26.1k 1%", "L1": "3.3u 6A", "R91": "21k 1%", "R92": "10k", "R78": "10 1W", "C72": "22n",
                "C51": "100u 6.3V", "C56": "22u 25V", "C15": "22u 25V", "C16": "22u 25V", "R10": "470k 1%", "R149": "470k 1%", "R11": "470k 1%", "R117": "100k", "R118": "75k 0.1%", "R148": "75k 0.1%",
                "C12": "10u 25V", "C93": "10u 25V", "C95": "100n", "R103": "100k", "R104": "47k", "R105": "47k", "R106": "100k"}.items():

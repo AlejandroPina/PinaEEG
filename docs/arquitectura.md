@@ -1,6 +1,6 @@
 # Arquitectura de PinaEEG
 
-**Esquema v0.83. Nada está probado.** Decisión del autor: el equipo funciona siempre con cuatro pilas AA NiMH, que se cargan fuera. El USB es aislado y solo lleva datos. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
+**Esquema v0.84. Nada está probado.** Decisión del autor: el equipo funciona siempre con cuatro pilas AA NiMH, que se cargan fuera. El USB es aislado y solo lleva datos. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
 
 ## 1. Bloques
 
@@ -9,7 +9,7 @@
                              ║
  USB de datos ──────── [aislador USB] ─── ESP32-S3 ─── BLE y microSD
  (el PC alimenta solo su lado) ║              │ SPI
-                             ║           ADS1299 ── 101 kΩ, protección, 50 kΩ ── electrodos
+                             ║           ADS1299 ── 124 kΩ, protección, 62 kΩ ── electrodos
                              ║              │
                              ║     3,3 V ─┴─ ±2,5 V
                              ║              │
@@ -35,7 +35,7 @@ Una sola masa. Detalle y límites en [`respuestas_v081.md`](../hardware/revision
 - Referencia común por SRB2, que se activa canal a canal y permite mezclar canales monopolares y bipolares. SRB1 no sirve: se conecta a todos a la vez.
 - El electrodo activo va a INxN y el segundo polo a INxP. Ver `componentes.md`.
 - La referencia pasa por un amplificador (U13) antes de SRB2, para rechazar mejor los 50 Hz. Detalle en [`referencia.md`](../hardware/calculos/referencia.md).
-- 150 kΩ en cada electrodo (tres resistencias en serie), incluido BIAS, para limitar la corriente en caso de fallo.
+- 186 kΩ en cada electrodo (tres resistencias en serie), incluido BIAS, para limitar la corriente en caso de fallo.
 - Sin filtro paso alto en la placa, para conservar los potenciales lentos.
 
 ## 4. Datos
