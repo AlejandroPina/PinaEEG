@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG")
 		(date "2026-12-30")
-		(rev "0.82")
+		(rev "0.83")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols)
@@ -116,7 +116,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "dd5a5bf0-1924-5099-8b05-e6163c1fddf5")
-		(property "Sheetname" "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V"
+		(property "Sheetname" "Alimentación del ADS1299: -2,5 V, +2,5 V y digital"
 			(at 25.4 100.85 0)
 			(show_name no)
 			(do_not_autoplace no)

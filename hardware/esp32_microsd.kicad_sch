@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - ESP32-S3, microSD y servicio")
 		(date "2026-12-30")
-		(rev "0.82")
+		(rev "0.83")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -5946,7 +5946,7 @@
 				)
 			)
 		)
-		(property "Value" "47"
+		(property "Value" "220"
 			(at 193.04 149.35 90)
 			(effects
 				(font
@@ -5972,7 +5972,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF470JT5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 193.04 146.05 90)
 			(effects
 				(font
@@ -5990,7 +5990,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23182"
+		(property "LCSC" "C22962"
 			(at 193.04 146.05 90)
 			(effects
 				(font
@@ -6084,7 +6084,7 @@
 				)
 			)
 		)
-		(property "Value" "47"
+		(property "Value" "220"
 			(at 144.78 160.78 90)
 			(effects
 				(font
@@ -6110,7 +6110,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF470JT5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 144.78 157.48 90)
 			(effects
 				(font
@@ -6128,7 +6128,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23182"
+		(property "LCSC" "C22962"
 			(at 144.78 157.48 90)
 			(effects
 				(font

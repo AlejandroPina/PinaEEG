@@ -30,7 +30,7 @@ if cross != {"U2": {"pc", "paciente"}}:
 # Entrada de pilas, corte y secuencia, patilla a patilla. "SOLO" = piezas que pueden tocar cada red
 PILAS = {"J2": "BAT_IN GND", "F2": "BAT_IN BAT_F", "D12": "BAT_F GND", "Q6": "BAT_P BAT_P BAT_P BAT_G BAT_F BAT_F BAT_F BAT_F", "R101": "BAT_G GND", "SW1": "BAT_P VBAT SW_DIS", "R107": "SW_DIS GND", "R102": "VBAT GND",
          "U3": "PWR_EN GND UV OVP VBAT AN_ON", "R5": "VBAT UV", "R6": "UV GND", "R7": "PWR_EN UV", "R4": "VBAT PWR_EN", "C96": "UV GND", "C97": "KB KICK", "SW4": "VBAT KB", "R141": "KB GND", "U17": "VBAT GND PWR_EN PW_CT VPWR VPWR", "U16": "- GND GND OV3 VBAT PWR_EN", "R142": "+3V3 OV3", "R143": "OV3 GND", "R144": "OV3 GND", "C99": "PW_CT GND",
-         "D15": "OVT OVP_TEST", "R145": "OVT OVP", "R147": "VANA DIG_IN", "C86": "DIG_IN GND", "R146": "VANA NEG_EN", "R150": "NEG_EN GND", "U18": "AN_ON GND NWIN PWIN VSYS WINB", "D18": "WINB AN_ON", "D19": "WINB PWR_EN", "R171": "+2V5A PWIN", "R172": "PWIN GND", "R173": "VSYS NWIN", "R174": "NWIN -2V5A", "D17": "NWIN GND", "C74": "INV_IN GND", "R148": "N25_M -2V5A", "D16": "N25_SNS GND", "R149": "VBAT_M VBAT_SNS", "C104": "P25_SNS GND", "C105": "N25_SNS GND", "C106": "DVDD_SNS GND", "R112": "KICK GND",
+         "D15": "OVT OVP_TEST", "R145": "OVT OVP", "R175": "+2V5A ADS_DVDD", "C22": "ADS_DVDD GND", "D20": "GND VNEG", "D21": "GND VNEG_F", "C77": "GND VNEG_F", "C108": "PWIN GND", "R146": "VANA NEG_EN", "R150": "NEG_EN GND", "U18": "AN_ON GND NWIN PWIN VSYS WINB", "D18": "WINB AN_ON", "D19": "WINB PWR_EN", "R171": "+2V5A PWIN", "R172": "PWIN GND", "R173": "VSYS NWIN", "R174": "NWIN -2V5A", "D17": "NWIN GND", "C74": "INV_IN GND", "R148": "N25_M -2V5A", "D16": "N25_SNS GND", "R149": "VBAT_M VBAT_SNS", "C104": "P25_SNS GND", "C105": "N25_SNS GND", "C106": "DVDD_SNS GND", "R112": "KICK GND",
          "D13": "KICK GND", "D14": "KICK_K KICK", "R113": "KICK_K UV", "R111": "VSYS OVP", "R114": "OVP GND", "R96": "AN_EN AN_ON", "R17": "AN_ON GND",
          "U4": "BK_RT - VPWR GND BK_SW BK_BST BK_SS FB_3V3", "L1": "BK_SW +3V3", "C6": "BK_BST BK_SW", "R12": "+3V3 FB_3V3", "R13": "FB_3V3 GND", "R14": "BK_RT GND", "C7": "BK_SS GND",
          "U14": "VPWR GND VPWR FB_A VSYS", "R91": "VSYS FB_A", "R92": "FB_A GND", "C98": "VSYS FB_A", "D10": "VPWR VSYS", "R10": "VBAT VBAT_M", "R11": "VBAT_SNS GND",
@@ -41,7 +41,7 @@ for ref, ns in PILAS.items():
         if net != "-" and (ref, str(k)) not in nets[net]:
             err.append(f"alimentacion: {ref}.{k} debe ir a {net}")
 SOLO = {"BAT_IN": "J2 F2", "BAT_F": "F2 D12 Q6", "BAT_G": "Q6 R101", "BAT_P": "Q6 SW1", "SW_DIS": "SW1 R107", "VBAT": "SW1 SW4 U3 U16 U17 C12 C100 R4 R5 R10 R102 TP24", "VPWR": "U17 U4 U14 D10 C8 C93 TP27", "KB": "SW4 C97 R141", "OV3": "U16 R142 R143 R144",
-        "N25_SNS": "U9 R117 R118 D16 C105", "N25_M": "R118 R148", "VBAT_SNS": "U9 R149 R11 C13", "VBAT_M": "R10 R149", "DIG_IN": "U7 R147 C86 D9", "NEG_EN": "U12 R146 R150", "WINB": "U18 D18 D19", "PWIN": "U18 R171 R172", "NWIN": "U18 R173 R174 D17", "OVP_TEST": "U9 D15", "OVT": "D15 R145",
+        "N25_SNS": "U9 R117 R118 D16 C105", "N25_M": "R118 R148", "VBAT_SNS": "U9 R149 R11 C13", "VBAT_M": "R10 R149", "NEG_EN": "U12 R146 R150", "WINB": "U18 D18 D19", "PWIN": "U18 R171 R172 C108", "NWIN": "U18 R173 R174 D17", "OVP_TEST": "U9 D15", "OVT": "D15 R145",
         "PWR_EN": "U3 U16 U17 R4 R7 TP25 D19", "UV": "U3 R5 R6 R7 R113 C96 TP26", "KICK": "C97 R112 D13 D14", "OVP": "U3 R111 R114 R145", "AN_ON": "U3 U5 U18 R96 R17 D18", "AN_EN": "U9 R96",
         "VSYS": "U14 U5 D10 R91 R111 C17 C90 C98 TP9 U18 R173 C107", "CL_G": "Q7 Q8 R103 C94", "CL_T": "R104 R105 C95", "CL_B": "R105 R106 Q8"}
 for net, rs in SOLO.items():
@@ -61,8 +61,8 @@ if any(part[r] != s for r, s in (("R65", {"USB_DN", "ISO_UDN"}), ("R66", {"USB_D
     err.append("resistencias serie USB")
 # Alimentación del ADS1299: patilla a patilla según las fichas de cada pieza (diodos: 1 = cátodo)
 ALIM = {"U5": "VSYS GND AN_ON SW_CT SW_QOD VANA", "U11": "GND VNEG INV_CM INV_SD INV_IN INV_CP", "U12": "GND VNEG_F NEG_EN NR_N N2V5_REG",
-        "U6": "VPOS_IN GND POS_EN NR_P P2V5_REG", "U7": "DIG_IN GND DIG_EN - ADS_DVDD", "U13": "REF_BUF -2V5A REF_IN REF_BUF +2V5A",
-        "Q2": "PERM_B -2V5A PERM_C", "Q3": "PERM_PB VANA PERM_P", "D6": "GND -2V5A", "D7": "N2V5_REG VNEG_F", "D8": "+2V5A GND", "D9": "DIG_IN ADS_DVDD"}
+        "U6": "VPOS_IN GND POS_EN NR_P P2V5_REG", "U13": "REF_BUF -2V5A REF_IN REF_BUF +2V5A",
+        "Q2": "PERM_B -2V5A PERM_C", "Q3": "PERM_PB VANA PERM_P", "D6": "GND -2V5A", "D7": "N2V5_REG VNEG_F", "D8": "+2V5A GND"}
 for ref, ns in ALIM.items():
     for k, net in enumerate(ns.split(), 1):
         if net != "-" and (ref, str(k)) not in nets[net]:
@@ -100,7 +100,7 @@ for e, (j, r) in ENT.items():
 if part["R50"] != {"ESP_CS", "GND"} or part["R18"] != {"ADS_DVDD", "ADS_CLKSEL"} or ("U8", "52") not in nets["ADS_CLKSEL"]:
     err.append("CS bajo al encender o CLKSEL")
 # Valores de los que dependen las tensiones, el corte y la seguridad: calculos en revision/respuestas_v081.md
-for ref, v in {"R101": "100", "R107": "100", "Q6": "AO4407A", "SW4": "ARRANQUE", "R141": "100k", "R142": "75k 0.1%", "R143": "10k 0.1%", "R144": "100k", "R145": "100k", "R73": "4.7 1W", "R75": "4.7 1W", "R147": "4.7 1W", "C86": "22u", "C74": "22u", "R150": "100k", "D18": "1N4148W", "D19": "1N4148W", "R171": "57.6k 0.1%", "R172": "10k 0.1%", "R173": "80.6k 0.1%", "R174": "75k 0.1%", "D17": "BAT54W", "R146": "47k", "D16": "BAT54W", "C99": "10n", "D12": "SMAJ12CA", "Q7": "AO3400A", "SW1": "ENCENDIDO", "R5": "200k 0.1%", "R6": "10k 0.1%", "R7": "88.7k 0.1%", "R4": "100k", "R113": "22k", "R112": "1M", "C97": "10n", "C96": "1n",
+for ref, v in {"R101": "100", "R107": "100", "Q6": "AO4407A", "SW4": "ARRANQUE", "R141": "100k", "R142": "75k 0.1%", "R143": "10k 0.1%", "R144": "100k", "R145": "100k", "R73": "4.7 1W", "R75": "4.7 1W", "R175": "10", "D20": "SS34", "D21": "B5819W", "R19": "220", "R20": "220", "C108": "1n", "C74": "22u", "R150": "100k", "D18": "1N4148W", "D19": "1N4148W", "R171": "57.6k 0.1%", "R172": "10k 0.1%", "R173": "80.6k 0.1%", "R174": "75k 0.1%", "D17": "BAT54W", "R146": "47k", "D16": "BAT54W", "C99": "10n", "D12": "SMAJ12CA", "Q7": "AO3400A", "SW1": "ENCENDIDO", "R5": "200k 0.1%", "R6": "10k 0.1%", "R7": "88.7k 0.1%", "R4": "100k", "R113": "22k", "R112": "1M", "C97": "10n", "C96": "1n",
                "R111": "100k", "R114": "10k", "R96": "10k", "R17": "100k", "R12": "31.6k 1%", "R13": "10k", "R14": "26.1k 1%", "L1": "3.3u 6A", "R91": "21k 1%", "R92": "10k", "R78": "10 1W", "C72": "22n",
                "C51": "100u 6.3V", "C56": "22u 25V", "C15": "22u 25V", "C16": "22u 25V", "R10": "470k 1%", "R149": "470k 1%", "R11": "470k 1%", "R117": "100k", "R118": "75k 0.1%", "R148": "75k 0.1%",
                "C12": "10u 25V", "C93": "10u 25V", "C95": "100n", "R103": "100k", "R104": "47k", "R105": "47k", "R106": "100k"}.items():

@@ -2,9 +2,9 @@
 
 **150 kΩ en cada electrodo, REF y BIAS (51 kΩ + 49,9 kΩ + protector + 49,9 kΩ), con alimentación de ±2,5 V.** Son cálculos, no medidas: [`calculos_v081.py`](../hardware/calculos/calculos_v081.py).
 
-## Decisión actual (esquema v0.81)
+## Decisión actual (esquema v0.83)
 
-La tabla actual, con averías ocultas, está en [`respuestas_v081.md`](../hardware/revision/respuestas_v081.md), apartado 3.3. La que sigue es la de la v0.8.
+La tabla actual, con averías ocultas, está en [`respuestas_v083.md`](../hardware/revision/respuestas_v083.md), apartado 4. La que sigue es la de la v0.8.
 
 1. **150 kΩ en cada electrodo, en REF y en BIAS, repartidos a ambos lados del protector ESD.** Así ningún conector llega al circuito sin resistencia. La primera es de tamaño 1206 para soportar mejor las descargas. Cálculo con cuerpo de 0 Ω y resistencias al −1 %:
 

@@ -1,12 +1,12 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.82 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.83 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
 | `alimentacion` | Pilas, corte por agotamiento, interruptor, 3,3 V digital y 3,85 V para lo analógico |
 | `usb_datos` | USB de datos y su aislador |
-| `alimentacion_analogica` | −2,5 V, +2,5 V y 3,0 V del ADS1299, su orden de encendido y puntos de medida |
+| `alimentacion_analogica` | −2,5 V y +2,5 V del ADS1299, su orden de encendido y puntos de medida |
 | `entradas_ads1299` | Conectores, protección, filtros, referencia, BIAS y ADS1299 |
 | `esp32_microsd` | ESP32-S3, microSD, botones y conectores internos |
 
@@ -40,10 +40,9 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | Frecuencia de U4 | R14 = 26,1k, ecuación 2 de la ficha | 800 kHz |
 | Filtro de cada canal | 1/(2π × 2 × 150k × 47 pF) | 11 kHz |
 | EN del +2,5 V | 3,85 × 27/(10 + 27) | 2,8 V (mínimo 1,7 V) |
-| EN del 3,0 V | 2,5/2 | 1,25 V (mínimo 0,9 V) |
 | Corriente de fallo por un electrodo | `calculos_v081.py` | 10 a 31 µA según la avería; ver [seguridad](../docs/seguridad_electrodos.md) |
 
-Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py) y [v0.82](calculos/calculos_v082.py); respuestas [v0.81](revision/respuestas_v081.md) y [v0.82](revision/respuestas_v082.md).
+Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py) y [v0.82](calculos/calculos_v082.py); [v0.83](calculos/calculos_v083.py); respuestas [v0.81](revision/respuestas_v081.md), [v0.82](revision/respuestas_v082.md) y [v0.83](revision/respuestas_v083.md).
 
 ## Placa (v0.2, desfasada)
 
@@ -71,7 +70,7 @@ Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py) y [v0.82](ca
 - Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
 - Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
-- **Comprobación de arranque:** a los 100 ms de activar `AN_EN`, leer IO5 (+2,5 V, dividido entre 2: 1,25 V), IO6 (−2,5 V: unos 0,98 V; con 0 V serían 1,98 V) e IO7 (3,0 V, dividido entre 2: 1,5 V). Si alguna falla, bajar `AN_EN`, avisar y no reintentar en bucle. Vigilarlas también durante la medida.
+- **Comprobación de arranque:** a los 100 ms de activar `AN_EN`, leer IO5 (+2,5 V, dividido entre 2: 1,25 V), IO6 (−2,5 V: unos 0,98 V; con 0 V serían 1,98 V) e IO7 (digital del ADS1299, dividido entre 2: 1,25 V). Si alguna falla, bajar `AN_EN`, avisar y no reintentar en bucle. Vigilarlas también durante la medida.
 - Después, esperar lo que pide el ADS1299 antes de soltar su reinicio, y solo entonces encender su referencia interna (`PD_REFBUF = 1`): arranca apagada.
 - Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
 - Medir impedancia solo con 6 nA (6 y 24 µA superan el límite de uso normal), y releer el registro para comprobarlo.
@@ -102,14 +101,14 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.**
-2. Rehacer la placa desde el esquema v0.82, tras resolver los [bloqueos](revision/respuestas_v082.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
+2. Rehacer la placa desde el esquema v0.83, tras resolver los [bloqueos](revision/respuestas_v083.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador, igual que SW1, que es de patillas.
 4. Confirmar SW1 en corriente continua.
 5. Taladros bajo U9 y rotación de cada pieza en el visor del montador.
 
 ## Pruebas de banco (primer prototipo, sin personas)
 
-1. Antes de montar el ADS1299, o con fuente limitada: orden y valor de −2,5, +2,5 y 3,0 V. AVSS nunca por encima de +0,2 V.
+1. Antes de montar el ADS1299, o con fuente limitada: orden y valor de −2,5 y +2,5 V, y de la parte digital. AVSS nunca por encima de +0,2 V.
 2. Corte a 4,2 V, sin rearranque, y vuelta solo al pulsar SW4. Consumo ya cortado.
 3. Pilas al revés, apagado y encendido: corriente, BAT_F y VBAT.
 4. U14 en corto provocado: VANA y tiempo de corte. R12 abierta: pico y duración en +3V3, sin el ESP32 montado.

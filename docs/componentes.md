@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista del esquema v0.82.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
+**Lista del esquema v0.83.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
 
 ## 1. Componentes principales
 
@@ -18,7 +18,6 @@
 | Inversor | TI LM2664M6X/NOPB (LCSC C108573) | Tensión negativa a partir de VSYS | 0,3 |
 | Regulador de −2,5 V | TI TPS72325DBVR (LCSC C69932) | AVSS del ADS1299 | 1,0 |
 | Regulador de +2,5 V | TI TPS73225DBVR (LCSC C2758473) | AVDD; quedaban 816 unidades | 1,7 |
-| Regulador de 3,0 V del ADS1299 | TI TPS7A2030PDBVR (LCSC C963429) | Separa el ADS1299 de los picos de la radio | 0,3 |
 | Amplificador de la referencia | TI OPA387DBVR (LCSC C4366709) | Mejora el rechazo de 50 Hz. Alternativa: OPA376AIDBVR | 1,6 |
 | Búfer de lectura | TI SN74LVC2G125DCUR (LCSC C21404) | Datos del ADS1299 hacia el ESP32 | 0,2 |
 | Búfer de control | TI SN74LVC244APWR (LCSC C7668) | Desconecta las señales del ADS1299 cuando está apagado | 0,3 |

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PinaEEG.kicad_sch")
-		(date "2026-12-30T20:46:49")
+		(date "2026-12-30T21:46:33")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "PinaEEG")
 				(company)
-				(rev "0.82")
+				(rev "0.83")
 				(date "2026-12-30")
 				(source "PinaEEG.kicad_sch")
 				(comment
@@ -59,7 +59,7 @@
 			(title_block
 				(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 				(company)
-				(rev "0.82")
+				(rev "0.83")
 				(date "2026-12-30")
 				(source "alimentacion.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "PinaEEG - USB de datos aislado")
 				(company)
-				(rev "0.82")
+				(rev "0.83")
 				(date "2026-12-30")
 				(source "usb_datos.kicad_sch")
 				(comment
@@ -150,12 +150,12 @@
 		)
 		(sheet
 			(number "4")
-			(name "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+			(name "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 			(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			(title_block
-				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 				(company)
-				(rev "0.82")
+				(rev "0.83")
 				(date "2026-12-30")
 				(source "alimentacion_analogica.kicad_sch")
 				(comment
@@ -203,7 +203,7 @@
 			(title_block
 				(title "PinaEEG - Electrodos y ADS1299")
 				(company)
-				(rev "0.82")
+				(rev "0.83")
 				(date "2026-12-30")
 				(source "entradas_ads1299.kicad_sch")
 				(comment
@@ -251,7 +251,7 @@
 			(title_block
 				(title "PinaEEG - ESP32-S3, microSD y servicio")
 				(company)
-				(rev "0.82")
+				(rev "0.83")
 				(date "2026-12-30")
 				(source "esp32_microsd.kicad_sch")
 				(comment
@@ -6604,7 +6604,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -6619,7 +6619,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "697b6d30-0dc0-5cd0-b93d-abf3db05b2ac")
@@ -6682,7 +6682,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -6697,7 +6697,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "c0056b52-39de-5c5f-b354-85bf1326bbf8")
@@ -6766,7 +6766,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -6781,7 +6781,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "5c71dcbb-91d4-5ad6-a83b-b18f64aa0eb5")
@@ -6844,7 +6844,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -6859,7 +6859,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "794eee03-12e5-5804-8350-448d7ab5b86b")
@@ -6922,7 +6922,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -6937,7 +6937,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "bdd249d5-bf27-5b61-9288-59faf0c53ef6")
@@ -7000,7 +7000,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7015,7 +7015,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "40a4fb6f-804f-5748-8167-1cb13cd2a38c")
@@ -7078,7 +7078,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7093,7 +7093,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "e5eab717-e610-5f65-92bd-6dacab489db8")
@@ -7162,7 +7162,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7177,7 +7177,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "a42b89b9-102e-5b65-978e-639c5b72e5e9")
@@ -7240,7 +7240,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7255,7 +7255,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "9e7159c6-413f-5b3a-9f9b-ddaaa6701a7e")
@@ -7318,7 +7318,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7333,7 +7333,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "a5478299-660f-5104-9318-046449b9c1dd")
@@ -7396,7 +7396,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7411,7 +7411,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "53d96872-cfa0-5266-84cd-2caba46fc691")
@@ -7474,7 +7474,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7489,7 +7489,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "b78da0da-9601-5231-9520-19ec581c98b1")
@@ -7552,7 +7552,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7567,7 +7567,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "771624ab-e135-59ae-8c78-a40e3c507484")
@@ -7630,7 +7630,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7645,7 +7645,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "4d9e60a6-2805-56a4-9cd5-8fbaca3fb44a")
@@ -7708,7 +7708,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7723,7 +7723,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "070820ae-1d58-52e5-905a-03de83632b8e")
@@ -7786,7 +7786,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7801,88 +7801,10 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "e3c86976-915d-59b0-b6b5-79ddfeacec6e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C86")
-			(value "22u")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "MPN") "CL21A226MAQNNNE")
-				(field
-					(name "Fabricante") "Samsung")
-				(field
-					(name "LCSC") "C45783")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "CL21A226MAQNNNE")
-			)
-			(property
-				(name "Fabricante")
-				(value "Samsung")
-			)
-			(property
-				(name "LCSC")
-				(value "C45783")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "5d56a95a-a7a9-5fda-8ba0-3b9e53a279ec")
 			(units
 				(unit
 					(name "A")
@@ -7942,7 +7864,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -7957,7 +7879,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "72947a6a-14c2-549d-8590-62bb71441395")
@@ -8020,7 +7942,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8035,7 +7957,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "0e0607b0-6188-528f-ae17-9bd90fcc575d")
@@ -8104,7 +8026,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8119,7 +8041,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "928bfe33-a364-5ada-a0d2-a1af3b185089")
@@ -8188,7 +8110,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8203,7 +8125,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "1bd87948-0a68-5528-a47d-1f82f42fc10b")
@@ -8272,7 +8194,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8287,7 +8209,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "3a174ba8-d486-50be-85b2-c2080c645263")
@@ -8350,7 +8272,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8365,10 +8287,94 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "1cdab757-40d4-5cca-964c-cf8d82be13b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C108")
+			(value "1n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Nota") "No subir: con 10 nF el pico tras la averia de U6 pasa de 5,5 V")
+				(field
+					(name "MPN") "CL10B102KB8NNNC")
+				(field
+					(name "Fabricante") "Samsung")
+				(field
+					(name "LCSC") "C1588")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Nota")
+				(value "No subir: con 10 nF el pico tras la averia de U6 pasa de 5,5 V")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B102KB8NNNC")
+			)
+			(property
+				(name "Fabricante")
+				(value "Samsung")
+			)
+			(property
+				(name "LCSC")
+				(value "C1588")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "afa1b7fd-209f-5ab0-866b-de78a0a4c932")
 			(units
 				(unit
 					(name "A")
@@ -8428,7 +8434,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8443,7 +8449,7 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "188fa143-1866-5a22-8af1-4c4ea4ece065")
@@ -8506,7 +8512,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8521,7 +8527,7 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "33aa39f4-efc4-526c-b2b4-7c025953e3d2")
@@ -8584,7 +8590,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8599,88 +8605,10 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "e37add71-f0e7-5098-9500-be298ee40d8c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D9")
-			(value "B5819W")
-			(footprint "Diode_SMD:D_SOD-123")
-			(fields
-				(field
-					(name "MPN") "B5819W SL")
-				(field
-					(name "Fabricante") "JSCJ")
-				(field
-					(name "LCSC") "C8598")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Diode_SMD:D_SOD-123")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "D_Schottky")
-				(description "Schottky diode")
-			)
-			(property
-				(name "MPN")
-				(value "B5819W SL")
-			)
-			(property
-				(name "Fabricante")
-				(value "JSCJ")
-			)
-			(property
-				(name "LCSC")
-				(value "C8598")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "diode Schottky")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TO-???* *_Diode_* *SingleDiode* D_*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "a198e6f4-6c9f-52bf-adfe-b7a77993a329")
 			(units
 				(unit
 					(name "A")
@@ -8746,7 +8674,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8761,7 +8689,7 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "4595fe2c-3eba-5416-861e-7f7fdb66c996")
@@ -8830,7 +8758,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8845,7 +8773,7 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "e521a9b2-3d24-5e1e-9887-543afcca1bb7")
@@ -8908,7 +8836,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -8923,7 +8851,7 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "42fed4cd-8ded-5776-a4cb-763b5c750178")
@@ -8992,7 +8920,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9007,10 +8935,173 @@
 				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "4e7ef4d3-fe5d-5906-9864-b0b32587fd7b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D20")
+			(value "SS34")
+			(footprint "Diode_SMD:D_SMA")
+			(fields
+				(field
+					(name "Nota") "Con D21 y D6: AVSS no pasa de +0,2 V si el inversor falla en corto")
+				(field
+					(name "MPN") "SS34")
+				(field
+					(name "Fabricante")
+				)
+				(field
+					(name "LCSC") "C8678")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "Nota")
+				(value "Con D21 y D6: AVSS no pasa de +0,2 V si el inversor falla en corto")
+			)
+			(property
+				(name "MPN")
+				(value "SS34")
+			)
+			(property
+				(name "Fabricante")
+				(value "")
+			)
+			(property
+				(name "LCSC")
+				(value "C8678")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "7b4b847c-1928-59e9-bcb5-67633292b85b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D21")
+			(value "B5819W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "MPN") "B5819W SL")
+				(field
+					(name "Fabricante") "JSCJ")
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "MPN")
+				(value "B5819W SL")
+			)
+			(property
+				(name "Fabricante")
+				(value "JSCJ")
+			)
+			(property
+				(name "LCSC")
+				(value "C8598")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "9ac3606f-afc8-57ba-8ab3-8cff8156aa72")
 			(units
 				(unit
 					(name "A")
@@ -9052,7 +9143,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9070,7 +9161,7 @@
 				(value "Connector*:*_1x??_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "6c3743fc-35a6-5fe8-bd23-f8aba6e8ff77")
@@ -9136,7 +9227,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9147,7 +9238,7 @@
 				(value "BJT")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "adcf492d-822f-5cd7-9c42-3f894fed1ccb")
@@ -9213,7 +9304,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9224,7 +9315,7 @@
 				(value "BJT")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "d52ad272-3151-5b1e-b17d-81e565f8f3e3")
@@ -9290,7 +9381,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9301,7 +9392,7 @@
 				(value "transistor NMOS N-MOS N-MOSFET")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "84fd94f1-c187-54bf-b37c-c8b9884cdbae")
@@ -9373,7 +9464,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9384,7 +9475,7 @@
 				(value "BJT")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "6fbcb227-e8d0-5203-b39a-c178ecdb3eb9")
@@ -9411,7 +9502,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "Nota") "Descarga lenta: protege a U7 al apagar")
+					(name "Nota") "Descarga lenta: evita un apagado brusco")
 				(field
 					(name "MPN") "0603WAF2201T5E")
 				(field
@@ -9436,7 +9527,7 @@
 			)
 			(property
 				(name "Nota")
-				(value "Descarga lenta: protege a U7 al apagar")
+				(value "Descarga lenta: evita un apagado brusco")
 			)
 			(property
 				(name "MPN")
@@ -9456,7 +9547,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9471,7 +9562,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "e90913f1-6fa4-5a3e-aca2-21ba097e7503")
@@ -9540,7 +9631,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9555,7 +9646,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "90963247-413f-57bd-b381-801306bf6c23")
@@ -9618,7 +9709,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9633,7 +9724,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "b05be85b-c1c2-5ad2-9495-b64b99f19072")
@@ -9696,7 +9787,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9711,7 +9802,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "151ca9ee-552a-5e01-b85b-40f41a5d940d")
@@ -9780,7 +9871,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9795,7 +9886,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "c897727a-ad1a-5761-9305-f373e68f7744")
@@ -9858,7 +9949,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9873,7 +9964,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "3d7eaad4-9116-505d-8978-bbd572f7c9ef")
@@ -9942,7 +10033,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -9957,7 +10048,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "3340ed96-5e51-5abc-8d73-6583fc545797")
@@ -10026,7 +10117,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10041,7 +10132,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "4151fe8b-94ae-59cf-b6bd-042567fe7c84")
@@ -10104,7 +10195,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10119,7 +10210,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "e955d2d9-c191-5dfe-867e-40c3ef81f2b8")
@@ -10182,7 +10273,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10197,7 +10288,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "1be9415d-3945-569c-8dbc-dca68e1e71ea")
@@ -10260,7 +10351,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10275,7 +10366,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "fc69e7c6-a727-50b2-a33a-abc38458e269")
@@ -10338,7 +10429,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10353,7 +10444,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "0a567b50-ed99-54d1-81da-31779434a49a")
@@ -10416,7 +10507,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10431,7 +10522,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "f41b64a9-29be-5302-9876-34c8dc62c9e8")
@@ -10494,7 +10585,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10509,7 +10600,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "af440941-85cc-51b9-a3a4-2c61f562bdb7")
@@ -10572,7 +10663,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10587,244 +10678,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "2a9619c0-d2a1-5819-96f9-2c7259a8b29d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R87")
-			(value "10k")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "MPN") "0603WAF1002T5E")
-				(field
-					(name "Fabricante") "UNI-ROYAL")
-				(field
-					(name "LCSC") "C25804")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "0603WAF1002T5E")
-			)
-			(property
-				(name "Fabricante")
-				(value "UNI-ROYAL")
-			)
-			(property
-				(name "LCSC")
-				(value "C25804")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "e82d9794-0390-53a5-b94c-6deda8eb262c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R88")
-			(value "10k")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "MPN") "0603WAF1002T5E")
-				(field
-					(name "Fabricante") "UNI-ROYAL")
-				(field
-					(name "LCSC") "C25804")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "0603WAF1002T5E")
-			)
-			(property
-				(name "Fabricante")
-				(value "UNI-ROYAL")
-			)
-			(property
-				(name "LCSC")
-				(value "C25804")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "e4c27de1-c81d-5f84-b9bf-f4163e7fb3fe")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R89")
-			(value "2.2k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "MPN") "0603WAF2201T5E")
-				(field
-					(name "Fabricante") "UNI-ROYAL")
-				(field
-					(name "LCSC") "C4190")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "0603WAF2201T5E")
-			)
-			(property
-				(name "Fabricante")
-				(value "UNI-ROYAL")
-			)
-			(property
-				(name "LCSC")
-				(value "C4190")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "6ee36766-ffda-50bb-b61c-f4d95a8423dd")
 			(units
 				(unit
 					(name "A")
@@ -10884,7 +10741,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10899,7 +10756,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "6a4f0f49-adf2-5f50-b020-eeef371d3ccb")
@@ -10962,7 +10819,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -10977,7 +10834,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "f6022e9c-72f4-5ddf-8030-d3f073546068")
@@ -11040,7 +10897,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11055,7 +10912,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "fcd9a412-db75-50aa-ac5d-46fc23c335c1")
@@ -11118,7 +10975,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11133,7 +10990,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "b7cd5e48-aca3-52d6-9557-710e03d50ee3")
@@ -11196,7 +11053,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11211,7 +11068,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "8e450906-ad66-55c3-ab19-eb894cd91a48")
@@ -11274,7 +11131,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11289,7 +11146,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "bc662e31-3adc-5042-8580-6ee37e22ff83")
@@ -11352,7 +11209,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11367,7 +11224,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "12d3bd6d-bfdc-5217-a704-51212effdea8")
@@ -11436,7 +11293,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11451,7 +11308,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "3e7ae08d-0135-5c40-b2b1-736acbb92561")
@@ -11514,7 +11371,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11529,7 +11386,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "afc77d0a-5778-5379-aebb-7e9bd9014d8f")
@@ -11592,7 +11449,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11607,7 +11464,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "0af5b94f-7dbe-5c20-b1e1-6ed1b2dabbcc")
@@ -11676,7 +11533,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11691,94 +11548,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "d1ac73a0-e28e-599e-b2aa-7559313b8e24")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R147")
-			(value "4.7 1W")
-			(footprint "Resistor_SMD:R_2512_6332Metric")
-			(fields
-				(field
-					(name "Nota") "Filtra el pico si U14 falla en corto")
-				(field
-					(name "MPN") "25121WF470KT4E")
-				(field
-					(name "Fabricante") "UNI-ROYAL")
-				(field
-					(name "LCSC") "C474195")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_2512_6332Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Nota")
-				(value "Filtra el pico si U14 falla en corto")
-			)
-			(property
-				(name "MPN")
-				(value "25121WF470KT4E")
-			)
-			(property
-				(name "Fabricante")
-				(value "UNI-ROYAL")
-			)
-			(property
-				(name "LCSC")
-				(value "C474195")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "2f23d10a-53ec-54d4-b6fb-f480685faca7")
 			(units
 				(unit
 					(name "A")
@@ -11844,7 +11617,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11859,7 +11632,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "a67dd0f9-25c6-55b3-888b-1301d24a8086")
@@ -11922,7 +11695,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -11937,7 +11710,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "7439eb7c-7d9d-577b-a923-843227d55e96")
@@ -12000,7 +11773,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12015,7 +11788,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "37100a5d-0b08-535e-9256-25c279048b2d")
@@ -12078,7 +11851,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12093,7 +11866,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "11d42f55-cfb5-568e-b5d6-e5fb561d5f64")
@@ -12117,6 +11890,8 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
+					(name "Nota") "No bajar: con lo analogico apagado subiria AVSS por R77")
+				(field
 					(name "MPN") "RT0603BRD0780K6L")
 				(field
 					(name "Fabricante") "Yageo")
@@ -12139,6 +11914,10 @@
 				(description "Resistor")
 			)
 			(property
+				(name "Nota")
+				(value "No bajar: con lo analogico apagado subiria AVSS por R77")
+			)
+			(property
 				(name "MPN")
 				(value "RT0603BRD0780K6L")
 			)
@@ -12156,7 +11935,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12171,7 +11950,7 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "879b7816-e228-558d-9c1b-6045ba4fddb8")
@@ -12234,7 +12013,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12249,10 +12028,94 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "1f65845e-4bfb-5338-8ced-0ead9cb34ad3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R175")
+			(value "10")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Nota") "DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido")
+				(field
+					(name "MPN") "0603WAF100JT5E")
+				(field
+					(name "Fabricante") "UNI-ROYAL")
+				(field
+					(name "LCSC") "C22859")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Nota")
+				(value "DVDD sale de +2,5 V: sin U7, su averia en corto deja de existir. Vigilar el ruido")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF100JT5E")
+			)
+			(property
+				(name "Fabricante")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "LCSC")
+				(value "C22859")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "62a71b6e-3400-5d8e-bcde-07c82819e838")
 			(units
 				(unit
 					(name "A")
@@ -12288,7 +12151,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12306,7 +12169,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "646a5a41-2eb0-575f-a9cd-388172744676")
@@ -12342,7 +12205,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12360,7 +12223,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "32c03db3-c4c6-51e7-ae60-a262e2fbbbde")
@@ -12396,7 +12259,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12414,7 +12277,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "51424109-be61-56f1-96cf-5d85b801e9f3")
@@ -12450,7 +12313,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12468,7 +12331,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "0c521d22-a592-5f80-85f5-7d5659cc36b1")
@@ -12504,7 +12367,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12522,7 +12385,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "6998c548-8f7a-5c63-ab94-fd322f4d5a02")
@@ -12558,7 +12421,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12576,7 +12439,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "97dfe9c4-f223-5086-b312-b1703d090570")
@@ -12612,7 +12475,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12630,7 +12493,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "eb31af47-da04-5640-8205-b12abca08947")
@@ -12666,7 +12529,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12684,7 +12547,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "7ed620eb-e405-54c7-beed-5699c40cff30")
@@ -12720,7 +12583,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12738,7 +12601,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "bf8182f3-29ac-588c-b3da-f313613033aa")
@@ -12774,7 +12637,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12792,7 +12655,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "c1a155dc-3624-5476-b64a-c5915626e3f7")
@@ -12828,7 +12691,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12846,7 +12709,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "ec8ae620-71a0-5d8f-800d-b3acb7e27ad6")
@@ -12882,7 +12745,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12900,7 +12763,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "08d7f99e-d85b-5f7d-b074-cb34804a34d1")
@@ -12936,7 +12799,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -12954,7 +12817,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "58975818-99df-5bad-9b55-dc1b826bd99d")
@@ -12990,7 +12853,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -13008,7 +12871,7 @@
 				(value "Pin* Test*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "db44763a-ac08-502c-8b87-d6e35f3fe099")
@@ -13074,14 +12937,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
 				(value "alimentacion_analogica.kicad_sch")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "2528e681-cd22-5d78-a74f-ecfe8bf11ebb")
@@ -13156,14 +13019,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
 				(value "alimentacion_analogica.kicad_sch")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "bbbcc424-e9e6-5a43-a20e-39cd3f7ac6bc")
@@ -13185,93 +13048,6 @@
 						)
 						(pin
 							(num "4")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U7")
-			(value "TPS7A2030PDBVR")
-			(footprint "Package_TO_SOT_SMD:SOT-23-5")
-			(datasheet "https://www.ti.com/lit/ds/symlink/tps7a20.pdf")
-			(fields
-				(field
-					(name "MPN") "TPS7A2030PDBVR")
-				(field
-					(name "Fabricante") "Texas Instruments")
-				(field
-					(name "LCSC") "C963429")
-				(field
-					(name "Proveedor") "LCSC")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps7a20.pdf")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Regulator_Linear")
-				(part "TPS7A20xxxDBV")
-				(description "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, SOT-23")
-			)
-			(property
-				(name "MPN")
-				(value "TPS7A2030PDBVR")
-			)
-			(property
-				(name "Fabricante")
-				(value "Texas Instruments")
-			)
-			(property
-				(name "LCSC")
-				(value "C963429")
-			)
-			(property
-				(name "Proveedor")
-				(value "LCSC")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion_analogica.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Single Output LDO Low-Iq Texas-Instruments")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "*SOT?23*")
-			)
-			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
-				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
-			)
-			(tstamps "143901d7-3f2e-5a02-9536-d997b0c9f795")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
 						)
 					)
 				)
@@ -13322,14 +13098,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
 				(value "alimentacion_analogica.kicad_sch")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "0f825421-0fa6-51b4-986b-9808d2839dd2")
@@ -13404,7 +13180,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
@@ -13415,7 +13191,7 @@
 				(value "SOT?23*")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "4e59925c-5334-5f97-8afc-8ade49947ba7")
@@ -13493,14 +13269,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 			)
 			(property
 				(name "Sheetfile")
 				(value "alimentacion_analogica.kicad_sch")
 			)
 			(sheetpath
-				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V/")
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "a0312637-a77a-5018-9b73-9c5bd7534d3b")
@@ -23857,15 +23633,15 @@
 		)
 		(comp
 			(ref "R19")
-			(value "47")
+			(value "220")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "0603WAF470JT5E")
+					(name "MPN") "0603WAF2200T5E")
 				(field
 					(name "Fabricante") "UNI-ROYAL")
 				(field
-					(name "LCSC") "C23182")
+					(name "LCSC") "C22962")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -23884,7 +23660,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "0603WAF470JT5E")
+				(value "0603WAF2200T5E")
 			)
 			(property
 				(name "Fabricante")
@@ -23892,7 +23668,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C23182")
+				(value "C22962")
 			)
 			(property
 				(name "Proveedor")
@@ -23935,15 +23711,15 @@
 		)
 		(comp
 			(ref "R20")
-			(value "47")
+			(value "220")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "0603WAF470JT5E")
+					(name "MPN") "0603WAF2200T5E")
 				(field
 					(name "Fabricante") "UNI-ROYAL")
 				(field
-					(name "LCSC") "C23182")
+					(name "LCSC") "C22962")
 				(field
 					(name "Proveedor") "LCSC")
 				(field
@@ -23962,7 +23738,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "0603WAF470JT5E")
+				(value "0603WAF2200T5E")
 			)
 			(property
 				(name "Fabricante")
@@ -23970,7 +23746,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C23182")
+				(value "C22962")
 			)
 			(property
 				(name "Proveedor")
@@ -27241,54 +27017,6 @@
 			)
 		)
 		(libpart
-			(lib "Regulator_Linear")
-			(part "TPS7A20xxxDBV")
-			(description "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, SOT-23")
-			(docs "https://www.ti.com/lit/ds/symlink/tps7a20.pdf")
-			(footprints
-				(fp "*SOT?23*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TPS7A20xxxDBV")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps7a20.pdf")
-				(field
-					(name "Description") "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, SOT-23")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "IN")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "EN")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "NC")
-					(type "no_connect")
-				)
-				(pin
-					(num "5")
-					(name "OUT")
-					(type "power_out")
-				)
-			)
-		)
-		(libpart
 			(lib "Switch")
 			(part "SW_Push")
 			(description "Push button switch, generic, two pins")
@@ -28147,17 +27875,17 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R175")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R79")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R80")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R87")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -28606,23 +28334,17 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "D9")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R119")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R18")
-				(pin "1")
+				(ref "R175")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "R89")
+				(ref "R18")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -28637,12 +28359,6 @@
 				(pin "20")
 				(pinfunction "VCC_20")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U7")
-				(pin "5")
-				(pinfunction "OUT_5")
-				(pintype "power_out")
 			)
 			(node
 				(ref "U8")
@@ -29189,54 +28905,6 @@
 		)
 		(net
 			(code "33")
-			(name "DIG_EN")
-			(class "Default")
-			(node
-				(ref "R87")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R88")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U7")
-				(pin "3")
-				(pinfunction "EN_3")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "34")
-			(name "DIG_IN")
-			(class "Default")
-			(node
-				(ref "C86")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D9")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R147")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U7")
-				(pin "1")
-				(pinfunction "IN_1")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "35")
 			(name "DVDD_SNS")
 			(class "Default")
 			(node
@@ -29262,7 +28930,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "34")
 			(name "E1N")
 			(class "Electrodo")
 			(node
@@ -29278,7 +28946,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "35")
 			(name "E1P")
 			(class "Electrodo")
 			(node
@@ -29294,7 +28962,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "36")
 			(name "E2N")
 			(class "Electrodo")
 			(node
@@ -29310,7 +28978,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "37")
 			(name "E2P")
 			(class "Electrodo")
 			(node
@@ -29326,7 +28994,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "38")
 			(name "E3N")
 			(class "Electrodo")
 			(node
@@ -29342,7 +29010,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "39")
 			(name "E3P")
 			(class "Electrodo")
 			(node
@@ -29358,7 +29026,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "40")
 			(name "E4N")
 			(class "Electrodo")
 			(node
@@ -29374,7 +29042,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "41")
 			(name "E4P")
 			(class "Electrodo")
 			(node
@@ -29390,7 +29058,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "42")
 			(name "E5N")
 			(class "Electrodo")
 			(node
@@ -29406,7 +29074,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "43")
 			(name "E5P")
 			(class "Electrodo")
 			(node
@@ -29422,7 +29090,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "44")
 			(name "E6N")
 			(class "Electrodo")
 			(node
@@ -29438,7 +29106,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "45")
 			(name "E6P")
 			(class "Electrodo")
 			(node
@@ -29454,7 +29122,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "46")
 			(name "E7N")
 			(class "Electrodo")
 			(node
@@ -29470,7 +29138,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "47")
 			(name "E7P")
 			(class "Electrodo")
 			(node
@@ -29486,7 +29154,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "48")
 			(name "E8N")
 			(class "Electrodo")
 			(node
@@ -29502,7 +29170,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "49")
 			(name "E8P")
 			(class "Electrodo")
 			(node
@@ -29518,7 +29186,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "50")
 			(name "ESP_BOOT")
 			(class "Default")
 			(node
@@ -29540,7 +29208,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "51")
 			(name "ESP_CS")
 			(class "Default")
 			(node
@@ -29562,7 +29230,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "52")
 			(name "ESP_DN")
 			(class "Default")
 			(node
@@ -29578,7 +29246,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "53")
 			(name "ESP_DP")
 			(class "Default")
 			(node
@@ -29594,7 +29262,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "54")
 			(name "ESP_EN")
 			(class "Default")
 			(node
@@ -29621,7 +29289,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "55")
 			(name "ESP_MISO")
 			(class "Default")
 			(node
@@ -29637,7 +29305,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "56")
 			(name "ESP_MOSI")
 			(class "Default")
 			(node
@@ -29659,7 +29327,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "57")
 			(name "ESP_SCLK")
 			(class "Default")
 			(node
@@ -29681,7 +29349,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "58")
 			(name "ESP_START")
 			(class "Default")
 			(node
@@ -29703,7 +29371,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "59")
 			(name "E_BIAS")
 			(class "Electrodo")
 			(node
@@ -29719,7 +29387,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "60")
 			(name "E_REF")
 			(class "Electrodo")
 			(node
@@ -29735,7 +29403,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "61")
 			(name "FB_3V3")
 			(class "Default")
 			(node
@@ -29756,7 +29424,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "62")
 			(name "FB_A")
 			(class "Default")
 			(node
@@ -29782,7 +29450,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "63")
 			(name "GND")
 			(class "Default")
 			(node
@@ -29822,6 +29490,11 @@
 			)
 			(node
 				(ref "C107")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C108")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -30016,11 +29689,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C86")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C87")
 				(pin "2")
 				(pintype "passive")
@@ -30116,6 +29784,18 @@
 				(ref "D2")
 				(pin "8")
 				(pinfunction "G_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "D20")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D21")
+				(pin "1")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
@@ -30385,16 +30065,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R88")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R89")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R92")
 				(pin "2")
 				(pintype "passive")
@@ -30572,12 +30242,6 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U7")
-				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U8")
 				(pin "31")
 				(pinfunction "RESV1_31")
@@ -30627,7 +30291,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "64")
 			(name "GND_USB")
 			(class "Externo")
 			(node
@@ -30715,7 +30379,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "65")
 			(name "GPIO1")
 			(class "Default")
 			(node
@@ -30736,7 +30400,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "66")
 			(name "GPIO2")
 			(class "Default")
 			(node
@@ -30752,7 +30416,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "67")
 			(name "GPIO3")
 			(class "Default")
 			(node
@@ -30768,7 +30432,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "68")
 			(name "GPIO4")
 			(class "Default")
 			(node
@@ -30784,7 +30448,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "69")
 			(name "IN1N")
 			(class "Electrodo")
 			(node
@@ -30810,7 +30474,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "70")
 			(name "IN1P")
 			(class "Electrodo")
 			(node
@@ -30831,7 +30495,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "71")
 			(name "IN2N")
 			(class "Electrodo")
 			(node
@@ -30857,7 +30521,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "72")
 			(name "IN2P")
 			(class "Electrodo")
 			(node
@@ -30878,7 +30542,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "73")
 			(name "IN3N")
 			(class "Electrodo")
 			(node
@@ -30904,7 +30568,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "74")
 			(name "IN3P")
 			(class "Electrodo")
 			(node
@@ -30925,7 +30589,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "75")
 			(name "IN4N")
 			(class "Electrodo")
 			(node
@@ -30951,7 +30615,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "76")
 			(name "IN4P")
 			(class "Electrodo")
 			(node
@@ -30972,7 +30636,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "77")
 			(name "IN5N")
 			(class "Electrodo")
 			(node
@@ -30998,7 +30662,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "78")
 			(name "IN5P")
 			(class "Electrodo")
 			(node
@@ -31019,7 +30683,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "79")
 			(name "IN6N")
 			(class "Electrodo")
 			(node
@@ -31045,7 +30709,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "80")
 			(name "IN6P")
 			(class "Electrodo")
 			(node
@@ -31066,7 +30730,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "81")
 			(name "IN7N")
 			(class "Electrodo")
 			(node
@@ -31092,7 +30756,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "82")
 			(name "IN7P")
 			(class "Electrodo")
 			(node
@@ -31113,7 +30777,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "83")
 			(name "IN8N")
 			(class "Electrodo")
 			(node
@@ -31139,7 +30803,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "84")
 			(name "IN8P")
 			(class "Electrodo")
 			(node
@@ -31160,7 +30824,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "85")
 			(name "INV_CM")
 			(class "Default")
 			(node
@@ -31176,7 +30840,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "86")
 			(name "INV_CP")
 			(class "Default")
 			(node
@@ -31192,7 +30856,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "87")
 			(name "INV_IN")
 			(class "Default")
 			(node
@@ -31218,7 +30882,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "88")
 			(name "INV_SD")
 			(class "Default")
 			(node
@@ -31234,7 +30898,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "89")
 			(name "ISO_3V3_1")
 			(class "Externo")
 			(node
@@ -31267,7 +30931,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "90")
 			(name "ISO_DDN")
 			(class "Default")
 			(node
@@ -31283,7 +30947,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "91")
 			(name "ISO_DDP")
 			(class "Default")
 			(node
@@ -31299,7 +30963,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "92")
 			(name "ISO_UDN")
 			(class "Externo")
 			(node
@@ -31315,7 +30979,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "93")
 			(name "ISO_UDP")
 			(class "Externo")
 			(node
@@ -31331,7 +30995,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "94")
 			(name "KB")
 			(class "Default")
 			(node
@@ -31352,7 +31016,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "95")
 			(name "KICK")
 			(class "Default")
 			(node
@@ -31379,7 +31043,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "96")
 			(name "KICK_K")
 			(class "Default")
 			(node
@@ -31395,7 +31059,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "97")
 			(name "LED_A")
 			(class "Default")
 			(node
@@ -31411,7 +31075,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "98")
 			(name "LED_ST")
 			(class "Default")
 			(node
@@ -31427,7 +31091,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "99")
 			(name "M1N")
 			(class "Default")
 			(node
@@ -31442,7 +31106,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "100")
 			(name "M1P")
 			(class "Default")
 			(node
@@ -31457,7 +31121,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "101")
 			(name "M2N")
 			(class "Default")
 			(node
@@ -31472,7 +31136,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "102")
 			(name "M2P")
 			(class "Default")
 			(node
@@ -31487,7 +31151,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "103")
 			(name "M3N")
 			(class "Default")
 			(node
@@ -31502,7 +31166,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "104")
 			(name "M3P")
 			(class "Default")
 			(node
@@ -31517,7 +31181,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "105")
 			(name "M4N")
 			(class "Default")
 			(node
@@ -31532,7 +31196,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "106")
 			(name "M4P")
 			(class "Default")
 			(node
@@ -31547,7 +31211,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "107")
 			(name "M5N")
 			(class "Default")
 			(node
@@ -31562,7 +31226,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "108")
 			(name "M6N")
 			(class "Default")
 			(node
@@ -31577,7 +31241,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "109")
 			(name "M7N")
 			(class "Default")
 			(node
@@ -31592,7 +31256,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "110")
 			(name "M8N")
 			(class "Default")
 			(node
@@ -31607,7 +31271,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "111")
 			(name "M_BIAS")
 			(class "Default")
 			(node
@@ -31622,7 +31286,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "112")
 			(name "M_REF")
 			(class "Default")
 			(node
@@ -31637,7 +31301,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "113")
 			(name "N2V5_REG")
 			(class "Default")
 			(node
@@ -31670,7 +31334,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "114")
 			(name "N25_M")
 			(class "Default")
 			(node
@@ -31685,7 +31349,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "115")
 			(name "N25_SNS")
 			(class "Default")
 			(node
@@ -31717,7 +31381,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "116")
 			(name "NEG_EN")
 			(class "Default")
 			(node
@@ -31738,7 +31402,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "117")
 			(name "NR_N")
 			(class "Default")
 			(node
@@ -31754,7 +31418,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "118")
 			(name "NR_P")
 			(class "Default")
 			(node
@@ -31770,7 +31434,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "119")
 			(name "NWIN")
 			(class "Default")
 			(node
@@ -31797,7 +31461,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "120")
 			(name "OV3")
 			(class "Default")
 			(node
@@ -31823,7 +31487,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "121")
 			(name "OVP")
 			(class "Default")
 			(node
@@ -31849,7 +31513,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "122")
 			(name "OVP_TEST")
 			(class "Default")
 			(node
@@ -31866,7 +31530,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "123")
 			(name "OVT")
 			(class "Default")
 			(node
@@ -31882,7 +31546,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "124")
 			(name "P1N")
 			(class "Default")
 			(node
@@ -31903,7 +31567,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "125")
 			(name "P1P")
 			(class "Default")
 			(node
@@ -31924,7 +31588,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "126")
 			(name "P2N")
 			(class "Default")
 			(node
@@ -31945,7 +31609,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "127")
 			(name "P2P")
 			(class "Default")
 			(node
@@ -31966,7 +31630,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "128")
 			(name "P2V5_REG")
 			(class "Default")
 			(node
@@ -31999,7 +31663,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "129")
 			(name "P3N")
 			(class "Default")
 			(node
@@ -32020,7 +31684,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "130")
 			(name "P3P")
 			(class "Default")
 			(node
@@ -32041,7 +31705,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "131")
 			(name "P4N")
 			(class "Default")
 			(node
@@ -32062,7 +31726,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "132")
 			(name "P4P")
 			(class "Default")
 			(node
@@ -32083,7 +31747,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "133")
 			(name "P5N")
 			(class "Default")
 			(node
@@ -32104,7 +31768,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "134")
 			(name "P6N")
 			(class "Default")
 			(node
@@ -32125,7 +31789,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "135")
 			(name "P7N")
 			(class "Default")
 			(node
@@ -32146,7 +31810,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "136")
 			(name "P8N")
 			(class "Default")
 			(node
@@ -32167,7 +31831,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "137")
 			(name "P25_SNS")
 			(class "Default")
 			(node
@@ -32193,7 +31857,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "138")
 			(name "PERM_B")
 			(class "Default")
 			(node
@@ -32214,7 +31878,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "139")
 			(name "PERM_C")
 			(class "Default")
 			(node
@@ -32230,7 +31894,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "140")
 			(name "PERM_P")
 			(class "Default")
 			(node
@@ -32251,7 +31915,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "141")
 			(name "PERM_PB")
 			(class "Default")
 			(node
@@ -32272,7 +31936,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "142")
 			(name "POS_EN")
 			(class "Default")
 			(node
@@ -32298,9 +31962,14 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "143")
 			(name "PWIN")
 			(class "Default")
+			(node
+				(ref "C108")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "R171")
 				(pin "2")
@@ -32319,7 +31988,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "144")
 			(name "PWR_EN")
 			(class "Default")
 			(node
@@ -32364,7 +32033,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "145")
 			(name "PW_CT")
 			(class "Default")
 			(node
@@ -32380,7 +32049,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "146")
 			(name "P_BIAS")
 			(class "Default")
 			(node
@@ -32401,7 +32070,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "147")
 			(name "P_REF")
 			(class "Default")
 			(node
@@ -32422,7 +32091,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "148")
 			(name "REF_BUF")
 			(class "Default")
 			(node
@@ -32449,7 +32118,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "149")
 			(name "REF_IN")
 			(class "Default")
 			(node
@@ -32475,7 +32144,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "150")
 			(name "RXD0")
 			(class "Default")
 			(node
@@ -32492,7 +32161,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "151")
 			(name "SD_CLK")
 			(class "Default")
 			(node
@@ -32508,7 +32177,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "152")
 			(name "SD_CLK_R")
 			(class "Default")
 			(node
@@ -32524,7 +32193,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "153")
 			(name "SD_CMD")
 			(class "Default")
 			(node
@@ -32546,7 +32215,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "154")
 			(name "SD_D0")
 			(class "Default")
 			(node
@@ -32568,7 +32237,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "155")
 			(name "SD_D1")
 			(class "Default")
 			(node
@@ -32590,7 +32259,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "156")
 			(name "SD_D2")
 			(class "Default")
 			(node
@@ -32612,7 +32281,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "157")
 			(name "SD_D3")
 			(class "Default")
 			(node
@@ -32634,7 +32303,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "158")
 			(name "SD_DET")
 			(class "Default")
 			(node
@@ -32656,7 +32325,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "159")
 			(name "SRB2")
 			(class "Electrodo")
 			(node
@@ -32672,7 +32341,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "160")
 			(name "SW_CT")
 			(class "Default")
 			(node
@@ -32688,7 +32357,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "161")
 			(name "SW_DIS")
 			(class "Default")
 			(node
@@ -32704,7 +32373,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "162")
 			(name "SW_QOD")
 			(class "Default")
 			(node
@@ -32720,7 +32389,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "163")
 			(name "TRIG_IN")
 			(class "Default")
 			(node
@@ -32742,7 +32411,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "164")
 			(name "TXD0")
 			(class "Default")
 			(node
@@ -32759,7 +32428,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "165")
 			(name "USB_DN")
 			(class "Externo")
 			(node
@@ -32793,7 +32462,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "166")
 			(name "USB_DP")
 			(class "Externo")
 			(node
@@ -32827,7 +32496,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "167")
 			(name "USB_PIN")
 			(class "Default")
 			(node
@@ -32849,7 +32518,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "168")
 			(name "UV")
 			(class "Default")
 			(node
@@ -32891,7 +32560,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "169")
 			(name "VANA")
 			(class "Default")
 			(node
@@ -32912,11 +32581,6 @@
 			)
 			(node
 				(ref "R146")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R147")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -32954,7 +32618,7 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "170")
 			(name "VBAT")
 			(class "Potencia")
 			(node
@@ -33025,7 +32689,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "171")
 			(name "VBAT_M")
 			(class "Default")
 			(node
@@ -33040,7 +32704,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "172")
 			(name "VBAT_SNS")
 			(class "Default")
 			(node
@@ -33066,7 +32730,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "173")
 			(name "VBUS_IN")
 			(class "Externo")
 			(node
@@ -33100,7 +32764,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "174")
 			(name "VBUS_USB")
 			(class "Externo")
 			(node
@@ -33137,7 +32801,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "175")
 			(name "VCAP1")
 			(class "Default")
 			(node
@@ -33158,7 +32822,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "176")
 			(name "VCAP2")
 			(class "Default")
 			(node
@@ -33174,7 +32838,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "177")
 			(name "VCAP3")
 			(class "Default")
 			(node
@@ -33195,7 +32859,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "178")
 			(name "VCAP4")
 			(class "Default")
 			(node
@@ -33211,12 +32875,18 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "179")
 			(name "VNEG")
 			(class "Default")
 			(node
 				(ref "C76")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D20")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -33238,12 +32908,18 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "180")
 			(name "VNEG_F")
 			(class "Default")
 			(node
 				(ref "C77")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D21")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -33271,7 +32947,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "181")
 			(name "VPOS_IN")
 			(class "Default")
 			(node
@@ -33298,7 +32974,7 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "182")
 			(name "VPWR")
 			(class "Default")
 			(node
@@ -33355,7 +33031,7 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "183")
 			(name "VREFP")
 			(class "Default")
 			(node
@@ -33376,7 +33052,7 @@
 			)
 		)
 		(net
-			(code "186")
+			(code "184")
 			(name "VSYS")
 			(class "Potencia")
 			(node
@@ -33446,7 +33122,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "185")
 			(name "WINB")
 			(class "Default")
 			(node
@@ -33469,7 +33145,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "186")
 			(name "unconnected-(D1-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33480,7 +33156,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "187")
 			(name "unconnected-(D1-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33491,7 +33167,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "188")
 			(name "unconnected-(D1-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33502,7 +33178,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "189")
 			(name "unconnected-(D1-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33513,7 +33189,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "190")
 			(name "unconnected-(D2-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33524,7 +33200,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "191")
 			(name "unconnected-(D2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33535,7 +33211,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "192")
 			(name "unconnected-(D2-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33546,7 +33222,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "193")
 			(name "unconnected-(D2-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33557,7 +33233,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "194")
 			(name "unconnected-(D3-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33568,7 +33244,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "195")
 			(name "unconnected-(D3-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33579,7 +33255,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "196")
 			(name "unconnected-(D3-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33590,7 +33266,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "197")
 			(name "unconnected-(D3-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33601,7 +33277,7 @@
 			)
 		)
 		(net
-			(code "200")
+			(code "198")
 			(name "unconnected-(D4-IO3-Pad4)")
 			(class "Default")
 			(node
@@ -33612,7 +33288,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "199")
 			(name "unconnected-(D4-IO4-Pad5)")
 			(class "Default")
 			(node
@@ -33623,7 +33299,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "200")
 			(name "unconnected-(D4-NC-Pad6)")
 			(class "Default")
 			(node
@@ -33634,7 +33310,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "201")
 			(name "unconnected-(D4-NC-Pad7)")
 			(class "Default")
 			(node
@@ -33645,7 +33321,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "202")
 			(name "unconnected-(D4-NC-Pad9)")
 			(class "Default")
 			(node
@@ -33656,7 +33332,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "203")
 			(name "unconnected-(D4-NC-Pad10)")
 			(class "Default")
 			(node
@@ -33667,7 +33343,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "204")
 			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Externo")
 			(node
@@ -33678,7 +33354,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "205")
 			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Externo")
 			(node
@@ -33689,7 +33365,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "206")
 			(name "unconnected-(J4-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -33700,7 +33376,7 @@
 			)
 		)
 		(net
-			(code "209")
+			(code "207")
 			(name "unconnected-(J5-Pin_1-Pad1)")
 			(class "Default")
 			(node
@@ -33711,7 +33387,7 @@
 			)
 		)
 		(net
-			(code "210")
+			(code "208")
 			(name "unconnected-(U4-EN-Pad2)")
 			(class "Default")
 			(node
@@ -33722,18 +33398,7 @@
 			)
 		)
 		(net
-			(code "211")
-			(name "unconnected-(U7-NC-Pad4)")
-			(class "Default")
-			(node
-				(ref "U7")
-				(pin "4")
-				(pinfunction "NC_4")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "212")
+			(code "209")
 			(name "unconnected-(U8-BIASREF-Pad60)")
 			(class "Default")
 			(node
@@ -33744,7 +33409,7 @@
 			)
 		)
 		(net
-			(code "213")
+			(code "210")
 			(name "unconnected-(U8-NC-Pad27)")
 			(class "Default")
 			(node
@@ -33755,7 +33420,7 @@
 			)
 		)
 		(net
-			(code "214")
+			(code "211")
 			(name "unconnected-(U8-NC-Pad29)")
 			(class "Default")
 			(node
@@ -33766,7 +33431,7 @@
 			)
 		)
 		(net
-			(code "215")
+			(code "212")
 			(name "unconnected-(U8-RESERVED-Pad64)")
 			(class "Default")
 			(node
@@ -33777,7 +33442,7 @@
 			)
 		)
 		(net
-			(code "216")
+			(code "213")
 			(name "unconnected-(U8-SRB1-Pad17)")
 			(class "Default")
 			(node
@@ -33788,7 +33453,7 @@
 			)
 		)
 		(net
-			(code "217")
+			(code "214")
 			(name "unconnected-(U9-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -33799,7 +33464,7 @@
 			)
 		)
 		(net
-			(code "218")
+			(code "215")
 			(name "unconnected-(U9-IO15-Pad8)")
 			(class "Default")
 			(node
@@ -33810,7 +33475,7 @@
 			)
 		)
 		(net
-			(code "219")
+			(code "216")
 			(name "unconnected-(U9-IO35-Pad28)")
 			(class "Default")
 			(node
@@ -33821,7 +33486,7 @@
 			)
 		)
 		(net
-			(code "220")
+			(code "217")
 			(name "unconnected-(U9-IO36-Pad29)")
 			(class "Default")
 			(node
@@ -33832,7 +33497,7 @@
 			)
 		)
 		(net
-			(code "221")
+			(code "218")
 			(name "unconnected-(U9-IO37-Pad30)")
 			(class "Default")
 			(node
@@ -33843,7 +33508,7 @@
 			)
 		)
 		(net
-			(code "222")
+			(code "219")
 			(name "unconnected-(U9-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -33854,7 +33519,7 @@
 			)
 		)
 		(net
-			(code "223")
+			(code "220")
 			(name "unconnected-(U9-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -33865,7 +33530,7 @@
 			)
 		)
 		(net
-			(code "224")
+			(code "221")
 			(name "unconnected-(U10-2Y2-Pad7)")
 			(class "Default")
 			(node
@@ -33876,7 +33541,7 @@
 			)
 		)
 		(net
-			(code "225")
+			(code "222")
 			(name "unconnected-(U10-2Y3-Pad9)")
 			(class "Default")
 			(node
@@ -33887,7 +33552,7 @@
 			)
 		)
 		(net
-			(code "226")
+			(code "223")
 			(name "unconnected-(U16-OUTA-Pad1)")
 			(class "Default")
 			(node
@@ -33898,7 +33563,7 @@
 			)
 		)
 		(net
-			(code "227")
+			(code "224")
 			(name "~{ADS_CS}")
 			(class "Default")
 			(node
@@ -33914,7 +33579,7 @@
 			)
 		)
 		(net
-			(code "228")
+			(code "225")
 			(name "~{ADS_DRDY}")
 			(class "Default")
 			(node
@@ -33936,7 +33601,7 @@
 			)
 		)
 		(net
-			(code "229")
+			(code "226")
 			(name "~{ADS_PWDN}")
 			(class "Default")
 			(node
@@ -33953,7 +33618,7 @@
 			)
 		)
 		(net
-			(code "230")
+			(code "227")
 			(name "~{ADS_RST}")
 			(class "Default")
 			(node
@@ -33970,7 +33635,7 @@
 			)
 		)
 		(net
-			(code "231")
+			(code "228")
 			(name "~{ESP_DRDY}")
 			(class "Default")
 			(node
@@ -33986,7 +33651,7 @@
 			)
 		)
 		(net
-			(code "232")
+			(code "229")
 			(name "~{ESP_PWDN}")
 			(class "Default")
 			(node
@@ -34008,7 +33673,7 @@
 			)
 		)
 		(net
-			(code "233")
+			(code "230")
 			(name "~{ESP_RST}")
 			(class "Default")
 			(node
