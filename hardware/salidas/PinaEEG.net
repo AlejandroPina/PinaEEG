@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\apina\\Projects\\PinaEEG\\hardware\\PinaEEG.kicad_sch")
-		(date "2026-12-30T12:07:06")
+		(source "PinaEEG.kicad_sch")
+		(date "2026-12-30T12:09:07")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")

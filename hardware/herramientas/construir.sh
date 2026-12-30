@@ -10,6 +10,7 @@ cd ..; mkdir -p salidas
 "$CLI" sym upgrade pinabio.kicad_sym
 "$CLI" sch erc --severity-all --exit-code-violations -o salidas/ERC.rpt PinaEEG.kicad_sch
 "$CLI" sch export netlist -o salidas/PinaEEG.net PinaEEG.kicad_sch
+sed -i -E 's#\(source "[^"]*[\\/]([^"\\/]+)"\)#(source "\1")#' salidas/PinaEEG.net   # sin rutas personales
 "$PY" herramientas/verificar.py salidas/PinaEEG.net
 "$CLI" sch export pdf -o salidas/PinaEEG_esquema.pdf PinaEEG.kicad_sch
 "$CLI" sch export bom --exclude-dnp --group-by 'Value,Footprint,MPN' --fields 'Reference,${QUANTITY},Value,Footprint,MPN,Fabricante,Proveedor,LCSC' --labels 'Ref,Cantidad,Valor,Huella,Referencia,Fabricante,Proveedor,LCSC' -o salidas/BOM.csv PinaEEG.kicad_sch
