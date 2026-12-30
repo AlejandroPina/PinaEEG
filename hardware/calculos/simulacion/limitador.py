@@ -22,7 +22,7 @@ def sim(rp, rs, rg, corto=False, kt=1.1):  # kt: +10 % de IDSS supuesto por temp
 if __name__ == "__main__":
     print("uA a", V, "V; ruido en uVrms, 70 Hz, electrodo + referencia + ADS1299")
     for rg in (1, 1e6):
-        for rs in (22e3, 27e3, 33e3):
+        for rs in (18e3, 22e3, 27e3, 33e3):
             m = sorted(10e3+rs+v/i for i, v in C)
             print(f"RG {rg:.0f} Rs {rs/1e3:.0f}k: ruido {ruido(m[0]):.2f} a {ruido(m[-1]):.2f}; normal {sim(10e3, rs, rg)}; un JFET en corto {sim(10e3, rs, rg, True)}")
     print("150k:", round(ruido(150e3), 2), "; 110k:", round(ruido(110e3), 2), "; 2,2k:", round(ruido(2200), 2))

@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Electrodos y ADS1299")
 		(date "2026-12-30")
-		(rev "0.8")
+		(rev "0.81")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -7463,7 +7463,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 148.08 90)
 			(effects
 				(font
@@ -7489,7 +7489,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 144.78 90)
 			(effects
 				(font
@@ -7507,7 +7507,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 144.78 90)
 			(effects
 				(font
@@ -7739,7 +7739,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 159.51 90)
 			(effects
 				(font
@@ -7765,7 +7765,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 156.21 90)
 			(effects
 				(font
@@ -7783,7 +7783,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 156.21 90)
 			(effects
 				(font
@@ -8015,7 +8015,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 170.94 90)
 			(effects
 				(font
@@ -8041,7 +8041,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 167.64 90)
 			(effects
 				(font
@@ -8059,7 +8059,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 167.64 90)
 			(effects
 				(font
@@ -8291,7 +8291,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 182.37 90)
 			(effects
 				(font
@@ -8317,7 +8317,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 179.07 90)
 			(effects
 				(font
@@ -8335,7 +8335,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 179.07 90)
 			(effects
 				(font
@@ -8567,7 +8567,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 193.8 90)
 			(effects
 				(font
@@ -8593,7 +8593,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 190.5 90)
 			(effects
 				(font
@@ -8611,7 +8611,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 190.5 90)
 			(effects
 				(font
@@ -8843,7 +8843,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 205.23 90)
 			(effects
 				(font
@@ -8869,7 +8869,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 201.93 90)
 			(effects
 				(font
@@ -8887,7 +8887,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 201.93 90)
 			(effects
 				(font
@@ -9119,7 +9119,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 216.66 90)
 			(effects
 				(font
@@ -9145,7 +9145,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 213.36 90)
 			(effects
 				(font
@@ -9163,7 +9163,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 213.36 90)
 			(effects
 				(font
@@ -9395,7 +9395,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 30.48 228.09 90)
 			(effects
 				(font
@@ -9421,7 +9421,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 30.48 224.79 90)
 			(effects
 				(font
@@ -9439,7 +9439,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 30.48 224.79 90)
 			(effects
 				(font
@@ -9671,7 +9671,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 130.81 148.08 90)
 			(effects
 				(font
@@ -9697,7 +9697,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 130.81 144.78 90)
 			(effects
 				(font
@@ -9715,7 +9715,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 130.81 144.78 90)
 			(effects
 				(font
@@ -9920,7 +9920,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 130.81 159.51 90)
 			(effects
 				(font
@@ -9946,7 +9946,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 130.81 156.21 90)
 			(effects
 				(font
@@ -9964,7 +9964,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 130.81 156.21 90)
 			(effects
 				(font
@@ -10169,7 +10169,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 130.81 170.94 90)
 			(effects
 				(font
@@ -10382,7 +10382,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 130.81 182.37 90)
 			(effects
 				(font
@@ -11447,7 +11447,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 229.87 148.08 90)
 			(effects
 				(font
@@ -11473,7 +11473,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 229.87 144.78 90)
 			(effects
 				(font
@@ -11491,7 +11491,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 229.87 144.78 90)
 			(effects
 				(font
@@ -12266,7 +12266,7 @@
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
+		(property "Value" "49.9k 0.1%"
 			(at 229.87 182.37 90)
 			(effects
 				(font
@@ -12301,7 +12301,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT0603BRD0775KL"
+		(property "MPN" "RT0603BRD0749K9L"
 			(at 229.87 179.07 90)
 			(effects
 				(font
@@ -12319,7 +12319,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C723587"
+		(property "LCSC" "C705780"
 			(at 229.87 179.07 90)
 			(effects
 				(font
@@ -12674,7 +12674,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 261.62 90)
+		(at 450.85 200.66 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12682,15 +12682,15 @@
 		(dnp no)
 		(uuid "a9b8079b-dded-5620-afd7-7823af970593")
 		(property "Reference" "R121"
-			(at 330.2 258.32 90)
+			(at 450.85 197.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 264.92 90)
+		(property "Value" "51k 0.1%"
+			(at 450.85 203.96 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12698,7 +12698,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 261.62 90)
+			(at 450.85 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12707,7 +12707,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 261.62 90)
+			(at 450.85 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12715,8 +12715,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 330.2 261.62 90)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12725,7 +12725,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 330.2 261.62 90)
+			(at 450.85 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12733,8 +12733,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 330.2 261.62 90)
+		(property "LCSC" "C870779"
+			(at 450.85 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12743,7 +12743,7 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 330.2 261.62 90)
+			(at 450.85 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12768,8 +12768,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 261.62)
-			(xy 323.85 261.62)
+			(xy 447.04 200.66)
+			(xy 444.5 200.66)
 		)
 		(stroke
 			(width 0)
@@ -12779,7 +12779,7 @@
 	)
 	(global_label "E1N"
 		(shape passive)
-		(at 323.85 261.62 180)
+		(at 444.5 200.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12790,8 +12790,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 261.62)
-			(xy 336.55 261.62)
+			(xy 454.66 200.66)
+			(xy 457.2 200.66)
 		)
 		(stroke
 			(width 0)
@@ -12799,9 +12799,9 @@
 		)
 		(uuid "7138cfa1-24cb-5d26-a802-ca259afc3f4b")
 	)
-	(global_label "P1N"
+	(global_label "M1N"
 		(shape passive)
-		(at 336.55 261.62 0)
+		(at 457.2 200.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12812,31 +12812,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 261.62 90)
+		(at 499.11 200.66 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "82c407db-39dc-5e7f-801c-4056db8525d8")
-		(property "Reference" "R122"
-			(at 378.46 258.32 90)
+		(uuid "834867c6-d1c0-5570-b167-f6a9958eb8d5")
+		(property "Reference" "R151"
+			(at 499.11 197.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 264.92 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 203.96 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 261.62 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12845,7 +12845,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 261.62 90)
+			(at 499.11 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12853,8 +12853,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 378.46 261.62 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12863,7 +12863,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 378.46 261.62 90)
+			(at 499.11 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12871,8 +12871,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 378.46 261.62 90)
+		(property "LCSC" "C705780"
+			(at 499.11 200.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12881,7 +12881,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 261.62 90)
+			(at 499.11 200.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "726974c2-0d71-512f-9a3d-b611d41f4b2d")
+		)
+		(pin "2"
+			(uuid "abb04222-28e3-58d1-8f71-361b17a6d139")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R151")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 200.66)
+			(xy 492.76 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c5444bb-badf-5022-bb59-ca50cc82dafd")
+	)
+	(global_label "M1N"
+		(shape passive)
+		(at 492.76 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6964af14-f0e8-5b3b-b2dd-00d75e81cc0d")
+	)
+	(wire
+		(pts
+			(xy 502.92 200.66)
+			(xy 505.46 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3751a46e-774b-547d-9ca0-4d969a7fb5e5")
+	)
+	(global_label "P1N"
+		(shape passive)
+		(at 505.46 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7e8c1f62-ad5b-521f-9451-b98ac8478926")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 212.09 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "82c407db-39dc-5e7f-801c-4056db8525d8")
+		(property "Reference" "R122"
+			(at 450.85 208.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 215.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 212.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12906,8 +13044,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 261.62)
-			(xy 372.11 261.62)
+			(xy 447.04 212.09)
+			(xy 444.5 212.09)
 		)
 		(stroke
 			(width 0)
@@ -12917,7 +13055,7 @@
 	)
 	(global_label "E2N"
 		(shape passive)
-		(at 372.11 261.62 180)
+		(at 444.5 212.09 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12928,8 +13066,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 261.62)
-			(xy 384.81 261.62)
+			(xy 454.66 212.09)
+			(xy 457.2 212.09)
 		)
 		(stroke
 			(width 0)
@@ -12937,9 +13075,9 @@
 		)
 		(uuid "5c88f262-3a30-5efc-9211-922ada3b27da")
 	)
-	(global_label "P2N"
+	(global_label "M2N"
 		(shape passive)
-		(at 384.81 261.62 0)
+		(at 457.2 212.09 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12950,31 +13088,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 273.05 90)
+		(at 499.11 212.09 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1ff36d8c-41ca-53c4-a0e6-4050ff116fa0")
-		(property "Reference" "R123"
-			(at 330.2 269.75 90)
+		(uuid "1998d418-57e2-5f93-8f03-e4f5b0eba525")
+		(property "Reference" "R152"
+			(at 499.11 208.79 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 276.35 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 215.39 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 273.05 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 212.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12983,7 +13121,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 273.05 90)
+			(at 499.11 212.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12991,8 +13129,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 330.2 273.05 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 212.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13001,7 +13139,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 330.2 273.05 90)
+			(at 499.11 212.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13009,8 +13147,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 330.2 273.05 90)
+		(property "LCSC" "C705780"
+			(at 499.11 212.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13019,7 +13157,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 330.2 273.05 90)
+			(at 499.11 212.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "55303fce-d4bf-54a5-b986-3f093c7b2e0b")
+		)
+		(pin "2"
+			(uuid "45aff895-006c-57ca-a3ec-0f9197a62ddf")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R152")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 212.09)
+			(xy 492.76 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3638df52-043d-57fa-ab18-3b1d02eb6856")
+	)
+	(global_label "M2N"
+		(shape passive)
+		(at 492.76 212.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c7e6c73b-f08d-53a4-a8bb-d88365701dfc")
+	)
+	(wire
+		(pts
+			(xy 502.92 212.09)
+			(xy 505.46 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46458b5b-3d1d-543c-9143-9d35b62ef794")
+	)
+	(global_label "P2N"
+		(shape passive)
+		(at 505.46 212.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9ffcec31-c4cf-56f5-96af-7b400ab9a6c8")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 223.52 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1ff36d8c-41ca-53c4-a0e6-4050ff116fa0")
+		(property "Reference" "R123"
+			(at 450.85 220.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 226.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 223.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 223.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 223.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 223.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 223.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13044,8 +13320,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 273.05)
-			(xy 323.85 273.05)
+			(xy 447.04 223.52)
+			(xy 444.5 223.52)
 		)
 		(stroke
 			(width 0)
@@ -13055,7 +13331,7 @@
 	)
 	(global_label "E3N"
 		(shape passive)
-		(at 323.85 273.05 180)
+		(at 444.5 223.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13066,8 +13342,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 273.05)
-			(xy 336.55 273.05)
+			(xy 454.66 223.52)
+			(xy 457.2 223.52)
 		)
 		(stroke
 			(width 0)
@@ -13075,9 +13351,9 @@
 		)
 		(uuid "a828322b-f405-5704-9438-9f8200537798")
 	)
-	(global_label "P3N"
+	(global_label "M3N"
 		(shape passive)
-		(at 336.55 273.05 0)
+		(at 457.2 223.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13088,31 +13364,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 273.05 90)
+		(at 499.11 223.52 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "15ccdd67-4107-5005-bcab-a1e316cdc1ab")
-		(property "Reference" "R124"
-			(at 378.46 269.75 90)
+		(uuid "e562915a-12fa-52a3-8aeb-f1e289cd3acf")
+		(property "Reference" "R153"
+			(at 499.11 220.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 276.35 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 226.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 273.05 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13121,7 +13397,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 273.05 90)
+			(at 499.11 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13129,8 +13405,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 378.46 273.05 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13139,7 +13415,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 378.46 273.05 90)
+			(at 499.11 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13147,8 +13423,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 378.46 273.05 90)
+		(property "LCSC" "C705780"
+			(at 499.11 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13157,7 +13433,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 273.05 90)
+			(at 499.11 223.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7eb7e044-d31b-55d1-9a87-a32f93b9962e")
+		)
+		(pin "2"
+			(uuid "0e4ed917-a0df-5938-9543-20e1461c28fc")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R153")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 223.52)
+			(xy 492.76 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0809ac7-09e4-5598-8ba5-93822c7bf24b")
+	)
+	(global_label "M3N"
+		(shape passive)
+		(at 492.76 223.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2f880f2f-43d8-5a83-b3bf-7fe5c98901db")
+	)
+	(wire
+		(pts
+			(xy 502.92 223.52)
+			(xy 505.46 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17049482-e295-58e6-bf5d-7b19a3971d8f")
+	)
+	(global_label "P3N"
+		(shape passive)
+		(at 505.46 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8a2fbf47-790b-5477-8513-4fc55d64e5fc")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 234.95 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "15ccdd67-4107-5005-bcab-a1e316cdc1ab")
+		(property "Reference" "R124"
+			(at 450.85 231.65 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 238.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 234.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 234.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 234.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 234.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 234.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 234.95 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13182,8 +13596,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 273.05)
-			(xy 372.11 273.05)
+			(xy 447.04 234.95)
+			(xy 444.5 234.95)
 		)
 		(stroke
 			(width 0)
@@ -13193,7 +13607,7 @@
 	)
 	(global_label "E4N"
 		(shape passive)
-		(at 372.11 273.05 180)
+		(at 444.5 234.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13204,8 +13618,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 273.05)
-			(xy 384.81 273.05)
+			(xy 454.66 234.95)
+			(xy 457.2 234.95)
 		)
 		(stroke
 			(width 0)
@@ -13213,9 +13627,9 @@
 		)
 		(uuid "8de122a3-e1b4-59f6-9a2a-caa45e9d8923")
 	)
-	(global_label "P4N"
+	(global_label "M4N"
 		(shape passive)
-		(at 384.81 273.05 0)
+		(at 457.2 234.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13226,31 +13640,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 284.48 90)
+		(at 499.11 234.95 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "09e313b0-0e4d-5bd0-99ac-e5fb6925d581")
-		(property "Reference" "R125"
-			(at 330.2 281.18 90)
+		(uuid "1b163540-fcaf-5d2e-9fdb-a182ef0e4a76")
+		(property "Reference" "R154"
+			(at 499.11 231.65 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 287.78 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 238.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 284.48 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 234.95 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13259,7 +13673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 284.48 90)
+			(at 499.11 234.95 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13267,8 +13681,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 330.2 284.48 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 234.95 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13277,7 +13691,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 330.2 284.48 90)
+			(at 499.11 234.95 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13285,8 +13699,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 330.2 284.48 90)
+		(property "LCSC" "C705780"
+			(at 499.11 234.95 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13295,7 +13709,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 330.2 284.48 90)
+			(at 499.11 234.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "70d1d86b-d7b4-5842-9483-25ec76ce8c19")
+		)
+		(pin "2"
+			(uuid "6b829e34-15b7-523e-905e-dea78528940c")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R154")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 234.95)
+			(xy 492.76 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40903d0b-46fc-5f58-860f-bfc80f935a11")
+	)
+	(global_label "M4N"
+		(shape passive)
+		(at 492.76 234.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "03185b75-e26b-5fe1-89f4-c3214f2fb0b4")
+	)
+	(wire
+		(pts
+			(xy 502.92 234.95)
+			(xy 505.46 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02e10587-68e8-570d-921d-7b36ee788cc4")
+	)
+	(global_label "P4N"
+		(shape passive)
+		(at 505.46 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "06846a71-37b3-5025-b4a7-d5fc7f4f75b0")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 246.38 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "09e313b0-0e4d-5bd0-99ac-e5fb6925d581")
+		(property "Reference" "R125"
+			(at 450.85 243.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 249.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13320,8 +13872,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 284.48)
-			(xy 323.85 284.48)
+			(xy 447.04 246.38)
+			(xy 444.5 246.38)
 		)
 		(stroke
 			(width 0)
@@ -13331,7 +13883,7 @@
 	)
 	(global_label "E5N"
 		(shape passive)
-		(at 323.85 284.48 180)
+		(at 444.5 246.38 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13342,8 +13894,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 284.48)
-			(xy 336.55 284.48)
+			(xy 454.66 246.38)
+			(xy 457.2 246.38)
 		)
 		(stroke
 			(width 0)
@@ -13351,9 +13903,9 @@
 		)
 		(uuid "7e6d7ba1-b7c7-528c-be64-38ae56020466")
 	)
-	(global_label "P5N"
+	(global_label "M5N"
 		(shape passive)
-		(at 336.55 284.48 0)
+		(at 457.2 246.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13364,31 +13916,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 284.48 90)
+		(at 499.11 246.38 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "752ad026-1556-5102-88a3-6f179589e1a8")
-		(property "Reference" "R126"
-			(at 378.46 281.18 90)
+		(uuid "08db47c4-cfed-577c-a1c7-66e7c5332096")
+		(property "Reference" "R155"
+			(at 499.11 243.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 287.78 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 249.68 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 284.48 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13397,7 +13949,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 284.48 90)
+			(at 499.11 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13405,8 +13957,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 378.46 284.48 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13415,7 +13967,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 378.46 284.48 90)
+			(at 499.11 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13423,8 +13975,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 378.46 284.48 90)
+		(property "LCSC" "C705780"
+			(at 499.11 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13433,7 +13985,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 284.48 90)
+			(at 499.11 246.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d66ee308-ee5a-57be-aff9-039a84fe2acd")
+		)
+		(pin "2"
+			(uuid "a680b070-437e-5238-a9fe-fd1495d2d194")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R155")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 246.38)
+			(xy 492.76 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78bda597-f781-5c51-b175-49247fcccc40")
+	)
+	(global_label "M5N"
+		(shape passive)
+		(at 492.76 246.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1abefb0b-bad5-5bd2-b516-7a314432e56b")
+	)
+	(wire
+		(pts
+			(xy 502.92 246.38)
+			(xy 505.46 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18c4af5d-b7b6-5070-b992-682eaa6cfe10")
+	)
+	(global_label "P5N"
+		(shape passive)
+		(at 505.46 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a4e98c6c-223d-5d60-84f0-08e17b39f4ce")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 257.81 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "752ad026-1556-5102-88a3-6f179589e1a8")
+		(property "Reference" "R126"
+			(at 450.85 254.51 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 261.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 257.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13458,8 +14148,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 284.48)
-			(xy 372.11 284.48)
+			(xy 447.04 257.81)
+			(xy 444.5 257.81)
 		)
 		(stroke
 			(width 0)
@@ -13469,7 +14159,7 @@
 	)
 	(global_label "E6N"
 		(shape passive)
-		(at 372.11 284.48 180)
+		(at 444.5 257.81 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13480,8 +14170,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 284.48)
-			(xy 384.81 284.48)
+			(xy 454.66 257.81)
+			(xy 457.2 257.81)
 		)
 		(stroke
 			(width 0)
@@ -13489,9 +14179,9 @@
 		)
 		(uuid "2c482d3f-92f4-5990-a2b9-9ec52f0fb21a")
 	)
-	(global_label "P6N"
+	(global_label "M6N"
 		(shape passive)
-		(at 384.81 284.48 0)
+		(at 457.2 257.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13502,31 +14192,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 295.91 90)
+		(at 499.11 257.81 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "47427fbb-a0b5-59d7-8abe-2076d5d87397")
-		(property "Reference" "R127"
-			(at 330.2 292.61 90)
+		(uuid "7e4ed89d-ba7c-5931-8db2-6626abeae443")
+		(property "Reference" "R156"
+			(at 499.11 254.51 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 299.21 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 261.11 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 295.91 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 257.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13535,7 +14225,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 295.91 90)
+			(at 499.11 257.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13543,8 +14233,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 330.2 295.91 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 257.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13553,7 +14243,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 330.2 295.91 90)
+			(at 499.11 257.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13561,8 +14251,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 330.2 295.91 90)
+		(property "LCSC" "C705780"
+			(at 499.11 257.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13571,7 +14261,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 330.2 295.91 90)
+			(at 499.11 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "26770ac1-3ed3-5747-a2b2-b2652aaf115b")
+		)
+		(pin "2"
+			(uuid "b391bfb4-502b-5620-aa58-45544ea8dcd4")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R156")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 257.81)
+			(xy 492.76 257.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb06d32a-dc29-54fc-946b-5b64cdf62286")
+	)
+	(global_label "M6N"
+		(shape passive)
+		(at 492.76 257.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a516cccb-0fc6-5eec-a229-081984a1563d")
+	)
+	(wire
+		(pts
+			(xy 502.92 257.81)
+			(xy 505.46 257.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a023bb73-f0d3-5767-9e3d-01c17b7d47ce")
+	)
+	(global_label "P6N"
+		(shape passive)
+		(at 505.46 257.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "858eda06-3af6-57a3-9579-491d0585cef4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 269.24 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "47427fbb-a0b5-59d7-8abe-2076d5d87397")
+		(property "Reference" "R127"
+			(at 450.85 265.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 272.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 269.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 269.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 269.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 269.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 269.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13596,8 +14424,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 295.91)
-			(xy 323.85 295.91)
+			(xy 447.04 269.24)
+			(xy 444.5 269.24)
 		)
 		(stroke
 			(width 0)
@@ -13607,7 +14435,7 @@
 	)
 	(global_label "E7N"
 		(shape passive)
-		(at 323.85 295.91 180)
+		(at 444.5 269.24 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13618,8 +14446,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 295.91)
-			(xy 336.55 295.91)
+			(xy 454.66 269.24)
+			(xy 457.2 269.24)
 		)
 		(stroke
 			(width 0)
@@ -13627,9 +14455,9 @@
 		)
 		(uuid "743163e8-287a-58d1-b296-7ba9fed8c67a")
 	)
-	(global_label "P7N"
+	(global_label "M7N"
 		(shape passive)
-		(at 336.55 295.91 0)
+		(at 457.2 269.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13640,31 +14468,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 295.91 90)
+		(at 499.11 269.24 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8d9a662a-6e8d-5195-990d-da3d9e6df9f2")
-		(property "Reference" "R128"
-			(at 378.46 292.61 90)
+		(uuid "581b3283-aca0-53cf-9142-bcdbf9410764")
+		(property "Reference" "R157"
+			(at 499.11 265.94 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 299.21 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 272.54 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 295.91 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13673,7 +14501,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 295.91 90)
+			(at 499.11 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13681,8 +14509,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 378.46 295.91 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13691,7 +14519,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 378.46 295.91 90)
+			(at 499.11 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13699,8 +14527,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 378.46 295.91 90)
+		(property "LCSC" "C705780"
+			(at 499.11 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13709,7 +14537,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 295.91 90)
+			(at 499.11 269.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d81a30ba-ab97-5068-b97d-d1c4bc7cbaa6")
+		)
+		(pin "2"
+			(uuid "b2965d4e-a325-5673-b4f7-d1e80e339926")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R157")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 269.24)
+			(xy 492.76 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e22ce99-d7c2-5c8b-aa35-9c3755d9963a")
+	)
+	(global_label "M7N"
+		(shape passive)
+		(at 492.76 269.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1db5a861-8bc9-5d1d-9de6-7701fa4849ab")
+	)
+	(wire
+		(pts
+			(xy 502.92 269.24)
+			(xy 505.46 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b001cff0-6fe9-512f-a9fc-c20d99c75378")
+	)
+	(global_label "P7N"
+		(shape passive)
+		(at 505.46 269.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3ae1eae9-a9cb-5466-b0dc-49ef111d4700")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 280.67 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8d9a662a-6e8d-5195-990d-da3d9e6df9f2")
+		(property "Reference" "R128"
+			(at 450.85 277.37 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 283.97 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 280.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 280.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 280.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 280.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 280.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 280.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13734,8 +14700,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 295.91)
-			(xy 372.11 295.91)
+			(xy 447.04 280.67)
+			(xy 444.5 280.67)
 		)
 		(stroke
 			(width 0)
@@ -13745,7 +14711,7 @@
 	)
 	(global_label "E8N"
 		(shape passive)
-		(at 372.11 295.91 180)
+		(at 444.5 280.67 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13756,8 +14722,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 295.91)
-			(xy 384.81 295.91)
+			(xy 454.66 280.67)
+			(xy 457.2 280.67)
 		)
 		(stroke
 			(width 0)
@@ -13765,9 +14731,9 @@
 		)
 		(uuid "041135aa-b609-57ed-918d-3df41fb75f04")
 	)
-	(global_label "P8N"
+	(global_label "M8N"
 		(shape passive)
-		(at 384.81 295.91 0)
+		(at 457.2 280.67 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13778,31 +14744,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 307.34 90)
+		(at 499.11 280.67 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d39270b1-3d01-5f5d-9ec1-e3c632aba080")
-		(property "Reference" "R131"
-			(at 330.2 304.04 90)
+		(uuid "0aa64eae-5b91-5c7a-9047-bd63a24675ad")
+		(property "Reference" "R158"
+			(at 499.11 277.37 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 310.64 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 283.97 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 307.34 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 280.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13811,7 +14777,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 307.34 90)
+			(at 499.11 280.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13819,8 +14785,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 330.2 307.34 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 280.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13829,7 +14795,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 330.2 307.34 90)
+			(at 499.11 280.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13837,8 +14803,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 330.2 307.34 90)
+		(property "LCSC" "C705780"
+			(at 499.11 280.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13847,7 +14813,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 330.2 307.34 90)
+			(at 499.11 280.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d9c7f246-fc6c-5369-8cea-9dd13bb986bd")
+		)
+		(pin "2"
+			(uuid "9d5ebe6b-1212-5b17-a2ab-02a5629ca00c")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R158")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 280.67)
+			(xy 492.76 280.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e1f4be5-851f-532b-9faf-04c382970c38")
+	)
+	(global_label "M8N"
+		(shape passive)
+		(at 492.76 280.67 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "38d3c282-b0f3-5480-9b84-4c2fdbb3eaba")
+	)
+	(wire
+		(pts
+			(xy 502.92 280.67)
+			(xy 505.46 280.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce748c7b-e254-5893-8a87-b1928bb7ecb6")
+	)
+	(global_label "P8N"
+		(shape passive)
+		(at 505.46 280.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3eaac257-ee1a-5502-8aef-e8d66615ab10")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 292.1 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d39270b1-3d01-5f5d-9ec1-e3c632aba080")
+		(property "Reference" "R131"
+			(at 450.85 288.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 295.4 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 292.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 292.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 292.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 292.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 292.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 292.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13872,8 +14976,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 307.34)
-			(xy 323.85 307.34)
+			(xy 447.04 292.1)
+			(xy 444.5 292.1)
 		)
 		(stroke
 			(width 0)
@@ -13883,7 +14987,7 @@
 	)
 	(global_label "E1P"
 		(shape passive)
-		(at 323.85 307.34 180)
+		(at 444.5 292.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13894,8 +14998,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 307.34)
-			(xy 336.55 307.34)
+			(xy 454.66 292.1)
+			(xy 457.2 292.1)
 		)
 		(stroke
 			(width 0)
@@ -13903,9 +15007,9 @@
 		)
 		(uuid "9f28c93b-744e-5f91-bbf6-7b469bce45d1")
 	)
-	(global_label "P1P"
+	(global_label "M1P"
 		(shape passive)
-		(at 336.55 307.34 0)
+		(at 457.2 292.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13916,31 +15020,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 307.34 90)
+		(at 499.11 292.1 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e360b7ac-2a4d-50ef-84c6-a92fc1f8084f")
-		(property "Reference" "R132"
-			(at 378.46 304.04 90)
+		(uuid "5cc4e9ac-4355-5bf8-a7e5-a68aeb653296")
+		(property "Reference" "R161"
+			(at 499.11 288.8 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 310.64 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 295.4 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 307.34 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 292.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13949,7 +15053,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 307.34 90)
+			(at 499.11 292.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13957,8 +15061,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 378.46 307.34 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 292.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13967,7 +15071,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 378.46 307.34 90)
+			(at 499.11 292.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13975,8 +15079,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 378.46 307.34 90)
+		(property "LCSC" "C705780"
+			(at 499.11 292.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13985,7 +15089,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 307.34 90)
+			(at 499.11 292.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "79b032ab-2438-56be-908b-75c38bbdb1e0")
+		)
+		(pin "2"
+			(uuid "6c858de6-98f2-5e0c-a71b-fc004966cf18")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R161")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 292.1)
+			(xy 492.76 292.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08b93b8d-d0e4-58a7-9ce6-47e840480839")
+	)
+	(global_label "M1P"
+		(shape passive)
+		(at 492.76 292.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "775c9beb-3df0-514c-b30e-5c162f210f05")
+	)
+	(wire
+		(pts
+			(xy 502.92 292.1)
+			(xy 505.46 292.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79595e77-d1b1-5218-87e1-49bfd57da251")
+	)
+	(global_label "P1P"
+		(shape passive)
+		(at 505.46 292.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d998c6f4-fd98-52c1-a6a6-9012890a3bf7")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 303.53 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e360b7ac-2a4d-50ef-84c6-a92fc1f8084f")
+		(property "Reference" "R132"
+			(at 450.85 300.23 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 306.83 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 303.53 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14010,8 +15252,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 307.34)
-			(xy 372.11 307.34)
+			(xy 447.04 303.53)
+			(xy 444.5 303.53)
 		)
 		(stroke
 			(width 0)
@@ -14021,7 +15263,7 @@
 	)
 	(global_label "E2P"
 		(shape passive)
-		(at 372.11 307.34 180)
+		(at 444.5 303.53 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14032,8 +15274,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 307.34)
-			(xy 384.81 307.34)
+			(xy 454.66 303.53)
+			(xy 457.2 303.53)
 		)
 		(stroke
 			(width 0)
@@ -14041,9 +15283,9 @@
 		)
 		(uuid "513526ff-f4a4-507a-90b9-7251a623970f")
 	)
-	(global_label "P2P"
+	(global_label "M2P"
 		(shape passive)
-		(at 384.81 307.34 0)
+		(at 457.2 303.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14054,31 +15296,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 318.77 90)
+		(at 499.11 303.53 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
-		(uuid "3b5cba93-02ed-588d-ba8a-e081836763c3")
-		(property "Reference" "R133"
-			(at 330.2 315.47 90)
+		(dnp no)
+		(uuid "faba3eb2-a6ff-5c1b-a5b6-e19105b182a9")
+		(property "Reference" "R162"
+			(at 499.11 300.23 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 322.07 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 306.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 318.77 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 303.53 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14087,7 +15329,145 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 318.77 90)
+			(at 499.11 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 499.11 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C705780"
+			(at 499.11 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 499.11 303.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4ddf015a-e3de-5658-87e1-681997a42ba0")
+		)
+		(pin "2"
+			(uuid "ffc630f2-9aab-527e-a3ab-01f542dce6a2")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R162")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 303.53)
+			(xy 492.76 303.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe7e0ee4-8099-5cee-9237-f94ddd17d70c")
+	)
+	(global_label "M2P"
+		(shape passive)
+		(at 492.76 303.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0e14d5a2-9b6a-5f9c-aef4-67f421ae2d3a")
+	)
+	(wire
+		(pts
+			(xy 502.92 303.53)
+			(xy 505.46 303.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa933279-c78b-5a2f-8983-dc9bfb35827a")
+	)
+	(global_label "P2P"
+		(shape passive)
+		(at 505.46 303.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6712b4c3-0df4-506e-9b03-87f7df6f1f66")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 314.96 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "3b5cba93-02ed-588d-ba8a-e081836763c3")
+		(property "Reference" "R133"
+			(at 450.85 311.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 318.26 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 314.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 314.96 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14112,8 +15492,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 318.77)
-			(xy 323.85 318.77)
+			(xy 447.04 314.96)
+			(xy 444.5 314.96)
 		)
 		(stroke
 			(width 0)
@@ -14123,7 +15503,7 @@
 	)
 	(global_label "E3P"
 		(shape passive)
-		(at 323.85 318.77 180)
+		(at 444.5 314.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14134,8 +15514,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 318.77)
-			(xy 336.55 318.77)
+			(xy 454.66 314.96)
+			(xy 457.2 314.96)
 		)
 		(stroke
 			(width 0)
@@ -14143,9 +15523,9 @@
 		)
 		(uuid "80c9a34f-5432-5b0d-95c6-98efac8fec7f")
 	)
-	(global_label "P3P"
+	(global_label "M3P"
 		(shape passive)
-		(at 336.55 318.77 0)
+		(at 457.2 314.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14156,31 +15536,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 318.77 90)
+		(at 499.11 314.96 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "ba995c19-b4e1-591d-bef7-c09fcbdd5a32")
-		(property "Reference" "R134"
-			(at 378.46 315.47 90)
+		(uuid "f9de691d-eb53-5c16-baae-6a81f5bacdb7")
+		(property "Reference" "R163"
+			(at 499.11 311.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 322.07 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 318.26 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 318.77 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 314.96 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14189,7 +15569,109 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 318.77 90)
+			(at 499.11 314.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5de9c21b-b5e9-53f9-b9ca-4aa5f56bdf77")
+		)
+		(pin "2"
+			(uuid "a349d3da-8d6d-5564-8d20-f30fceac9f86")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R163")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 314.96)
+			(xy 492.76 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb7d2c61-6940-5bd4-95f4-513ff7d5fbab")
+	)
+	(global_label "M3P"
+		(shape passive)
+		(at 492.76 314.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4b083503-f9f3-54d5-ac2c-4c5acfd4d777")
+	)
+	(wire
+		(pts
+			(xy 502.92 314.96)
+			(xy 505.46 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eabcc339-c305-5aff-8f80-3e9586249ebb")
+	)
+	(global_label "P3P"
+		(shape passive)
+		(at 505.46 314.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "baafc3ea-8bcf-5777-be9e-d61bfdbf5fb3")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 326.39 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "ba995c19-b4e1-591d-bef7-c09fcbdd5a32")
+		(property "Reference" "R134"
+			(at 450.85 323.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 329.69 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 326.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 326.39 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14214,8 +15696,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 318.77)
-			(xy 372.11 318.77)
+			(xy 447.04 326.39)
+			(xy 444.5 326.39)
 		)
 		(stroke
 			(width 0)
@@ -14225,7 +15707,7 @@
 	)
 	(global_label "E4P"
 		(shape passive)
-		(at 372.11 318.77 180)
+		(at 444.5 326.39 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14236,8 +15718,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 318.77)
-			(xy 384.81 318.77)
+			(xy 454.66 326.39)
+			(xy 457.2 326.39)
 		)
 		(stroke
 			(width 0)
@@ -14245,9 +15727,9 @@
 		)
 		(uuid "a102fc82-33b9-585d-8e0d-a038150fb082")
 	)
-	(global_label "P4P"
+	(global_label "M4P"
 		(shape passive)
-		(at 384.81 318.77 0)
+		(at 457.2 326.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14258,31 +15740,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 330.2 330.2 90)
+		(at 499.11 326.39 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
-		(uuid "aeb8519e-df6c-526c-85ad-5680554fe0aa")
-		(property "Reference" "R139"
-			(at 330.2 326.9 90)
+		(dnp yes)
+		(uuid "78cf0f8f-849a-5708-a01d-e55612c0c6ee")
+		(property "Reference" "R164"
+			(at 499.11 323.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 330.2 333.5 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 329.69 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 330.2 330.2 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 326.39 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14291,7 +15773,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 330.2 90)
+			(at 499.11 326.39 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14299,8 +15781,110 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 330.2 330.2 90)
+		(pin "1"
+			(uuid "25b9ef68-6058-5ab3-b996-6beeac28d918")
+		)
+		(pin "2"
+			(uuid "99877210-ac20-57a6-b14e-5df49438fbad")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R164")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 326.39)
+			(xy 492.76 326.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ef3abc6-b89a-5c3f-93da-2fc1acf2d24a")
+	)
+	(global_label "M4P"
+		(shape passive)
+		(at 492.76 326.39 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d342083d-3e07-5c6f-8f40-153cbed502ee")
+	)
+	(wire
+		(pts
+			(xy 502.92 326.39)
+			(xy 505.46 326.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "212b7508-8f74-574f-b217-adfe82f134d9")
+	)
+	(global_label "P4P"
+		(shape passive)
+		(at 505.46 326.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1e366f5d-9c68-5578-9a30-edbda4281e97")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 337.82 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aeb8519e-df6c-526c-85ad-5680554fe0aa")
+		(property "Reference" "R139"
+			(at 450.85 334.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 341.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 337.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 337.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14309,7 +15893,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 330.2 330.2 90)
+			(at 450.85 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14317,8 +15901,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 330.2 330.2 90)
+		(property "LCSC" "C870779"
+			(at 450.85 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14327,7 +15911,7 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 330.2 330.2 90)
+			(at 450.85 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14352,8 +15936,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 330.2)
-			(xy 323.85 330.2)
+			(xy 447.04 337.82)
+			(xy 444.5 337.82)
 		)
 		(stroke
 			(width 0)
@@ -14363,7 +15947,7 @@
 	)
 	(global_label "E_REF"
 		(shape passive)
-		(at 323.85 330.2 180)
+		(at 444.5 337.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14374,8 +15958,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 330.2)
-			(xy 336.55 330.2)
+			(xy 454.66 337.82)
+			(xy 457.2 337.82)
 		)
 		(stroke
 			(width 0)
@@ -14383,9 +15967,9 @@
 		)
 		(uuid "77c2e069-c1fa-5e58-af91-e20bc43cea7c")
 	)
-	(global_label "P_REF"
+	(global_label "M_REF"
 		(shape passive)
-		(at 336.55 330.2 0)
+		(at 457.2 337.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14396,31 +15980,31 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 378.46 330.2 90)
+		(at 499.11 337.82 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "72983d40-256c-5929-8115-88baa10ece81")
-		(property "Reference" "R140"
-			(at 378.46 326.9 90)
+		(uuid "8e16b80d-4c13-5681-9241-33334aa6e047")
+		(property "Reference" "R169"
+			(at 499.11 334.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "75k 0.1%"
-			(at 378.46 333.5 90)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 341.12 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 378.46 330.2 90)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14429,7 +16013,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 330.2 90)
+			(at 499.11 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14437,8 +16021,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RT1206BRD0775KL"
-			(at 378.46 330.2 90)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14447,7 +16031,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 378.46 330.2 90)
+			(at 499.11 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14455,8 +16039,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C136882"
-			(at 378.46 330.2 90)
+		(property "LCSC" "C705780"
+			(at 499.11 337.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14465,7 +16049,145 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 330.2 90)
+			(at 499.11 337.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e17f2403-d462-5ef0-b89d-465f331278d3")
+		)
+		(pin "2"
+			(uuid "ee2b58c7-ce41-574c-a912-a149e702f122")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R169")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 337.82)
+			(xy 492.76 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bea9b28-ca4b-514d-b828-24f4603f2299")
+	)
+	(global_label "M_REF"
+		(shape passive)
+		(at 492.76 337.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3e88b8c0-e8a4-5ee6-a705-1e1776e520dd")
+	)
+	(wire
+		(pts
+			(xy 502.92 337.82)
+			(xy 505.46 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f69bc969-614b-5577-84a7-feec62950cb0")
+	)
+	(global_label "P_REF"
+		(shape passive)
+		(at 505.46 337.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f32eda5a-be4a-5bbf-9a52-98eefdf3883c")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 450.85 349.25 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "72983d40-256c-5929-8115-88baa10ece81")
+		(property "Reference" "R140"
+			(at 450.85 345.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "51k 0.1%"
+			(at 450.85 352.55 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 450.85 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 450.85 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT1206BRD0751KL"
+			(at 450.85 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 450.85 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C870779"
+			(at 450.85 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 450.85 349.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14490,8 +16212,8 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 330.2)
-			(xy 372.11 330.2)
+			(xy 447.04 349.25)
+			(xy 444.5 349.25)
 		)
 		(stroke
 			(width 0)
@@ -14499,9 +16221,9 @@
 		)
 		(uuid "8131534f-00a9-5399-bfd3-9c194f813edb")
 	)
-	(global_label "P_BIAS"
+	(global_label "M_BIAS"
 		(shape passive)
-		(at 372.11 330.2 180)
+		(at 444.5 349.25 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14512,8 +16234,8 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 330.2)
-			(xy 384.81 330.2)
+			(xy 454.66 349.25)
+			(xy 457.2 349.25)
 		)
 		(stroke
 			(width 0)
@@ -14523,7 +16245,7 @@
 	)
 	(global_label "E_BIAS"
 		(shape passive)
-		(at 384.81 330.2 0)
+		(at 457.2 349.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14531,6 +16253,144 @@
 			(justify left)
 		)
 		(uuid "80b3cfac-404a-526e-b509-0aff8e1616ae")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 499.11 349.25 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b31c0a5e-3479-5931-bebc-1b2a23dbde06")
+		(property "Reference" "R170"
+			(at 499.11 345.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "49.9k 0.1%"
+			(at 499.11 352.55 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 499.11 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RT0603BRD0749K9L"
+			(at 499.11 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 499.11 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C705780"
+			(at 499.11 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 499.11 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "72d96a47-3736-5e37-9d05-f19889816648")
+		)
+		(pin "2"
+			(uuid "0856c33b-c78f-51e8-9f25-a8cdc7def043")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "R170")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.3 349.25)
+			(xy 492.76 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a895d239-1315-57e4-85fa-5cafbb46df51")
+	)
+	(global_label "P_BIAS"
+		(shape passive)
+		(at 492.76 349.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f1d900de-cbbb-5619-becd-762af2f70ec6")
+	)
+	(wire
+		(pts
+			(xy 502.92 349.25)
+			(xy 505.46 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb4e4e60-27d5-5d37-8dbb-d34cbf2398a2")
+	)
+	(global_label "M_BIAS"
+		(shape passive)
+		(at 505.46 349.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c032a5fb-fdf3-595c-8f47-bb1bc8626870")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -14677,9 +16537,9 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
-		(uuid "882219d4-a537-56bf-b6ee-f9194ae5fd5c")
-		(property "Reference" "C52"
+		(dnp yes)
+		(uuid "d7d360ba-d7fc-5327-85fa-4c633a6657d3")
+		(property "Reference" "C103"
 			(at 378.46 141.48 90)
 			(effects
 				(font
@@ -14687,7 +16547,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "100u 6.3V"
 			(at 378.46 148.08 90)
 			(effects
 				(font
@@ -14695,7 +16555,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 378.46 144.78 90)
 			(effects
 				(font
@@ -14713,34 +16573,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
-			(at 378.46 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fabricante" "Samsung"
-			(at 378.46 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 378.46 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Proveedor" "LCSC"
+		(property "Nota" "Reserva: montar si medir muestra ruido lento por C51"
 			(at 378.46 144.78 90)
 			(effects
 				(font
@@ -14750,15 +16583,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b2c1508-23bb-5cce-8e12-dbfbd81d11a4")
+			(uuid "4c1dd44d-106d-54c9-b032-67a2007dd6a1")
 		)
 		(pin "2"
-			(uuid "227793e5-39f5-5362-b3ff-714a80bd9ba1")
+			(uuid "d88403aa-1fca-5633-937b-eea25ba1b966")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C52")
+					(reference "C103")
 					(unit 1)
 				)
 			)
@@ -14773,9 +16606,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "55338d2c-f7be-51f6-ad96-177e6fe42461")
+		(uuid "c741e897-df17-5032-a872-f9584ec5b0f8")
 	)
-	(global_label "VCAP2"
+	(global_label "VCAP1"
 		(shape passive)
 		(at 372.11 144.78 180)
 		(effects
@@ -14784,7 +16617,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dc7014b2-561c-540e-8b72-a58d3aadf9b0")
+		(uuid "4fbc4f22-b92c-5a91-9b62-92698f0f978e")
 	)
 	(wire
 		(pts
@@ -14795,7 +16628,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83805a97-c75f-5efc-8ba3-ab294be696db")
+		(uuid "bf2c0746-e387-5d8a-96c2-64faba764c0e")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -14806,7 +16639,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5673dbf5-17f0-583b-9d69-2c16903d2beb")
+		(uuid "d9f8d85b-b799-5ce7-813a-8bd98abf0b9b")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -14816,8 +16649,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "62efbf07-faea-57f1-a8f9-0669f500ff67")
-		(property "Reference" "C53"
+		(uuid "882219d4-a537-56bf-b6ee-f9194ae5fd5c")
+		(property "Reference" "C52"
 			(at 330.2 152.91 90)
 			(effects
 				(font
@@ -14888,15 +16721,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "a538995d-1bdc-5eb2-8e74-939155b1cc04")
+			(uuid "0b2c1508-23bb-5cce-8e12-dbfbd81d11a4")
 		)
 		(pin "2"
-			(uuid "2a8605d7-a9ad-5a96-bb88-7b4f98ec760a")
+			(uuid "227793e5-39f5-5362-b3ff-714a80bd9ba1")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C53")
+					(reference "C52")
 					(unit 1)
 				)
 			)
@@ -14911,9 +16744,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b0b6649b-b8f3-57d2-a4f9-06f86dbbb443")
+		(uuid "55338d2c-f7be-51f6-ad96-177e6fe42461")
 	)
-	(global_label "VCAP3"
+	(global_label "VCAP2"
 		(shape passive)
 		(at 323.85 156.21 180)
 		(effects
@@ -14922,7 +16755,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9ccad601-7851-58ff-b842-e6678f98d7c3")
+		(uuid "dc7014b2-561c-540e-8b72-a58d3aadf9b0")
 	)
 	(wire
 		(pts
@@ -14933,7 +16766,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa6ce33a-52b2-588a-90e1-fcf2c216f1e3")
+		(uuid "83805a97-c75f-5efc-8ba3-ab294be696db")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -14944,7 +16777,7 @@
 			)
 			(justify left)
 		)
-		(uuid "51ecfbc0-4ded-5ad9-b5d9-39ca881803ac")
+		(uuid "5673dbf5-17f0-583b-9d69-2c16903d2beb")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -14954,8 +16787,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e1a836ed-7d05-5ef7-93c1-deaab95bf1cb")
-		(property "Reference" "C54"
+		(uuid "62efbf07-faea-57f1-a8f9-0669f500ff67")
+		(property "Reference" "C53"
 			(at 378.46 152.91 90)
 			(effects
 				(font
@@ -14963,7 +16796,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 378.46 159.51 90)
 			(effects
 				(font
@@ -14989,7 +16822,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 378.46 156.21 90)
 			(effects
 				(font
@@ -14998,7 +16831,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 378.46 156.21 90)
 			(effects
 				(font
@@ -15007,7 +16840,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C15849"
 			(at 378.46 156.21 90)
 			(effects
 				(font
@@ -15026,15 +16859,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "285c6613-50af-556e-9b49-90407c35b5b6")
+			(uuid "a538995d-1bdc-5eb2-8e74-939155b1cc04")
 		)
 		(pin "2"
-			(uuid "4bbbf64e-82f9-57de-97ff-21eff2172241")
+			(uuid "2a8605d7-a9ad-5a96-bb88-7b4f98ec760a")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C54")
+					(reference "C53")
 					(unit 1)
 				)
 			)
@@ -15049,7 +16882,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ced2e651-9543-5190-a6c1-8dbe9d0f496a")
+		(uuid "b0b6649b-b8f3-57d2-a4f9-06f86dbbb443")
 	)
 	(global_label "VCAP3"
 		(shape passive)
@@ -15060,7 +16893,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c8892b81-d770-53a5-8c8d-070432e50d6e")
+		(uuid "9ccad601-7851-58ff-b842-e6678f98d7c3")
 	)
 	(wire
 		(pts
@@ -15071,7 +16904,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b3f77c63-3490-5061-84cc-a16d005fe7f5")
+		(uuid "fa6ce33a-52b2-588a-90e1-fcf2c216f1e3")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -15082,7 +16915,7 @@
 			)
 			(justify left)
 		)
-		(uuid "74cb9fa9-3444-5045-97e8-86ebbd5e0a56")
+		(uuid "51ecfbc0-4ded-5ad9-b5d9-39ca881803ac")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -15092,8 +16925,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eb946b72-c60c-562b-8616-5f555de826d7")
-		(property "Reference" "C55"
+		(uuid "e1a836ed-7d05-5ef7-93c1-deaab95bf1cb")
+		(property "Reference" "C54"
 			(at 330.2 164.34 90)
 			(effects
 				(font
@@ -15101,7 +16934,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "100n"
 			(at 330.2 170.94 90)
 			(effects
 				(font
@@ -15127,7 +16960,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 330.2 167.64 90)
 			(effects
 				(font
@@ -15136,7 +16969,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Samsung"
+		(property "Fabricante" "Yageo"
 			(at 330.2 167.64 90)
 			(effects
 				(font
@@ -15145,7 +16978,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C14663"
 			(at 330.2 167.64 90)
 			(effects
 				(font
@@ -15156,6 +16989,144 @@
 		)
 		(property "Proveedor" "LCSC"
 			(at 330.2 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "285c6613-50af-556e-9b49-90407c35b5b6")
+		)
+		(pin "2"
+			(uuid "4bbbf64e-82f9-57de-97ff-21eff2172241")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "C54")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 326.39 167.64)
+			(xy 323.85 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ced2e651-9543-5190-a6c1-8dbe9d0f496a")
+	)
+	(global_label "VCAP3"
+		(shape passive)
+		(at 323.85 167.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c8892b81-d770-53a5-8c8d-070432e50d6e")
+	)
+	(wire
+		(pts
+			(xy 334.01 167.64)
+			(xy 336.55 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3f77c63-3490-5061-84cc-a16d005fe7f5")
+	)
+	(global_label "-2V5A"
+		(shape passive)
+		(at 336.55 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "74cb9fa9-3444-5045-97e8-86ebbd5e0a56")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 378.46 167.64 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb946b72-c60c-562b-8616-5f555de826d7")
+		(property "Reference" "C55"
+			(at 378.46 164.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 378.46 170.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 378.46 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 378.46 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Samsung"
+			(at 378.46 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 378.46 167.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15180,8 +17151,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 167.64)
-			(xy 323.85 167.64)
+			(xy 374.65 167.64)
+			(xy 372.11 167.64)
 		)
 		(stroke
 			(width 0)
@@ -15191,7 +17162,7 @@
 	)
 	(global_label "VCAP4"
 		(shape passive)
-		(at 323.85 167.64 180)
+		(at 372.11 167.64 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15202,8 +17173,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 167.64)
-			(xy 336.55 167.64)
+			(xy 382.27 167.64)
+			(xy 384.81 167.64)
 		)
 		(stroke
 			(width 0)
@@ -15213,7 +17184,7 @@
 	)
 	(global_label "-2V5A"
 		(shape passive)
-		(at 336.55 167.64 0)
+		(at 384.81 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15224,7 +17195,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 378.46 167.64 90)
+		(at 330.2 179.07 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15232,7 +17203,7 @@
 		(dnp no)
 		(uuid "ec73ee27-1a68-5d54-b80c-655399ec0eb3")
 		(property "Reference" "C56"
-			(at 378.46 164.34 90)
+			(at 330.2 175.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15240,7 +17211,7 @@
 			)
 		)
 		(property "Value" "22u 25V"
-			(at 378.46 170.94 90)
+			(at 330.2 182.37 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15248,7 +17219,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15257,7 +17228,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15266,7 +17237,7 @@
 			)
 		)
 		(property "Nota" "La ficha pide 10 uF reales a 4,5 V: este conserva 16"
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15275,7 +17246,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER71E226KE15L"
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15284,7 +17255,7 @@
 			)
 		)
 		(property "Fabricante" "Murata"
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15293,7 +17264,7 @@
 			)
 		)
 		(property "LCSC" "C21397"
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15302,7 +17273,7 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 378.46 167.64 90)
+			(at 330.2 179.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15327,144 +17298,6 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 167.64)
-			(xy 372.11 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d065a2d0-da82-5637-a924-2f9e99e2fe77")
-	)
-	(global_label "VREFP"
-		(shape passive)
-		(at 372.11 167.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8454798d-0ae9-5b30-b75f-26cdcffcdfbf")
-	)
-	(wire
-		(pts
-			(xy 382.27 167.64)
-			(xy 384.81 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23cf8e24-c785-5393-ac2d-e3504393ab60")
-	)
-	(global_label "-2V5A"
-		(shape passive)
-		(at 384.81 167.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1d9f4782-fe5f-5073-b942-dd049a0c5423")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 330.2 179.07 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7c40a9d1-2a84-53d3-93a4-c3e9bf54cecf")
-		(property "Reference" "C57"
-			(at 330.2 175.77 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100n"
-			(at 330.2 182.37 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 330.2 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 330.2 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 330.2 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fabricante" "Yageo"
-			(at 330.2 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C14663"
-			(at 330.2 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Proveedor" "LCSC"
-			(at 330.2 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e63cbe90-f97a-5668-acdd-395e119d7e78")
-		)
-		(pin "2"
-			(uuid "321b3e5d-b3e3-5b25-8b1b-46d989b06e6b")
-		)
-		(instances
-			(project "PinaEEG"
-				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C57")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
 			(xy 326.39 179.07)
 			(xy 323.85 179.07)
 		)
@@ -15472,7 +17305,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bae64162-2a1f-5dde-8bbd-7cbc7a9dedae")
+		(uuid "d065a2d0-da82-5637-a924-2f9e99e2fe77")
 	)
 	(global_label "VREFP"
 		(shape passive)
@@ -15483,7 +17316,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fa01a313-ba01-50d0-8a85-669cc946f040")
+		(uuid "8454798d-0ae9-5b30-b75f-26cdcffcdfbf")
 	)
 	(wire
 		(pts
@@ -15494,7 +17327,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "afb40a5c-7a2f-57ff-91a6-573b8376ed7c")
+		(uuid "23cf8e24-c785-5393-ac2d-e3504393ab60")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -15505,7 +17338,7 @@
 			)
 			(justify left)
 		)
-		(uuid "73eb7088-f9fe-5442-af04-5c672265dc11")
+		(uuid "1d9f4782-fe5f-5073-b942-dd049a0c5423")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -15515,8 +17348,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bbfb66a1-aef7-5e75-9918-b3d1b1d5fe83")
-		(property "Reference" "C58"
+		(uuid "7c40a9d1-2a84-53d3-93a4-c3e9bf54cecf")
+		(property "Reference" "C57"
 			(at 378.46 175.77 90)
 			(effects
 				(font
@@ -15524,7 +17357,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "100n"
 			(at 378.46 182.37 90)
 			(effects
 				(font
@@ -15550,7 +17383,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 378.46 179.07 90)
 			(effects
 				(font
@@ -15559,7 +17392,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Samsung"
+		(property "Fabricante" "Yageo"
 			(at 378.46 179.07 90)
 			(effects
 				(font
@@ -15568,7 +17401,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C14663"
 			(at 378.46 179.07 90)
 			(effects
 				(font
@@ -15587,15 +17420,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "15752ff4-f7fb-5da8-9b82-26085d4724f1")
+			(uuid "e63cbe90-f97a-5668-acdd-395e119d7e78")
 		)
 		(pin "2"
-			(uuid "1b3d2930-48e6-5313-927d-1d0f5d24dd9e")
+			(uuid "321b3e5d-b3e3-5b25-8b1b-46d989b06e6b")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C58")
+					(reference "C57")
 					(unit 1)
 				)
 			)
@@ -15610,9 +17443,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c4e8e01b-648c-5d24-8bf8-34c01b6cda4b")
+		(uuid "bae64162-2a1f-5dde-8bbd-7cbc7a9dedae")
 	)
-	(global_label "+2V5A"
+	(global_label "VREFP"
 		(shape passive)
 		(at 372.11 179.07 180)
 		(effects
@@ -15621,7 +17454,7 @@
 			)
 			(justify right)
 		)
-		(uuid "71702869-b114-5979-b631-eb6a7a654ea0")
+		(uuid "fa01a313-ba01-50d0-8a85-669cc946f040")
 	)
 	(wire
 		(pts
@@ -15632,7 +17465,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "91378f4c-6c63-5bce-81a8-44422c1a8b46")
+		(uuid "afb40a5c-7a2f-57ff-91a6-573b8376ed7c")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -15643,7 +17476,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4dfcd819-097a-5e87-a69b-10782676c26c")
+		(uuid "73eb7088-f9fe-5442-af04-5c672265dc11")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -15653,8 +17486,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c05b286f-9b2e-5703-8933-a10ef686cb9a")
-		(property "Reference" "C59"
+		(uuid "bbfb66a1-aef7-5e75-9918-b3d1b1d5fe83")
+		(property "Reference" "C58"
 			(at 330.2 187.2 90)
 			(effects
 				(font
@@ -15662,7 +17495,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 330.2 193.8 90)
 			(effects
 				(font
@@ -15688,7 +17521,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 330.2 190.5 90)
 			(effects
 				(font
@@ -15697,7 +17530,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 330.2 190.5 90)
 			(effects
 				(font
@@ -15706,7 +17539,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C15849"
 			(at 330.2 190.5 90)
 			(effects
 				(font
@@ -15725,15 +17558,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9218604-1c7f-5ea6-9702-0dd0ab5eeaa3")
+			(uuid "15752ff4-f7fb-5da8-9b82-26085d4724f1")
 		)
 		(pin "2"
-			(uuid "52681d76-7f64-5b31-a176-f4ea21178706")
+			(uuid "1b3d2930-48e6-5313-927d-1d0f5d24dd9e")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C59")
+					(reference "C58")
 					(unit 1)
 				)
 			)
@@ -15748,7 +17581,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8b57e6e6-e051-5d64-b9df-73f9ab053c99")
+		(uuid "c4e8e01b-648c-5d24-8bf8-34c01b6cda4b")
 	)
 	(global_label "+2V5A"
 		(shape passive)
@@ -15759,7 +17592,7 @@
 			)
 			(justify right)
 		)
-		(uuid "21d42825-02f9-5954-ab8a-7ca2679d7ef5")
+		(uuid "71702869-b114-5979-b631-eb6a7a654ea0")
 	)
 	(wire
 		(pts
@@ -15770,7 +17603,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b98fa1be-11e0-5916-a2de-bdf47b31edbf")
+		(uuid "91378f4c-6c63-5bce-81a8-44422c1a8b46")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -15781,7 +17614,7 @@
 			)
 			(justify left)
 		)
-		(uuid "062e0d59-b334-5ceb-ab7c-88e5b377c9ba")
+		(uuid "4dfcd819-097a-5e87-a69b-10782676c26c")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -15791,8 +17624,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "80d98623-c9be-5308-9e38-c7227add1327")
-		(property "Reference" "C60"
+		(uuid "c05b286f-9b2e-5703-8933-a10ef686cb9a")
+		(property "Reference" "C59"
 			(at 378.46 187.2 90)
 			(effects
 				(font
@@ -15800,7 +17633,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "100n"
 			(at 378.46 193.8 90)
 			(effects
 				(font
@@ -15826,7 +17659,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 378.46 190.5 90)
 			(effects
 				(font
@@ -15835,7 +17668,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Samsung"
+		(property "Fabricante" "Yageo"
 			(at 378.46 190.5 90)
 			(effects
 				(font
@@ -15844,7 +17677,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C14663"
 			(at 378.46 190.5 90)
 			(effects
 				(font
@@ -15863,15 +17696,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "e6b8bd28-22e2-5f23-b045-4da72edfbcb7")
+			(uuid "f9218604-1c7f-5ea6-9702-0dd0ab5eeaa3")
 		)
 		(pin "2"
-			(uuid "a93369d2-b98e-5604-8cbc-e56aecd9cc44")
+			(uuid "52681d76-7f64-5b31-a176-f4ea21178706")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C60")
+					(reference "C59")
 					(unit 1)
 				)
 			)
@@ -15886,7 +17719,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d1b14cc7-88a6-50a1-af5f-f8a6ea7d4efd")
+		(uuid "8b57e6e6-e051-5d64-b9df-73f9ab053c99")
 	)
 	(global_label "+2V5A"
 		(shape passive)
@@ -15897,7 +17730,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7c12cf6a-9f66-5846-8753-6feb4659ddaf")
+		(uuid "21d42825-02f9-5954-ab8a-7ca2679d7ef5")
 	)
 	(wire
 		(pts
@@ -15908,7 +17741,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c635d4a6-d814-5c74-8bbf-67b23ca41549")
+		(uuid "b98fa1be-11e0-5916-a2de-bdf47b31edbf")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -15919,7 +17752,7 @@
 			)
 			(justify left)
 		)
-		(uuid "50bd6609-dd33-515a-81c2-c4b359d46f17")
+		(uuid "062e0d59-b334-5ceb-ab7c-88e5b377c9ba")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -15929,8 +17762,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b1e1a674-bbf9-5c2b-823e-8a268b7bfe4c")
-		(property "Reference" "C61"
+		(uuid "80d98623-c9be-5308-9e38-c7227add1327")
+		(property "Reference" "C60"
 			(at 330.2 198.63 90)
 			(effects
 				(font
@@ -15938,7 +17771,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 330.2 205.23 90)
 			(effects
 				(font
@@ -15964,7 +17797,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 330.2 201.93 90)
 			(effects
 				(font
@@ -15973,7 +17806,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 330.2 201.93 90)
 			(effects
 				(font
@@ -15982,7 +17815,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C15849"
 			(at 330.2 201.93 90)
 			(effects
 				(font
@@ -16001,15 +17834,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c59c7f1-157d-5fa2-ad64-f661e23733e1")
+			(uuid "e6b8bd28-22e2-5f23-b045-4da72edfbcb7")
 		)
 		(pin "2"
-			(uuid "8e3b4656-84db-5908-9f1c-92ece294b6fa")
+			(uuid "a93369d2-b98e-5604-8cbc-e56aecd9cc44")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C61")
+					(reference "C60")
 					(unit 1)
 				)
 			)
@@ -16024,7 +17857,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "58bcb5b6-9a44-55eb-aeb2-e67a88eb5767")
+		(uuid "d1b14cc7-88a6-50a1-af5f-f8a6ea7d4efd")
 	)
 	(global_label "+2V5A"
 		(shape passive)
@@ -16035,7 +17868,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4f7022c5-b993-5156-a974-6966e80e0ccf")
+		(uuid "7c12cf6a-9f66-5846-8753-6feb4659ddaf")
 	)
 	(wire
 		(pts
@@ -16046,7 +17879,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f65f344-b952-56d8-b19f-b0e6ff00e1a7")
+		(uuid "c635d4a6-d814-5c74-8bbf-67b23ca41549")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -16057,7 +17890,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ccddc1e2-38b3-520a-a558-f40b339e7a5c")
+		(uuid "50bd6609-dd33-515a-81c2-c4b359d46f17")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -16067,8 +17900,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9584b453-78f8-568f-b835-8df292ffb06c")
-		(property "Reference" "C62"
+		(uuid "b1e1a674-bbf9-5c2b-823e-8a268b7bfe4c")
+		(property "Reference" "C61"
 			(at 378.46 198.63 90)
 			(effects
 				(font
@@ -16076,7 +17909,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "100n"
 			(at 378.46 205.23 90)
 			(effects
 				(font
@@ -16102,7 +17935,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 378.46 201.93 90)
 			(effects
 				(font
@@ -16111,7 +17944,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Samsung"
+		(property "Fabricante" "Yageo"
 			(at 378.46 201.93 90)
 			(effects
 				(font
@@ -16120,7 +17953,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C14663"
 			(at 378.46 201.93 90)
 			(effects
 				(font
@@ -16139,15 +17972,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "d24b3508-5809-5ed3-bc5c-e323ed28cbe3")
+			(uuid "7c59c7f1-157d-5fa2-ad64-f661e23733e1")
 		)
 		(pin "2"
-			(uuid "b4afbb85-9236-5ad6-878e-e69f2df622e5")
+			(uuid "8e3b4656-84db-5908-9f1c-92ece294b6fa")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C62")
+					(reference "C61")
 					(unit 1)
 				)
 			)
@@ -16162,7 +17995,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77573547-b861-5f22-a542-9ee43dcc821e")
+		(uuid "58bcb5b6-9a44-55eb-aeb2-e67a88eb5767")
 	)
 	(global_label "+2V5A"
 		(shape passive)
@@ -16173,7 +18006,7 @@
 			)
 			(justify right)
 		)
-		(uuid "42fd06c1-4c25-54ad-a13b-e5c9b86221a5")
+		(uuid "4f7022c5-b993-5156-a974-6966e80e0ccf")
 	)
 	(wire
 		(pts
@@ -16184,7 +18017,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f1889ea-0cc0-55f6-9346-fbe8005ef125")
+		(uuid "0f65f344-b952-56d8-b19f-b0e6ff00e1a7")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -16195,7 +18028,7 @@
 			)
 			(justify left)
 		)
-		(uuid "339516fd-91de-52f6-93e5-a598bcc769c9")
+		(uuid "ccddc1e2-38b3-520a-a558-f40b339e7a5c")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -16205,8 +18038,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ecfbe15e-cc3d-54d4-beba-f886d20cb9eb")
-		(property "Reference" "C63"
+		(uuid "9584b453-78f8-568f-b835-8df292ffb06c")
+		(property "Reference" "C62"
 			(at 330.2 210.06 90)
 			(effects
 				(font
@@ -16214,7 +18047,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 330.2 216.66 90)
 			(effects
 				(font
@@ -16240,7 +18073,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 330.2 213.36 90)
 			(effects
 				(font
@@ -16249,7 +18082,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 330.2 213.36 90)
 			(effects
 				(font
@@ -16258,7 +18091,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C15849"
 			(at 330.2 213.36 90)
 			(effects
 				(font
@@ -16277,15 +18110,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a593450-30e7-5d36-9391-44b737d5210a")
+			(uuid "d24b3508-5809-5ed3-bc5c-e323ed28cbe3")
 		)
 		(pin "2"
-			(uuid "1b54de32-b7a2-542f-b0a9-cc1f490d1baf")
+			(uuid "b4afbb85-9236-5ad6-878e-e69f2df622e5")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C63")
+					(reference "C62")
 					(unit 1)
 				)
 			)
@@ -16300,7 +18133,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ca8f5cc-50bb-5ed8-b8b2-c605844e41a5")
+		(uuid "77573547-b861-5f22-a542-9ee43dcc821e")
 	)
 	(global_label "+2V5A"
 		(shape passive)
@@ -16311,7 +18144,7 @@
 			)
 			(justify right)
 		)
-		(uuid "77dcc877-4dc4-596d-a2f0-bfbb34dd17ac")
+		(uuid "42fd06c1-4c25-54ad-a13b-e5c9b86221a5")
 	)
 	(wire
 		(pts
@@ -16322,7 +18155,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b2b1df1-e19c-59ec-a825-dfa8448c916a")
+		(uuid "9f1889ea-0cc0-55f6-9346-fbe8005ef125")
 	)
 	(global_label "-2V5A"
 		(shape passive)
@@ -16333,7 +18166,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3ac61ae2-adc8-5858-8997-fec4a7afbc60")
+		(uuid "339516fd-91de-52f6-93e5-a598bcc769c9")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -16343,8 +18176,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d42458f5-8985-57b5-936b-926817667eb4")
-		(property "Reference" "C101"
+		(uuid "ecfbe15e-cc3d-54d4-beba-f886d20cb9eb")
+		(property "Reference" "C63"
 			(at 378.46 210.06 90)
 			(effects
 				(font
@@ -16352,7 +18185,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "100n"
 			(at 378.46 216.66 90)
 			(effects
 				(font
@@ -16378,7 +18211,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 378.46 213.36 90)
 			(effects
 				(font
@@ -16387,7 +18220,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Samsung"
+		(property "Fabricante" "Yageo"
 			(at 378.46 213.36 90)
 			(effects
 				(font
@@ -16396,7 +18229,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C14663"
 			(at 378.46 213.36 90)
 			(effects
 				(font
@@ -16415,15 +18248,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7e1e06d4-e95d-5fe1-81ba-7205605cb102")
+			(uuid "3a593450-30e7-5d36-9391-44b737d5210a")
 		)
 		(pin "2"
-			(uuid "1cd55e90-18e3-5288-a743-48543b564ed1")
+			(uuid "1b54de32-b7a2-542f-b0a9-cc1f490d1baf")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C101")
+					(reference "C63")
 					(unit 1)
 				)
 			)
@@ -16438,7 +18271,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6de54586-48ef-5858-89aa-7fd0933605e1")
+		(uuid "6ca8f5cc-50bb-5ed8-b8b2-c605844e41a5")
 	)
 	(global_label "+2V5A"
 		(shape passive)
@@ -16449,7 +18282,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5ae0648b-9e85-54d6-9b4a-1f8fbd91ac63")
+		(uuid "77dcc877-4dc4-596d-a2f0-bfbb34dd17ac")
 	)
 	(wire
 		(pts
@@ -16460,9 +18293,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a2f86e2c-923d-5000-9425-2e5777b5e8b1")
+		(uuid "1b2b1df1-e19c-59ec-a825-dfa8448c916a")
 	)
-	(global_label "GND"
+	(global_label "-2V5A"
 		(shape passive)
 		(at 384.81 213.36 0)
 		(effects
@@ -16471,7 +18304,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1f20824e-000e-5eae-abd4-1e5d038f9bf7")
+		(uuid "3ac61ae2-adc8-5858-8997-fec4a7afbc60")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -16481,8 +18314,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cf948cfc-eb43-5301-b9a0-16b55a0ec95a")
-		(property "Reference" "C102"
+		(uuid "d42458f5-8985-57b5-936b-926817667eb4")
+		(property "Reference" "C101"
 			(at 330.2 221.49 90)
 			(effects
 				(font
@@ -16553,15 +18386,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "080d0e76-ae08-54b9-be0b-ce3d754d1db8")
+			(uuid "7e1e06d4-e95d-5fe1-81ba-7205605cb102")
 		)
 		(pin "2"
-			(uuid "ea6bf307-7da8-505c-899d-1030f6a966b3")
+			(uuid "1cd55e90-18e3-5288-a743-48543b564ed1")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C102")
+					(reference "C101")
 					(unit 1)
 				)
 			)
@@ -16576,9 +18409,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "098ab97a-bba6-5feb-bc1c-11fc8fb00f99")
+		(uuid "6de54586-48ef-5858-89aa-7fd0933605e1")
 	)
-	(global_label "-2V5A"
+	(global_label "+2V5A"
 		(shape passive)
 		(at 323.85 224.79 180)
 		(effects
@@ -16587,7 +18420,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6c4b7957-02fb-5677-b08f-21b516a0bee4")
+		(uuid "5ae0648b-9e85-54d6-9b4a-1f8fbd91ac63")
 	)
 	(wire
 		(pts
@@ -16598,7 +18431,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d07664db-8c9d-5afd-b016-e8c4e14a3ba8")
+		(uuid "a2f86e2c-923d-5000-9425-2e5777b5e8b1")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -16609,7 +18442,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9ac25fa9-eee2-5539-8de2-22b0dd28c1e4")
+		(uuid "1f20824e-000e-5eae-abd4-1e5d038f9bf7")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -16619,8 +18452,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "71449c51-f2d6-5231-92bb-f6322b9eaffd")
-		(property "Reference" "C64"
+		(uuid "cf948cfc-eb43-5301-b9a0-16b55a0ec95a")
+		(property "Reference" "C102"
 			(at 378.46 221.49 90)
 			(effects
 				(font
@@ -16691,15 +18524,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e9605dd-b75c-5032-8ac5-bd94da8bf9da")
+			(uuid "080d0e76-ae08-54b9-be0b-ce3d754d1db8")
 		)
 		(pin "2"
-			(uuid "400896d3-854f-51b9-a46d-ed9952613533")
+			(uuid "ea6bf307-7da8-505c-899d-1030f6a966b3")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
-					(reference "C64")
+					(reference "C102")
 					(unit 1)
 				)
 			)
@@ -16714,9 +18547,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cc854869-666e-5322-b611-1344f0cfe539")
+		(uuid "098ab97a-bba6-5feb-bc1c-11fc8fb00f99")
 	)
-	(global_label "ADS_DVDD"
+	(global_label "-2V5A"
 		(shape passive)
 		(at 372.11 224.79 180)
 		(effects
@@ -16725,7 +18558,7 @@
 			)
 			(justify right)
 		)
-		(uuid "70446faf-ceea-548f-bfe4-475479c61356")
+		(uuid "6c4b7957-02fb-5677-b08f-21b516a0bee4")
 	)
 	(wire
 		(pts
@@ -16736,7 +18569,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8d51392d-9710-525b-901a-1157106042fe")
+		(uuid "d07664db-8c9d-5afd-b016-e8c4e14a3ba8")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -16747,7 +18580,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4ec25255-136f-597d-804a-7a04bcd2f9d4")
+		(uuid "9ac25fa9-eee2-5539-8de2-22b0dd28c1e4")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -16757,8 +18590,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ccf7a2a9-5e5b-5c76-8a3d-4f0e974b867e")
-		(property "Reference" "C65"
+		(uuid "71449c51-f2d6-5231-92bb-f6322b9eaffd")
+		(property "Reference" "C64"
 			(at 330.2 232.92 90)
 			(effects
 				(font
@@ -16766,7 +18599,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 330.2 239.52 90)
 			(effects
 				(font
@@ -16792,7 +18625,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 330.2 236.22 90)
 			(effects
 				(font
@@ -16801,7 +18634,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fabricante" "Yageo"
+		(property "Fabricante" "Samsung"
 			(at 330.2 236.22 90)
 			(effects
 				(font
@@ -16810,7 +18643,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C15849"
 			(at 330.2 236.22 90)
 			(effects
 				(font
@@ -16821,6 +18654,144 @@
 		)
 		(property "Proveedor" "LCSC"
 			(at 330.2 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5e9605dd-b75c-5032-8ac5-bd94da8bf9da")
+		)
+		(pin "2"
+			(uuid "400896d3-854f-51b9-a46d-ed9952613533")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/e8a66d9e-2a7c-558e-99a2-c440f8ceec2f"
+					(reference "C64")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 326.39 236.22)
+			(xy 323.85 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc854869-666e-5322-b611-1344f0cfe539")
+	)
+	(global_label "ADS_DVDD"
+		(shape passive)
+		(at 323.85 236.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "70446faf-ceea-548f-bfe4-475479c61356")
+	)
+	(wire
+		(pts
+			(xy 334.01 236.22)
+			(xy 336.55 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d51392d-9710-525b-901a-1157106042fe")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 336.55 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4ec25255-136f-597d-804a-7a04bcd2f9d4")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 378.46 236.22 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ccf7a2a9-5e5b-5c76-8a3d-4f0e974b867e")
+		(property "Reference" "C65"
+			(at 378.46 232.92 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 378.46 239.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 378.46 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 378.46 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Yageo"
+			(at 378.46 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 378.46 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 378.46 236.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16845,8 +18816,8 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 236.22)
-			(xy 323.85 236.22)
+			(xy 374.65 236.22)
+			(xy 372.11 236.22)
 		)
 		(stroke
 			(width 0)
@@ -16856,7 +18827,7 @@
 	)
 	(global_label "ADS_DVDD"
 		(shape passive)
-		(at 323.85 236.22 180)
+		(at 372.11 236.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16867,8 +18838,8 @@
 	)
 	(wire
 		(pts
-			(xy 334.01 236.22)
-			(xy 336.55 236.22)
+			(xy 382.27 236.22)
+			(xy 384.81 236.22)
 		)
 		(stroke
 			(width 0)
@@ -16878,7 +18849,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 336.55 236.22 0)
+		(at 384.81 236.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19275,9 +21246,9 @@
 		)
 		(uuid "a9aef27f-11e7-57f0-82e9-6eedb730c947")
 	)
-	(text "Primera mitad: conector, 75k, protector. Seguridad, no reducir"
+	(text "Conector, 51k, 49,9k, protector, 49,9k. Seguridad: no reducir"
 		(exclude_from_sim no)
-		(at 310 252 0)
+		(at 430 190 0)
 		(effects
 			(font
 				(size 2.2 2.2)

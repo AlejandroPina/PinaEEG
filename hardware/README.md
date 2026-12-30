@@ -1,6 +1,6 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.8 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.81 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -31,17 +31,18 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 
 | Punto | Cálculo | Resultado |
 |---|---|---|
-| Corte por pilas agotadas | U3, R4 a R7 | 4,22 V (4,13 a 4,30) |
+| Corte por pilas agotadas | U3, R4 a R7 | 4,22 V (4,12 a 4,34) |
 | 3,3 V | 0,8 V × (1 + 31,6k/10k) | 3,33 V (3,25 a 3,41) |
 | VSYS | 1,24 V × (1 + 21k/10k) | 3,84 V (3,73 a 3,96) |
+| Corte por exceso en +3V3 | U16, R142 a R144 | 3,7 V (3,65 a 3,75) |
 | Corte por exceso en VSYS | 0,4 V × 11 | 4,4 V (4,24 a 4,53) |
-| Frecuencia de U4 | R14 = 25,5k, interpolado de la ficha | 800 kHz |
+| Frecuencia de U4 | R14 = 26,1k, ecuación 2 de la ficha | 800 kHz |
 | Filtro de cada canal | 1/(2π × 2 × 150k × 47 pF) | 11 kHz |
 | EN del +2,5 V | 3,85 × 27/(10 + 27) | 2,8 V (mínimo 1,7 V) |
 | EN del 3,0 V | 2,5/2 | 1,25 V (mínimo 0,9 V) |
-| Corriente de fallo por un electrodo | `calculos_v08.py` | 11 a 34 µA según la avería; ver [seguridad](../docs/seguridad_electrodos.md) |
+| Corriente de fallo por un electrodo | `calculos_v081.py` | 10 a 31 µA según la avería; ver [seguridad](../docs/seguridad_electrodos.md) |
 
-Detalle y extremos: [`calculos_v08.py`](calculos/calculos_v08.py) y [respuestas v0.8](revision/respuestas_v08.md).
+Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py) y [respuestas v0.81](revision/respuestas_v081.md).
 
 ## Placa (v0.2, desfasada)
 
@@ -63,6 +64,7 @@ Detalle y extremos: [`calculos_v08.py`](calculos/calculos_v08.py) y [respuestas 
 
 ## Condiciones para el firmware
 
+- **Autoprueba en cada encendido:** poner `OVP_TEST` (IO2) en alto con `AN_EN` activo y comprobar que las tres tensiones caen. Si no caen, no medir.
 - El ADS1299 arranca apagado. `AN_EN` enciende la parte analógica.
 - U10 desconecta las señales de control cuando el ADS1299 está apagado. No activar resistencias internas en MISO ni DRDY.
 - Activar la referencia interna de BIAS (`BIASREF_INT = 1`): el pin BIASREF está sin conectar.
@@ -71,8 +73,8 @@ Detalle y extremos: [`calculos_v08.py`](calculos/calculos_v08.py) y [respuestas 
 - **Comprobación de arranque:** a los 100 ms de activar `AN_EN`, leer IO5 (+2,5 V, dividido entre 2: 1,25 V), IO6 (−2,5 V: unos 0,98 V; con 0 V serían 1,98 V) e IO7 (3,0 V, dividido entre 2: 1,5 V). Si alguna falla, bajar `AN_EN`, avisar y no reintentar en bucle. Vigilarlas también durante la medida.
 - Después, esperar lo que pide el ADS1299 antes de soltar su reinicio, y solo entonces encender su referencia interna (`PD_REFBUF = 1`): arranca apagada.
 - Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
-- Medir impedancia solo con 6 nA, y releer el registro para comprobarlo.
-- Pilas: IO1 mide VBAT × 0,32. Avisar a unos 4,5 V y cerrar la grabación: a unos 4,2 V el equipo se apaga de golpe.
+- Medir impedancia solo con 6 nA (6 y 24 µA superan el límite de uso normal), y releer el registro para comprobarlo.
+- Pilas: IO1 mide VBAT × 1/3. Avisar a unos 4,5 V y cerrar la grabación: a unos 4,2 V el equipo se apaga de golpe.
 - `ESP_CS` arranca en bajo: ponerlo en alto después de estabilizarse el ADS1299 y antes de usar el SPI.
 - `USB_PIN` (IO16), en drenador abierto: bajarlo un momento y soltarlo hace que el PC vuelva a reconocer el equipo. Hace falta tras reiniciar el ESP32, porque el ADuM4160 mantiene la conexión.
 - IO35, IO36 e IO37 quedan libres: los usa la PSRAM del módulo.
@@ -94,12 +96,12 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 | U9, ESP32-S3-WROOM-1 | [Espressif v1.8](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), tabla 3-1 y fig. 11-1 | Coincide; 15 mm libres a la izquierda de la antena y borde de placa a la derecha |
 | J1, GCT USB4105 | [Plano rev. B4](https://gct.co/files/drawings/usb4105.pdf) | Coincide; anclajes a 2,65 mm del borde (plano: 2,60) |
 | J3, Hirose DM3AT-SF-PEJM5 | [Catálogo DM3](https://www.tme.com/Document/a83c224b06f959fbd72ccb08c9fbc272/DM3.pdf), p. 3 | Coincide; `SD_DET` baja a 0 con tarjeta |
-| Q6, AO3407A | [AOS rev. 5.1](https://www.aosmd.com/pdfs/datasheet/AO3407A.pdf), p. 1 | Patillas G, S y D correctas |
+| Q6, AO4407A | [AOS](https://www.aosmd.com/pdfs/datasheet/AO4407A.pdf), p. 1 | Patillas S 1 a 3, G 4 y D 5 a 8 |
 
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.**
-2. Rehacer la placa desde el esquema v0.8: masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
+2. Rehacer la placa desde el esquema v0.81, tras resolver los [bloqueos](revision/respuestas_v081.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador, igual que SW1, que es de patillas.
 4. Confirmar SW1 en corriente continua.
 5. Taladros bajo U9 y rotación de cada pieza en el visor del montador.
@@ -107,9 +109,9 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 ## Pruebas de banco (primer prototipo, sin personas)
 
 1. Antes de montar el ADS1299, o con fuente limitada: orden y valor de −2,5, +2,5 y 3,0 V. AVSS nunca por encima de +0,2 V.
-2. Corte a 4,2 V, sin rearranque, y vuelta al mover el interruptor. Consumo ya cortado.
+2. Corte a 4,2 V, sin rearranque, y vuelta solo al pulsar SW4. Consumo ya cortado.
 3. Pilas al revés, apagado y encendido: corriente, BAT_F y VBAT.
-4. U14 en corto provocado: VANA y tiempo de corte.
+4. U14 en corto provocado: VANA y tiempo de corte. R12 abierta: pico y duración en +3V3, sin el ESP32 montado.
 5. Q7 y Q8 averiados: temperatura de R78 y corte del ESP32.
 6. Frecuencia de U4 y ruido del ADS1299 con entradas en corto, con y sin radio, inversor y USB.
 7. Consumo y autonomía reales.

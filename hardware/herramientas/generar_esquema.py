@@ -179,39 +179,52 @@ DSI = dict(lib="Device:D", fp="Diode_SMD:D_SOD-123")
 s1 = Sheet("alimentacion", "Pilas, corte por agotamiento, 3,3 V y VSYS", "A2")
 s1.add("J2", "Connector_Generic:Conn_01x02", "4 pilas AA", 40, 45, {1: "BAT_IN", 2: "GND"},
        fp="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", MPN="B2B-XH-A(LF)(SN)", Nota="Portapilas 4xAA en serie (Keystone 2478). NiMH de cualquier marca. NO usar 14500 de litio")
-s1.add("Q6", "Transistor_FET:AO3401A", "AO3407A", 105, 45, {1: "BAT_G", 2: "BAT_P", 3: "BAT_F"}, fp=SOT, MPN="AO3407A",
+s1.add("Q6", "Transistor_FET:IRF7404", "AO4407A", 105, 45, {1: "BAT_P", 2: "BAT_P", 3: "BAT_P", 4: "BAT_G", 5: "BAT_F", 6: "BAT_F", 7: "BAT_F", 8: "BAT_F"}, fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", MPN="AO4407A",
        Nota="Pilas al reves: no conduce. Puerta con 100 ohm para que corte a tiempo")
 s1.add("SW1", "Switch:SW_SPDT", "ENCENDIDO", 170, 45, {1: "BAT_P", 2: "VBAT", 3: "SW_DIS"}, fp="pinabio:XKB_SS-12D10L5", MPN="SS-12D10L5",
-       Nota="Corta TODA la corriente de las pilas. Apagado, descarga VBAT por R107 y rearma el corte por agotamiento")
+       Nota="Corta TODA la corriente de las pilas. Apagado, descarga VBAT por R107")
 s1.add("U3", "pinabio:TPS3700DDC", "TPS3700DDC", 245, 45, {5: "VBAT", 3: "UV", 4: "OVP", 2: "GND", 1: "PWR_EN", 6: "AN_ON"}, MPN="TPS3700DDCR",
-       Nota="Canal A: corte a 4,2 V con enclavamiento. Canal B: apaga U5 si VSYS pasa de 4,4 V")
-s1.add("U4", "pinabio:TPS62933FDRL", "TPS62933FDRL", 340, 45, {3: "VBAT", 2: "PWR_EN", 1: "BK_RT", 7: "BK_SS", 4: "GND", 6: "BK_BST", 5: "BK_SW", 8: "FB_3V3"}, MPN="TPS62933FDRLR")
-s1.add("U14", "pinabio:TPS7A2401DBV", "TPS7A2401DBV", 440, 45, {1: "VBAT", 3: "PWR_EN", 2: "GND", 5: "VSYS", 4: "FB_A"}, MPN="TPS7A2401DBVR")
+       Nota="Canal A: corte a 4,2 V con enclavamiento; solo se rearma con SW4. Canal B: apaga U5 si VSYS pasa de 4,4 V")
+s1.add("U4", "pinabio:TPS62933FDRL", "TPS62933FDRL", 340, 45, {3: "VPWR", 2: None, 1: "BK_RT", 7: "BK_SS", 4: "GND", 6: "BK_BST", 5: "BK_SW", 8: "FB_3V3"}, MPN="TPS62933FDRLR", Nota="EN al aire: se activa solo (ficha, p. 20). Lo enciende y apaga U17")
+s1.add("U14", "pinabio:TPS7A2401DBV", "TPS7A2401DBV", 440, 45, {1: "VPWR", 3: "VPWR", 2: "GND", 5: "VSYS", 4: "FB_A"}, MPN="TPS7A2401DBVR")
 s1.block("Entrada: fusible, picos, pilas al reves y corte total", 10, 85)
 s1.two("F2", "1A PTC", "BAT_IN", "BAT_F"); s1.two("D12", "SMAJ12CA", "BAT_F", "GND", "Diode_SMD:D_SMA", lib="Device:D_TVS", Nota="Limita el pico al poner las pilas al reves")
 s1.two("R101", "100", "BAT_G", "GND"); s1.two("R107", "100", "SW_DIS", "GND", Nota="Descarga VBAT en unos ms al apagar")
-s1.two("C12", "10u 25V", "VBAT", "GND", C10); s1.two("C93", "10u 25V", "VBAT", "GND", C10)
-s1.two("C8", "100n", "VBAT", "GND"); s1.two("R102", "220k", "VBAT", "GND")
-s1.two("R10", "1M 1%", "VBAT", "VBAT_SNS", Nota="Medida de pilas"); s1.two("R11", "470k 1%", "VBAT_SNS", "GND")
+s1.two("C12", "10u 25V", "VBAT", "GND", C10); s1.two("C100", "100n", "VBAT", "GND", Nota="Junto a U3 y U16")
+s1.two("R102", "220k", "VBAT", "GND")
+s1.two("R10", "470k 1%", "VBAT", "VBAT_M", Nota="Medida de pilas: un tercio. Dos resistencias, para que una en corto no lleve las pilas al ESP32"); s1.two("R149", "470k 1%", "VBAT_M", "VBAT_SNS")
+s1.two("R11", "470k 1%", "VBAT_SNS", "GND")
 s1.two("C13", "100n", "VBAT_SNS", "GND"); s1.flag(10, "VBAT"); s1.flag(3, "GND")
 s1.block("Corte a 4,2 V con enclavamiento (R7)", 125, 85)
 s1.two("R5", "200k 0.1%", "VBAT", "UV"); s1.two("R6", "10k 0.1%", "UV", "GND")
 s1.two("R7", "88.7k 0.1%", "PWR_EN", "UV", Nota="Realimentacion que enclava el corte"); s1.two("R4", "100k", "VBAT", "PWR_EN")
-s1.two("C96", "10n", "UV", "GND", Nota="Ignora las caidas breves de la radio"); s1.two("C97", "100n", "VBAT", "KICK", Nota="Impulso de arranque: solo al conectar el interruptor")
+s1.two("C96", "1n", "UV", "GND", Nota="No subir: con 10n el corte reintenta en vez de quedarse apagado"); s1.two("C97", "22n", "KB", "KICK", Nota="Un solo impulso por pulsacion, aunque SW4 quede apretado")
 s1.two("R112", "1M", "KICK", "GND"); s1.two("D13", "1N4148W", "KICK", "GND", **DSI)
-s1.two("D14", "1N4148W", "KICK_K", "KICK", **DSI, Nota="No deja pasar la recuperacion de las pilas"); s1.two("R113", "22k", "KICK_K", "UV")
+s1.two("D14", "1N4148W", "KICK_K", "KICK", **DSI, Nota="Aisla el divisor tras el impulso"); s1.two("R113", "22k", "KICK_K", "UV")
 s1.block("VSYS > 4,4 V (U14 averiado): apaga lo analogico", 125, 165)
 s1.two("R111", "100k", "VSYS", "OVP"); s1.two("R114", "10k", "OVP", "GND")
 s1.two("R96", "10k", "AN_EN", "AN_ON", Nota="Permite que U3 mande sobre el ESP32"); s1.two("R17", "100k", "AN_ON", "GND")
+s1.two("D15", "1N4148W", "OVT", "OVP_TEST", **DSI, Nota="Autoprueba: el ESP32 finge un exceso y comprueba que U5 se apaga"); s1.two("R145", "100k", "OVT", "OVP")
 s1.block("3,3 V digital, a 800 kHz", 260, 85)
 s1.two("L1", "3.3u 6A", "BK_SW", "+3V3", "Inductor_SMD:L_Changjiang_FXL0530"); s1.two("C6", "100n", "BK_BST", "BK_SW")
 s1.two("R12", "31.6k 1%", "+3V3", "FB_3V3"); s1.two("R13", "10k", "FB_3V3", "GND")
 s1.two("C15", "22u 25V", "+3V3", "GND", C12); s1.two("C16", "22u 25V", "+3V3", "GND", C12)
-s1.two("R14", "25.5k 1%", "BK_RT", "GND", Nota="800 kHz: sus primeros armonicos esquivan 1,024 y 2,048 MHz del ADS1299"); s1.two("C7", "10n", "BK_SS", "GND"); s1.flag(4, "+3V3")
+s1.two("R14", "26.1k 1%", "BK_RT", "GND", Nota="801 kHz segun la ecuacion 2 de la ficha"); s1.two("C7", "10n", "BK_SS", "GND"); s1.flag(4, "+3V3")
 s1.block("VSYS = 3,85 V, solo para lo analogico", 400, 85)
 s1.two("R91", "21k 1%", "VSYS", "FB_A"); s1.two("R92", "10k", "FB_A", "GND")
 s1.two("C98", "10n", "VSYS", "FB_A", Nota="Menos ruido"); s1.two("C90", "22u", "VSYS", "GND", C10)
-s1.two("D10", "B5819W", "VBAT", "VSYS", **SCH, Nota="U14 no admite salida mayor que entrada")
+s1.two("D10", "B5819W", "VPWR", "VSYS", **SCH, Nota="U14 no admite salida mayor que entrada")
+s1.add("SW4", "Switch:SW_Push", "ARRANQUE", 60, 245, {1: "VBAT", 2: "KB"}, fp="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", MPN="TS-1187A-B-A-B",
+       Nota="Arranque manual tras encender SW1 o tras un corte. Accesible desde fuera de la caja")
+s1.add("U17", "pinabio:TPS22810DBV", "TPS22810DBV", 170, 245, {1: "VBAT", 3: "PWR_EN", 2: "GND", 6: "VPWR", 5: "VPWR", 4: "PW_CT"}, MPN="TPS22810DBVR", Nota="Alimenta U4 y U14. Quita la tension aunque alguno de ellos falle en corto")
+s1.add("U16", "pinabio:TPS3700DDC", "TPS3700DDC", 300, 245, {5: "VBAT", 3: "GND", 4: "OV3", 2: "GND", 1: None, 6: "PWR_EN"}, MPN="TPS3700DDCR", Nota="Corta y enclava si +3V3 pasa de 3,7 V. Canal A sin uso")
+s1.block("Arranque manual", 10, 275)
+s1.two("R141", "100k", "KB", "GND", Nota="Descarga C97 al soltar SW4")
+s1.block("Interruptor general de U4 y U14", 125, 275)
+s1.two("C99", "10n", "PW_CT", "GND", Nota="Rampa de unos 4,7 V/ms"); s1.two("C93", "10u 25V", "VPWR", "GND", C10); s1.two("C8", "100n", "VPWR", "GND")
+s1.block("+3V3 > 3,7 V (U4 averiado o R12 abierta): corte total", 260, 275)
+s1.two("R142", "75k 0.1%", "+3V3", "OV3"); s1.two("R143", "10k 0.1%", "OV3", "GND"); s1.two("R144", "100k", "OV3", "GND", Nota="Ajusta el umbral a 3,7 V")
+s1.add("TP27", "Connector:TestPoint", "VPWR", 495, 165, {1: "VPWR"}, fp="TestPoint:TestPoint_Pad_D1.5mm")
 for i, net in enumerate(("VBAT", "PWR_EN", "UV")):
     s1.add(f"TP{24+i}", "Connector:TestPoint", net, 420 + 25 * i, 165, {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
 
@@ -243,10 +256,10 @@ s5.two("R71", "10k", "+3V3", "USB_PIN")
 s4 = Sheet("alimentacion_analogica", "Alimentación del ADS1299: -2,5 V, +2,5 V y 3,0 V", "A2")
 s4.add("U5", "pinabio:TPS22810DBV", "TPS22810DBV", 60, 35, {1: "VSYS", 3: "AN_ON", 2: "GND", 6: "VANA", 5: "SW_QOD", 4: "SW_CT"}, MPN="TPS22810DBVR", Nota="Admite 18 V: aguanta las pilas si U14 falla en corto")
 s4.add("U11", "pinabio:LM2664M6", "LM2664M6", 165, 35, {5: "INV_IN", 4: "INV_SD", 1: "GND", 2: "VNEG", 6: "INV_CP", 3: "INV_CM"}, MPN="LM2664M6X/NOPB")
-s4.add("U12", "Regulator_Linear:TPS72325DBV", "TPS72325DBV", 265, 38, {1: "GND", 2: "VNEG_F", 3: "VANA", 4: "NR_N", 5: "N2V5_REG"}, MPN="TPS72325DBVR")
+s4.add("U12", "Regulator_Linear:TPS72325DBV", "TPS72325DBV", 265, 38, {1: "GND", 2: "VNEG_F", 3: "NEG_EN", 4: "NR_N", 5: "N2V5_REG"}, MPN="TPS72325DBVR")
 s4.add("U6", "pinabio:TPS73225DBV", "TPS73225DBV", 365, 35, {1: "VPOS_IN", 3: "POS_EN", 2: "GND", 5: "P2V5_REG", 4: "NR_P"}, MPN="TPS73225DBVR")
 s4.add("U7", "Regulator_Linear:TPS7A20xxxDBV", "TPS7A2030PDBVR", 60, 160,
-       {1: "VANA", 2: "GND", 3: "DIG_EN", 4: None, 5: "ADS_DVDD"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2030PDBVR")
+       {1: "DIG_IN", 2: "GND", 3: "DIG_EN", 4: None, 5: "ADS_DVDD"}, fp="Package_TO_SOT_SMD:SOT-23-5", MPN="TPS7A2030PDBVR")
 s4.add("Q2", "Transistor_BJT:Q_NPN_BEC", "MMBT3904", 165, 160, {1: "PERM_B", 2: "-2V5A", 3: "PERM_C"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="MMBT3904")
 s4.add("Q3", "Transistor_BJT:Q_PNP_BEC", "MMBT3906", 205, 160, {1: "PERM_PB", 2: "VANA", 3: "PERM_P"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="MMBT3906")
 s4.add("J6", "Connector_Generic:Conn_01x03", "Fuente externa +-2,5 V", 290, 160, {1: "+2V5A", 2: "GND", 3: "-2V5A"},
@@ -255,12 +268,12 @@ s4.block("Interruptor de entrada", 10, 60)
 s4.two("C17", "10u", "VSYS", "GND", C10); s4.two("C72", "22n", "SW_CT", "GND", Nota="Rampa de 2,1 V/ms")
 s4.two("R72", "2.2k 1%", "VANA", "SW_QOD", Nota="Descarga lenta: protege a U7 al apagar"); s4.two("C73", "1u", "VANA", "GND")
 s4.block("Inversor", 110, 60)
-s4.two("R73", "4.7", "VANA", "INV_IN", Nota="Retirar para parar el inversor en pruebas"); s4.two("C74", "10u", "INV_IN", "GND", C10)
+s4.two("R73", "4.7 1W", "VANA", "INV_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Retirar para parar el inversor en pruebas. 1 W: aguanta el inversor en corto"); s4.two("C74", "10u", "INV_IN", "GND", C10)
 s4.two("R74", "1k", "INV_IN", "INV_SD"); s4.two("C75", "10u", "INV_CP", "INV_CM", C10)
-s4.two("C76", "10u", "GND", "VNEG", C10); s4.two("R75", "4.7", "VNEG", "VNEG_F"); s4.two("C77", "2.2u 25V", "GND", "VNEG_F", C10, Nota="Maximo 2,2 uF en la version antigua de U12")
+s4.two("C76", "10u", "GND", "VNEG", C10); s4.two("R75", "4.7 1W", "VNEG", "VNEG_F", "Resistor_SMD:R_2512_6332Metric"); s4.two("C77", "2.2u 25V", "GND", "VNEG_F", C10, Nota="Maximo 2,2 uF en la version antigua de U12")
 s4.flag(5, "INV_IN"); s4.flag(6, "VNEG_F")
 s4.block("-2,5 V (AVSS): el doble de condensador que +2,5 V", 210, 60)
-s4.two("C78", "10n", "NR_N", "GND"); s4.two("C79", "22u", "GND", "N2V5_REG", C10)
+s4.two("R146", "47k", "VANA", "NEG_EN", Nota="EN de U12 admite 5,5 V: limita la corriente si VANA sube un instante"); s4.two("C78", "10n", "NR_N", "GND"); s4.two("C79", "22u", "GND", "N2V5_REG", C10)
 s4.two("R76", "0", "N2V5_REG", "-2V5A", Nota="Retirar para usar J6"); s4.two("C80", "22u", "GND", "-2V5A", C10)
 s4.two("R77", "2.2k 1%", "GND", "-2V5A"); s4.two("D7", "B5819W", "N2V5_REG", "VNEG_F", **SCH)
 s4.two("D6", "B5819W", "GND", "-2V5A", **SCH); s4.flag(7, "-2V5A")
@@ -271,9 +284,9 @@ s4.two("R79", "0", "P2V5_REG", "+2V5A", Nota="Retirar para usar J6"); s4.two("C8
 s4.two("R80", "2.2k 1%", "+2V5A", "GND"); s4.two("D8", "B5819W", "+2V5A", "GND", **SCH)
 s4.flag(8, "VPOS_IN"); s4.flag(9, "+2V5A")
 s4.block("3,0 V digital del ADS1299 y U10", 10, 185)
-s4.two("C86", "1u", "VANA", "GND"); s4.two("C22", "4.7u 25V", "ADS_DVDD", "GND", C10)
+s4.two("R147", "4.7 1W", "VANA", "DIG_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Filtra el pico si U14 falla en corto"); s4.two("C86", "10u", "DIG_IN", "GND", C10); s4.two("C22", "4.7u 25V", "ADS_DVDD", "GND", C10)
 s4.two("R87", "10k", "+2V5A", "DIG_EN"); s4.two("R88", "10k", "DIG_EN", "GND")
-s4.two("R89", "2.2k 1%", "ADS_DVDD", "GND"); s4.two("D9", "B5819W", "VANA", "ADS_DVDD", **SCH)
+s4.two("R89", "2.2k 1%", "ADS_DVDD", "GND"); s4.two("D9", "B5819W", "DIG_IN", "ADS_DVDD", **SCH)
 s4.block("Permiso: +2,5 V solo si ya hay -2,5 V", 110, 185)
 s4.two("R81", "100k", "GND", "PERM_B"); s4.two("R82", "56k", "PERM_B", "-2V5A")
 s4.two("R83", "47k", "PERM_C", "PERM_PB"); s4.two("R84", "100k", "VANA", "PERM_PB")
@@ -286,8 +299,12 @@ s4.two("R104", "47k", "PERM_P", "CL_T"); s4.two("C95", "100n", "CL_T", "GND")
 s4.two("R105", "47k", "CL_T", "CL_B"); s4.two("R106", "100k", "CL_B", "GND")
 s4.block("El ESP32 mide las tres tensiones y corta AN_EN si no estan bien a los 100 ms", 210, 252)
 s4.two("R115", "100k", "+2V5A", "P25_SNS"); s4.two("R116", "100k", "P25_SNS", "GND")
-s4.two("R117", "100k", "+3V3", "N25_SNS"); s4.two("R118", "150k", "N25_SNS", "-2V5A", Nota="0,98 V con -2,5 V; 1,98 V con 0 V")
+s4.two("R117", "100k", "+3V3", "N25_SNS"); s4.two("R118", "75k 0.1%", "N25_SNS", "N25_M", Nota="0,98 V con -2,5 V; 1,98 V con 0 V"); s4.two("R148", "75k 0.1%", "N25_M", "-2V5A", Nota="Dos en serie: una en corto no lleva -2,5 V al ESP32")
+s4.two("D16", "BAT54W", "N25_SNS", "GND", lib="Device:D_Schottky", fp="Diode_SMD:D_SOD-123", Nota="Con +3V3 a cero, IO6 bajaria a -1 V")
 s4.two("R119", "100k", "ADS_DVDD", "DVDD_SNS"); s4.two("R120", "100k", "DVDD_SNS", "GND")
+for c, net in (("C104", "P25_SNS"), ("C105", "N25_SNS"), ("C106", "DVDD_SNS")):
+    s4.two(c, "100n", net, "GND", Nota="El error del ADC del ESP32 se especifica con 100 nF")
+s4.flag(11, "DIG_IN")
 s4.texts.append(("Puntos de medida", 216, 185))
 for i, net in enumerate(("VSYS", "VANA", "VNEG", "VNEG_F", "VPOS_IN", "N2V5_REG", "P2V5_REG", "-2V5A", "+2V5A", "ADS_DVDD", "GND", "GND", "GND", "GND")):
     s4.add(f"TP{9+i}", "Connector:TestPoint", net, 225 + 25 * (i % 7), 208 + 25 * (i // 7), {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
@@ -323,24 +340,25 @@ s2.add("U13", "Amplifier_Operational:OPA376xxDBV", "OPA387DBV", 500, 160, {1: "R
 s2.add("TP23", "Connector:TestPoint", "REF_BUF", 540, 150, {1: "REF_BUF"}, fp="TestPoint:TestPoint_Pad_D1.5mm")
 s2.block("Electrodo activo y filtro diferencial", 10, 135)
 for n in range(1, 9):
-    s2.two(f"R{20+n}", "75k 0.1%", f"P{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "47p C0G 5%", f"IN{n}N", f"IN{n}P")
+    s2.two(f"R{20+n}", "49.9k 0.1%", f"P{n}N", f"IN{n}N"); s2.two(f"C{30+n}", "47p C0G 5%", f"IN{n}N", f"IN{n}P")
 s2.block("Segundo polo (3 a 8 sin montar) y equilibrado", 110, 135)
 for n in range(1, 9):
-    s2.two(f"R{30+n}", *(("75k 0.1%", f"P{n}P") if n < 5 else ("150k 0.1%", f"E{n}P")), f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GND", dnp=True, Nota="Equilibrado de la referencia tras medir")
+    s2.two(f"R{30+n}", *(("49.9k 0.1%", f"P{n}P") if n < 5 else ("150k 0.1%", f"E{n}P")), f"IN{n}P", dnp=n > 2); s2.two(f"C{40+n}", "por ajustar", f"IN{n}N", "GND", dnp=True, Nota="Equilibrado de la referencia tras medir")
 s2.block("Referencia y BIAS", 210, 135)
-s2.two("R39", "75k 0.1%", "P_REF", "REF_IN"); s2.two("C49", "15p C0G 5%", "REF_IN", "GND", Nota="Iguala REF con los canales; ajustar al medir")
+s2.two("R39", "49.9k 0.1%", "P_REF", "REF_IN"); s2.two("C49", "15p C0G 5%", "REF_IN", "GND", Nota="Iguala REF con los canales; ajustar al medir")
 s2.two("R90", "220", "REF_BUF", "SRB2", Nota="Estabilidad de U13"); s2.two("C89", "1p C0G", "GPIO1", "REF_IN", dnp=True, Nota="Comprobar el contacto de REF; sin simular")
 s2.two("C87", "100n", "+2V5A", "GND"); s2.two("C88", "100n", "GND", "-2V5A")
-s2.two("R40", "75k 0.1%", "BIASOUT", "P_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "100n C0G", "BIASOUT", "BIASINV", "Capacitor_SMD:C_1206_3216Metric")
-s2.block("Primera mitad: conector, 75k, protector. Seguridad, no reducir", 310, 252)
+s2.two("R40", "49.9k 0.1%", "BIASOUT", "P_BIAS", Nota="Seguridad: limita la corriente de fallo. No reducir"); s2.two("R41", "1M", "BIASOUT", "BIASINV"); s2.two("C50", "100n C0G", "BIASOUT", "BIASINV", "Capacitor_SMD:C_1206_3216Metric")
+s2.block("Conector, 51k, 49,9k, protector, 49,9k. Seguridad: no reducir", 430, 190)
 R12 = "Resistor_SMD:R_1206_3216Metric"
 for i in range(1, 9):
-    s2.two(f"R{120+i}", "75k 0.1%", f"E{i}N", f"P{i}N", R12)
+    s2.two(f"R{120+i}", "51k 0.1%", f"E{i}N", f"M{i}N", R12); s2.two(f"R{150+i}", "49.9k 0.1%", f"M{i}N", f"P{i}N")
 for i in range(1, 5):
-    s2.two(f"R{130+i}", "75k 0.1%", f"E{i}P", f"P{i}P", R12, dnp=i > 2)
-s2.two("R139", "75k 0.1%", "E_REF", "P_REF", R12); s2.two("R140", "75k 0.1%", "P_BIAS", "E_BIAS", R12)
+    s2.two(f"R{130+i}", "51k 0.1%", f"E{i}P", f"M{i}P", R12, dnp=i > 2); s2.two(f"R{160+i}", "49.9k 0.1%", f"M{i}P", f"P{i}P", dnp=i > 2)
+s2.two("R139", "51k 0.1%", "E_REF", "M_REF", R12); s2.two("R169", "49.9k 0.1%", "M_REF", "P_REF")
+s2.two("R140", "51k 0.1%", "M_BIAS", "E_BIAS", R12); s2.two("R170", "49.9k 0.1%", "P_BIAS", "M_BIAS")
 s2.block("Desacoplos del ADS1299", 310, 135)
-s2.two("C51", "100u 6.3V", "VCAP1", "-2V5A", "Capacitor_SMD:C_1206_3216Metric"); s2.two("C52", "1u", "VCAP2", "-2V5A")
+s2.two("C51", "100u 6.3V", "VCAP1", "-2V5A", "Capacitor_SMD:C_1206_3216Metric"); s2.two("C103", "100u 6.3V", "VCAP1", "-2V5A", "Capacitor_SMD:C_1206_3216Metric", dnp=True, Nota="Reserva: montar si medir muestra ruido lento por C51"); s2.two("C52", "1u", "VCAP2", "-2V5A")
 s2.two("C53", "1u", "VCAP3", "-2V5A"); s2.two("C54", "100n", "VCAP3", "-2V5A"); s2.two("C55", "1u", "VCAP4", "-2V5A")
 s2.two("C56", "22u 25V", "VREFP", "-2V5A", C12, Nota="La ficha pide 10 uF reales a 4,5 V: este conserva 16"); s2.two("C57", "100n", "VREFP", "-2V5A")
 for i in range(3):
@@ -363,7 +381,7 @@ s2.two("C71", "100n", "ADS_DVDD", "GND")
 s3 = Sheet("esp32_microsd", "ESP32-S3, microSD y servicio")
 esp = {1: "GND", 40: "GND", 41: "GND", 2: "+3V3", 3: "ESP_EN", 27: "ESP_BOOT", 13: "ESP_DN", 14: "ESP_DP",
        37: "TXD0", 36: "RXD0", 39: "VBAT_SNS", 4: "TRIG_IN", 9: "USB_PIN", 10: "AN_EN",
-       5: "P25_SNS", 6: "N25_SNS", 7: "DVDD_SNS",
+       5: "P25_SNS", 6: "N25_SNS", 7: "DVDD_SNS", 38: "OVP_TEST",
        11: "~{ESP_PWDN}", 12: "~{ESP_RST}", 17: "ESP_START", 18: "ESP_CS", 19: "ESP_MOSI", 20: "ESP_SCLK", 21: "ESP_MISO",
        22: "~{ESP_DRDY}", 23: "LED_ST", 31: "SD_CMD", 32: "SD_CLK_R", 33: "SD_D0", 34: "SD_D1", 35: "SD_D2", 24: "SD_D3",
        25: "SD_DET"}
@@ -498,7 +516,7 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.8")],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.81")],
                                 ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
@@ -507,7 +525,7 @@ def write_sheet(s, page):
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
 root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A3")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.8")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.81")],
          ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
     x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)

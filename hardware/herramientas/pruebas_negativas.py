@@ -1,0 +1,26 @@
+"""Mueve una patilla a otra red en la netlist y comprueba que verificar.py lo detecta. Uso: python pruebas_negativas.py salidas/PinaEEG.net carpeta_temporal"""
+import re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+T, S = open(sys.argv[1], encoding="utf8").read(), sys.argv[2]
+def nodo(ref, pin):
+    m = list(re.finditer(r'\(node\s+\(ref "%s"\)\s+\(pin "%s"\)(?:[^()]|\([^()]*\))*\)' % (ref, pin), T)); assert len(m) == 1, (ref, pin, len(m)); return m[0].group()
+def mueve(ref, pin, b):
+    x = nodo(ref, pin); u = T.replace(x, ""); i = u.index("(nets"); k = i + re.search(r'\(name "%s"\)' % re.escape(b), u[i:]).end(); return u[:k] + x + u[k:]
+def valor(ref, v):
+    u, n = re.subn(r'(\(ref "%s"\)\s+\(value ")[^"]*' % ref, lambda m: m.group(1) + v, T, count=1); assert n == 1, ref; return u
+RED = """J2.1 GND;Q6.1 BAT_F;Q6.4 VBAT;Q6.5 BAT_P;SW1.2 BAT_P;SW1.3 VBAT;D12.1 VBAT;U3.1 AN_ON;U3.6 PWR_EN;U3.3 OVP;R7.1 VBAT;D13.1 GND;D14.2 VBAT;C97.1 VBAT;C97.2 UV;SW4.2 KICK;SW4.1 VPWR;R141.1 VBAT
+U4.2 VBAT;U4.2 VPWR;U4.3 VBAT;U4.5 +3V3;U4.1 GND;R12.1 VPWR;U14.1 VBAT;U14.3 PWR_EN;U14.4 VSYS;D10.1 VBAT;D10.2 GND;U17.1 VPWR;U17.3 VBAT;U17.6 VBAT;U17.5 PW_CT;U16.6 AN_ON;U16.4 +3V3;U16.5 VPWR;U16.3 VBAT;R142.1 VPWR;R144.1 +3V3
+U5.3 AN_EN;R111.1 VBAT;R96.1 +3V3;D15.1 OVP_TEST;D15.2 OVP;R145.2 AN_ON;Q7.3 N2V5_REG;Q8.1 CL_G;R104.1 VANA;R78.1 VSYS;U12.3 VANA;U7.1 VANA;D9.1 VANA;C86.1 VANA;R147.1 VSYS;U15.2 ~{ADS_DRDY};U15.8 ADS_DVDD
+R118.2 -2V5A;R148.2 GND;R117.1 ADS_DVDD;D16.1 GND;D16.2 -2V5A;C105.1 -2V5A;R115.1 -2V5A;R10.2 VBAT_SNS;R149.1 VBAT;U9.38 AN_EN;U9.6 P25_SNS;U2.9 GND_USB;C56.2 GND;C51.2 GND;D1.3 -2V5A;U8.23 GND;R139.1 P_REF;R121.2 P1N;R153.1 E3N;R161.2 IN1P;R169.1 E_REF;R170.2 E_BIAS;R158.2 IN8N""".replace("\n", ";").split(";")
+VAL = "R5=100k;R14=25.5k 1%;R142=10k 0.1%;R144=10k;C99=1n;R73=4.7;R147=0;Q6=AO3407A;R10=1M 1%;R118=150k;R146=0;R121=0;R155=0;R170=75k 0.1%;R24=2.2k 1%;R40=2.2k 1%;C72=100n;C96=10n;C97=100n;R78=10;D16=B5819W".split(";")
+def prueba(c):
+    if " " in c and "=" not in c: p, b = c.split(" "); u = mueve(*p.split("."), b)
+    else: u = valor(*c.split("="))
+    f = Path(S) / ("neg_" + re.sub(r"\W", "_", c) + ".net"); f.write_text(u, encoding="utf8")
+    r = subprocess.run([sys.executable, str(Path(__file__).with_name("verificar.py")), str(f)], capture_output=True, text=True, encoding="utf8", errors="replace"); f.unlink()
+    return c, r.returncode != 0 and r.stderr.startswith("ERROR"), r.stderr.strip()[:90]
+with ThreadPoolExecutor(8) as ex: R = list(ex.map(prueba, RED + VAL))
+for c, ok, e in R:
+    if not ok: print("NO DETECTADO", c, e)
+print(f"{sum(o for _, o, _ in R)} de {len(R)} fallos provocados, detectados"); sys.exit(not all(o for _, o, _ in R))

@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - ESP32-S3, microSD y servicio")
 		(date "2026-12-30")
-		(rev "0.8")
+		(rev "0.81")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -3476,9 +3476,27 @@
 		)
 		(uuid "ce98d97e-952d-50cc-8916-c1a92f543446")
 	)
-	(no_connect
-		(at 74.93 57.15)
-		(uuid "aecb94ae-0fa1-554f-94e5-49ee7ef26c99")
+	(wire
+		(pts
+			(xy 74.93 57.15)
+			(xy 72.39 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de059bbd-28dd-5c26-b5c2-d7cfb8fc6cb2")
+	)
+	(global_label "OVP_TEST"
+		(shape passive)
+		(at 72.39 57.15 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a93df0b6-ebe5-5dbb-846b-8b557b7badaa")
 	)
 	(wire
 		(pts

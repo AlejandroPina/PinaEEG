@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista del esquema v0.8.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
+**Lista del esquema v0.81.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
 
 ## 1. Componentes principales
 
@@ -9,12 +9,12 @@
 | ADC EEG | TI ADS1299IPAGR (LCSC C476817) | 8 canales de 24 bits, 0,14 µVrms a 250 SPS y ganancia 24 | 59,6 |
 | Microcontrolador | Espressif ESP32-S3-WROOM-1-N16R8 (LCSC C2913202) | BLE y USB propio; 8 MB de PSRAM como búfer para la microSD | 5,4 |
 | Aislador USB | Analog Devices ADuM4160**BRIZ** (LCSC C660968) | *Full speed* 12 Mbit/s, 5000 Vrms, 2 MOPP hasta 276 Vrms, 8,7 mm de separación | 12,5 |
-| Corte por pilas agotadas y protección | TI TPS3700DDCR (LCSC C33002) | Dos comparadores con referencia propia | 1,4 |
-| Pilas al revés | AOS AO3407A (LCSC C15155) y SMAJ12CA (LCSC C908818) | Bloquea y limita el pico | 0,1 |
+| Corte por pilas agotadas y protección | TI TPS3700DDCR (LCSC C33002) | Dos comparadores con referencia propia. Son dos: el segundo (U16) corta si +3V3 pasa de 3,7 V | 2,8 |
+| Pilas al revés | AOS AO4407A (LCSC C16072) y SMAJ12CA (LCSC C908818) | Bloquea y limita el pico | 0,2 |
 | Interruptor | XKB SS-12D10L5 (LCSC C319012) | Corta toda la corriente; 3 A en alterna, sin dato en continua | 0,3 |
 | 3,3 V digital | TI TPS62933FDRLR (LCSC C5219272) | Reductor de frecuencia fija y ajustable, hasta 30 V | 1,1 |
 | Regulador previo analógico | TI TPS7A2401DBVR (LCSC C2693328) | 3,85 V sin ruido de conmutación | 0,2 |
-| Interruptor de la parte analógica | TI TPS22810DBVR (LCSC C205990) | Rampa y descarga; soporta 18 V | 0,5 |
+| Interruptores general (U17) y de la parte analógica (U5) | TI TPS22810DBVR (LCSC C205990) | Rampa y descarga; soporta 18 V | 1,0 |
 | Inversor | TI LM2664M6X/NOPB (LCSC C108573) | Tensión negativa a partir de VSYS | 0,3 |
 | Regulador de −2,5 V | TI TPS72325DBVR (LCSC C69932) | AVSS del ADS1299 | 1,0 |
 | Regulador de +2,5 V | TI TPS73225DBVR (LCSC C2758473) | AVDD; quedaban 816 unidades | 1,7 |
@@ -24,8 +24,8 @@
 | Búfer de control | TI SN74LVC244APWR (LCSC C7668) | Desconecta las señales del ADS1299 cuando está apagado | 0,3 |
 | Protección ESD de electrodos (4) | TI TPD4E02B04DQAR (LCSC C106794) | Bidireccional, ±3,6 V; fuga máx. 10 nA a ±2,5 V | 1,3 |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm: rojo activos, azul segundo polo, negro REF, verde BIAS | 63,3 |
-| Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 7 |
-| **Total de componentes** | | | **≈ 158** |
+| Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 8 |
+| **Total de componentes** | | | **≈ 161** |
 
 No incluye PCB, montaje, portes, IVA, aduanas, pilas, portapilas, caja, cables ni electrodos. Batería propuesta: ver el apartado 4.
 

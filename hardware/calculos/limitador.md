@@ -1,6 +1,6 @@
 # Limitador de corriente con JFET: estudio
 
-**Estado: solo simulado. No está en el esquema v0.8.** Busca menos ruido que con 150 kΩ por electrodo sin superar 50 µA si se avería el ADS1299.
+**Estado: solo simulado. No está en el esquema.** Busca menos ruido que con 150 kΩ por electrodo sin superar 50 µA si se avería el ADS1299.
 
 ```text
 electrodo -- 10k -- JFET1 -- 18k -- JFET2 -- ADS1299
@@ -18,6 +18,8 @@ Transistor MMBF4117, con los extremos de su [ficha](https://www.onsemi.com/downl
 
 Sin las resistencias de 1 MΩ, un JFET en corto deja solo los 10 kΩ útiles y pasan 445 µA.
 
-**Límites:** modelo ideal, con un 10 % de margen de temperatura supuesto. No incluye fugas, radio, descargas electrostáticas ni medidas reales. Un JFET en corto no se detecta solo, así que habría que comprobarlo en fabricación.
+**Límites:** modelo ideal, con un 10 % de margen de temperatura supuesto. No incluye fugas, radio, descargas electrostáticas ni medidas reales. Tampoco incluye el ruido lento del JFET, la deriva ni la rectificación de radio, así que el ruido calculado es optimista.
+
+**Avería oculta:** un JFET en corto solo se distingue en un sentido de la corriente y con ±1 V ([`limitador_deteccion.py`](simulacion/limitador_deteccion.py)): 25 a 32 µA frente a 11 a 21 sano. En el otro se confunde (11 a 23). Esa prueba supera 10 µA y no se puede hacer con una persona conectada. Mientras no haya otra forma de detectarlo, no es aceptable.
 
 Repetir: `python limitador.py` en `simulacion`.
