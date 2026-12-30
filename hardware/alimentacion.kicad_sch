@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Carga aislada, bloqueo, batería y 3,3 V")
 		(date "2026-12-30")
-		(rev "0.5")
+		(rev "0.6")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -1449,6 +1449,697 @@
 					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_FET:AO3401A"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3401A"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AO3401A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905)
+						(xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778)
+						(xy 3.302 1.778)
+						(xy 3.302 -1.778)
+						(xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508)
+						(xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27)
+						(xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0)
+						(xy 1.27 0.381)
+						(xy 1.27 -0.381)
+						(xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 0)
+						(xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508)
+						(xy 2.921 -0.381)
+						(xy 3.683 -0.381)
+						(xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381)
+						(xy 2.921 0.254)
+						(xy 3.683 0.254)
+						(xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3401A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Diode:BAT54C"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0.635 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BAT54C"
+				(at -6.35 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 1.905 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.diodes.com/_files/datasheets/ds11005.pdf"
+				(at -2.032 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "dual schottky barrier diode, common cathode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "schottky diode common cathode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BAT54C_0_1"
+				(polyline
+					(pts
+						(xy -3.175 -1.27)
+						(xy -3.175 1.27)
+						(xy -1.27 0)
+						(xy -3.175 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 1.27)
+						(xy -1.905 1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 0)
+						(xy 1.905 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27)
+						(xy -1.905 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27)
+						(xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy -3.81 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -0.635 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 -1.27)
+						(xy -0.635 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -1.27)
+						(xy 0.635 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27)
+						(xy 1.905 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 0.635 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.905 1.27)
+						(xy 1.905 1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 -1.27)
+						(xy 3.175 1.27)
+						(xy 1.27 0)
+						(xy 3.175 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BAT54C_1_1"
+				(pin passive line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 5.08)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4418,7 +5109,7 @@
 		)
 		(uuid "6eba90c2-e463-52d4-a480-68e80c88b24d")
 	)
-	(global_label "VBAT"
+	(global_label "BAT_IN"
 		(shape passive)
 		(at 292.1 41.91 180)
 		(effects
@@ -4472,6 +5163,350 @@
 			(justify right)
 		)
 		(uuid "d47c785f-9b10-5f3e-886a-762b6af36997")
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3401A")
+		(at 330.2 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f3eea0d3-5250-5168-96e1-3bc72ef21200")
+		(property "Reference" "Q6"
+			(at 317.5 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AO3401A"
+			(at 317.5 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3401A"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Bateria al reves: no conduce si VBAT ya ha bajado (esperar 10 s al cambiarla)"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "AOS"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15127"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 317.5 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "874264ba-9d6b-5e63-9a6b-adf21644157b")
+		)
+		(pin "2"
+			(uuid "43d8fda5-cb74-5fdb-9d2b-f818ac412ffd")
+		)
+		(pin "3"
+			(uuid "f13443ab-38c3-5169-8a43-bc08eff90c00")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "Q6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 105.41)
+			(xy 322.58 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be552e2e-921d-5d98-9add-e5e0a969ac3b")
+	)
+	(global_label "BAT_G"
+		(shape passive)
+		(at 322.58 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "62aa3396-a78d-501a-a8d2-fa9979c31a6d")
+	)
+	(wire
+		(pts
+			(xy 332.74 110.49)
+			(xy 332.74 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13ea047d-8f87-5d72-b22e-cf9d090d7413")
+	)
+	(global_label "VBAT"
+		(shape passive)
+		(at 332.74 113.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "51b956d2-6cf5-5c03-ac07-edffb4f9ebfb")
+	)
+	(wire
+		(pts
+			(xy 332.74 100.33)
+			(xy 332.74 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab839ef5-aa5a-5550-a920-faab8d422f5e")
+	)
+	(global_label "BAT_IN"
+		(shape passive)
+		(at 332.74 97.79 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "82013850-610e-5771-8269-571fb1c679c4")
+	)
+	(symbol
+		(lib_id "Diode:BAT54C")
+		(at 270.51 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fa144269-2297-52db-9940-1ba5d5979d86")
+		(property "Reference" "D11"
+			(at 270.51 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54C"
+			(at 270.51 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.diodes.com/_files/datasheets/ds11005.pdf"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "BAT54C,215"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Protege TS con la bateria al reves"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Nexperia"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C37704"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 270.51 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "56d3a85e-8efa-5501-aa95-2e7c728ea34c")
+		)
+		(pin "2"
+			(uuid "1a4987a1-8d35-534a-b4d0-86b80d81887a")
+		)
+		(pin "3"
+			(uuid "ae1aad7f-b8b0-5ab5-ab21-f8724078f508")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "D11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 262.89 105.41)
+			(xy 260.35 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a96c7f3c-5e16-5b2f-9f5d-4f252472b0ad")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 260.35 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fdf5d7bb-4b5a-5d0f-ab0c-7df35709aab6")
+	)
+	(wire
+		(pts
+			(xy 278.13 105.41)
+			(xy 280.67 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93eac0cd-93eb-55b7-a5ac-4fdedcd5676b")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 280.67 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6433456c-96c3-54fd-ae06-0a773552b1db")
+	)
+	(wire
+		(pts
+			(xy 270.51 110.49)
+			(xy 270.51 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d88911a-2e5e-5dfc-ade7-799bc45eb73b")
+	)
+	(global_label "BQ_TS"
+		(shape passive)
+		(at 270.51 113.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "43104622-56c8-532b-9b79-0b71e603b2fc")
 	)
 	(symbol
 		(lib_id "Switch:SW_SPDT")
@@ -9222,8 +10257,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "930b2eca-9679-5f31-bfb2-df7780ba890d")
-		(property "Reference" "R8"
+		(uuid "a08c0f66-ec91-5ac5-98c0-fd2fcbc04a0c")
+		(property "Reference" "R101"
 			(at 179.07 165.61 90)
 			(effects
 				(font
@@ -9231,7 +10266,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 179.07 172.21 90)
 			(effects
 				(font
@@ -9257,7 +10292,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 179.07 168.91 90)
 			(effects
 				(font
@@ -9275,7 +10310,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25804"
 			(at 179.07 168.91 90)
 			(effects
 				(font
@@ -9294,15 +10329,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9ef0e10-acec-5477-ae4c-76ddde75c4ce")
+			(uuid "5c3b7727-d06c-5a37-966c-75c33bafa11c")
 		)
 		(pin "2"
-			(uuid "cf2de9be-7024-5b91-9670-fd41b9b12069")
+			(uuid "443d476a-61bc-59a9-a547-7da27031428d")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
-					(reference "R8")
+					(reference "R101")
 					(unit 1)
 				)
 			)
@@ -9317,9 +10352,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d12fb674-f6d8-52fb-930f-d05e875eb516")
+		(uuid "8abe058d-e723-5ee2-89ab-a988dee499d2")
 	)
-	(global_label "~{PGOOD}"
+	(global_label "BAT_G"
 		(shape passive)
 		(at 172.72 168.91 180)
 		(effects
@@ -9328,7 +10363,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5b55b7ac-587b-561e-a4d1-574a82faebe7")
+		(uuid "2862aea8-c829-5499-b0aa-68eec128370a")
 	)
 	(wire
 		(pts
@@ -9339,9 +10374,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f18367db-bc12-5ea3-9079-2a28477046a6")
+		(uuid "ba1c2c31-ac41-57d0-bba2-428336d5de59")
 	)
-	(global_label "+3V3"
+	(global_label "GND"
 		(shape passive)
 		(at 185.42 168.91 0)
 		(effects
@@ -9350,7 +10385,7 @@
 			)
 			(justify left)
 		)
-		(uuid "02594480-c2c0-50ac-969f-d9b95a85d45a")
+		(uuid "e36a145f-897a-584e-a485-0793d52fa5ac")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9360,8 +10395,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3cc047f4-4aaf-5948-b029-76ff5be63cc7")
-		(property "Reference" "R10"
+		(uuid "7053285d-106e-534b-ba36-a62cfd2274f0")
+		(property "Reference" "R102"
 			(at 130.81 177.04 90)
 			(effects
 				(font
@@ -9369,7 +10404,7 @@
 				)
 			)
 		)
-		(property "Value" "1M 1%"
+		(property "Value" "47k"
 			(at 130.81 183.64 90)
 			(effects
 				(font
@@ -9395,7 +10430,7 @@
 				(hide yes)
 			)
 		)
-		(property "Nota" "Desde VANA: sin tension con el ESP32 apagado"
+		(property "Nota" "Descarga VBAT al quitar la bateria"
 			(at 130.81 180.34 90)
 			(effects
 				(font
@@ -9404,7 +10439,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0603WAF4702T5E"
 			(at 130.81 180.34 90)
 			(effects
 				(font
@@ -9422,7 +10457,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C25819"
 			(at 130.81 180.34 90)
 			(effects
 				(font
@@ -9441,15 +10476,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1cfbf38c-d572-573e-9946-541eec51d01b")
+			(uuid "246e3930-b88e-5081-b62f-03ebd1ab9e96")
 		)
 		(pin "2"
-			(uuid "73f49526-b146-5ce4-96d3-3f24e7dc798d")
+			(uuid "b5056361-757c-5ba4-bca5-492b199c4ef6")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
-					(reference "R10")
+					(reference "R102")
 					(unit 1)
 				)
 			)
@@ -9464,9 +10499,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9400d5ac-2113-5464-96e1-cc687f9b9f80")
+		(uuid "7620d83e-7bd1-5c29-8024-3fa2df1db5b4")
 	)
-	(global_label "VANA"
+	(global_label "VBAT"
 		(shape passive)
 		(at 124.46 180.34 180)
 		(effects
@@ -9475,7 +10510,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4292817e-4e59-53c9-9fdd-c5fd6daa25c7")
+		(uuid "19549ad8-c42b-5e4e-ae55-0d0a7a5e807b")
 	)
 	(wire
 		(pts
@@ -9486,9 +10521,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0831e62c-d521-5f4d-baf4-327e04a3f0cd")
+		(uuid "2eecfc4d-22ea-5cad-a9b6-f04cb89fe33f")
 	)
-	(global_label "VBAT_SNS"
+	(global_label "GND"
 		(shape passive)
 		(at 137.16 180.34 0)
 		(effects
@@ -9497,7 +10532,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f0103aae-dc66-5db3-81ad-64ff7fd30899")
+		(uuid "90689e4b-146b-59a5-b324-e7649f17b4c7")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9507,8 +10542,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6b7a70e5-9f4f-5d33-9dae-d7fb5717d724")
-		(property "Reference" "R11"
+		(uuid "930b2eca-9679-5f31-bfb2-df7780ba890d")
+		(property "Reference" "R8"
 			(at 179.07 177.04 90)
 			(effects
 				(font
@@ -9516,7 +10551,7 @@
 				)
 			)
 		)
-		(property "Value" "1M 1%"
+		(property "Value" "100k"
 			(at 179.07 183.64 90)
 			(effects
 				(font
@@ -9542,7 +10577,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 179.07 180.34 90)
 			(effects
 				(font
@@ -9560,7 +10595,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C25803"
 			(at 179.07 180.34 90)
 			(effects
 				(font
@@ -9571,6 +10606,291 @@
 		)
 		(property "Proveedor" "LCSC"
 			(at 179.07 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c9ef0e10-acec-5477-ae4c-76ddde75c4ce")
+		)
+		(pin "2"
+			(uuid "cf2de9be-7024-5b91-9670-fd41b9b12069")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 175.26 180.34)
+			(xy 172.72 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d12fb674-f6d8-52fb-930f-d05e875eb516")
+	)
+	(global_label "~{PGOOD}"
+		(shape passive)
+		(at 172.72 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5b55b7ac-587b-561e-a4d1-574a82faebe7")
+	)
+	(wire
+		(pts
+			(xy 182.88 180.34)
+			(xy 185.42 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f18367db-bc12-5ea3-9079-2a28477046a6")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 185.42 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "02594480-c2c0-50ac-969f-d9b95a85d45a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 191.77 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3cc047f4-4aaf-5948-b029-76ff5be63cc7")
+		(property "Reference" "R10"
+			(at 130.81 188.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M 1%"
+			(at 130.81 195.07 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Desde VANA: sin tension con el ESP32 apagado"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1004T5E"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 130.81 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1cfbf38c-d572-573e-9946-541eec51d01b")
+		)
+		(pin "2"
+			(uuid "73f49526-b146-5ce4-96d3-3f24e7dc798d")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 191.77)
+			(xy 124.46 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9400d5ac-2113-5464-96e1-cc687f9b9f80")
+	)
+	(global_label "VANA"
+		(shape passive)
+		(at 124.46 191.77 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4292817e-4e59-53c9-9fdd-c5fd6daa25c7")
+	)
+	(wire
+		(pts
+			(xy 134.62 191.77)
+			(xy 137.16 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0831e62c-d521-5f4d-baf4-327e04a3f0cd")
+	)
+	(global_label "VBAT_SNS"
+		(shape passive)
+		(at 137.16 191.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f0103aae-dc66-5db3-81ad-64ff7fd30899")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 179.07 191.77 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6b7a70e5-9f4f-5d33-9dae-d7fb5717d724")
+		(property "Reference" "R11"
+			(at 179.07 188.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M 1%"
+			(at 179.07 195.07 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1004T5E"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 179.07 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 191.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9595,8 +10915,8 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 180.34)
-			(xy 172.72 180.34)
+			(xy 175.26 191.77)
+			(xy 172.72 191.77)
 		)
 		(stroke
 			(width 0)
@@ -9606,7 +10926,7 @@
 	)
 	(global_label "VBAT_SNS"
 		(shape passive)
-		(at 172.72 180.34 180)
+		(at 172.72 191.77 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9617,8 +10937,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 180.34)
-			(xy 185.42 180.34)
+			(xy 182.88 191.77)
+			(xy 185.42 191.77)
 		)
 		(stroke
 			(width 0)
@@ -9628,7 +10948,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 185.42 180.34 0)
+		(at 185.42 191.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9639,7 +10959,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 130.81 191.77 90)
+		(at 130.81 203.2 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9647,7 +10967,7 @@
 		(dnp no)
 		(uuid "9deef172-37fa-5b17-8952-ce88271a6fd7")
 		(property "Reference" "C13"
-			(at 130.81 188.47 90)
+			(at 130.81 199.9 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9655,7 +10975,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 130.81 195.07 90)
+			(at 130.81 206.5 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9663,7 +10983,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 130.81 191.77 90)
+			(at 130.81 203.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9672,7 +10992,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 130.81 191.77 90)
+			(at 130.81 203.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9681,7 +11001,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 130.81 191.77 90)
+			(at 130.81 203.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9690,7 +11010,7 @@
 			)
 		)
 		(property "Fabricante" "Yageo"
-			(at 130.81 191.77 90)
+			(at 130.81 203.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9699,7 +11019,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 130.81 191.77 90)
+			(at 130.81 203.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9708,7 +11028,7 @@
 			)
 		)
 		(property "Proveedor" "LCSC"
-			(at 130.81 191.77 90)
+			(at 130.81 203.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9733,8 +11053,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 191.77)
-			(xy 124.46 191.77)
+			(xy 127 203.2)
+			(xy 124.46 203.2)
 		)
 		(stroke
 			(width 0)
@@ -9744,7 +11064,7 @@
 	)
 	(global_label "VBAT_SNS"
 		(shape passive)
-		(at 124.46 191.77 180)
+		(at 124.46 203.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9755,8 +11075,8 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 191.77)
-			(xy 137.16 191.77)
+			(xy 134.62 203.2)
+			(xy 137.16 203.2)
 		)
 		(stroke
 			(width 0)
@@ -9766,7 +11086,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 137.16 191.77 0)
+		(at 137.16 203.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)

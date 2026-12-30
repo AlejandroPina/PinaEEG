@@ -41,6 +41,14 @@ if {r for r, _ in nets["VSYS"]} != {"C11", "C14", "C17", "SW1", "TP9", "U3", "U4
     err.append("VSYS alimenta algo que el bloqueo no apaga")
 if {r for r, _ in nets["V_ISO"]} != {"C6", "C7", "C8", "PS1", "U3", "R92", "R94", "R97"}:
     err.append("V_ISO solo debe alimentar el cargador, su LED y el bloqueo")
+# Bateria: solo Q6 une el conector con VBAT; D11 protege TS y R102 descarga VBAT
+BAT = {"J2": "BAT_IN BQ_TS GND", "Q6": "BAT_G VBAT BAT_IN", "R101": "BAT_G GND", "R102": "VBAT GND", "D11": "GND GND BQ_TS"}
+for ref, ns in BAT.items():
+    for k, net in enumerate(ns.split(), 1):
+        if (ref, str(k)) not in nets[net]:
+            err.append(f"bateria: {ref}.{k} debe ir a {net}")
+if {r for r, _ in nets["BAT_IN"]} - {"TP24"} != {"J2", "Q6"} or {r for r, _ in nets["BAT_G"]} != {"Q6", "R101"}:
+    err.append("BAT_IN solo une J2 y Q6")
 for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5, 6), (3, 4), (1, 2)), 1):
     for s, pin, r in (("N", n_, 20 + i), ("P", p_, 30 + i)):
         if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or part[f"R{r}"] != {f"IN{i}{s}", f"{'E' if s == 'P' and i > 4 else 'P'}{i}{s}"}:

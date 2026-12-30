@@ -1,6 +1,6 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.5 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.6 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -98,7 +98,7 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 | U9, ESP32-S3-WROOM-1 | [Espressif v1.8](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), tabla 3-1 y fig. 11-1 | Coincide; 15 mm libres a la izquierda de la antena y borde de placa a la derecha |
 | J1, GCT USB4105 | [Plano rev. B4](https://gct.co/files/drawings/usb4105.pdf) | Coincide; anclajes a 2,65 mm del borde (plano: 2,60) |
 | J3, Hirose DM3AT-SF-PEJM5 | [Catálogo DM3](https://www.tme.com/Document/a83c224b06f959fbd72ccb08c9fbc272/DM3.pdf), p. 3 | Coincide; `SD_DET` baja a 0 con tarjeta |
-| Q1, AO3401A | [AOS rev. 3.1](https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf), p. 1 | Patillas G, S y D correctas |
+| Q6, AO3401A | [AOS rev. 3.1](https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf), p. 1 | Patillas G, S y D correctas |
 
 ## Pendiente antes de fabricar
 
@@ -110,7 +110,7 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
    Los puntos de los canales 5 a 8 (segundo polo) no tienen protección ESD.
 6. Descargas ESD entre los dos lados de la barrera.
 7. Condensadores cerámicos: comprobar cuánta capacidad pierden a su tensión de trabajo, sobre todo en los convertidores. C51 trabaja a cerca de 1,2 V, así que su pérdida debería ser pequeña.
-8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.
+8. Batería: comprobar la polaridad del cable con el rótulo de la placa, porque los conectores JST no la tienen normalizada. Q6 protege si se conecta al revés, salvo que el circuito siga cargado: esperar 10 s al cambiarla. Medir en el prototipo cuánto tarda `VBAT` en bajar de 0,5 V, con y sin cargador. Debe llevar protección y NTC de 10 kΩ. Sin NTC no carga; no montar R7 con una batería real.
 9. Modo del TPS63802: forzado a PWM, con ruido más predecible pero mayor consumo en reposo.
 10. Taladros de 0,2 mm bajo el ESP32-S3: confirmar que el fabricante los acepta sin sobrecoste.
 11. Rotación de cada pieza en el visor del montador.

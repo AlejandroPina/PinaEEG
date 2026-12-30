@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - USB de datos aislado")
 		(date "2026-12-30")
-		(rev "0.5")
+		(rev "0.6")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols

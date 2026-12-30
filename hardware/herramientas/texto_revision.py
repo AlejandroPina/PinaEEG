@@ -1,4 +1,4 @@
-"""Crea revision/PinaEEG_revision_v04.md: encargo de revisión con todas las conexiones, para pegar en un chat. Uso: python texto_revision.py"""
+"""Crea revision/PinaEEG_revision_v06.md: encargo de revisión con todas las conexiones, para pegar en un chat. Uso: python texto_revision.py"""
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -24,8 +24,8 @@ for b in re.split(r"\(net\s+\(code", t)[1:]:
         nc.append(fmt(*ps[0]))
     else:
         redes.append(f"{n}: " + ", ".join(fmt(*x) for x in sorted(ps, key=lambda x: (nat(x[0]), x[1]))))
-base = (HW / "revision/encargo_v04.md").read_text(encoding="utf8")
+base = (HW / "revision/encargo_v06.md").read_text(encoding="utf8")
 out = base + "\n## Anexo A. Valores\n\n" + "\n".join(f"- {v}: {', '.join(r)}" for v, r in val.items())
 out += "\n\n## Anexo B. Todas las conexiones\n\nFormato: red: componente.patilla(función).\n\n```text\n" + "\n".join(redes) + "\n```\n\nSin conectar a propósito: " + ", ".join(nc) + "\n"
-(HW / "revision/PinaEEG_revision_v04.md").write_text(out, encoding="utf8", newline="\n")
+(HW / "revision/PinaEEG_revision_v06.md").write_text(out, encoding="utf8", newline="\n")
 print(len(out), "caracteres;", len(comp), "componentes;", len(redes), "redes;", len(dnp), "sin montar")

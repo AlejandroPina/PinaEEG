@@ -1,8 +1,8 @@
 # Corriente de fallo en los electrodos
 
-**En el esquema v0.5: 150 kΩ en cada electrodo, REF y BIAS (75 kΩ + protector + 75 kΩ), con alimentación de ±2,5 V.** El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
+**Desde el esquema v0.5: 150 kΩ en cada electrodo, REF y BIAS (75 kΩ + protector + 75 kΩ), con alimentación de ±2,5 V.** El corte automático adicional depende del firmware, que aún no existe. Son cálculos, no medidas: [`proteccion_electrodos.py`](../hardware/calculos/proteccion_electrodos.py).
 
-## Decisión actual (esquema v0.5)
+## Decisión actual (esquemas v0.5 y v0.6)
 
 1. **150 kΩ en cada electrodo, en REF y en BIAS, repartidos a ambos lados del protector ESD.** Así ningún conector llega al circuito sin resistencia. La primera es de tamaño 1206 para soportar mejor las descargas. Cálculo con cuerpo de 0 Ω y resistencias al −1 %:
 
@@ -81,7 +81,7 @@ Leído en sus archivos de diseño el 29-12-2026. Corriente entre dos electrodos,
 | [Cerelog ESP-EEG v2](https://github.com/Cerelog-ESP-EEG/ESP-EEG) | 2 kΩ | 1.326 µA | No |
 | [HackEEG](https://github.com/starcat-io/hackeeg-shield) | 4,99 kΩ | 531 µA | No comprobado |
 | [FreeEEG32 beta](https://github.com/neuroidss/FreeEEG32-beta) | Ninguna en la placa | No calculada: depende de lo que se conecte | Sí, datos y alimentación |
-| **PinaEEG v0.5** | **150 kΩ** | **18 µA** (tope por electrodo: 35) | Sí, datos y alimentación |
+| **PinaEEG v0.6** | **150 kΩ** | **18 µA** (tope por electrodo: 35) | Sí, datos y alimentación |
 
 OpenBCI, Cerelog y PiEEG avisan de que no son productos sanitarios. Su protección principal es la batería sin conexión a la red.
 

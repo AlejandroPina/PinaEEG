@@ -184,8 +184,12 @@ s1.add("U3", "Battery_Management:BQ24074RGT", "BQ24074RGT", 245, 55,
        {13: "V_ISO", 8: "GND", 17: "GND", 4: "GND", 5: "V_ISO", 6: "GND", 12: "BQ_ILIM", 14: "BQ_TMR", 15: "BQ_ITERM",
         16: "BQ_ISET", 1: "BQ_TS", 2: "VBAT", 3: "VBAT", 10: "VSYS", 11: "VSYS", 7: "~{PGOOD}", 9: "~{CHG}"},
        MPN="BQ24074RGTR")
-s1.add("J2", "Connector_Generic:Conn_01x03", "LiPo con NTC", 300, 45, {1: "VBAT", 2: "BQ_TS", 3: "GND"},
+s1.add("J2", "Connector_Generic:Conn_01x03", "LiPo con NTC", 300, 45, {1: "BAT_IN", 2: "BQ_TS", 3: "GND"},
        fp="Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal", MPN="S3B-PH-SM4-TB")
+s1.add("Q6", "Transistor_FET:AO3401A", "AO3401A", 330, 105, {1: "BAT_G", 2: "VBAT", 3: "BAT_IN"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="AO3401A",
+       Nota="Bateria al reves: no conduce si VBAT ya ha bajado (esperar 10 s al cambiarla)")
+s1.add("D11", "Diode:BAT54C", "BAT54C", 270, 105, {1: "GND", 2: "GND", 3: "BQ_TS"}, fp="Package_TO_SOT_SMD:SOT-23", MPN="BAT54C,215",
+       Nota="Protege TS con la bateria al reves")
 s1.add("SW1", "Switch:SW_SPDT", "ENCENDIDO", 300, 75, {1: "VSYS", 2: "SW_ON", 3: "GND"},
        fp="Button_Switch_SMD:SW_SPDT_PCM12", MPN="PCM12SMTR")
 s1.add("U4", "pinabio:TPS63802DLA", "TPS63802DLA", 370, 45,
@@ -214,6 +218,7 @@ s1.two("R3", "4.7k 1%", "BQ_ILIM", "GND"); s1.two("R4", "2.2k 1%", "BQ_ISET", "G
 s1.two("R5", "3k 1%", "BQ_ITERM", "GND"); s1.two("R6", "68k 1%", "BQ_TMR", "GND")
 s1.two("R7", "10k", "BQ_TS", "GND", dnp=True, Nota="Solo si la bateria no lleva NTC")
 s1.two("C11", "10u", "VSYS", "GND", C10); s1.two("C12", "10u", "VBAT", "GND", C10)
+s1.two("R101", "10k", "BAT_G", "GND"); s1.two("R102", "47k", "VBAT", "GND", Nota="Descarga VBAT al quitar la bateria")
 s1.two("R8", "100k", "~{PGOOD}", "+3V3")
 s1.two("R10", "1M 1%", "VANA", "VBAT_SNS", Nota="Desde VANA: sin tension con el ESP32 apagado"); s1.two("R11", "1M 1%", "VBAT_SNS", "GND"); s1.two("C13", "100n", "VBAT_SNS", "GND")
 s1.block("3,3 V digital", 210, 125)
@@ -444,7 +449,7 @@ def write_sheet(s, page):
             ry, vy = p["y"] - 3.81, p["y"] + 3.81
         if p["lib"] in ("Analog_ADC:ADS1299", "RF_Module:ESP32-S3-WROOM-1", "Battery_Management:BQ24074RGT", "Connector:USB_C_Receptacle_USB2.0_16P"):
             ry, vy = p["y"] - 1.27, p["y"] + 1.27
-        fxo = -12.7 if p["ref"] in ("U1", "U10", "U13", "Q2", "Q3", "Q4", "Q5") else 0
+        fxo = -12.7 if p["ref"] in ("U1", "U10", "U13", "Q2", "Q3", "Q4", "Q5", "Q6") else 0
         flag = p["ref"].startswith("#")
         inst = ["symbol", ["lib_id", Q(p["lib"])], ["at", n(p["x"]), n(p["y"]), str(p["rot"])], ["unit", "1"],
                 ["exclude_from_sim", "no"], ["in_bom", "no" if flag or p["ref"][:2] in ("TP", "NT") else "yes"],
@@ -492,7 +497,7 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.5")],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.6")],
                                 ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
@@ -501,7 +506,7 @@ def write_sheet(s, page):
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
 root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A3")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.5")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.6")],
          ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
     x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)

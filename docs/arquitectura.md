@@ -43,7 +43,7 @@ Condiciones:
 - Analógico: ±2,5 V, como en OpenBCI Cyton. Un inversor y dos reguladores, que se encienden en orden por circuito. Detalle en [`simple.md`](../hardware/calculos/simulacion/simple.md).
 - Digital: 3,3 V en todo el rango de la LiPo, con margen para los picos de radio. La parte digital del ADS1299 tiene sus propios 3,0 V.
 - Las masas analógica y digital se unen en un solo punto (NT1).
-- Autonomía: 8 h, solo con batería: ya no se puede medir con powerbank. Con un consumo **supuesto** de 150 mA son 1200 mAh; se propone una celda de 2500 a 3000 mAh. Hay que medir el consumo real.
+- Autonomía: 8 h, solo con batería: ya no se puede medir con powerbank. Con un consumo **supuesto** de 150 mA son 1200 mAh; se propone una batería de 2400 mAh con conector, que se cambia abriendo una tapa (ver [`componentes.md`](componentes.md)). Hay que medir el consumo real.
 
 ## 4. Entradas
 

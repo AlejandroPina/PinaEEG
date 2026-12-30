@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista del esquema v0.5.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
+**Lista del esquema v0.6.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
 
 ## 1. Componentes principales
 
@@ -25,7 +25,7 @@
 | Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 7 |
 | **Total de componentes** | | | **≈ 185** |
 
-No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. La batería será una LiPo de 2500 a 3000 mAh con protección propia.
+No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. Batería propuesta: ver el apartado 4.
 
 **Avisos**
 
@@ -66,13 +66,21 @@ Son 8 canales × 3 bytes, sin contar cabeceras. A más frecuencia, más ruido y 
 
 ## 4. Carga
 
-Con el equipo siempre apagado al cargar, los 324 mA de la entrada del cargador van a la batería: una celda de 2500 mAh tarda unas 8 a 9 horas, cerca del tiempo máximo del cargador (9,1 h). Una de 3000 mAh podría no completarse: elegir 2500 mAh o subir la corriente. El puerto pide unos 410 mA (estimado).
+Con el equipo siempre apagado al cargar, los 324 mA de la entrada del cargador van a la batería: una batería de 2400 mAh tarda unas 8 horas o algo más, cerca del tiempo máximo del cargador (9,1 h). Una de 3000 mAh podría no completarse. El puerto pide unos 410 mA (estimado).
 
 El TRV 2-0511M necesita 4,5 V. Con un cable largo o un puerto flojo puede no llegar: comprobarlo en el prototipo.
 
+**Batería propuesta (sin comprar):** [LP503759 2P](https://www.lipobattery.us/iec62133-certified-lipo-battery-pack-lp503759-2p-3-7v-2400mah-8-88wh-with-protection-circuit-and-wires-50mm-and-10k-ntc-and-jst-phr-3/) de LiPol. Según su [ficha](https://www.lipobattery.us/wp-content/uploads/2022/05/LP503759-2P-2400mAh-with-JST-PHR-3.pdf): 2400 mAh, protección propia (4 a 4,5 A), NTC de 10 kΩ B3435, conector JST PHR-3 e IEC 62133-2:2017. Pedido mínimo de 5 unidades; sin precio publicado.
+
+- **Pedir al vendedor antes de comprar:** plano del conector con la posición de cada cable, certificados IEC 62133 y UN 38.3, y precio.
+- **Temperatura:** la batería pide cargarse entre 10 y 45 °C, pero con su NTC el cargador lo permite entre unos 0,5 y 51 °C. No se arregla añadiendo resistencias. Indicarlo en el manual o elegir una batería que admita 0 a 45 °C.
+- **Cambio:** apagar, quitar el USB de carga y esperar 10 segundos antes de poner la otra. No se ha encontrado cuántas conexiones aguanta el JST PH.
+
+**Protección contra batería al revés:** Q6 (AO3401A) solo deja pasar corriente con la polaridad correcta; R102 descarga el circuito al quitarla y D11 protege la entrada del NTC. En la simulación protege si la tensión interna ha bajado de 0,5 V. **No protege si se conecta al revés justo después de quitar la otra:** el cargador vería unos -4 V y podría estropearse. Por eso siguen siendo necesarios el conector polarizado y la espera. Casos en [`casos_bateria.py`](../hardware/calculos/simulacion/casos_bateria.py).
+
 ## 5. Por cerrar
 
-0. Conector o portapilas para una batería fácil de cambiar. El JST PH actual es interno y no está pensado para cambios frecuentes.
+0. Confirmar la batería y la polaridad de su conector.
 1. Fuga de la protección ESD y su efecto en potenciales lentos.
 2. Resistencias serie según la corriente de fallo admisible.
 3. Consumo real y ruido de los convertidores junto al ADS1299.
