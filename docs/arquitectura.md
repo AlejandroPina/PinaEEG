@@ -9,7 +9,7 @@
                              ║
  USB de datos ──────── [aislador USB] ─── ESP32-S3 ─── BLE y microSD
  (el PC alimenta solo su lado) ║              │ SPI
-                             ║           ADS1299 ── 150 kΩ y protección ── electrodos
+                             ║           ADS1299 ── 75 kΩ, protección, 75 kΩ ── electrodos
                              ║              │
                              ║     3,3 V, ±2,5 V y 3,0 V
                              ║              │ (se apagan si hay tensión de carga)
@@ -26,14 +26,14 @@
 | Los dos | Solo carga |
 | Un cargador en el USB de datos | No pasa nada: ese puerto no alimenta el equipo |
 
-El bloqueo es por circuito, no depende del programa, y tiene dos caminos: Q4 apaga los 3,3 V (y con ellos el ESP32) y Q5 apaga por separado la alimentación analógica. Si falla uno, la medida sigue parada. El ESP32 recibe además `~PGOOD`.
+El bloqueo es por circuito y no depende del programa. U14, un optoacoplador, mira directamente la tensión del conector de carga, antes del fusible, y apaga los 3,3 V. Q4 hace lo mismo desde la salida del DC/DC, y Q5 apaga por separado la alimentación analógica. Si se avería una pieza cualquiera (F2, PS1, U14, Q4 o Q5), la medida sigue parada. Un cable de carga enchufado sin tensión no se detecta. El ESP32 recibe además `~PGOOD`.
 
 **El bloqueo no desconecta los electrodos.** Si alguien carga con ellos puestos, lo que lo separa del cargador es el DC/DC aislado. Por eso se conserva, aunque el equipo no funcione al cargar.
 
 Condiciones:
 
 - Ningún cobre, blindaje, tornillo ni conector cruza la barrera. Son tres zonas: PC, cargador y paciente; 8 mm entre cada externa y la del paciente. Las dos externas tampoco comparten masa.
-- Aislador de datos: ADuM4160BRIZ, 5 kVrms y 2 MOPP. DC/DC: TRV 2-0511M, 5 kVAC, 2 MOPP y fuga máxima de 2 µA.
+- Aislador de datos: ADuM4160BRIZ, 5 kVrms y 2 MOPP. DC/DC: TRV 2-0511M, 5 kVAC, 2 MOPP y fuga máxima de 2 µA. Optoacoplador: VOL618A, 5 kVrms y 8 mm; su ficha no declara MOPP.
 - La microSD y la batería quedan en el lado paciente y no son accesibles durante el uso.
 - Rotular claramente los dos USB en la caja.
 - Al enchufar el cargador el corte es inmediato, igual que con el interruptor: el programa debe grabar en la microSD de forma que un corte no estropee la sesión.

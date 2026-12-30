@@ -14,24 +14,21 @@ Declara que no pudo abrir ninguna ficha. Se ha contrastado cada punto con las fi
 | Corrientes por patillas sin alimentar | **Mejora pequeña pendiente:** al apagar, MISO y DRDY del ADS1299 pueden empujar unos milisegundos hacia el ESP32 ya apagado. Propuesta: 220 Ω en serie en las dos |
 | Batería | Coincide: pack con conector polarizado, protección y NTC |
 
-### Bloqueo de carga, simulado
+### Bloqueo de carga, simulado (v0.5)
 
-Barrido de `V_ISO` de 0 a 5 V con transistores genéricos y batería a 4,2 V (`casos_bloqueo.py`).
+Barrido de la tensión del USB de carga con piezas genéricas ([`casos_bloqueo.py`](../calculos/simulacion/casos_bloqueo.py)). U5 es la alimentación analógica; al apagarse U4 también se queda sin permiso, porque lo da el ESP32.
 
-| Caso | U4 (todo) apagado desde | U5 (analógica) apagado desde |
+| Caso | U4 (todo) apagado desde | Q5 apaga U5 |
 |---|---|---|
-| 0 °C, ganancia baja | 1,27 V | 1,95 V |
-| 25 °C | 1,17 V | 1,58 V |
-| 50 °C | 1,06 V | 1,41 V |
-| Q4 abierto | no actúa | 1,58 V |
-| Q5 abierto | 1,17 V | no actúa |
-| Q4 o Q5 en corto | el equipo no enciende, o no mide | igual |
-
-El cargador no empieza hasta 3,2 V, así que el bloqueo siempre actúa antes. Si PS1 o F2 están averiados no llega tensión: ni carga ni bloquea, pero la barrera de PS1 sigue ahí.
+| 0 a 50 °C, optoacoplador al 70 % del mínimo en los extremos | 1,2 V | con PS1 en marcha |
+| F2 o PS1 averiados | 1,2 V | no; U5 cae con U4 |
+| U14 averiado | cuando arranca PS1 | con PS1 en marcha |
+| U14 y Q4 averiados | no | con PS1 en marcha |
+| U14 en corto | el equipo no enciende | igual |
 
 ## ChatGPT (30-12-2026): «pasar a placa tras corregir»
 
-Cita fichas y páginas. Contraste con las fichas, el netlist y la simulación. **Nada de esto está aplicado todavía.**
+Cita fichas y páginas. Contraste con las fichas, el netlist y la simulación. **Las propuestas están aplicadas en el esquema v0.5,** salvo la protección contra batería al revés, que espera al conector.
 
 | Punto | Resultado | Propuesta |
 |---|---|---|

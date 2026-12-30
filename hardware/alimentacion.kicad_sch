@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "PinaEEG - Carga aislada, bloqueo, batería y 3,3 V")
-		(date "2026-12-29")
-		(rev "0.4")
+		(date "2026-12-30")
+		(rev "0.5")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -2842,6 +2842,141 @@
 				)
 			)
 			(embedded_fonts no)
+		)
+		(symbol "pinabio:VOL618A"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "VOL618A"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "pinabio:Vishay_LSOP-4_VOL618A"
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.vishay.com/docs/82405/vol618a.pdf"
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Optoacoplador, 5 kVrms, 8 mm, CTR minimo 100 % a 1 mA (-3)"
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "VOL618A_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "VOL618A_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
 		)
 		(symbol "Transistor_BJT:Q_NPN_BEC"
 			(pin_names
@@ -6652,6 +6787,194 @@
 		(uuid "e9053a6c-4f89-57b4-a792-1da90bab1d49")
 	)
 	(symbol
+		(lib_id "pinabio:VOL618A")
+		(at 165.1 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "61a03d0a-d88c-5e08-9da4-47f7304dfaa8")
+		(property "Reference" "U14"
+			(at 165.1 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VOL618A-3"
+			(at 165.1 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pinabio:Vishay_LSOP-4_VOL618A"
+			(at 165.1 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/82405/vol618a.pdf"
+			(at 165.1 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "VOL618A-3T"
+			(at 165.1 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "Vishay"
+			(at 165.1 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C143757"
+			(at 165.1 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 165.1 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d7448b31-fdc2-5161-8425-955871285225")
+		)
+		(pin "2"
+			(uuid "f7b6f458-4dd9-55c4-bd78-e487cfafea25")
+		)
+		(pin "4"
+			(uuid "ad107aef-c8bb-5290-b07d-d34445d4bc9d")
+		)
+		(pin "3"
+			(uuid "9f0bb8bd-2f8c-5c5a-b286-fafba8e5e4d5")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "U14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 156.21 88.9)
+			(xy 153.67 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d8ba6b5-4747-5a70-b091-dfd51ce14e4b")
+	)
+	(global_label "OPTO_A"
+		(shape passive)
+		(at 153.67 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b06d4c49-7612-5c2a-9026-f67e1d2364e5")
+	)
+	(wire
+		(pts
+			(xy 156.21 91.44)
+			(xy 153.67 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad1a5a81-7ab5-5e6e-afc4-d941760f7837")
+	)
+	(global_label "GND_CHG"
+		(shape passive)
+		(at 153.67 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4defe36f-09cb-579e-89b7-081ac8d9c727")
+	)
+	(wire
+		(pts
+			(xy 173.99 88.9)
+			(xy 176.53 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51bdf6b8-aaec-53fe-9de5-35e4e9f6589b")
+	)
+	(global_label "PWR_EN"
+		(shape passive)
+		(at 176.53 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "585453c3-cbd8-5f72-ba53-54d72fdee6b3")
+	)
+	(wire
+		(pts
+			(xy 173.99 91.44)
+			(xy 176.53 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eef9b724-d51e-5bee-896c-59709a3d8728")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 176.53 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "afb7bf91-e490-5dc4-add0-83f2785b44c8")
+	)
+	(symbol
 		(lib_id "Transistor_BJT:Q_NPN_BEC")
 		(at 129.54 245.11 0)
 		(unit 1)
@@ -7807,6 +8130,153 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 30.48 259.08 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "96353937-5a70-5278-9513-f32ae8185e71")
+		(property "Reference" "R100"
+			(at 30.48 255.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2.2k 1%"
+			(at 30.48 262.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Antes de F2: detecta el cargador aunque fallen F2 o PS1"
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2201T5E"
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4190"
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 30.48 259.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7bef593a-c378-5d58-865a-f6051323b298")
+		)
+		(pin "2"
+			(uuid "455fea8d-c23f-5952-9885-f3efa4a114a7")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/53cd900f-2611-5afc-ac62-97fd236f3d3c"
+					(reference "R100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 26.67 259.08)
+			(xy 24.13 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9af8578-f955-55d8-bc70-439fa00b16b8")
+	)
+	(global_label "VBUS_CHG"
+		(shape passive)
+		(at 24.13 259.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8180abda-2e58-5fb9-bbba-a151ea1dc050")
+	)
+	(wire
+		(pts
+			(xy 34.29 259.08)
+			(xy 36.83 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8336899b-3aa8-54ce-975f-334295b0eaa9")
+	)
+	(global_label "OPTO_A"
+		(shape passive)
+		(at 36.83 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7841b3ab-28f2-5efb-8ff6-84722356b61f")
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 130.81 134.62 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8925,6 +9395,15 @@
 				(hide yes)
 			)
 		)
+		(property "Nota" "Desde VANA: sin tension con el ESP32 apagado"
+			(at 130.81 180.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "MPN" "0603WAF1004T5E"
 			(at 130.81 180.34 90)
 			(effects
@@ -8987,7 +9466,7 @@
 		)
 		(uuid "9400d5ac-2113-5464-96e1-cc687f9b9f80")
 	)
-	(global_label "VBAT"
+	(global_label "VANA"
 		(shape passive)
 		(at 124.46 180.34 180)
 		(effects
@@ -10306,7 +10785,7 @@
 		)
 		(uuid "63a32192-39d5-5615-81d9-778e6741296f")
 	)
-	(text "REGLA: cargando no funciona. Q4 apaga todo; Q5, por separado, la parte analógica"
+	(text "REGLA: cargando no funciona. U14 (directo del USB de carga) y Q4 apagan todo; Q5, la parte analógica"
 		(exclude_from_sim no)
 		(at 16 215 0)
 		(effects

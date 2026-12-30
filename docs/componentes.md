@@ -1,6 +1,6 @@
 # Selección de componentes
 
-**Lista del esquema v0.4.** Precios y existencias consultados el 29/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
+**Lista del esquema v0.5.** Precios y existencias consultados el 29 y 30/12/2026; hay que confirmarlos antes de comprar. El detalle del [presupuesto](../hardware/fabricacion/PRESUPUESTO.md) es todavía de la v0.2.
 
 ## 1. Componentes principales
 
@@ -23,7 +23,7 @@
 | Protección ESD de electrodos (4) | TI TPD4E02B04DQAR (LCSC C106794) | Bidireccional, ±3,6 V; fuga máx. 10 nA a ±2,5 V | 1,3 |
 | Electrodos (12) | P1 Technologies 36619 | *Touchproof* de 1,5 mm: rojo activos, azul segundo polo, negro REF, verde BIAS | 63,3 |
 | Resto | Pasivos, USB-C, microSD, botones y conectores | Ver la [lista de materiales](../hardware/salidas/BOM.csv) | 7 |
-| **Total de componentes** | | | **≈ 183** |
+| **Total de componentes** | | | **≈ 185** |
 
 No incluye PCB, montaje, portes, IVA, aduanas, batería, caja, cables ni electrodos. La batería será una LiPo de 2500 a 3000 mAh con protección propia.
 
@@ -61,6 +61,8 @@ La figura 18 del [datasheet del ADS1299](https://www.ti.com/lit/ds/symlink/ads12
 | USB, por probar | 8000 y 16000 Hz (máximo del ADS1299) | 192 y 384 kB/s |
 
 Son 8 canales × 3 bytes, sin contar cabeceras. A más frecuencia, más ruido y más datos: 250 o 500 Hz bastan para neurofeedback.
+
+- Del optoacoplador VOL618A-3T solo había 18 en LCSC: basta para el prototipo, no para una tanda.
 
 ## 4. Carga
 

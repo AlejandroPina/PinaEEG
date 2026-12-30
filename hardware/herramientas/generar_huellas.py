@@ -45,6 +45,13 @@ p += [line(-3.75, -5.26, 3.75, -5.26, "F.SilkS", .12), line(-3.75, 5.26, 3.75, 5
       '  (fp_circle (center -6.1 -4.445) (end -5.95 -4.445) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))']
 write("Texas_DW0016B_SOIC-16W_HV", "TI DW0016B SOIC-16 ancho, opcion de alto aislamiento 8.1 mm", "smd", p, (-5.7, -5.15, 5.7, 5.15), silk=False, c=0.25)
 
+# Vishay VOL618A rev. 1.9, pag. 7: 8,2 mm libres entre lados
+p = [f'  (pad "{n}" smd roundrect (at {x} {y}) (size 1.3 0.9) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1))'
+     for n, x, y in ((1, -4.75, -1.27), (2, -4.75, 1.27), (3, 4.75, 1.27), (4, 4.75, -1.27))]
+p += [line(-3.75, -2.17, 3.75, -2.17, "F.SilkS", .12), line(-3.75, 2.17, 3.75, 2.17, "F.SilkS", .12),
+      '  (fp_circle (center -5.8 -1.27) (end -5.65 -1.27) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))']
+write("Vishay_LSOP-4_VOL618A", "Vishay LSOP-4 largo, 8.2 mm entre lados. No pasar pistas por debajo", "smd", p, (-5.4, -2.05, 5.4, 2.05), silk=False, c=0.25)
+
 # Traco TRV 2M, SIP9 de una salida, plano rev. 2026-11-06. Visto desde arriba con la patilla 1 a la izquierda; sin patilla 8
 p = [f'  (pad "{n}" thru_hole {"rect" if n == 1 else "circle"} (at {x} 0) (size 1.5 1.5) (drill 0.9) (layers "*.Cu" "*.Mask"))'
      for n, x in ((1, 0), (2, 2), (7, 12), (9, 16))]

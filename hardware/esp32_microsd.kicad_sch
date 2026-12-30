@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "PinaEEG - ESP32-S3, microSD y servicio")
-		(date "2026-12-29")
-		(rev "0.4")
+		(date "2026-12-30")
+		(rev "0.5")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -2942,7 +2942,7 @@
 		)
 		(uuid "7d75324b-066a-5c91-bb60-8f18c86ce0e4")
 	)
-	(global_label "ADS_MISO"
+	(global_label "ESP_MISO"
 		(shape passive)
 		(at 72.39 85.09 180)
 		(effects
@@ -2964,7 +2964,7 @@
 		)
 		(uuid "dcb29b2e-cce7-5fbe-b29c-a570001f8ebf")
 	)
-	(global_label "~{ADS_DRDY}"
+	(global_label "~{ESP_DRDY}"
 		(shape passive)
 		(at 72.39 87.63 180)
 		(effects
@@ -3962,27 +3962,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 314.96 67.31)
-			(xy 312.42 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e39c714f-06ba-5f25-83d5-4fcf1d64680e")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 312.42 67.31 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e81ee71e-97db-50b4-b32f-b6461718df98")
+	(no_connect
+		(at 314.96 67.31)
+		(uuid "79e3d8f8-8914-5b9e-8048-6387efbfe77f")
 	)
 	(wire
 		(pts
@@ -4085,6 +4067,15 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 320.04 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "+3V3 es salida: no alimentar desde aqui"
 			(at 320.04 95.25 0)
 			(effects
 				(font
@@ -5694,6 +5685,282 @@
 			(justify left)
 		)
 		(uuid "a0caa4d8-c5ef-5f88-ba4c-ca2803358fc7")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 193.04 146.05 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4ea186fe-c807-58bc-8f87-852b9ca4e84f")
+		(property "Reference" "R19"
+			(at 193.04 142.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 193.04 149.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 193.04 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2200T5E"
+			(at 193.04 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 193.04 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22962"
+			(at 193.04 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 193.04 146.05 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f3d12800-8711-50fd-9188-4975827c2bba")
+		)
+		(pin "2"
+			(uuid "512d9b1b-a831-5951-8c84-55398ba15f92")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/6b004e70-974e-5997-ba02-e167abd4816b"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 189.23 146.05)
+			(xy 186.69 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3e20775-0d39-56b5-abab-91a8bc8d451d")
+	)
+	(global_label "ADS_MISO"
+		(shape passive)
+		(at 186.69 146.05 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b1e96c62-3f8a-564a-886d-6e9e15a62d97")
+	)
+	(wire
+		(pts
+			(xy 196.85 146.05)
+			(xy 199.39 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45c93da4-ccc3-5469-8fcc-23e33f9231be")
+	)
+	(global_label "ESP_MISO"
+		(shape passive)
+		(at 199.39 146.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1fdb0f0c-b56b-5820-a427-38ca8a3707ff")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 144.78 157.48 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "51a9b12c-b7a3-51f3-9f0a-8797ae102c7c")
+		(property "Reference" "R20"
+			(at 144.78 154.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 144.78 160.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 144.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2200T5E"
+			(at 144.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 144.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22962"
+			(at 144.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 144.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "084b5638-5356-557e-bd10-6bd78a10dab4")
+		)
+		(pin "2"
+			(uuid "2a6218ea-2cbb-5510-b9e2-b9b706a022c4")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/6b004e70-974e-5997-ba02-e167abd4816b"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 140.97 157.48)
+			(xy 138.43 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45518726-fddb-595f-8700-544f02215776")
+	)
+	(global_label "~{ADS_DRDY}"
+		(shape passive)
+		(at 138.43 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "41a156fc-8bb3-5ad1-95fd-406c9924f2db")
+	)
+	(wire
+		(pts
+			(xy 148.59 157.48)
+			(xy 151.13 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e4dbc2d-d213-51b0-b285-6c713015ee50")
+	)
+	(global_label "~{ESP_DRDY}"
+		(shape passive)
+		(at 151.13 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e3cad90d-2d1c-5766-ab6a-34f473a2541e")
 	)
 	(symbol
 		(lib_id "Device:R")

@@ -18,7 +18,7 @@ for x in sec["nets"][1:]:
             part[ref].add(name)
 # Tres zonas que solo unen los aisladores: PC (datos), cargador y lado paciente
 PC = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1", "ISO_UDP", "ISO_UDN"}
-CARGA = {"GND_CHG", "VBUS_CHG", "VCHG", "CHG_CC1", "CHG_CC2"}
+CARGA = {"GND_CHG", "VBUS_CHG", "VCHG", "CHG_CC1", "CHG_CC2", "OPTO_A"}
 err = []
 missing = (PC | CARGA) - set(nets)
 if missing:
@@ -26,16 +26,16 @@ if missing:
 zona = lambda n: "pc" if n in PC else "carga" if n in CARGA else "paciente"
 cross = {r: {zona(n) for n in s if not n.startswith("unconnected")} for r, s in part.items()}
 cross = {r: z for r, z in cross.items() if len(z) > 1}
-if cross != {"U2": {"pc", "paciente"}, "PS1": {"carga", "paciente"}}:
+if cross != {"U2": {"pc", "paciente"}, "PS1": {"carga", "paciente"}, "U14": {"carga", "paciente"}}:
     err.append(f"barrera incorrecta: {cross}")
-# Regla: con tensión en el USB de carga el equipo no funciona. Dos caminos independientes
-REGLA = {"Q4": "BLK_B1 GND PWR_EN", "Q5": "BLK_B2 GND AN_ON", "R91": "SW_ON PWR_EN", "R96": "AN_EN AN_ON", "R92": "V_ISO BLK_B1", "R93": "BLK_B1 GND",
+# Regla: con tensión en el USB de carga el equipo no funciona. U14 mira el conector; Q4 y Q5, la salida de PS1
+REGLA = {"U14": "OPTO_A GND_CHG GND PWR_EN", "R100": "VBUS_CHG OPTO_A", "F2": "VBUS_CHG VCHG", "Q4": "BLK_B1 GND PWR_EN", "Q5": "BLK_B2 GND AN_ON", "R91": "SW_ON PWR_EN", "R96": "AN_EN AN_ON", "R92": "V_ISO BLK_B1", "R93": "BLK_B1 GND",
          "R94": "V_ISO BLK_B2", "R95": "BLK_B2 GND", "SW1": "VSYS SW_ON GND", "D10": "~{CHG} LED_CHG"}
 for ref, ns in REGLA.items():
     for k, net in enumerate(ns.split(), 1):
         if (ref, str(k)) not in nets[net]:
             err.append(f"bloqueo de carga: {ref}.{k} debe ir a {net}")
-if {r for r, _ in nets["PWR_EN"]} != {"Q4", "R91", "R14", "U4"} or {r for r, _ in nets["AN_ON"]} != {"Q5", "R96", "U5"}:
+if {r for r, _ in nets["PWR_EN"]} != {"Q4", "U14", "R91", "R14", "U4"} or {r for r, _ in nets["AN_ON"]} != {"Q5", "R96", "U5"}:
     err.append("nada mas puede encender el equipo ni la parte analogica")
 if {r for r, _ in nets["VSYS"]} != {"C11", "C14", "C17", "SW1", "TP9", "U3", "U4", "U5"}:
     err.append("VSYS alimenta algo que el bloqueo no apaga")
@@ -43,7 +43,7 @@ if {r for r, _ in nets["V_ISO"]} != {"C6", "C7", "C8", "PS1", "U3", "R92", "R94"
     err.append("V_ISO solo debe alimentar el cargador, su LED y el bloqueo")
 for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5, 6), (3, 4), (1, 2)), 1):
     for s, pin, r in (("N", n_, 20 + i), ("P", p_, 30 + i)):
-        if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or (f"R{r}", "1") not in nets[f"E{i}{s}"]:
+        if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or part[f"R{r}"] != {f"IN{i}{s}", f"{'E' if s == 'P' and i > 4 else 'P'}{i}{s}"}:
             err.append(f"cadena de entrada del canal {i}{s}")
 if ("U8", "18") not in nets["SRB2"] or ("J19", "1") not in nets["E_REF"]:
     err.append("referencia")
@@ -72,23 +72,37 @@ for n in ("VREFP", "VCAP1", "VCAP2", "VCAP3", "VCAP4"):
     for r, _ in nets[n]:
         if r != "U8" and part[r] != {n, "-2V5A"}:
             err.append(f"{r}: {n} se desacopla a -2V5A")
-if part["R39"] != {"E_REF", "REF_IN"} or part["R90"] != {"REF_BUF", "SRB2"}:
+if part["R39"] != {"P_REF", "REF_IN"} or part["R90"] != {"REF_BUF", "SRB2"}:
     err.append("camino de la referencia")
 for d in ("D1", "D2", "D3", "D4"):
     if any((d, k) not in nets["GNDA"] for k in "38"):
         err.append(f"{d}: protector a GNDA")
 val = {x[1][1]: next(y[1] for y in x if y[0] == "value") for x in sec["components"][1:]}
-if part["R40"] != {"BIASOUT", "E_BIAS"} or val["R40"] != "150k 0.1%":
-    err.append("R40 limita la corriente de fallo por BIAS y debe ser de 150k")
-if {val[f"R{k}"] for k in (*range(21, 29), *range(31, 40))} != {"150k 0.1%"}:
-    err.append("las resistencias de electrodo limitan la corriente de fallo y deben ser de 150k")
+# 150k repartidos: conector, 75k, protector, 75k. Ningun conector de electrodo toca otra cosa que su resistencia
+if part["R40"] != {"BIASOUT", "P_BIAS"}:
+    err.append("R40 limita la corriente de fallo por BIAS")
+if {val[f"R{k}"] for k in (*range(21, 29), *range(31, 35), 39, 40, *range(121, 129), *range(131, 135), 139, 140)} != {"75k 0.1%"} or {val[f"R{k}"] for k in range(35, 39)} != {"150k 0.1%"}:
+    err.append("las resistencias de electrodo limitan la corriente de fallo: 75k + 75k")
+ENT = {**{f"{i}N": (f"J{10+i}", f"R{120+i}") for i in range(1, 9)}, **{f"{i}P": (f"J{20+i}", f"R{130+i}") for i in range(1, 5)},
+       **{f"{i}P": (f"TP{i}", f"R{30+i}") for i in range(5, 9)}, "_REF": ("J19", "R139"), "_BIAS": ("J20", "R140")}
+for e, (j, r) in ENT.items():
+    if {x for x, _ in nets["E" + e]} != {j, r}:
+        err.append(f"E{e}: algo toca el electrodo antes de su resistencia")
+    if r[1] == "1" and (part[r] != {"E" + e, "P" + e} or not any(x[0] == "D" for x, _ in nets["P" + e])):
+        err.append(f"P{e}: falta el protector entre las dos resistencias")
+if part["R10"] != {"VANA", "VBAT_SNS"} or part["R50"] != {"ESP_CS", "GND"} or part["R18"] != {"ADS_DVDD", "ADS_CLKSEL"} or ("U8", "52") not in nets["ADS_CLKSEL"]:
+    err.append("medida de bateria, CS bajo al encender o CLKSEL")
+if val["C77"] != "2.2u 25V":
+    err.append("C77: U12 antiguo admite 2,2 uF como maximo")
+if part["R19"] != {"ADS_MISO", "ESP_MISO"} or part["R20"] != {"~{ADS_DRDY}", "~{ESP_DRDY}"} or ("U9", "21") not in nets["ESP_MISO"] or ("U9", "22") not in nets["~{ESP_DRDY}"]:
+    err.append("MISO y DRDY llegan al ESP32 por 220 ohm")
 if part["R71"] != {"+3V3", "USB_PIN"} or ("U9", "9") not in nets["USB_PIN"]:
     err.append("anuncio USB")
 for e, s, a in ((2, 18, "SCLK"), (4, 16, "MOSI"), (6, 14, "CS"), (8, 12, "START"), (17, 3, "RST"), (15, 5, "PWDN")):
     ent, sal = [n for n in nets if ("U10", str(e)) in nets[n]], [n for n in nets if ("U10", str(s)) in nets[n]]
     if a not in ent[0] or "ESP" not in ent[0] or a not in sal[0]:
         err.append(f"bufer de {a}")
-if ("U10", "20") not in nets["ADS_DVDD"] or any({"U8", "U9"} <= {r for r, _ in nets[n]} for n in nets if n.startswith(("ADS_S", "ADS_M", "~{ADS_")) and n not in ("ADS_MISO", "~{ADS_DRDY}")):
+if ("U10", "20") not in nets["ADS_DVDD"] or any({"U8", "U9"} <= {r for r, _ in nets[n]} for n in nets if n.startswith(("ADS_S", "ADS_M", "~{ADS_"))):
     err.append("el ESP32 no debe llegar al ADS1299 sin pasar por el bufer")
 if part["C50"] != {"BIASOUT", "BIASINV"} or val["C50"] != "100n C0G":
     err.append("C50 estabiliza BIAS y debe ser de 100n")
