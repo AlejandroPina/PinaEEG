@@ -1,6 +1,6 @@
 # PinaEEG v0.85: inversor averiado, potencia y pruebas de banco
 
-30-12-2026. Rama `v0.85`, que parte de la v0.84. Responde a los mensajes de las 23:31 (`electrodos-186k`) y 23:32 (`alimentacion-v083`) del 30-12-2026.
+30-12-2026. Rama `v0.85`, que parte de la v0.84. Responde a los mensajes de las 23:31 (`electrodos-186k`) y 23:32 (`alimentacion-v083`) del 30-12-2026. **Corregida en parte por la [v0.86](respuestas_v086.md)** (apartados 2 y 3).
 
 **No apta para fabricar ni para pasar a la placa. Solo banco, sin personas.** Son cálculos y simulaciones, no medidas. La PCB y `fabricacion/` no han cambiado.
 

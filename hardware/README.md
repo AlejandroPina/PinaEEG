@@ -1,6 +1,6 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.85 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.86 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -42,7 +42,7 @@ Esto comprueba conexiones, **no** que el circuito funcione: faltan revisión, pr
 | EN del +2,5 V | 3,85 × 27/(10 + 27) | 2,8 V (mínimo 1,7 V) |
 | Corriente de fallo por un electrodo | `calculos_v081.py` | 10 a 31 µA según la avería; ver [seguridad](../docs/seguridad_electrodos.md) |
 
-Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py), [v0.82](calculos/calculos_v082.py), [v0.83](calculos/calculos_v083.py), [v0.84](calculos/calculos_v084.py) y [v0.85](calculos/calculos_v085.py); respuestas [v0.81](revision/respuestas_v081.md), [v0.82](revision/respuestas_v082.md), [v0.83](revision/respuestas_v083.md), [v0.84](revision/respuestas_v084.md) y [v0.85](revision/respuestas_v085.md).
+Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py), [v0.82](calculos/calculos_v082.py), [v0.83](calculos/calculos_v083.py), [v0.84](calculos/calculos_v084.py), [v0.85](calculos/calculos_v085.py) y [v0.86](calculos/calculos_v086.py); respuestas [v0.81](revision/respuestas_v081.md), [v0.82](revision/respuestas_v082.md), [v0.83](revision/respuestas_v083.md), [v0.84](revision/respuestas_v084.md), [v0.85](revision/respuestas_v085.md) y [v0.86](revision/respuestas_v086.md).
 
 ## Placa (v0.2, desfasada)
 
@@ -101,7 +101,7 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.**
-2. Rehacer la placa desde el esquema v0.85, tras resolver los [bloqueos](revision/respuestas_v085.md) y el [registro de verificación](revision/registro_verificacion.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
+2. Rehacer la placa desde el esquema v0.86, tras resolver los [bloqueos](revision/respuestas_v086.md) y el [registro de verificación](revision/registro_verificacion.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador, igual que SW1, que es de patillas.
 4. Confirmar SW1 en corriente continua.
 5. Taladros bajo U9 y rotación de cada pieza en el visor del montador.

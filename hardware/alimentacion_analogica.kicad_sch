@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 		(date "2026-12-30")
-		(rev "0.85")
+		(rev "0.86")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -5956,34 +5956,32 @@
 		(uuid "5e20c366-5475-5b4a-baf6-ff4d50e5025e")
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 179.07 115.57 0)
+		(lib_id "Device:R")
+		(at 179.07 115.57 90)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4259f566-b36c-5450-810c-ab2e17ed2a8c")
-		(property "Reference" "#FLG05"
-			(at 179.07 106.68 0)
+		(uuid "ee0b8d26-a099-5767-b8d3-8c29f7804df4")
+		(property "Reference" "R176"
+			(at 179.07 112.27 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 179.07 109.22 0)
+		(property "Value" "2.2k 1%"
+			(at 179.07 118.87 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Footprint" ""
-			(at 179.07 115.57 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.07 115.57 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5992,7 +5990,52 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 179.07 115.57 0)
+			(at 179.07 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Nota" "Descarga VNEG_F: con el inversor en corto, la fuga de Q9 no llega a +0,3 V aunque D21 este abierto"
+			(at 179.07 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2201T5E"
+			(at 179.07 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Fabricante" "UNI-ROYAL"
+			(at 179.07 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C4190"
+			(at 179.07 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Proveedor" "LCSC"
+			(at 179.07 115.57 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6001,12 +6044,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9564d1b-96a3-5863-bd37-45c636ea2dd1")
+			(uuid "62e4ea64-f82c-546c-95e6-fad90eb0056a")
+		)
+		(pin "2"
+			(uuid "23b00faa-7c21-505d-9e3f-cdf938a4987b")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
-					(reference "#FLG05")
+					(reference "R176")
 					(unit 1)
 				)
 			)
@@ -6014,25 +6060,47 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 115.57)
-			(xy 179.07 118.11)
+			(xy 175.26 115.57)
+			(xy 172.72 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "235c5112-55ef-5f48-bff0-825d7d62debf")
+		(uuid "a963ef7e-0f6c-5169-b830-c3ce923c307a")
 	)
-	(global_label "INV_IN"
+	(global_label "GND"
 		(shape passive)
-		(at 179.07 118.11 270)
+		(at 172.72 115.57 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "71833577-3d79-51b3-9adc-9be1c56dba99")
+		(uuid "84f710e3-72b0-5301-831b-ce7c8d3bf130")
+	)
+	(wire
+		(pts
+			(xy 182.88 115.57)
+			(xy 185.42 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8815429a-90f6-57b3-9fed-84f57cfaa441")
+	)
+	(global_label "VNEG_F"
+		(shape passive)
+		(at 185.42 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8622927a-b5b1-5fb2-85eb-d7cc371bb5f8")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -6042,8 +6110,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "4197679b-6e53-596f-80fc-0e988e5d8b16")
-		(property "Reference" "#FLG06"
+		(uuid "4259f566-b36c-5450-810c-ab2e17ed2a8c")
+		(property "Reference" "#FLG05"
 			(at 130.81 118.11 0)
 			(effects
 				(font
@@ -6080,12 +6148,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6083a89-eb76-51e8-b29b-e574d80b62da")
+			(uuid "c9564d1b-96a3-5863-bd37-45c636ea2dd1")
 		)
 		(instances
 			(project "PinaEEG"
 				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
-					(reference "#FLG06")
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -6100,11 +6168,90 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "235c5112-55ef-5f48-bff0-825d7d62debf")
+	)
+	(global_label "INV_IN"
+		(shape passive)
+		(at 130.81 129.54 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "71833577-3d79-51b3-9adc-9be1c56dba99")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 179.07 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "4197679b-6e53-596f-80fc-0e988e5d8b16")
+		(property "Reference" "#FLG06"
+			(at 179.07 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 179.07 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 179.07 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d6083a89-eb76-51e8-b29b-e574d80b62da")
+		)
+		(instances
+			(project "PinaEEG"
+				(path "/f7d37061-12c3-578b-977f-e967bb18654c/dd5a5bf0-1924-5099-8b05-e6163c1fddf5"
+					(reference "#FLG06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 179.07 127)
+			(xy 179.07 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "a9af5191-a6c6-5fae-81e0-da2ba6d41cf2")
 	)
 	(global_label "VNEG_F"
 		(shape passive)
-		(at 130.81 129.54 270)
+		(at 179.07 129.54 270)
 		(effects
 			(font
 				(size 1.27 1.27)

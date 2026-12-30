@@ -1,6 +1,6 @@
 # Arquitectura de PinaEEG
 
-**Esquema v0.85. Nada está probado.** Decisión del autor: el equipo funciona siempre con cuatro pilas AA NiMH, que se cargan fuera. El USB es aislado y solo lleva datos. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
+**Esquema v0.86. Nada está probado.** Decisión del autor: el equipo funciona siempre con cuatro pilas AA NiMH, que se cargan fuera. El USB es aislado y solo lleva datos. Componentes en [`componentes.md`](componentes.md) y esquema en [`hardware/`](../hardware/README.md).
 
 ## 1. Bloques
 

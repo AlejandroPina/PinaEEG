@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PinaEEG.kicad_sch")
-		(date "2026-12-30T23:48:54")
+		(date "2026-12-31T00:02:34")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "PinaEEG")
 				(company)
-				(rev "0.85")
+				(rev "0.86")
 				(date "2026-12-30")
 				(source "PinaEEG.kicad_sch")
 				(comment
@@ -59,7 +59,7 @@
 			(title_block
 				(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 				(company)
-				(rev "0.85")
+				(rev "0.86")
 				(date "2026-12-30")
 				(source "alimentacion.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "PinaEEG - USB de datos aislado")
 				(company)
-				(rev "0.85")
+				(rev "0.86")
 				(date "2026-12-30")
 				(source "usb_datos.kicad_sch")
 				(comment
@@ -155,7 +155,7 @@
 			(title_block
 				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 				(company)
-				(rev "0.85")
+				(rev "0.86")
 				(date "2026-12-30")
 				(source "alimentacion_analogica.kicad_sch")
 				(comment
@@ -203,7 +203,7 @@
 			(title_block
 				(title "PinaEEG - Electrodos y ADS1299")
 				(company)
-				(rev "0.85")
+				(rev "0.86")
 				(date "2026-12-30")
 				(source "entradas_ads1299.kicad_sch")
 				(comment
@@ -251,7 +251,7 @@
 			(title_block
 				(title "PinaEEG - ESP32-S3, microSD y servicio")
 				(company)
-				(rev "0.85")
+				(rev "0.86")
 				(date "2026-12-30")
 				(source "esp32_microsd.kicad_sch")
 				(comment
@@ -12199,6 +12199,90 @@
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "62a71b6e-3400-5d8e-bcde-07c82819e838")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R176")
+			(value "2.2k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Nota") "Descarga VNEG_F: con el inversor en corto, la fuga de Q9 no llega a +0,3 V aunque D21 este abierto")
+				(field
+					(name "MPN") "0603WAF2201T5E")
+				(field
+					(name "Fabricante") "UNI-ROYAL")
+				(field
+					(name "LCSC") "C4190")
+				(field
+					(name "Proveedor") "LCSC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Nota")
+				(value "Descarga VNEG_F: con el inversor en corto, la fuga de Q9 no llega a +0,3 V aunque D21 este abierto")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF2201T5E")
+			)
+			(property
+				(name "Fabricante")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "LCSC")
+				(value "C4190")
+			)
+			(property
+				(name "Proveedor")
+				(value "LCSC")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "ee0b8d26-a099-5767-b8d3-8c29f7804df4")
 			(units
 				(unit
 					(name "A")
@@ -30630,6 +30714,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R176")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R42")
 				(pin "2")
 				(pintype "passive")
@@ -33721,6 +33810,11 @@
 				(ref "D7")
 				(pin "2")
 				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R176")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node

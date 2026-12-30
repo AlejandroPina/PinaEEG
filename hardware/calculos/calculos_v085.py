@@ -1,4 +1,4 @@
-"""Calculos de la v0.85: calentamiento de R73, R78 y U14 con averias que el hardware no corta (ESP32 parado). Uso: python calculos_v085.py
+"""SUSTITUIDO por calculos_v086.py. Calculos de la v0.85: calentamiento de R73, R78 y U14 con averias que el hardware no corta (ESP32 parado). Uso: python calculos_v085.py
 U14 (TPS7A24, ficha p. 6): limite 250 / 410 / 620 mA; caida maxima 0,25 V a 200 mA (se toma 1,25 ohm); corte termico 165 C TIPICO; 167,8 C/W en la placa JEDEC. En otra placa puede ser menos: se barre.
 Regimen: si U14 llega a 165 C cicla, y su potencia media queda en (165 - Ta)/Rth. La media de corriente es esa potencia entre la caida."""
 import numpy as np

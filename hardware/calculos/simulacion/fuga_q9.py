@@ -1,4 +1,4 @@
-"""Carga lenta de VNEG_F con el inversor en corto y Q9 apagado. Circuito reducido, hasta regimen (60 s). Uso: python fuga_q9.py
+"""SUSTITUIDO por fuga_v086.py: aqui falta la corriente de +3V3 hacia AVSS. Carga lenta de VNEG_F con el inversor en corto y Q9 apagado. Circuito reducido, hasta regimen (60 s). Uso: python fuga_q9.py
 Corriente que entra en VNEG_F: fuga de Q9 (ficha AO3400A p. 2: 1 uA a 25 C, 5 uA a 55 C, ambos a 30 V) + patilla EN de U12 (ficha TPS723 p. 6: 2 uA maximo; se supone que sale toda por IN).
 Salidas: D21 a masa y D7 hacia AVSS. Diodo "limite": 0,45 V a 0,1 A, peor que los 0,32 V de la 1N5819HW. Los modelos de diodo a corrientes de uA no estan garantizados por ficha: por eso se busca tambien la corriente que daria +0,3 V."""
 import numpy as np
