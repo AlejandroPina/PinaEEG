@@ -16,39 +16,31 @@ for x in sec["nets"][1:]:
             ref, pin = y[1][1], y[2][1]
             nets[name].add((ref, pin))
             part[ref].add(name)
-# Tres zonas que solo unen los aisladores: PC (datos), cargador y lado paciente
+# Dos zonas que solo une el aislador U2: PC (USB de datos) y lado paciente (pilas)
 PC = {"GND_USB", "VBUS_IN", "VBUS_USB", "CC1", "CC2", "USB_DP", "USB_DN", "ISO_3V3_1", "ISO_UDP", "ISO_UDN"}
-CARGA = {"GND_CHG", "VBUS_CHG", "VCHG", "CHG_CC1", "CHG_CC2", "OPTO_A"}
 err = []
-missing = (PC | CARGA) - set(nets)
+missing = PC - set(nets)
 if missing:
     err.append(f"no existen las redes externas {missing}")
-zona = lambda n: "pc" if n in PC else "carga" if n in CARGA else "paciente"
+zona = lambda n: "pc" if n in PC else "paciente"
 cross = {r: {zona(n) for n in s if not n.startswith("unconnected")} for r, s in part.items()}
 cross = {r: z for r, z in cross.items() if len(z) > 1}
-if cross != {"U2": {"pc", "paciente"}, "PS1": {"carga", "paciente"}, "U14": {"carga", "paciente"}}:
+if cross != {"U2": {"pc", "paciente"}}:
     err.append(f"barrera incorrecta: {cross}")
-# Regla: con tensión en el USB de carga el equipo no funciona. U14 mira el conector; Q4 y Q5, la salida de PS1
-REGLA = {"U14": "OPTO_A GND_CHG GND PWR_EN", "R100": "VBUS_CHG OPTO_A", "F2": "VBUS_CHG VCHG", "Q4": "BLK_B1 GND PWR_EN", "Q5": "BLK_B2 GND AN_ON", "R91": "SW_ON PWR_EN", "R96": "AN_EN AN_ON", "R92": "V_ISO BLK_B1", "R93": "BLK_B1 GND",
-         "R94": "V_ISO BLK_B2", "R95": "BLK_B2 GND", "SW1": "VSYS SW_ON GND", "D10": "~{CHG} LED_CHG"}
-for ref, ns in REGLA.items():
+# Entrada de pilas, patilla a patilla. "solo" = piezas que pueden tocar cada red
+PILAS = {"J2": "BAT_IN GND", "F2": "BAT_IN BAT_F", "D12": "BAT_F GND", "Q6": "BAT_G VBAT BAT_F", "R101": "BAT_G GND", "R102": "VBAT GND", "R107": "VBAT SW_BAT", "SW1": "SW_BAT SW_ON GND",
+         "U15": "SW_ON VBAT GND VREG VREG_FB GND", "R109": "VREG VREG_FB", "R110": "VREG_FB GND", "R108": "VREG VSYS", "R91": "VSYS PWR_EN", "R14": "PWR_EN GND",
+         "U4": "PWR_EN VSYS GND FB_3V3 - +3V3 BB_L2 GND BB_L1 VSYS", "R10": "SW_ON VBAT_SNS", "R11": "VBAT_SNS GND",
+         "Q7": "CL_G GNDA P2V5_REG", "Q8": "CL_B GNDA CL_G", "R103": "VANA CL_G", "R104": "PERM_P CL_T", "R105": "CL_T CL_B", "R106": "CL_B GNDA", "C94": "CL_G GNDA", "C95": "CL_T GNDA", "R17": "AN_EN GND"}
+for ref, ns in PILAS.items():
     for k, net in enumerate(ns.split(), 1):
-        if (ref, str(k)) not in nets[net]:
-            err.append(f"bloqueo de carga: {ref}.{k} debe ir a {net}")
-if {r for r, _ in nets["PWR_EN"]} != {"Q4", "U14", "R91", "R14", "U4"} or {r for r, _ in nets["AN_ON"]} != {"Q5", "R96", "U5"}:
-    err.append("nada mas puede encender el equipo ni la parte analogica")
-if {r for r, _ in nets["VSYS"]} != {"C11", "C14", "C17", "SW1", "TP9", "U3", "U4", "U5"}:
-    err.append("VSYS alimenta algo que el bloqueo no apaga")
-if {r for r, _ in nets["V_ISO"]} != {"C6", "C7", "C8", "PS1", "U3", "R92", "R94", "R97"}:
-    err.append("V_ISO solo debe alimentar el cargador, su LED y el bloqueo")
-# Bateria: solo Q6 une el conector con VBAT; D11 protege TS y R102 descarga VBAT
-BAT = {"J2": "BAT_IN BQ_TS GND", "Q6": "BAT_G VBAT BAT_IN", "R101": "BAT_G GND", "R102": "VBAT GND", "D11": "GND GND BQ_TS"}
-for ref, ns in BAT.items():
-    for k, net in enumerate(ns.split(), 1):
-        if (ref, str(k)) not in nets[net]:
-            err.append(f"bateria: {ref}.{k} debe ir a {net}")
-if {r for r, _ in nets["BAT_IN"]} - {"TP24"} != {"J2", "Q6"} or {r for r, _ in nets["BAT_G"]} != {"Q6", "R101"}:
-    err.append("BAT_IN solo une J2 y Q6")
+        if net != "-" and (ref, str(k)) not in nets[net]:
+            err.append(f"alimentacion: {ref}.{k} debe ir a {net}")
+SOLO = {"BAT_IN": "J2 F2", "BAT_F": "F2 D12 Q6", "BAT_G": "Q6 R101", "VBAT": "Q6 R102 R107 C12 C93 U15", "SW_BAT": "R107 SW1", "SW_ON": "SW1 U15 R10", "VREG": "U15 R108 R109", "VREG_FB": "U15 R109 R110",
+        "VSYS": "R108 C11 C14 C17 TP9 U4 U5 R91", "PWR_EN": "R91 R14 C96 U4", "AN_EN": "U9 U5 R17", "CL_G": "Q7 Q8 R103 C94", "CL_T": "R104 R105 C95", "CL_B": "R105 R106 Q8"}
+for net, rs in SOLO.items():
+    if {r for r, _ in nets[net]} != set(rs.split()):
+        err.append(f"{net} solo debe unir {rs}")
 for i, (n_, p_) in enumerate(((15, 16), (13, 14), (11, 12), (9, 10), (7, 8), (5, 6), (3, 4), (1, 2)), 1):
     for s, pin, r in (("N", n_, 20 + i), ("P", p_, 30 + i)):
         if ("U8", str(pin)) not in nets[f"IN{i}{s}"] or (f"R{r}", "2") not in nets[f"IN{i}{s}"] or part[f"R{r}"] != {f"IN{i}{s}", f"{'E' if s == 'P' and i > 4 else 'P'}{i}{s}"}:
@@ -62,7 +54,7 @@ if any(("U2", str(k)) not in nets[v] for k, v in U2.items()):
 if any(part[r] != s for r, s in (("R65", {"USB_DN", "ISO_UDN"}), ("R66", {"USB_DP", "ISO_UDP"}), ("R67", {"ISO_DDN", "ESP_DN"}), ("R68", {"ISO_DDP", "ESP_DP"}))):
     err.append("resistencias serie USB")
 # Alimentación del ADS1299: patilla a patilla según las fichas de cada pieza (diodos: 1 = cátodo)
-ALIM = {"U5": "VSYS GND AN_ON SW_CT SW_QOD VANA", "U11": "GND VNEG INV_CM INV_SD INV_IN INV_CP", "U12": "GNDA VNEG_F VANA NR_N N2V5_REG",
+ALIM = {"U5": "VSYS GND AN_EN SW_CT SW_QOD VANA", "U11": "GND VNEG INV_CM INV_SD INV_IN INV_CP", "U12": "GNDA VNEG_F VANA NR_N N2V5_REG",
         "U6": "VPOS_IN GNDA POS_EN NR_P P2V5_REG", "U7": "VANA GND DIG_EN - ADS_DVDD", "U13": "REF_BUF -2V5A REF_IN REF_BUF +2V5A",
         "Q2": "PERM_B -2V5A PERM_C", "Q3": "PERM_PB VANA PERM_P", "D6": "GNDA -2V5A", "D7": "N2V5_REG VNEG_F", "D8": "+2V5A GNDA", "D9": "VANA ADS_DVDD"}
 for ref, ns in ALIM.items():
@@ -98,12 +90,17 @@ for e, (j, r) in ENT.items():
         err.append(f"E{e}: algo toca el electrodo antes de su resistencia")
     if r[1] == "1" and (part[r] != {"E" + e, "P" + e} or not any(x[0] == "D" for x, _ in nets["P" + e])):
         err.append(f"P{e}: falta el protector entre las dos resistencias")
-if part["R10"] != {"VANA", "VBAT_SNS"} or part["R50"] != {"ESP_CS", "GND"} or part["R18"] != {"ADS_DVDD", "ADS_CLKSEL"} or ("U8", "52") not in nets["ADS_CLKSEL"]:
-    err.append("medida de bateria, CS bajo al encender o CLKSEL")
+if part["R50"] != {"ESP_CS", "GND"} or part["R18"] != {"ADS_DVDD", "ADS_CLKSEL"} or ("U8", "52") not in nets["ADS_CLKSEL"]:
+    err.append("CS bajo al encender o CLKSEL")
+# VSYS (U15, ficha TL1963A) y umbral de U4 (ficha TPS63802): valores que dan las tensiones calculadas en calculos/pilas.py
+for ref, v in {"R109": "10k", "R110": "3.9k 1%", "R108": "0.1 1%", "R91": "1M 1%", "R14": "390k 1%", "R10": "1M 1%", "R11": "470k 1%", "R101": "100", "Q6": "AO3407A", "D12": "SMAJ12CA", "Q7": "AO3400A",
+               "C12": "10u 25V", "C93": "10u 25V", "C95": "100n", "R103": "100k", "R104": "47k", "R105": "47k", "R106": "100k"}.items():
+    if val[ref] != v:
+        err.append(f"{ref} debe ser {v}")
 if val["C77"] != "2.2u 25V":
     err.append("C77: U12 antiguo admite 2,2 uF como maximo")
-if part["R19"] != {"ADS_MISO", "ESP_MISO"} or part["R20"] != {"~{ADS_DRDY}", "~{ESP_DRDY}"} or ("U9", "21") not in nets["ESP_MISO"] or ("U9", "22") not in nets["~{ESP_DRDY}"]:
-    err.append("MISO y DRDY llegan al ESP32 por 220 ohm")
+if val["R19"] != "1k" or val["R20"] != "1k" or part["R19"] != {"ADS_MISO", "ESP_MISO"} or part["R20"] != {"~{ADS_DRDY}", "~{ESP_DRDY}"} or ("U9", "21") not in nets["ESP_MISO"] or ("U9", "22") not in nets["~{ESP_DRDY}"]:
+    err.append("MISO y DRDY llegan al ESP32 por 1k")
 if part["R71"] != {"+3V3", "USB_PIN"} or ("U9", "9") not in nets["USB_PIN"]:
     err.append("anuncio USB")
 for e, s, a in ((2, 18, "SCLK"), (4, 16, "MOSI"), (6, 14, "CS"), (8, 12, "START"), (17, 3, "RST"), (15, 5, "PWDN")):

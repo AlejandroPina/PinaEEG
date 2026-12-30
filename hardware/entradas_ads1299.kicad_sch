@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - Electrodos y ADS1299")
 		(date "2026-12-30")
-		(rev "0.6")
+		(rev "0.7")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols

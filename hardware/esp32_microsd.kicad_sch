@@ -7,7 +7,7 @@
 	(title_block
 		(title "PinaEEG - ESP32-S3, microSD y servicio")
 		(date "2026-12-30")
-		(rev "0.6")
+		(rev "0.7")
 		(comment 1 "Borrador sin validar. Probar en banco antes de conectar a personas.")
 	)
 	(lib_symbols
@@ -2681,27 +2681,9 @@
 		(at 74.93 69.85)
 		(uuid "d89bd75c-1fcb-54bd-924e-659684719e3b")
 	)
-	(wire
-		(pts
-			(xy 74.93 90.17)
-			(xy 72.39 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47f2fd50-35c9-56ec-9316-2da901895e9d")
-	)
-	(global_label "~{PGOOD}"
-		(shape passive)
-		(at 72.39 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "55972da7-937d-5f4e-aead-4ab491c31069")
+	(no_connect
+		(at 74.93 90.17)
+		(uuid "3f8e4625-29e1-5b61-8443-a4d853a4b806")
 	)
 	(wire
 		(pts
@@ -5703,7 +5685,7 @@
 				)
 			)
 		)
-		(property "Value" "220"
+		(property "Value" "1k"
 			(at 193.04 149.35 90)
 			(effects
 				(font
@@ -5729,7 +5711,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF2200T5E"
+		(property "MPN" "0603WAF1001T5E"
 			(at 193.04 146.05 90)
 			(effects
 				(font
@@ -5747,7 +5729,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22962"
+		(property "LCSC" "C21190"
 			(at 193.04 146.05 90)
 			(effects
 				(font
@@ -5841,7 +5823,7 @@
 				)
 			)
 		)
-		(property "Value" "220"
+		(property "Value" "1k"
 			(at 144.78 160.78 90)
 			(effects
 				(font
@@ -5867,7 +5849,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF2200T5E"
+		(property "MPN" "0603WAF1001T5E"
 			(at 144.78 157.48 90)
 			(effects
 				(font
@@ -5885,7 +5867,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22962"
+		(property "LCSC" "C21190"
 			(at 144.78 157.48 90)
 			(effects
 				(font

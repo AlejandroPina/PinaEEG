@@ -7,13 +7,15 @@ El evento o la avería ocurre en ta.
 
 
 def cir(n, ev="", vsys=3.7, fsw=80e3, rsw=4.0, rex=0.0, i=10e-3, ta=15e-3, fin=40e-3, paso=200, cn=36, cp=18, ce=8, rf=4.7, rfp=10,
-        rb=2.2e3, vs2=None, salto=0.0, en=None, sch=True, dsch=True, vn=2.5, vp=2.5, cap=3.0, ref=True, dpos=True, den=False, rq=2200):
+        rb=2.2e3, vs2=None, salto=0.0, en=None, sch=True, dsch=True, vn=2.5, vp=2.5, cap=3.0, ref=True, dpos=True, den=False, rq=2200,
+        clamp=True, vtc=1.0, tc="100n", bfc=150, e2=0.6, e1=1.0):
     T = 1 / fsw; r = rsw / 4
     sw = lambda a, b, c, x: f"S{x} {a} {b} {c} 0 SW\n"
     A = lambda x: f"(time > {ta} ? 1 : 0)" if ev == x else "0"
     c0 = f"SA {{}} {{}} FA 0 SWF\nVFA FA 0 PWL(0 0 {ta} 0 {ta+1e-6} 1)"
     fallo = {"neg_corto": c0.format("NIN", "AVSS"), "pos_corto": c0.format("VPI", "AVDD"), "inv_corto": c0.format("VINV", "NEG"),
-             "dig_corto": c0.format("VANA", "DVDD"), "npn_corto": "RNC C1 AVSS 1", "pnp_corto": "RPC PE VANA 1"}.get(ev, "")
+             "dig_corto": c0.format("VANA", "DVDD"), "npn_corto": "RNC C1 AVSS 1", "pnp_corto": "RPC PE VANA 1",
+             "q7_corto": "SQ7 AVDD 0 FA 0 SWF\nVFA FA 0 1", "q8_corto": "RQ8 GCL 0 1", "q8_abierto": "RQ8 BCL 0 1"}.get(ev, "")
     vb = f"PWL(0 0 100u {vsys} {ta} {vsys} {ta+20e-6} {vs2})" if vs2 is not None else f"PWL(0 0 100u {vsys})"
     ven = "0 0 0.5m 0 0.501m 3.3 " + (en or (f"{ta} 3.3 {ta+1e-6} 0" if ev == "apagar" else ""))
     muerto = ev == "neg_muerto"
@@ -72,7 +74,7 @@ RUN NIN UN 1k
 CUN UN 0 5n
 BE1 E1 0 V = (v(UN) < -2 ? 1 : 0)*(v(VANA) > 1.5 ? 1 : 0)
 RE1 E1 EN1 1k
-CE1 EN1 0 1u
+CE1 EN1 0 {e1}u
 BN NIN AVSS I = -(1 - {'1' if muerto else A('neg_abierto')})*(v(EN1) > 0.02 ? 1 : 0)*max(0, min(0.3, min((v(AVSS)+{vn}*v(EN1))*5, (v(AVSS)-v(NIN))/1.4)))
 DRN NIN XRN DB
 VRN XRN AVSS 0
@@ -89,10 +91,23 @@ REB EP 0 27k
 CEP EP 0 1n
 BE2 E2 0 V = (v(EP) > 1.2 ? 1 : 0)*(1 - {A('pos_abierto')})
 RE2 E2 EN2 1k
-CE2 EN2 0 0.6u
-BPO VPI AVDD I = (v(EN2) > 0.02 ? 1 : 0)*max(0, min(0.4, min(({vp}*v(EN2)-v(AVDD))*5, (v(VPI)-v(AVDD))/0.4)))
+CE2 EN2 0 {e2}u
+* limite de U6 segun su salida (ficha TPS732, 6.3.2): 0 mA a -0,2 V. Lineal hasta 0,5 V
+BPO VPI AVDD I = max(0, min(1, (v(AVDD)+0.2)/0.7))*(v(EN2) > 0.02 ? 1 : 0)*max(0, min(0.4, min(({vp}*v(EN2)-v(AVDD))*5, (v(VPI)-v(AVDD))/0.4)))
 DRP AVDD XRP DB
 VRP XRP VPI 0
+{f"""* Q7 sujeta la salida de U6 a masa hasta despues del permiso; Q8 lo suelta con retardo (v0.7)
+MCL AVDD GCL 0 0 MCLM W=1 L=1
+.model MCLM NMOS(Level=1 Vto={vtc} Kp=20 Rd=0.02 Cgso=600p Cgdo=70p)
+DMC 0 AVDD DB
+RGC VANA GCL 100k
+CGC GCL 0 1n
+QCL GCL BCL 0 QCLM
+.model QCLM NPN(Is=1e-14 Bf={bfc} Cje=8p Cjc=3p)
+RCL1 PE XCL 47k
+CCL XCL 0 {tc}
+RCL2 XCL BCL 47k
+RCL3 BCL 0 100k""" if clamp else ""}
 RFP VANA VPI {rfp}
 CPI VPI CP1 {ce}u
 RPI CP1 0 5m
@@ -155,7 +170,10 @@ if __name__ == "__main__":
     MIN = dict(cn=28, cp=20, ce=5)   # peor reparto y condensadores bajos
     NOM = dict(cn=44, cp=20, ce=10)  # sin perdida de capacidad
     ap = dict(ev="apagar", fin=45e-3)
-    L = [cir("n370"), cir("n440", vsys=4.4), cir("n370_fino", paso=50, fin=20e-3)]
+    L = [cir("n370"), cir("n440", vsys=4.4), cir("n460", vsys=4.6, fin=20e-3), cir("apagar460", "apagar", vsys=4.6, fin=45e-3), cir("n370_fino", paso=50, fin=20e-3), cir("sin_Q7", clamp=False, fin=20e-3)]
+    for v in (3.5, 4.2):  # Q7 y Q8 en sus extremos, arranques lentos y rapidos, condensadores al reves de lo deseado
+        for j, k in enumerate((dict(vtc=.65, bfc=300, tc="80n"), dict(vtc=1.45, bfc=60, tc="120n"), dict(e1=3.0, e2=2.0), dict(e1=.2, e2=.1), dict(cp=12, cn=44, cap=5), dict(i=25e-3))):
+            L.append(cir(f"q7_{int(v*10)}_{j}", vsys=v, fin=25e-3, ta=20e-3, **k))
     L += [cir(f"n{int(v*100)}_peor", vsys=v, salto=10e-3, fin=20e-3, **PEOR) for v in (3.15, 3.3, 3.4, 3.5, 3.6)]
     L += [cir("min_n340", vsys=3.4, salto=10e-3, fin=20e-3, **PEOR, **MIN), cir("nom_n340", vsys=3.4, salto=10e-3, fin=20e-3, **PEOR, **NOM)]
     for k, c in (("", {}), ("min_", MIN), ("nom_", NOM)):
@@ -164,4 +182,5 @@ if __name__ == "__main__":
     L += [cir("usb_sube", vsys=3.15, vs2=4.4), cir("usb_baja", vsys=4.4, vs2=3.15)]
     L += [cir(f"rearme_{m}ms", en=f"15m 3.3 15.001m 0 {15+m}m 0 {15+m}.001m 3.3", fin=(30+m)*1e-3) for m in (1, 5, 15, 50)]
     L += [cir(a, a, vsys=4.4, fin=30e-3) for a in ("neg_corto", "pos_corto", "neg_abierto", "pos_abierto", "inv_para", "inv_corto", "dig_corto", "neg_muerto", "npn_corto", "pnp_corto")]
+    L += [cir(a, a, vsys=4.4, fin=20e-3) for a in ("q7_corto", "q8_corto", "q8_abierto")]  # averiados desde el principio
     print(" ".join(L))
