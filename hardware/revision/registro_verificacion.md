@@ -17,6 +17,7 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | A3 | Entrada de U12 por debajo de +0,3 V con el inversor en corto y Q9 sano, aunque D21 esté abierto | Simulado, con R176 |
 | A4 | R73 y R78 soportan U14 a 620 mA | **Condicionado:** solo potencia nominal; falta B7 y la curva de reducción con el cobre final |
 | A5 | R176 entre VNEG_F y masa; ninguna pieza ajena en VNEG, VNEG_Q ni VNEG_F | Automático (nuevo) |
+| A6 | R176 o C77 en corto con el firmware parado | Simulado: **no tolerado**, U11 pasa de 50 mA |
 
 ## B. Alimentación, en banco y sin electrodos
 
@@ -25,14 +26,15 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | B1 | **Q9 en corto.** Sin pilas ni USB, todo descargado. +0,10 V por 1 kΩ a TP11; TP12 a 0 V con un instrumento de baja carga | Sano: TP12 < 1 µA **y** TP11 ≥ 30 mV. En corto: TP12 cerca de 99 µA y TP11 cerca de 0,5 mV. Todo lo demás: no apta. TP11 y TP12 cerca de 0 a la vez: prueba inválida | Pendiente |
 | B2 | Validar B1 con un puente de 0 Ω y otro de 1 kΩ entre D y S | 0 Ω: unos 99 µA. 1 kΩ: unos 47 µA a 25 °C | Pendiente |
 | B3 | Q9 abierto o sin conducir | Arranque normal: TP12 a menos de 0,1 V de TP11, sin carga | Pendiente |
-| B4 | Inversor en corto forzado, 0, 25 y 50 °C. Sin nada conectado a TP12 salvo un voltímetro de alta impedancia | TP12 < +0,3 V hasta que se estabilice, 10 minutos como máximo. **Parar antes** si una pieza llega al límite de B7 | Pendiente |
-| B5 | Fugas por separado, no durante B4. **Q9:** +0,55 V en TP11 y TP12 a 0 V, a 25, 55 y 85 °C. **U12:** R75 retirada, equipo encendido, TP12 a 0 V y luego a +0,1 V, restando R176 | Suma < 60 µA: con R176 da menos de +0,15 V. No supone ninguna cota de ficha | Pendiente |
+| B4 | **Avería del inversor emulada**, en un cupón **sin U11 ni U14**: resistencia de 0 a 22 Ω entre INV_IN y VNEG, a 0, 25 y 50 °C. **Nunca unir OUT y V+ con U11 montado** | TP12 < +0,25 V hasta que se estabilice, 10 minutos como máximo, con corte automático. [procedimiento](ensayos_inversor_v086.md), apartado 3 | **Bloqueado:** faltan el útil y las temperaturas de parada |
+| B5 | Fugas con **piezas sueltas**: Q9 a 0,55 V y U12 con IN a +0,1 V. No se mide en TP11 ni TP12 | Suma < 60 µA contando incertidumbres. Tope del instrumento: indeterminado. [procedimiento](ensayos_inversor_v086.md), apartado 4 | **Bloqueado:** falta el útil |
 | B6 | WINB y R171 abiertos | Detectarlos antes de cada tanda de pruebas | Pendiente |
-| B7a | Temperatura con el inversor en corto: R73, D20, U14 y cobre. 4,3 a 5,8 V, sin firmware | Ver debajo | Pendiente |
-| B7b | Lo mismo con INV_IN a masa: R73 y U14 | Ver debajo | Pendiente |
-| B7c | Lo mismo con VPOS_IN a masa: R78 y U14 | Ver debajo | Pendiente |
-| B8 | **D21 abierto.** A 25 °C, sin alimentación y descargado: TP12 a +0,25 V y TP16 a +0,15 V con dos fuentes limitadas a 1 mA | Más de 200 µA en TP12, o tensión limitada por la fuente: sano. Entre 105 y 185 µA: abierto. Validar retirando D21 | Pendiente |
-| B9 | **R176 abierta.** Sin alimentación: +0,05 V en TP12, midiendo la corriente | 23 µA o algo más. Cerca de 0: abierta | Pendiente |
+| B7a | Temperatura con la avería emulada: R73, D20, U14 y cobre. Primero el cupón; luego la placa completa **sin U11**, de 4,3 a 5,8 V, sin firmware | Ver debajo | **Bloqueado:** igual que B4 |
+| B7b | Lo mismo con INV_IN a masa, sin U11: R73 y U14 | Ver debajo | Pendiente |
+| B7c | Lo mismo con VPOS_IN a masa, sin U11: R78 y U14 | Ver debajo | Pendiente |
+| B8 | **D21 abierto.** Después de B1 y B9. 1 mA hacia TP12 con tope de +0,25 V, y TP16 a +0,18 V | 0,10 a 0,20 V: conduce. Menos: corto. Más, o tope: indeterminado, comparar con el lote. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Pendiente de validar con patrones |
+| B9 | **R176 abierta, o R176 o C77 en corto.** Después de B1. TP12 y TP16 a −0,25 V, límite de 1 mA | 100 a 145 µA: sana. Menos de 40: abierta. Más de 145 o límite: corto o fuga. Entre 40 y 100: no apta. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Pendiente de validar con patrones |
+| B10 | **R176 o C77 en corto en marcha.** Simular −2,5 V ausente en el firmware, sin poner U11 en corto | `AN_EN` abajo en menos de 200 ms, sin reintentos; también con el programa bloqueado (perro guardián) | Pendiente; el corte sin firmware sigue abierto |
 
 **B7, en los tres casos:** anotar corriente de pico y eficaz, duración, si U14 cicla, y temperatura de la pieza, del cobre y de las vecinas. Fijar antes, con las fichas, la temperatura de parada de cada pieza y parar al alcanzarla. No mantener 10 minutos si se supera.
 

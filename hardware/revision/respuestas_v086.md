@@ -4,6 +4,8 @@
 
 **No apta para fabricar ni para pasar a la placa. Solo banco, sin personas.** Son cálculos y simulaciones, no medidas. La PCB y `fabricacion/` no han cambiado.
 
+> **Corregido después:** los ensayos B4, B5 y B7 a B9 de aquel registro no eran válidos o podían dañar U11. Manda [ensayos_inversor_v086.md](ensayos_inversor_v086.md).
+
 ## 1. Cambio
 
 **R176, 2,2 kΩ al 1 %, entre VNEG_F y masa.** Usa la misma referencia que R77 y R80. Con el inversor en corto, la fuga se va por una resistencia y no depende del comportamiento de un diodo con microamperios.
