@@ -13,7 +13,7 @@ for net in doc.findall("nets/net"):
         assert pin not in nets, pin
         nets[pin] = net.get("name")
         groups[nets[pin]].add(pin)
-assert len(nets)==589 and len(components)==190
+assert len(nets)==608 and len(components)==198
 assert all(len(pins)>1 or name.startswith("unconnected") for name,pins in groups.items())
 def group(pin):
     return groups[nets[pin]]
@@ -22,6 +22,31 @@ def name(pin):
 def same(*pins):
     assert set(pins)<=group(pins[0]),pins
 
+same("U2.9","U2.1","U2.4","U2.5","U1.2","J1.2")
+same("U1.1","R1.2","R4.1","U2.3","U3.14","U4.3")
+same("U1.6","U1.3","C1.1","R3.2","C57.2","R4.2","R5.2","R6.1")
+same("U1.4","R7.2","R8.1")
+same("R2.1","Q1.2","Q2.2","R90.1","R5.1","U1.5")
+same("SW2.3","R2.2")
+same("SW2.1","R3.1")
+same("SW2.2","C57.1")
+same("U3.7","U3.8","R10.1","R7.1","R13.1")
+same("U3.5","R10.2","R11.1")
+same("R13.2","U4.1","D1.1")
+same("U4.5","D1.2")
+same("U9.12","U7.17","R89.1")
+same("R89.2","U7.2")
+same("U7.38","Q3.1","R91.1")
+same("Q2.1","Q3.3","R90.2")
+same("Q2.3","R92.1")
+same("U7.39","R92.2","R93.1","C58.1")
+same("R93.2","C58.2","Q3.2","R91.2","J1.2")
+for ref,value in {"C1":"150n","R2":"240k 0.1%","R3":"249k 0.1%","R4":"259k 0.1%","R7":"130k 0.1%","R10":"113k 0.1%","U2":"TPS62162DSGR","C57":"470n"}.items():
+    assert components[ref].findtext("value")==value,ref
+with (Path(__file__).parent/"componentes.csv").open() as f:
+    rows=list(csv.DictReader(f,delimiter=";"))
+    assert len(rows)==len(components)
+    assert {r["Ref"]:r["Valor"] for r in rows}=={k:v.findtext("value") for k,v in components.items()}
 for idx in range(13):
     j="J"+str(idx+2)
     r1,r2,r3=["R"+str(15+idx*3+i) for i in range(3)]
@@ -66,5 +91,5 @@ with (Path(__file__).parent/"esp32.csv").open() as f:
         actual=name("U7."+row["pad"])
         assert actual==row["uso"] or (row["uso"]=="NC" and actual.startswith("unconnected")), row
 assembled=[ref for ref,c in components.items() if not ref.startswith("TP") and c.find("property[@name='dnp']") is None]
-assert len(assembled)==186
+assert len(assembled)==194
 print(len(components),"símbolos,",len(nets),"patillas,",len(groups),"redes incluyendo NC,",len(assembled),"piezas.")

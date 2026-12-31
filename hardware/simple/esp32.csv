@@ -15,12 +15,12 @@ pad;gpio;uso;detalle
 14;20;USB_DP;ADuM4160 pin 10 mediante 24 ohm
 15;3;NC;Arranque
 16;46;NC;Arranque sin pull-up externo
-17;9;USB_ATTACH;PIN del ADuM4160 con 100k a masa
+17;9;USB_ATTACH;PIN del ADuM4160 con 100k a 3V3 (drenador abierto)
 18;10;ADS_CS_N;Búfer a 39
 19;11;ADS_MOSI;Búfer a 34
 20;12;ADS_SCLK;Búfer a 40
 21;13;ADS_MISO;Entrada desde 43
-22;14;PG_PRE6;Entrada con 10k a 3V3
+22;14;PG_VPRE;Entrada con 10k a 3V3
 23;21;PG_3V3;Entrada con 10k a 3V3
 24;47;NC;Reserva
 25;48;NC;Reserva
@@ -36,7 +36,7 @@ pad;gpio;uso;detalle
 35;42;NC;JTAG
 36;44;UART_RX;Pad de banco
 37;43;UART_TX;Pad de banco
-38;2;NC;Reserva
-39;1;NC;Reserva ADC
+38;2;BAT_EN;Habilita Q3 en alto
+39;1;BAT_ADC;ADC1_CH0 divisor 33k y 18k
 40;;GND_EEG;Masa
 41;;GND_EEG;Pad expuesto

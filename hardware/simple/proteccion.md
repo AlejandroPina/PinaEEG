@@ -1,43 +1,43 @@
-# Alimentación para banco · revisión con regulación adicional
+# Alimentación y arranque para banco
 
-[Proyecto KiCad 10](fuente/Fuente.kicad_pro) y [esquema parcial](fuente/Fuente.kicad_sch). Abrir con Pina.kicad_sym y sym-lib-table en el mismo directorio. La hoja contiene 41 componentes, desde el conector de pilas hasta las redes 3V3 y AVDD. No tiene huellas ni el resto del EEG. Referencias de interruptores, F1 y D1 provisionales. Números de contactos de interruptores y conector definidos funcionalmente hasta elegir pieza. El fusible debe proteger también el cable desde su origen.
+[Esquema](Esquema.pdf) · [Cálculos estáticos](comprobar.py) · [Simulación de arranque](arranque.py)
 
-## Qué motiva el cambio
+Cuatro AA NiMH de carga externa. Los cálculos usan la tensión en VBAT tras Q1, salvo que se indique tensión en vacío. SW1 permite quitar alimentación. Abrirlo para guardar el equipo. Tras un corte con 4,5 V en VBAT, R1 todavía consume aproximadamente 0,45 mA. El supervisor mide el paquete completo y puede pasar por alto una celda invertida.
 
-[TI TPS63070, pp. 3–4, 7, 13 y 17](https://www.ti.com/lit/ds/symlink/tps63070.pdf). El apartado 8.4.8 explica que una medida interna de VOUT actúa si FB queda abierto. No encontré un máximo garantizado de esa protección que permita mantener el ADS1299 por debajo de 5,5 V. Los 12 V en VOUT son un límite absoluto del convertidor. Usar ese valor como tensión de disparo sería erróneo.
+## Pulsador y corte
 
-En la versión directa el ADS recibe el escalón a través de R13. En la nueva propuesta U3 es el TPS63070 ajustable y U4 es un TPS7A2450 fijo. Se añade una segunda regulación que soporta una entrada elevada y se utiliza el comparador libre del supervisor para cortar las dos ramas. Coste adicional de 11 posiciones contando también las modificaciones del arranque. La salida limpia y la protección efectiva deberán medirse.
+U1 OUTA (1) controla RUN. OUTB (6) descarga UV cuando VPRE supera el umbral. R4 de 259 kΩ une RUN y UV permanentemente. R5/R6 son de 178 kΩ/10 kΩ. R1 eleva RUN desde VBAT. C1 de 150 nF filtra UV.
 
-## Esquema y cálculos
+SW2 es un pulsador con retorno SPDT que abre antes de cerrar. COM va a C57 de 470 nF, cuyo otro extremo va a UV. NO carga C57 desde VBAT por R2 de 240 kΩ. NC descarga C57 por R3 de 249 kΩ hacia UV. Los números de contacto son funcionales hasta elegir el pulsador. Al soltar, R3 queda en paralelo con C57. Si se mantiene pulsado, C57 bloquea la corriente continua ideal. El cruce entre contactos conserva R4. Para repetir, soltar y esperar inicialmente 1 s. Con +20 % en C57 y +0,1 % en R3, la constante sería 141 ms.
 
-- U3 en PWM forzado. R10 = 130 kΩ y R11 = 20 kΩ al 0,1 %. PRE6 = 0,8 × (1 + 130/20) = 6 V. Con ±1 % en la referencia y 100 nA de fuga aplicados en ambos sentidos, 5,917–6,084 V en continua. Reservar margen para regulación de línea, carga, rizado y transitorios. En la versión ajustable comprobar C efectiva en PRE6 ≥ 10 veces L efectiva en µH y ≥ 15 µF. Con 1,8 µH se requieren 18 µF. Confirmar con polarización real y temperatura.
-- R13 = 4,7 Ω al 1 % y C14 = 4,7 µF nominales antes de U4. A 20 mA totales se estiman ≥ 5,822 V en IN. Verificar al menos 1 µF útil en C14. Para el regulador fijo, IN y EN a VIN_LDO, 2 y 4 a masa, 5 a AVDD. C15 = 2,2 µF local más desacoplos del ADS. Mantener el conjunto dentro de la recomendación de 50 µF efectivos. R14 aporta aproximadamente 1,06 mA a 5 V. Incluirlo al calcular consumo.
-- [TI TPS7A24, pp. 3–6, 14–15 y 22](https://www.ti.com/lit/ds/symlink/tps7a24.pdf). Entrada recomendada hasta 18 V. Una suma conservadora de precisión ±1,25 %, línea ±0,25 % y carga ±0,5 % da 4,90–5,10 V en las condiciones especificadas. La tabla usa EN a 2 V y 2,2 µF en salida. Validar EN unido a IN y carga capacitiva real. La cifra de ruido de 300 µV RMS corresponde a 1,24 V y 10 Hz–100 kHz. Medir ruido referido a la entrada del EEG en 1–70 Hz frente a alimentación lineal.
-- D1 conduce de OUT a IN según la figura 8-1. Medir corriente y diferencia OUT−IN al retirar pilas y con entrada cortocircuitada. El máximo absoluto es VIN + 0,3 V en OUT. Comprobar caída real de D1 en el pulso, fugas y disipación antes de asignar referencia.
-- [TI TPS3700DDC, pp. 4–7](https://www.ti.com/lit/ds/symlink/tps3700.pdf). R7/R8 = 150 kΩ/10 kΩ al 0,1 % desde PRE6 a INB− y masa. OUTB a RUN en paralelo con OUTA. Umbral estimado 6,322–6,478 V. El retardo de 18 µs de tabla a 10 mV de sobreexcitación es típico. Con 1 A de carga neta de un condensador de 20 µF durante 18 µs se añadirían 0,9 V. El umbral no limita el pico. Ensayar primero con cargas artificiales. Verificar inyección en INB− si PRE6 persiste al perder VBAT.
+La variante anterior propuesta con contacto simple y 1 MΩ permanente en paralelo con C57 deja un camino desde VBAT si se mantiene pulsado. El corte calculado baja a 4,154–4,393 V. Para comparar, 3,3 × 1,03 + 1 = 4,399 V es el criterio conservador de entrada de U2 en PWM. Se eligió el contacto conmutado para eliminar ese camino sin aumentar el recuento. Revisar disponibilidad y coste del pulsador.
 
-## Arranque y apagado
-
-SW1 desconecta las pilas. Al cerrarlo, pulsar START y soltar una vez estabilizada la alimentación. En reposo SW2 conecta R4 a RUN a través de R2. Pulsado conecta R4 a VBAT a través de R3. R2 y R3 limitan la corriente aunque los contactos se solapen. R1 eleva RUN desde VBAT. R5 y R6 forman el divisor de UV, C1 de 100 nF filtra UV. OUTA mantiene RUN bajo tras un corte suficientemente largo. El objetivo es que la recuperación de las pilas por sí sola no rearme el circuito.
-
-| Condición | Tensión estática calculada en VBAT |
+| Condición de la versión dibujada | VBAT calculada |
 |---|---:|
-| Arranque pulsado | 4,626–4,744 V |
-| Corte con pulsador retenido | 4,520–4,697 V |
-| Corte en marcha | 4,513–4,704 V |
-| Rearme teórico desde RUN bajo con pulsador suelto | 7,526–7,892 V |
+| Inicio de pulsación, C57 descargado y UV en equilibrio instantáneo aproximado | 4,459–4,734 V |
+| Corte en marcha, pulsado o suelto en régimen permanente ideal | 4,482–4,736 V |
+| Rearme teórico desde RUN bajo en continua | 7,473–7,946 V |
 
-El rearme supera los 6,4 V de estudio. Es una extrapolación matemática. No aplicar esa tensión a las pilas. [Cálculos](comprobar.py) con VIT+ de 396–404 mV y VIT− de 387–400 mV, entradas de ±25/15 nA, carga de RUN supuesta ±1,8 µA y nivel bajo 0–250 mV. Las condiciones de ficha no coinciden todas entre sí. La constante de UV en marcha es aproximadamente 0,91 ms. Medir rebote, apertura entre contactos, reinserción rápida, caída de pilas y subida lenta. Al pasar por el estado abierto del pulsador, la pérdida temporal de la realimentación puede producir un corte. Un disparo corto de OUTB podría terminar antes de que C1 descargue y permitir reintentos. START retenido también puede permitir ciclos. La verificación estática no acredita enclavamiento dinámico. En reposo tras cortar, R1 consume aproximadamente 0,45 mA a 4,5 V. Abrir SW1 para almacenamiento. El supervisor solo mide el paquete completo.
+La primera fila aproxima C57 por un corto y omite la dinámica de C1. La última extrapola fuera del intervalo de pilas. El margen inferior de 83 mV respecto a 4,399 V puede agotarse en un transitorio. [TPS3700, pp. 4–7](https://www.ti.com/lit/ds/symlink/tps3700.pdf). Se barren 396–404 y 387–400 mV, VOL de 0–250 mV, ±25 nA de INA+ y ±300 nA de OUTB. Se aplica la fuga de tabla en ambos sentidos como ensayo de sensibilidad. Las tensiones de prueba de ficha difieren de las de UV. Carga supuesta de RUN ±1,8 µA. Comprobar fugas de placa y condensador, arranque lento, rebotes, SW2 atascado y reinserción rápida.
 
-## Fallos que siguen abiertos
+## Resultados de arranque
 
-1. Puente IN–OUT en U4 con U3 sano. AVDD podría alcanzar aproximadamente 6 V, superar el máximo absoluto del ADS y dañar el OPA. El umbral de PRE6 no detectaría el puente. Comprobar con cargas sustitutas y revisar los caminos derivados del daño.
-2. Fallo de U3 con U4 sano. Medir PRE6, VIN_LDO, AVDD, RUN y 3V3 en FB abierto, FB a masa y encendido sobre avería. El filtro y el LDO aportan margen, sin garantía ante el transitorio. Registrar la temperatura de R13 y U4. A 12 V hipotéticos y 20 mA, U4 disiparía unos 0,14 W.
-3. Puente de PRE6 a un electrodo. Con dos tramos de 68 kΩ al −0,1 % y 6,478 V resultarían 47,68 µA. A 12 V de prueba matemática hasta tres tramos darían 58,88 µA. Evitar cualquier proximidad de PRE6 y VBAT a conectores y redes de entrada. Mantener análisis por trayecto y por retorno agrupado. El criterio interno de 50 µA no acredita seguridad.
-4. PG_PRE6 a GPIO14 solo supervisa el convertidor anterior al LDO. No habilitar adquisición basándose únicamente en PG. Verificar pérdida de AVDD con 3V3 presente y viceversa. Probar sin personas.
+Ejecutar python3 arranque.py con NumPy. Modelo de comportamiento adaptado de revision-simple 8bbd56d. Una ejecución correcta aquí exige un solo flanco de encendido y cero cortes en 42 ms. Se ensayan pilas en vacío, resistencia serie de 0,15 y 0,55 Ω, dos capacidades por condensador, dos signos de fuga, con y sin rebote. Se añade un salto digital de 400 mA durante 2 ms. La variante de reintento parte de una carga residual estimada tras 1 s, sin simular el ciclo previo completo.
 
-La estimación anterior de autonomía usaba 50 mW de salida analógica. Con 10 mA de carga útil más R14, PRE6 entrega aproximadamente 66,4 mW antes del divisor y corriente propia. Con 120 mA digitales y las eficiencias anteriores se obtendrían unas 13,7 h. Pendiente de medir en PWM.
+| Tensión en vacío | Soltando a 25 ms | Retenido hasta 42 ms |
+|---|---:|---:|
+| 4,9 V | 27/32 | 32/32 |
+| 5,1 V | 32/32 | 32/32 |
+| 5,6 V | 32/32 | 32/32 |
+| 6,4 V | 32/32 | 32/32 |
 
-## Reproducción
+El reintento dio los mismos recuentos. Los cinco cortes a 4,9 V ocurren con 0,55 Ω y fuga positiva. Con C1 de 100 nF y barrido de 80 y 120 nF hubo además dos arranques dobles a 5,1 V con rebote por grupo de 32. Repetir con tiempos reales. Los resultados son casos elegidos, sin interpretación estadística. El modelo simplifica los reguladores, omite la corriente real del ESP durante el arranque y presupone los retardos de U1. La retención de 42 ms cubre solo parte de la carga de C57.
 
-Ejecutar `python3 hardware/simple/comprobar.py`. Dentro de fuente, ejecutar `kicad-cli sch erc Fuente.kicad_sch` y `kicad-cli sch export netlist --format kicadxml Fuente.kicad_sch`. La revisión inicial usa KiCad 10.0.8 y símbolos locales provisionales, con varios pines pasivos. El ERC no comprueba las tensiones, polaridades físicas ni la idoneidad de las protecciones.
+## Regulación y fallos abiertos
+
+- [TPS62162, pp. 4 y 6](https://www.ti.com/lit/ds/symlink/tps62160.pdf). U2 TPS62162DSGR con EP (9) soldado a AGND. Un corto de U2 puede llevar VBAT a 3V3, incluido DVDD del ADS y el aislador. RUN bajo no interrumpe un puente físico.
+- [TPS63070, pp. 3, 7, 12–13 y 17](https://www.ti.com/lit/ds/symlink/tps63070.pdf). PS/SYNC bajo. R10/R11 de 113 kΩ/20 kΩ al 0,1 % dan 5,32 V. Con 0,792–0,808 V y ±100 nA se estiman 5,24657–5,39365 V estáticos en VPRE. Comprobar C efectiva de salida de al menos 18 µF para L efectiva de 1,8 µH. El límite absoluto de 12 V de U3 no garantiza el pico con FB abierto.
+- [TPS7A24, pp. 3–6 y 14–15](https://www.ti.com/lit/ds/symlink/tps7a24.pdf). EN de U4 a RUN. R13 de 4,7 Ω al 1 % deja 5,15163 V mínimos estimados en IN a 20 mA totales, incluidos R14 y U5. La precisión se caracteriza a partir de 5,5 V para salida de 5 V. Medir AVDD, ruido frente a alimentación lineal, caída y temperatura. Revisar C14 útil ≥1 µF y capacidad conjunta de salida hasta 50 µF. D1 debe conducir desde OUT a IN. Verificar OUT ≤ IN + 0,3 V durante descarga, incluida retirada de pilas. Referencia de D1 pendiente.
+- [ADS1299, pp. 7–8](https://www.ti.com/lit/ds/symlink/ads1299.pdf). Objetivo de AVDD de 4,75–5,25 V en adquisición. Un puente de U4 puede quedar oculto y superar 5,25 V. Entre el máximo estático de VPRE y 5,5 V absolutos quedan 106 mV antes de rizado y transitorios. PG_VPRE observa U3. Probar pérdida de cada rama por separado.
+- R7/R8 de 130 kΩ/10 kΩ al 0,1 % y ±15 nA dan 5,532–5,668 V. OUTB detecta exceso de VPRE por encima del máximo absoluto del ADS. El retardo típico de 18 µs con 10 mV de sobreexcitación tampoco acota el pico. Medir UV, RUN, VPRE, VIN_LDO, AVDD y 3V3 ante FB abierto, corto de U4 y fallo doble U3/U4 con cargas artificiales sustitutas. Revalidar la descarga de C1 con 150 nF.
+- Mantener VPRE y VBAT alejadas de las entradas en todas las capas. Con dos tramos de 68 kΩ al −0,1 % y 6,4 V se estiman 47,11 µA con retorno ideal. A 12 V incluso tres tramos darían 58,88 µA. Revisar también trayectos agrupados y puentes que eviten resistencias. El criterio interno de 50 µA por trayectoria no acredita seguridad para personas.

@@ -1,6 +1,6 @@
 # Integración eléctrica de PinaEEG Simple · propuesta para banco
 
-Esta revisión define conexiones para dibujar el esquema. Las comprobaciones son estáticas. [Recuento](recuento.csv) de 178 posiciones previstas sin microSD y 186 con ella. Incluye conectores y una posición para fusible. Excluye pilas, portapilas externo, puntos de cobre, condensador opcional de 15 pF y protecciones adicionales de CC/VBUS todavía por elegir. La cantidad podrá crecer al concretar condensadores efectivos, protección y servicio.
+Esta revisión define conexiones para dibujar el esquema. Las comprobaciones son estáticas. [Recuento](recuento.csv) de 186 posiciones previstas sin microSD y 194 con ella. Incluye conectores y una posición para fusible. Excluye pilas, portapilas externo, puntos de cobre, condensador opcional de 15 pF y protecciones adicionales de CC/VBUS todavía por elegir. La cantidad podrá crecer al concretar condensadores efectivos, protección y servicio.
 
 ## Pilas y encendido
 
@@ -10,7 +10,7 @@ Dimensionamiento inicial del fusible: para 800 mA a 3,3 V y 20 mA a 5 V, con efi
 
 ### Supervisor y dos mandos
 
-Ver [hoja de alimentación y cálculos revisados](proteccion.md). La estimación de 0,785 A anterior usaba 5 V antes del filtro. A 6 V, con 20 mA y las mismas eficiencias, se estiman 0,794 A a 4,46 V. Añadir margen para pérdidas e irrupción.
+Ver [hoja de alimentación y cálculos revisados](proteccion.md). La estimación de 0,785 A anterior usaba 5 V antes del filtro. A 5,32 V, con 20 mA y las mismas eficiencias, se estiman 0,788 A a 4,46 V. Añadir margen para pérdidas e irrupción.
 
 ## Módulo, tarjeta y señales
 
@@ -24,9 +24,9 @@ Ver [hoja de alimentación y cálculos revisados](proteccion.md). La estimación
 
 AVDD 19/21/22/56/59 y AVDD1 54 con 1 µF local por pin, retornos a AVSS 20/23/32/57/58 y AVSS1 53, en particular 59 a 58. DVDD 48/50 con 1 µF por pin y DGND 33/49/51. Mantener los desacoplos de grupo y la estrella analógica. VCAP1/2/3/4 en 28/30/55/26 con 100 µF, 1 µF, 1 µF en paralelo con 100 nF y 1 µF respectivamente a AVSS. VREFN 25 a AVSS y VREFP 24 con mínimo efectivo de 10 µF a VREFN.
 
-1. Tras cerrar el interruptor, ambos EN siguen RUN. Los dos PG se leen por separado con 10 kΩ a 3V3. Mantener OE desactivados, entradas del búfer bajas y USB_ATTACH bajo. Los PG solo son indicios. GPIO14 observa PRE6 antes del regulador final, por lo que puede indicar nivel alto con AVDD ausente. Verificar la tensión real en AVDD y DVDD.
+1. Tras cerrar el interruptor, los EN de U2, U3 y U4 siguen RUN. Los dos PG se leen por separado con 10 kΩ a 3V3. Mantener OE desactivados, entradas del búfer bajas y GPIO9 en alta impedancia para permitir la conexión USB por R89. Los PG solo son indicios. GPIO14 observa VPRE antes del regulador final, por lo que puede indicar nivel alto con AVDD ausente. Verificar la tensión real en AVDD y DVDD.
 2. En banco, con ambas ramas estables, activar el búfer con señales bajas. Subir CS, PWDN y RESET, mantener START y SCLK bajos. Esperar el mayor de 2^18 ciclos válidos (128 ms a 2,048 MHz) y la llegada de VCAP1 a más de 1,1 V. Medir VCAP1 para definir después la espera del firmware. Pulsar RESET bajo 10 µs y esperar 20 µs antes del primer comando, verificando mínimos de 2 y 18 ciclos. Enviar SDATAC, comprobar identificación y leer de vuelta configuración. Esperar estabilización de referencia y validar con entradas cortocircuitadas antes de adquirir.
-3. En parada programada detener escritura y adquisición, desactivar BIAS, bajar señales, PWDN y RESET, liberar OE. Un corte por pilas o interruptor puede omitir todos esos pasos. R14 de 4,7 kΩ descarga AVDD. Comprobar la energía remanente en PRE6. Verificar reinicios rápidos con ambas alimentaciones y todo el cableado. Falta asegurar por hardware el comportamiento con una rama ausente.
+3. En parada programada detener escritura y adquisición, desactivar BIAS, bajar señales, PWDN y RESET, liberar OE. Un corte por pilas o interruptor puede omitir todos esos pasos. R14 de 4,7 kΩ descarga AVDD. Comprobar la energía remanente en VPRE. Verificar reinicios rápidos con ambas alimentaciones y todo el cableado. Falta asegurar por hardware el comportamiento con una rama ausente.
 
 ## Fallos que deben incorporarse al esquema y al trazado
 
@@ -39,3 +39,13 @@ AVDD 19/21/22/56/59 y AVDD1 54 con 1 µF local por pin, retornos a AVSS 20/23/32
 | Accesorio UART o pantalla une masas | Se evita el aislamiento del USB. Mantener los contactos de servicio internos y verificar todas las rutas externas. |
 
 Los 50 µA son un criterio interno de análisis. El circuito sigue limitado a banco. La selección final de fusible, protección de puerto, estabilidad, secuencia asimétrica y condiciones de fallo quedan abiertas.
+
+## Medición de las cuatro pilas
+
+GPIO2 (pad 38) controla Q3, que baja la puerta de Q2. R91 y R90 mantienen ambos apagados en reposo. GPIO1 (pad 39, ADC1_CH0) recibe la tensión del divisor R92/R93. Ver [Espressif, p. 12](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), [AO3401A, pp. 1–2](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf) y [2N7002BK, tabla 2](https://assets.nexperia.com/documents/data-sheet/2N7002BK.pdf).
+
+Con 6,4 V, 33 kΩ y 18 kΩ al 0,1 %, el divisor ideal entrega 2,256–2,262 V. C58 de 100 nF da 1,165 ms de constante nominal. Activar GPIO2, esperar inicialmente 10 ms, leer con ADC calibrado para ese intervalo, multiplicar por 51/18 y bajar GPIO2. Ensayar con carga y sin ella. Los valores excluyen fugas, caída en los MOSFET y error del ADC. Verificar conducción de Q3 a la tensión real de GPIO2, estado durante ROM y descarga al perder 3V3. Con Q2 abierto la descarga ideal por R93 tarda 1,8 ms por constante de tiempo. Medir inyección en GPIO1 durante esa caída y con Q2 en corto. La función es informativa. El supervisor trabaja por separado.
+
+## Referencia común desconectada
+
+U5 sigue excitando la referencia local aunque se suelte el borne REF. El detector de contacto del ADS puede ver la salida de U5. Marcar como sospechosa una saturación simultánea de canales comunes. Ese indicio también puede deberse a movimiento o BIAS. Para probarlo usar cargas artificiales, abrir REF y comparar los canales comunes con uno bipolar. Registrar falsos negativos y separar el aviso de la detección individual. Comparar C50 vacío y con 15 pF. Queda abierta la detección inequívoca de REF.

@@ -18,7 +18,7 @@ Rama de exploración. El esquema, la placa y las salidas heredadas de main perte
 | Entradas | CH1 y CH2 con segunda entrada accesible. Comparar extenderlo a CH3. | Probar 8 comunes, 6 comunes + 2 bipolares y, si se incluye CH3, 5 comunes + 3 bipolares. Verificar selección de referencia por canal, ruido y fallos de entradas añadidas. |
 | Grabación | Estudiar una variante sin montar el lector y componentes exclusivos. | Comparar coste, espacio, picos de consumo y ruido durante escritura frente a la variante sin lector. |
 
-Cada canal bipolar mide entre sus dos electrodos y ocupa uno de los ocho convertidores. No se presupone que los canales bipolares sean adicionales. La elección final entre dos y tres queda abierta.
+Cada canal bipolar mide entre sus dos electrodos y ocupa uno de los ocho convertidores. No se presupone que los canales bipolares sean adicionales. El esquema actual ofrece tres selectores en CH1 a CH3.
 
 Comparar alternativas por número de piezas montadas, coste, consumo, calidad de señal y respuesta ante fallos. Documentar la función de cada protección antes de sustituirla o eliminarla. Ninguna arquitectura queda validada por este documento.
 
@@ -38,8 +38,10 @@ Comprobación reproducible desde hardware/simple con KiCad 10.0.8 y Python 3:
 kicad-cli sch erc -o revision.rpt fuente/Fuente.kicad_sch
 kicad-cli sch export netlist --format kicadxml -o full.xml fuente/Fuente.kicad_sch
 python3 revisar_redes.py full.xml
+python3 comprobar.py
+python3 arranque.py  # requiere NumPy
 ```
 
-El ERC inicial dio cero errores y avisos. Se contaron 190 símbolos, 589 patillas y 186 piezas con tarjeta opcional (lector y pasivos). El script verifica topología, entradas, señales SPI, asignación del módulo y separación de redes USB. No verifica la barrera física, la resistencia de aislamiento, la respuesta dinámica ni la seguridad del equipo. Revisar la colocación de la red de referencia y la capacidad efectiva de VREFP antes de congelar valores. Las pruebas quedan limitadas a cargas artificiales.
+El ERC de esta revisión dio cero errores y avisos. Se contaron 198 símbolos, 608 patillas y 194 piezas con tarjeta opcional (lector y pasivos). El script verifica topología, entradas, señales SPI, asignación del módulo y separación de redes USB. No verifica la barrera física, la resistencia de aislamiento, la respuesta dinámica ni la seguridad del equipo. Revisar la colocación de la red de referencia y la capacidad efectiva de VREFP antes de congelar valores. Las pruebas quedan limitadas a cargas artificiales.
 
 Contrastes de patillas: [ADS1299 pp. 6–7](https://www.ti.com/lit/ds/symlink/ads1299.pdf), [OPA387 tabla 5-1](https://www.ti.com/lit/ds/symlink/opa387.pdf), [TPD4E02B04 p. 3](https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf), [SN74LVC244A p. 3](https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf), [ESP32-S3-WROOM-1 pp. 11–12](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), [ADuM4160 p. 9](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM4160.pdf) y [USBLC6-2 p. 1](https://www.st.com/resource/en/datasheet/usblc6-2.pdf).

@@ -4,7 +4,7 @@ Complemento de [alimentación](alimentacion.md). Valores iniciales para cargas a
 
 ## Rama digital
 
-[TI TPS62162, pp. 4, 6, 14 y 15](https://www.ti.com/lit/ds/symlink/tps62162.pdf). Candidato reductor fijo de 3,3 V y 1 A. VIN (2) a pilas protegidas tras interruptor, 10 µF local, EN (3) a RUN según [integración](integracion.md). PGND (1) y AGND (4) a masa EEG. FB (5) a AGND. SW (7) a bobina de 2,2 µH, extremo de salida a 3V3 y VOS (6) con pista de medida propia. PG (8) a GPIO21 con 10 kΩ a 3V3. PG queda en alta impedancia al apagar y no basta como permiso de arranque.
+[TI TPS62162, pp. 4, 6, 14 y 15](https://www.ti.com/lit/ds/symlink/tps62162.pdf). Candidato reductor fijo de 3,3 V y 1 A. VIN (2) a pilas protegidas tras interruptor, 10 µF local, EN (3) a RUN según [integración](integracion.md). U2 TPS62162DSGR en WSON. PGND (1) y AGND (4) a masa EEG. Soldar EP (9) a AGND. FB (5) a AGND. SW (7) a bobina de 2,2 µH, extremo de salida a 3V3 y VOS (6) con pista de medida propia. PG (8) a GPIO21 con 10 kΩ a 3V3. PG queda en alta impedancia al apagar y no basta como permiso de arranque.
 
 Propuesta inicial de capacidad nominal distribuida: 2 × 33 µF en el convertidor, 10 µF en ESP32, 10 µF en DVDD, 10 µF en microSD opcional, más desacoplos cerámicos de 100 nF. Comprobar capacidad efectiva, saturación y trazado. La tabla 2 cubre 2,2 µH con 100 µF nominales. Ensayar el cambio de carga de 400 mA con y sin SD. Si el regulador tarda 10 µs en responder, 47 µF efectivos pierden 85 mV por carga y 82 µF pierden 49 mV, sin ESR ni inductancia. Hipótesis de cálculo.
 
@@ -12,7 +12,7 @@ Propuesta inicial de capacidad nominal distribuida: 2 × 33 µF en el convertido
 
 [Espressif WROOM-1 v1.8, pp. 11 y 27–28](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf). Fuente para el módulo de al menos 500 mA, con pico BLE publicado de 344 mA a +20 dBm. Presupuesto de diseño: 500 mA para el módulo, 250 mA provisionales para SD y 50 mA para el resto digital. Total 800 mA. El consumo de tarjeta depende del modelo. Probar escritura y transmisión simultáneas. Preferir buses separados para SD y ADS1299. A 2 MHz una trama EEG de 216 bits tarda 108 µs y ocupa 10,8 % del periodo a 1000 muestras/s.
 
-Autonomía exploratoria de la versión directa original (recalcular para PRE6 según [protección](proteccion.md)) con cuatro AA de 2 Ah, 1,2 V por celda y 80 % de energía utilizable. Con eficiencias supuestas de 85 % digital y 70 % analógica, 10 mA a 5 V y medias digitales de 60/120/200 mA resultan 25,2/14,3/9,1 h. Medir consumos y capacidad útil antes de especificar horas.
+Autonomía exploratoria de la versión directa original (recalcular para VPRE según [protección](proteccion.md)) con cuatro AA de 2 Ah, 1,2 V por celda y 80 % de energía utilizable. Con eficiencias supuestas de 85 % digital y 70 % analógica, 10 mA a 5 V y medias digitales de 60/120/200 mA resultan 25,2/14,3/9,1 h. Medir consumos y capacidad útil antes de especificar horas.
 
 ## SPI y arranque
 
@@ -44,7 +44,7 @@ Con dos cadenas de 204 kΩ a 25 °C y banda rectangular 1–70 Hz, sqrt(4 k T ×
 | Dominio | Conexiones propuestas |
 |---|---|
 | PC | CC1 y CC2 con una resistencia independiente de 5,1 kΩ al 1 % a GND_PC cada una. D+ y D− del receptáculo en ambas orientaciones al protector USBLC6-2SC6 y luego por 24 Ω al 1 % por línea a UD+ (7) y UD− (6). VBUS_PC a pin 1. GND_PC a 2 y 8. VDD1 (3) a PDEN (4) y SPU (5). |
-| EEG | GND_EEG a 9 y 15. 3V3 a VDD2 (14), VBUS2 (16) y SPD (13). DD+ (10) por 24 Ω al 1 % a GPIO20, DD− (11) por 24 Ω al 1 % a GPIO19. PIN (12) controlado mediante GPIO con 100 kΩ a masa para retrasar la enumeración hasta que USB esté listo. |
+| EEG | GND_EEG a 9 y 15. 3V3 a VDD2 (14), VBUS2 (16) y SPD (13). DD+ (10) por 24 Ω al 1 % a GPIO20, DD− (11) por 24 Ω al 1 % a GPIO19. PIN (12) con R89 de 100 kΩ a 3V3. GPIO9 en drenador abierto permite forzar desconexión. Comprobar el nivel durante ROM y RESET. |
 | Desacoplo | 100 nF local de cada alimentación a su masa según figura 5. Mantener carcasa, ESD y VBUS en el lado PC. Comprobar CC, corriente de fuga, distancias, barrera física, cable y accesos de programación. |
 
 [ST USBLC6-2 pp. 1–4](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) y [TI TUSB320 p. 6, resistencia Rd de referencia](https://www.ti.com/lit/ds/symlink/tusb320.pdf). El protector propuesto cubre el par de datos. Queda por cerrar protección de CC y VBUS. Probar arranque con cable puesto, inserción en caliente, desconexión, reinicio y reconexión del host, detección de VBUS por el firmware y recuperación de programación con firmware vacío. El control de PIN por firmware requiere un método de arranque de servicio. Validar aislamiento y fugas del conjunto antes de considerar uso humano.

@@ -29,28 +29,38 @@ def report(label, values):
 
 tol = (.999, 1.001)
 res = (.99, 1.01)
-start, hold, release, off = [], [], [], []
-for a,b,c,d,e,f,ib in product(tol,tol,tol,res,res,res,(-25e-9,25e-9)):
-    rt,rb,rf,rp,rs,rn = 178000*a,10000*b,249000*c,10000*d,20000*e,10000*f
-    for v in (.396,.404):
-        start.append(v+(v/rb+ib)/(1/rt+1/(rf+rs)))
-        for vol in (0,.25):
-            off.append(v+rt*(v/rb+ib+(v-vol)/(rf+rn)))
-    for v in (.387,.400):
-        hold.append(v+(v/rb+ib)/(1/rt+1/(rf+rs)))
-        for sink in (-1.8e-6,1.8e-6):
-            release.append(v+(v/rb+ib+sink*rp/(rf+rn+rp))/(1/rt+1/(rf+rn+rp)))
-report("Arranque START",start)
-report("Corte con START",hold)
-report("Corte en marcha",release)
-report("Rearme sin pulsar",off)
-assert min(off)>6.4 and max(start)<4.8 and min(release)>4.3
-raw = [v*(1+130000*a/(20000*b))+130000*a*i
+# KCL en UV. La fuga positiva extrae corriente. RUN alto incluye R1.
+for state in ("pulso inicial", "marcha", "rearme", "alternativa NA retenido"):
+    low = state.startswith("rearme") or state=="pulso inicial"
+    thresholds = (.396,.404) if low else (.387,.400)
+    values = []
+    for a,b,c,d,e,f in product(tol,tol,tol,res,tol,res):
+        rt,rb,rf,rp,rs,rd = 178000*a,10000*b,259000*c,10000*d,240000*e,1e6*f
+        gs = 1/rs if state=="pulso inicial" else 1/(rs+rd) if "retenido" in state else 0
+        for v,leak,vol,load in product(thresholds,(-325e-9,325e-9),(0,.25),(-1.8e-6,1.8e-6)):
+            i = v/rb+leak
+            conductance = 1/rt+gs
+            if low:
+                i += (v-vol)/rf
+            else:
+                i += load*rp/(rf+rp)
+                conductance += 1/(rf+rp)
+            values.append(v+i/conductance)
+    report(state,values)
+    if state=="marcha":
+        assert min(values)>4.399
+    if state=="rearme":
+        assert min(values)>6.4
+print("Descarga C57 tau máxima supuesta (s)",249000*1.001*470e-9*1.2)
+adc = [6.4*18*b/(33*a+18*b) for a,b in product(tol,tol)]
+report("ADC a 6.4 V",adc)
+print("Tau ADC ms",33*18/51*.1)
+raw = [v*(1+113000*a/(20000*b))+113000*a*i
        for v,a,b,i in product((.792,.808),tol,tol,(-100e-9,100e-9))]
-report("PRE6",raw)
+report("VPRE",raw)
 print("IN mínimo a 20 mA",min(raw)-4.7*1.01*.020)
-assert min(raw)-4.7*1.01*.020>5.5
-trip = [v*(1+150000*a/(10000*b))+150000*a*i
+assert min(raw)-4.7*1.01*.020>5.0
+trip = [v*(1+130000*a/(10000*b))+130000*a*i
         for v,a,b,i in product((.396,.404),tol,tol,(-15e-9,15e-9))]
 report("OUTB",trip)
 assert min(trip)>max(raw)

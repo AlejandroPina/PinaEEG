@@ -1,5 +1,5 @@
 Ref;Valor;Hoja;Montar
-C1;100n;Fuente;Sí
+C1;150n;Fuente;Sí
 C2;100n;Fuente;Sí
 C3;10u;Fuente;Sí
 C4;33u;Fuente;Sí
@@ -21,23 +21,23 @@ L1;2.2uH;Fuente;Sí
 L2;1.5uH;Fuente;Sí
 Q1;AO3401A;Fuente;Sí
 R1;10k 1%;Fuente;Sí
-R2;10k 1%;Fuente;Sí
-R3;20k 1%;Fuente;Sí
-R4;249k 0.1%;Fuente;Sí
+R2;240k 0.1%;Fuente;Sí
+R3;249k 0.1%;Fuente;Sí
+R4;259k 0.1%;Fuente;Sí
 R5;178k 0.1%;Fuente;Sí
 R6;10k 0.1%;Fuente;Sí
-R7;150k 0.1%;Fuente;Sí
+R7;130k 0.1%;Fuente;Sí
 R8;10k 0.1%;Fuente;Sí
 R9;10k;Fuente;Sí
-R10;130k 0.1%;Fuente;Sí
+R10;113k 0.1%;Fuente;Sí
 R11;20k 0.1%;Fuente;Sí
 R12;10k;Fuente;Sí
 R13;4.7 1%;Fuente;Sí
 R14;4.7k 1%;Fuente;Sí
 SW1;ON OFF;Fuente;Sí
-SW2;START momentáneo;Fuente;Sí
+SW2;START SPDT;Fuente;Sí
 U1;TPS3700DDC;Fuente;Sí
-U2;TPS62162 DGK;Fuente;Sí
+U2;TPS62162DSGR;Fuente;Sí
 U3;TPS63070 RNM;Fuente;Sí
 U4;TPS7A2450DBVR;Fuente;Sí
 C16;100n;Electrodos;Sí
@@ -189,3 +189,11 @@ R87;24R 1%;USB;Sí
 R88;24R 1%;USB;Sí
 R89;100k;USB;Sí
 U9;ADuM4160BRIZ;USB;Sí
+C57;470n;Fuente;Sí
+C58;100n;Digital;Sí
+Q2;AO3401A;Digital;Sí
+Q3;2N7002BK;Digital;Sí
+R90;47k;Digital;Sí
+R91;47k;Digital;Sí
+R92;33k 0.1%;Digital;Sí
+R93;18k 0.1%;Digital;Sí

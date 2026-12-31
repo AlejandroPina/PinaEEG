@@ -2,18 +2,22 @@ bloque;cantidad;partida
 Pilas;1;Conector polarizado
 Pilas;1;Fusible por dimensionar
 Pilas;1;Interruptor general
-Pilas;1;START SPDT momentáneo con retorno NC
+Pilas;1;START SPDT momentáneo con retorno a NC
 Pilas;1;AO3401A
 Pilas;1;TPS3700DDC
 Pilas;8;R1 a R8 arranque y supervisión
-Pilas;1;100nF en UV
+Pilas;1;150nF en UV
 Pilas;1;100nF supervisor
-Digital;1;TPS62162
+Pilas;1;470n de COM a UV
+Pilas;2;Q2 y Q3 para medir VBAT
+Pilas;4;R90 a R93 medida de pilas
+Pilas;1;C58 filtro ADC
+Digital;1;TPS62162DSGR
 Digital;1;Bobina 2.2uH
 Digital;3;10uF entrada y 2x33uF salida
 Digital;1;Pull-up PG
 Analogica;1;TPS63070 ajustable
-Analogica;2;130k y 20k al 0.1%
+Analogica;2;113k y 20k al 0.1%
 Analogica;1;TPS7A2450DBVR
 Analogica;2;4.7uF entrada y 2.2uF salida del LDO
 Analogica;1;Schottky pendiente
