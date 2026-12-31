@@ -5,18 +5,23 @@ Pilas;1;Interruptor general
 Pilas;1;START SPDT momentáneo con retorno NC
 Pilas;1;AO3401A
 Pilas;1;TPS3700DDC
-Pilas;4;Divisor más realimentación y pull-up de RUN
+Pilas;8;R1 a R8 arranque y supervisión
+Pilas;1;100nF en UV
 Pilas;1;100nF supervisor
 Digital;1;TPS62162
 Digital;1;Bobina 2.2uH
 Digital;3;10uF entrada y 2x33uF salida
 Digital;1;Pull-up PG
-Analogica;1;TPS630701
+Analogica;1;TPS63070 ajustable
+Analogica;2;130k y 20k al 0.1%
+Analogica;1;TPS7A2450DBVR
+Analogica;2;4.7uF entrada y 2.2uF salida del LDO
+Analogica;1;Schottky pendiente
 Analogica;1;Bobina 1.5uH
 Analogica;8;3 entrada y 4 salida más VAUX
 Analogica;1;Pull-up PG
 Analogica;1;Filtro 4.7 ohm
-Analogica;1;Descarga 10k en 5V_RAW
+Analogica;1;Descarga 4.7k en AVDD
 ESP;1;WROOM-1-N16R8
 ESP;2;10uF y 100nF
 ESP;3;RC CHIP_PU y resistencia BOOT

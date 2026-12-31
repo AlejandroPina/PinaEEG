@@ -22,32 +22,38 @@ for row in bom:
 print(dict(total))
 print("Sin SD",sum(total.values())-total["SD"],"Con SD",sum(total.values()))
 
-def threshold(vref, rt, rb, rf, rp, ibias, sink, vol):
-    # Corrientes positivas hacia las entradas de los dispositivos.
-    if vol is not None:
-        return vref+rt*(vref/rb+ibias+(vref-vol)/rf)
-    return vref+(vref/rb+ibias+sink*rp/(rf+rp))/(1/rt+1/(rf+rp))
+# Estimación estática. Ver hipótesis en proteccion.md.
+def report(label, values):
+    print(label, round(min(values), 5), round(max(values), 5))
+    return min(values),max(values)
 
-for up in (True, False):
-    limits = []
-    for vref,a,b,c,d,ibias,sink,vol in product(
-        (.396,.404) if up else (.387,.400),
-        (.999,1.001),(.999,1.001),(.99,1.01),(.99,1.01),
-        (-25e-9,25e-9),(-1.5e-6,1.5e-6),(0,.25) if up else (None,)):
-        limits.append(threshold(vref,118000*a,10000*b,1e6*c,10000*d,ibias,sink,vol))
-    typical = threshold(.4 if up else .3945,118000,10000,1e6,10000,0,0,0 if up else None)
-    print("Subida" if up else "Bajada",min(limits),typical,max(limits))
-    if up:
-        restart = min(limits)
-    else:
-        print("Separacion conservadora", restart-max(limits))
-        assert min(limits)>4.3
-for volts in (5.25,6.4):
+tol = (.999, 1.001)
+res = (.99, 1.01)
+start, hold, release, off = [], [], [], []
+for a,b,c,d,e,f,ib in product(tol,tol,tol,res,res,res,(-25e-9,25e-9)):
+    rt,rb,rf,rp,rs,rn = 178000*a,10000*b,249000*c,10000*d,20000*e,10000*f
+    for v in (.396,.404):
+        start.append(v+(v/rb+ib)/(1/rt+1/(rf+rs)))
+        for vol in (0,.25):
+            off.append(v+rt*(v/rb+ib+(v-vol)/(rf+rn)))
+    for v in (.387,.400):
+        hold.append(v+(v/rb+ib)/(1/rt+1/(rf+rs)))
+        for sink in (-1.8e-6,1.8e-6):
+            release.append(v+(v/rb+ib+sink*rp/(rf+rn+rp))/(1/rt+1/(rf+rn+rp)))
+report("Arranque START",start)
+report("Corte con START",hold)
+report("Corte en marcha",release)
+report("Rearme sin pulsar",off)
+assert min(off)>6.4 and max(start)<4.8 and min(release)>4.3
+raw = [v*(1+130000*a/(20000*b))+130000*a*i
+       for v,a,b,i in product((.792,.808),tol,tol,(-100e-9,100e-9))]
+report("PRE6",raw)
+print("IN mínimo a 20 mA",min(raw)-4.7*1.01*.020)
+assert min(raw)-4.7*1.01*.020>5.5
+trip = [v*(1+150000*a/(10000*b))+150000*a*i
+        for v,a,b,i in product((.396,.404),tol,tol,(-15e-9,15e-9))]
+report("OUTB",trip)
+assert min(trip)>max(raw)
+for volts in (5.25,6.4,max(trip),12):
     print("uA por tramos a",volts,[round(volts*1e6/(68000*.999*n),2) for n in (1,2,3)])
-
-pressed = [ref + (ref/(10000*b)+ib)/(1/(118000*a)+1/(1e6*c))
-           for ref,a,b,c,ib in product((.396,.404),(.999,1.001),(.999,1.001),(.99,1.01),(-25e-9,25e-9))]
-print("Arranque pulsado",min(pressed),max(pressed))
-assert max(pressed)<4.8
-print("R mantenida pulsada, corte mínimo",.387+(.387/10010-25e-9)/(1/117882+1/990000))
 print("VOZ parcial",39e3*1.01*10e-6,"V, carga máxima resistiva",3.6/(39000*.99)*1e6,"uA")

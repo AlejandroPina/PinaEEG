@@ -1,3 +1,5 @@
+> **Comparación inicial.** La variante B directa queda como referencia de ensayo. La hoja KiCad actual usa [B con regulación adicional](proteccion.md). El programa alimentacion.py reproduce la comparación original.
+
 # Alimentación de PinaEEG Simple · decisión preliminar
 
 Se propone estudiar primero B, con un convertidor dedicado a la rama analógica. A queda como comparación de banco. La conexión C directa queda descartada. Alcance de esta revisión: alimentación analógica, sin validación física. Las salidas KiCad heredadas no representan esta propuesta.

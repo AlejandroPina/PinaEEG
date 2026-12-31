@@ -12,7 +12,7 @@ Propuesta inicial de capacidad nominal distribuida: 2 × 33 µF en el convertido
 
 [Espressif WROOM-1 v1.8, pp. 11 y 27–28](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf). Fuente para el módulo de al menos 500 mA, con pico BLE publicado de 344 mA a +20 dBm. Presupuesto de diseño: 500 mA para el módulo, 250 mA provisionales para SD y 50 mA para el resto digital. Total 800 mA. El consumo de tarjeta depende del modelo. Probar escritura y transmisión simultáneas. Preferir buses separados para SD y ADS1299. A 2 MHz una trama EEG de 216 bits tarda 108 µs y ocupa 10,8 % del periodo a 1000 muestras/s.
 
-Autonomía exploratoria con cuatro AA de 2 Ah, 1,2 V por celda y 80 % de energía utilizable. Con eficiencias supuestas de 85 % digital y 70 % analógica, 10 mA a 5 V y medias digitales de 60/120/200 mA resultan 25,2/14,3/9,1 h. Medir consumos y capacidad útil antes de especificar horas.
+Autonomía exploratoria de la versión directa original (recalcular para PRE6 según [protección](proteccion.md)) con cuatro AA de 2 Ah, 1,2 V por celda y 80 % de energía utilizable. Con eficiencias supuestas de 85 % digital y 70 % analógica, 10 mA a 5 V y medias digitales de 60/120/200 mA resultan 25,2/14,3/9,1 h. Medir consumos y capacidad útil antes de especificar horas.
 
 ## SPI y arranque
 

@@ -20,7 +20,7 @@ pad;gpio;uso;detalle
 19;11;ADS_MOSI;Búfer a 34
 20;12;ADS_SCLK;Búfer a 40
 21;13;ADS_MISO;Entrada desde 43
-22;14;PG_5V;Entrada con 10k a 3V3
+22;14;PG_PRE6;Entrada con 10k a 3V3
 23;21;PG_3V3;Entrada con 10k a 3V3
 24;47;NC;Reserva
 25;48;NC;Reserva

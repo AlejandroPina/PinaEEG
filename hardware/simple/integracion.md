@@ -1,6 +1,6 @@
 # Integración eléctrica de PinaEEG Simple · propuesta para banco
 
-Esta revisión define conexiones para dibujar el esquema. Las comprobaciones son estáticas. [Recuento](recuento.csv) de 167 posiciones previstas sin microSD y 175 con ella. Incluye conectores y una posición para fusible. Excluye pilas, portapilas externo, puntos de cobre, condensador opcional de 15 pF y protecciones adicionales de CC/VBUS todavía por elegir. La cantidad podrá crecer al concretar condensadores efectivos, protección y servicio.
+Esta revisión define conexiones para dibujar el esquema. Las comprobaciones son estáticas. [Recuento](recuento.csv) de 178 posiciones previstas sin microSD y 186 con ella. Incluye conectores y una posición para fusible. Excluye pilas, portapilas externo, puntos de cobre, condensador opcional de 15 pF y protecciones adicionales de CC/VBUS todavía por elegir. La cantidad podrá crecer al concretar condensadores efectivos, protección y servicio.
 
 ## Pilas y encendido
 
@@ -10,20 +10,7 @@ Dimensionamiento inicial del fusible: para 800 mA a 3,3 V y 20 mA a 5 V, con efi
 
 ### Supervisor y dos mandos
 
-[TPS3700DDC, pp. 4 y 6](https://www.ti.com/lit/ds/symlink/tps3700.pdf). VDD 5 a VBAT con 100 nF, GND 2 e INB− 4 a masa, OUTB 6 libre. OUTA 1 a RUN, con 10 kΩ al 1 % a VBAT. RUN gobierna simultáneamente EN 3 del [TPS62162, pp. 4–6](https://www.ti.com/lit/ds/symlink/tps62162.pdf) y EN 14 del [TPS630701, pp. 3 y 6](https://www.ti.com/lit/ds/symlink/tps63070.pdf). Evitar condensadores en RUN que lo mantengan por encima de VIN al cortar.
-
-INA+ 3 al centro de 118 kΩ desde VBAT y 10 kΩ a masa, ambos 0,1 %. Desde ese centro, 1 MΩ al 1 % al común de un pulsador conmutado de apertura previa al cierre. En reposo NC a RUN, pulsado NO a VBAT. Al pulsar se reduce el umbral de arranque. Un pulsador que cierre antes de abrir uniría RUN directamente a VBAT contra OUTA. Verificar el tipo y el rebote. A pilas altas basta el interruptor general.
-
-| Estado | Extremos calculados de VBAT |
-|---|---:|
-| Arranque sin pulsar | 5,074–5,232 V |
-| Arranque pulsado | 4,561–4,683 V |
-| Corte en reposo | 4,460–4,643 V |
-| Corte manteniendo pulsado | mínimo 4,457 V |
-
-[Programa de cálculo](comprobar.py). Barrido de VIT+ 396–404 mV y VIT− 387–400 mV, resistencias, VOL supuesto entre 0 y 250 mV, corriente de entrada ±25 nA y carga neta de RUN en alto ±1,5 µA. Son envolventes de cálculo con datos tomados bajo condiciones distintas. En corte descendente se suma la resistencia de subida a la realimentación. El límite bajo calculado supera 4,3 V en estático, sin incluir transitorios. En bajo, 250 mV deja solo 50 mV hasta 300 mV del EN digital. Medir ambas entradas y la masa del supervisor.
-
-**El circuito puede reencenderse.** Si tras cortar el paquete recupera más de unos 0,43 V en las esquinas estudiadas, podría superar el umbral de subida. Ensayar caídas con resistencia serie variable y pulsador mantenido. El supervisor y la resistencia de RUN siguen consumiendo tras el corte, unos 0,45 mA solo en 10 kΩ a 4,5 V. El apagado de almacenamiento exige abrir el interruptor general. Un paquete de 1,40 + 1,40 + 1,40 + 0,60 V suma 4,80 V y puede arrancar con una celda muy débil. Se debe evaluar esa situación antes de fijar la solución de descarga. No hay medida individual.
+Ver [hoja de alimentación y cálculos revisados](proteccion.md). La estimación de 0,785 A anterior usaba 5 V antes del filtro. A 6 V, con 20 mA y las mismas eficiencias, se estiman 0,794 A a 4,46 V. Añadir margen para pérdidas e irrupción.
 
 ## Módulo, tarjeta y señales
 
@@ -37,9 +24,9 @@ INA+ 3 al centro de 118 kΩ desde VBAT y 10 kΩ a masa, ambos 0,1 %. Desde ese c
 
 AVDD 19/21/22/56/59 y AVDD1 54 con 1 µF local por pin, retornos a AVSS 20/23/32/57/58 y AVSS1 53, en particular 59 a 58. DVDD 48/50 con 1 µF por pin y DGND 33/49/51. Mantener los desacoplos de grupo y la estrella analógica. VCAP1/2/3/4 en 28/30/55/26 con 100 µF, 1 µF, 1 µF en paralelo con 100 nF y 1 µF respectivamente a AVSS. VREFN 25 a AVSS y VREFP 24 con mínimo efectivo de 10 µF a VREFN.
 
-1. Tras cerrar el interruptor, ambos EN siguen RUN. Los dos PG se leen por separado con 10 kΩ a 3V3. Mantener OE desactivados, entradas del búfer bajas y USB_ATTACH bajo. Los PG solo son indicios. En el peor extremo PG analógico puede subir al 94,5 % de 5 V, es decir 4,725 V antes del filtro. Verificar la tensión real en AVDD y DVDD.
+1. Tras cerrar el interruptor, ambos EN siguen RUN. Los dos PG se leen por separado con 10 kΩ a 3V3. Mantener OE desactivados, entradas del búfer bajas y USB_ATTACH bajo. Los PG solo son indicios. GPIO14 observa PRE6 antes del regulador final, por lo que puede indicar nivel alto con AVDD ausente. Verificar la tensión real en AVDD y DVDD.
 2. En banco, con ambas ramas estables, activar el búfer con señales bajas. Subir CS, PWDN y RESET, mantener START y SCLK bajos. Esperar el mayor de 2^18 ciclos válidos (128 ms a 2,048 MHz) y la llegada de VCAP1 a más de 1,1 V. Medir VCAP1 para definir después la espera del firmware. Pulsar RESET bajo 10 µs y esperar 20 µs antes del primer comando, verificando mínimos de 2 y 18 ciclos. Enviar SDATAC, comprobar identificación y leer de vuelta configuración. Esperar estabilización de referencia y validar con entradas cortocircuitadas antes de adquirir.
-3. En parada programada detener escritura y adquisición, desactivar BIAS, bajar señales, PWDN y RESET, liberar OE. Un corte por pilas o interruptor puede omitir todos esos pasos. Añadir 10 kΩ de descarga en 5V_RAW. A 5 V consume 0,5 mA. Con 100 µF totales hipotéticos el RC solo tendría 1 s de constante. Verificar reinicios rápidos con ambas alimentaciones y todo el cableado. Falta asegurar por hardware el comportamiento con una rama ausente.
+3. En parada programada detener escritura y adquisición, desactivar BIAS, bajar señales, PWDN y RESET, liberar OE. Un corte por pilas o interruptor puede omitir todos esos pasos. R14 de 4,7 kΩ descarga AVDD. Comprobar la energía remanente en PRE6. Verificar reinicios rápidos con ambas alimentaciones y todo el cableado. Falta asegurar por hardware el comportamiento con una rama ausente.
 
 ## Fallos que deben incorporarse al esquema y al trazado
 
