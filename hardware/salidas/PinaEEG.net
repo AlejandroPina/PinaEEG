@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PinaEEG.kicad_sch")
-		(date "2026-12-31T09:52:58")
+		(date "2026-12-31T11:17:42")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "PinaEEG")
 				(company)
-				(rev "0.87")
+				(rev "0.88")
 				(date "2026-12-31")
 				(source "PinaEEG.kicad_sch")
 				(comment
@@ -59,7 +59,7 @@
 			(title_block
 				(title "PinaEEG - Pilas, corte por agotamiento, 3,3 V y VSYS")
 				(company)
-				(rev "0.87")
+				(rev "0.88")
 				(date "2026-12-31")
 				(source "alimentacion.kicad_sch")
 				(comment
@@ -107,7 +107,7 @@
 			(title_block
 				(title "PinaEEG - USB de datos aislado")
 				(company)
-				(rev "0.87")
+				(rev "0.88")
 				(date "2026-12-31")
 				(source "usb_datos.kicad_sch")
 				(comment
@@ -155,7 +155,7 @@
 			(title_block
 				(title "PinaEEG - Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
 				(company)
-				(rev "0.87")
+				(rev "0.88")
 				(date "2026-12-31")
 				(source "alimentacion_analogica.kicad_sch")
 				(comment
@@ -203,7 +203,7 @@
 			(title_block
 				(title "PinaEEG - Electrodos y ADS1299")
 				(company)
-				(rev "0.87")
+				(rev "0.88")
 				(date "2026-12-31")
 				(source "entradas_ads1299.kicad_sch")
 				(comment
@@ -251,7 +251,7 @@
 			(title_block
 				(title "PinaEEG - ESP32-S3, microSD y servicio")
 				(company)
-				(rev "0.87")
+				(rev "0.88")
 				(date "2026-12-31")
 				(source "esp32_microsd.kicad_sch")
 				(comment
@@ -14158,6 +14158,366 @@
 				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
 			)
 			(tstamps "f9b6009b-f20a-544d-9d19-67d75bfbcb85")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP32")
+			(value "AN_ON")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Nota") "Medida")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Nota")
+				(value "Medida")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "c7f6eeec-b756-5868-9854-2abc95115bc2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP33")
+			(value "AN_EN")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Nota") "Lado de U9 de R96")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Nota")
+				(value "Lado de U9 de R96")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "4ca23dc6-739d-5695-8dbe-f324e954f824")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP34")
+			(value "INV_IN")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Nota") "Despues de R73. Con R73 quitada debe quedar a 0")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Nota")
+				(value "Despues de R73. Con R73 quitada debe quedar a 0")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "fa463a36-9278-52d0-96e3-b876c07d28c0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP35")
+			(value "IMON_F")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Nota") "Solo inyeccion; la medida, en TP30")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Nota")
+				(value "Solo inyeccion; la medida, en TP30")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "ad318133-c191-50af-9c36-231115967711")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP36")
+			(value "INV_S")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Nota") "Solo carga; la medida, en TP29")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Nota")
+				(value "Solo carga; la medida, en TP29")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "777cdda6-199f-5998-88ea-971d22e5e9c6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP37")
+			(value "VANA")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
+			(fields
+				(field
+					(name "Nota") "Medida de R177, junto a su patilla 1; TP29, junto a la 2 (cuatro hilos)")
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Nota")
+				(value "Medida de R177, junto a su patilla 1; TP29, junto a la 2 (cuatro hilos)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Alimentación del ADS1299: -2,5 V, +2,5 V y digital")
+			)
+			(property
+				(name "Sheetfile")
+				(value "alimentacion_analogica.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/Alimentación del ADS1299: -2,5 V, +2,5 V y digital/")
+				(tstamps "/dd5a5bf0-1924-5099-8b05-e6163c1fddf5/")
+			)
+			(tstamps "32a1f144-3edc-5acb-9745-2190376ec7c3")
 			(units
 				(unit
 					(name "A")
@@ -30520,6 +30880,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP33")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U9")
 				(pin "10")
 				(pinfunction "IO17_10")
@@ -30550,6 +30916,12 @@
 			(node
 				(ref "R96")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP32")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -32677,6 +33049,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP35")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U20")
 				(pin "4")
 				(pinfunction "INB-_4")
@@ -33111,6 +33489,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP34")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U11")
 				(pin "5")
 				(pinfunction "V+_5")
@@ -33133,6 +33517,12 @@
 			)
 			(node
 				(ref "TP29")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP36")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -35040,6 +35430,12 @@
 			)
 			(node
 				(ref "TP10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP37")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")

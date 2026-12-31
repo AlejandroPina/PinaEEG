@@ -1,6 +1,6 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.87 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.88 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -102,7 +102,7 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.**
-2. Rehacer la placa desde el esquema v0.87, tras resolver los [bloqueos](revision/respuestas_v087.md) y el [registro de verificación](revision/registro_verificacion.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
+2. Rehacer la placa desde el esquema v0.88, tras resolver los [bloqueos](revision/respuestas_v087.md) y el [registro de verificación](revision/registro_verificacion.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador, igual que SW1, que es de patillas.
 4. Confirmar SW1 en corriente continua.
 5. Taladros bajo U9 y rotación de cada pieza en el visor del montador.

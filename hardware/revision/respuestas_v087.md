@@ -107,7 +107,7 @@ La fuente no puede unir TP28 a masa por ningún instrumento: lectura diferencial
 
 ## 7. Cómo probar el corte sin sobrecargar U11
 
-> **Sustituido por [ensayo_corte_v087.md](ensayo_corte_v087.md).** No ejecutar esta lista: con 0,45 V la inyección no llega al umbral, y falta aislar U4.
+> **Sustituido por [ensayo_corte_v088.md](ensayo_corte_v088.md).** No ejecutar esta lista: con 0,45 V la inyección no llega al umbral, y falta aislar U4.
 
 Sustituye a los 68 Ω en TP12. **Con R73 quitada,** U11 queda separado:
 

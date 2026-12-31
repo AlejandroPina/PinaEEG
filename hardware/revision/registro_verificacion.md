@@ -1,6 +1,6 @@
 # Registro de verificación
 
-Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; esta versión es la de la v0.87. **Nada de la parte B, C o D está hecho: no hay placa ni prototipo.** Los números son criterios propios para banco, no límites de los fabricantes.
+Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; esta versión es la de la v0.88. **Nada de la parte B, C o D está hecho: no hay placa ni prototipo.** Los números son criterios propios para banco, no límites de los fabricantes.
 
 | Estado | Significado |
 |---|---|
@@ -37,7 +37,10 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | B9 | **R176 abierta, o R176 o C77 en corto.** Después de B1. TP12 y TP16 a −0,25 V, límite de 1 mA | Absorbe de 100 a 145 µA: compatible con sana. Todo lo demás, no apta. No descarta una fuga de 10 kΩ. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Candidato, sin validar |
 | B10 | **Sobrecarga de U11**, con resistencia de TP12 a masa y el corte independiente ya comprobado: 47 Ω, con el ESP32 **funcionando** y con el ESP32 **bloqueado** y `AN_EN` en alto | El corte independiente actúa en los dos casos y no rearma. Sin él, no se hace | **Bloqueado:** hasta pasar B12 y tener el corte externo de respaldo |
 | B11 | AN_ON durante el reinicio, con perro guardián y al grabar el programa | Bajo por R17 todo el tiempo | Pendiente |
-| B12 | **Corte de U11, con R73 quitada.** A: diodos sin alimentar. B: rampa de hasta 0,60 V por 10 kΩ en TP30. C: 120 Ω y 75 Ω de TP29 a masa. D: canal A, solo en la placa de validación, sin L1 ni ESP32 | [Procedimiento](ensayo_corte_v087.md). TP30 entre 0,396 y 0,404 V al cortar; `PWR_EN` a 0 con la fuente ya quitada; 120 Ω no corta y 75 Ω sí, en 14 a 42 ms; 2,80 V apaga y 3,20 V permite | **Bloqueado:** candidato, sin validar. Una vez validado, en cada placa y tras cada reparación o sobrecarga |
+| B12a | **Corte de U11, funcional,** con R73 quitada e inyección desconectada: 120 Ω y 75 Ω de TP36 a masa | 120 Ω no corta; 75 Ω sí, en 14 a 42 ms, y `PWR_EN` queda a 0. No acredita el umbral. [Procedimiento](ensayo_corte_v088.md) | **Bloqueado:** candidato, sin validar. Una vez validado, en cada placa y tras cada reparación o sobrecarga |
+| B12b | **Calibración en corriente:** rampa de 1 mA/s desde 35 mA, y los dos extremos por separado | Corta entre 37,1 y 43,1 mA, descontando el error del amperímetro. Solo a la temperatura medida | **Bloqueado:** candidato, sin validar |
+| B12c | **Comparador y diodos:** inyección en TP35; TP31 con `AN_EN` a 0 y a 3,3 V; D23 y D24 a 1 mA en los dos sentidos | TP30 entre 0,396 y 0,404 V. Tablas del [procedimiento](ensayo_corte_v088.md), apartados 5 y 6. Validar con diodos quitados y puenteados | **Bloqueado:** candidato, sin validar |
+| B12d | **Canal A,** en la placa de validación sin U4 ni U9 | 2,80 V apaga y 3,20 V permite, medidos en C110 | **Bloqueado:** candidato, sin validar |
 | B13 | +3V3 con radio y microSD activas | No baja de 3,10 V: por debajo de 3,05 el canal A puede apagar lo analógico | Pendiente |
 
 **B7, en los tres casos:** anotar corriente de pico y eficaz, duración, si U14 cicla, y temperatura de la pieza, del cobre y de las vecinas. Fijar antes, con las fichas, la temperatura de parada de cada pieza y parar al alcanzarla. No mantener 10 minutos si se supera.

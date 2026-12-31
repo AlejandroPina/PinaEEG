@@ -4,6 +4,8 @@
 
 **Candidato, sin validar. Solo procedimiento y simulación: no autoriza a comprar, montar ni ensayar.** El esquema no cambia.
 
+> **Sustituido por [ensayo_corte_v088.md](ensayo_corte_v088.md).** No ejecutar este: quitar L1 no impide que U4 conmute, y la inyección debe quedar desconectada, no a 0 V.
+
 ## 1. Lo que estaba mal
 
 - **La inyección no llegaba al umbral.** Con 0,45 V en la fuente, TP30 se queda en 0,347 V. Hacen falta entre 0,510 y 0,528 V.
@@ -54,7 +56,7 @@ Fuente limitada a 1 mA, con interruptor, y 10 kΩ en serie. Se arranca con SW4.
 4. **Abrir el interruptor** y esperar 100 ms. Solo ahora se juzga el enclavado: la fuente puede sostener TP30 por sí sola.
 5. **SW4:** debe arrancar de nuevo.
 
-Simulado, en voltios ([`casos_v087_b12.py`](../calculos/simulacion/casos_v087_b12.py)). Placa de validación, a 5,0 V:
+Simulado, en voltios ([`casos_v087_b12.py`](../calculos/simulacion/casos_v087_b12.py)). Placa de validación, a 5,0 V, no a los 4,6 del procedimiento:
 
 | Estado | Reposo: TP31 / AN_ON / PWR_EN | Inyectando: TP31 / AN_ON / PWR_EN | Fuente quitada: AN_ON / PWR_EN |
 |---|---|---|---|

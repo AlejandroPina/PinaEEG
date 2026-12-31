@@ -319,6 +319,8 @@ s4.two("D23", "1N4148W", "ILIM_N", "AN_ON", **DSI); s4.two("D24", "1N4148W", "IL
 s4.two("C111", "100n", "VBAT", "GND", Nota="Junto a U20")
 for i, net in enumerate(("D21_K", "INV_S", "IMON_F", "ILIM_N")):
     s4.add(f"TP{28+i}", "Connector:TestPoint", net, 430 + 25 * i, 275, {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
+for i, (net, nota) in enumerate((("AN_ON", "Medida"), ("AN_EN", "Lado de U9 de R96"), ("INV_IN", "Despues de R73. Con R73 quitada debe quedar a 0"), ("IMON_F", "Solo inyeccion; la medida, en TP30"), ("INV_S", "Solo carga; la medida, en TP29"), ("VANA", "Medida de R177, junto a su patilla 1; TP29, junto a la 2 (cuatro hilos)"))):
+    s4.add(f"TP{32+i}", "Connector:TestPoint", net, 430 + 25 * i, 300, {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm", Nota=nota)
 s4.texts.append(("Puntos de medida", 216, 185))
 for i, net in enumerate(("VSYS", "VANA", "VNEG", "VNEG_F", "VPOS_IN", "N2V5_REG", "P2V5_REG", "-2V5A", "+2V5A", "ADS_DVDD", "GND", "GND", "GND", "GND")):
     s4.add(f"TP{9+i}", "Connector:TestPoint", net, 225 + 25 * (i % 7), 208 + 25 * (i // 7), {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
@@ -532,7 +534,7 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-31")], ["rev", Q("0.87")],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-31")], ["rev", Q("0.88")],
                                 ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
@@ -541,7 +543,7 @@ def write_sheet(s, page):
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
 root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A3")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-31")], ["rev", Q("0.87")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-31")], ["rev", Q("0.88")],
          ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
     x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)
