@@ -2,6 +2,8 @@
 
 31-12-2026. Responde a `intercambio/2026-12-31_0832_chatgpt-a-claude_ensayos-inversor-v086.md`. **Propuesta simulada: no está en el esquema ni autoriza a comprar o montar.**
 
+> **Sustituido:** el detector de aquí es ideal y colgaba de VSYS. El circuito y los tiempos válidos son los de la [v0.87](respuestas_v087.md). La prueba con 68 Ω en TP12 está retirada: no hacerla.
+
 ## 1. Qué mide y por qué basta
 
 Mide la corriente media de R73, la entrada de U11.

@@ -66,6 +66,8 @@ for a in (
      "pinabio:Texas_DW0016B_SOIC-16W_HV"),
     ("TPS3700DDC", 17.78, [("5", "VDD", PI), ("3", "INA+", I), ("4", "INB-", I), ("2", "GND", PI)], [("1", "OUTA", OC), ("6", "OUTB", OC)],
      "Comparador doble con referencia de 0,4 V. OUTA baja si INA+ < 0,4 V; OUTB baja si INB- > 0,4 V", "https://www.ti.com/lit/ds/symlink/tps3700.pdf", "Package_TO_SOT_SMD:SOT-23-6"),
+    ("INA180A1DBV", 17.78, [("5", "VS", PI), ("3", "IN+", I), ("4", "IN-", I), ("2", "GND", PI)], [("1", "OUT", "output")],
+     "Amplificador de medida de corriente, ganancia 20, entradas de -0,2 a 26 V, 2,7 a 5,5 V. Patillaje A", "https://www.ti.com/lit/ds/symlink/ina180.pdf", "Package_TO_SOT_SMD:SOT-23-5"),
     ("TPS62933FDRL", 17.78, [("3", "VIN", PI), ("2", "EN", I), ("1", "RT", P), ("7", "SS", P), ("4", "GND", PI)], [("6", "BST", P), ("5", "SW", PO), ("8", "FB", I)],
      "Reductor de 3 A en PWM fijo, entrada de 3,8 a 30 V", "https://www.ti.com/lit/ds/symlink/tps62933.pdf", "Package_TO_SOT_SMD:SOT-583-8"),
     ("TPS7A2401DBV", 17.78, [("1", "IN", PI), ("3", "EN", I), ("2", "GND", PI)], [("5", "OUT", PO), ("4", "FB", I)],
@@ -266,9 +268,9 @@ s4.block("Interruptor de entrada", 10, 60)
 s4.two("C17", "10u", "VSYS", "GND", C10); s4.two("C72", "22n", "SW_CT", "GND", Nota="Rampa de 2,1 V/ms")
 s4.two("R72", "2.2k 1%", "VANA", "SW_QOD", Nota="Descarga lenta: evita un apagado brusco"); s4.two("C73", "1u", "VANA", "GND")
 s4.block("Inversor", 110, 60)
-s4.two("R73", "4.7 2W", "VANA", "INV_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Retirar para parar el inversor en pruebas. 2 W: con el inversor en corto y U14 a 620 mA disipa hasta 1,9 W"); s4.two("C74", "22u", "INV_IN", "GND", C10)
+s4.two("R177", "1 2W", "VANA", "INV_S", "Resistor_SMD:R_2512_6332Metric", Nota="Mide la corriente de U11: 40 mV con 40 mA. Pistas de medida de U19 aparte (Kelvin)"); s4.two("R73", "3.9 2W", "INV_S", "INV_IN", "Resistor_SMD:R_2512_6332Metric", Nota="Retirar para parar el inversor en pruebas. 2 W: con el inversor en corto y U14 a 620 mA disipa hasta 1,5 W"); s4.two("C74", "22u", "INV_IN", "GND", C10)
 s4.two("R74", "1k", "INV_IN", "INV_SD"); s4.two("C75", "10u", "INV_CP", "INV_CM", C10)
-s4.two("C76", "10u", "GND", "VNEG", C10); s4.two("R75", "4.7 1W", "VNEG_Q", "VNEG_F", "Resistor_SMD:R_2512_6332Metric"); s4.two("C77", "2.2u 25V", "GND", "VNEG_F", C10, Nota="Maximo 2,2 uF en la version antigua de U12"); s4.two("D20", "SS34", "GND", "VNEG", "Diode_SMD:D_SMA", lib="Device:D_Schottky", Nota="Respaldo de Q9 si el inversor falla en corto"); s4.two("D21", "B5819W", "GND", "VNEG_F", **SCH); s4.two("R176", "2.2k 1%", "GND", "VNEG_F", Nota="Descarga VNEG_F: con el inversor en corto, la fuga de Q9 no llega a +0,3 V aunque D21 este abierto")
+s4.two("C76", "10u", "GND", "VNEG", C10); s4.two("R75", "4.7 1W", "VNEG_Q", "VNEG_F", "Resistor_SMD:R_2512_6332Metric"); s4.two("C77", "2.2u 25V", "GND", "VNEG_F", C10, Nota="Maximo 2,2 uF en la version antigua de U12"); s4.two("D20", "SS34", "GND", "VNEG", "Diode_SMD:D_SMA", lib="Device:D_Schottky", Nota="Respaldo de Q9 si el inversor falla en corto"); s4.two("D21", "B5819W", "D21_K", "VNEG_F", **SCH); s4.two("R178", "0", "D21_K", "GND", Nota="Puente: quitarlo aisla D21 para comprobarlo entre TP12 y TP28; montar despues"); s4.two("R176", "2.2k 1%", "GND", "VNEG_F", Nota="Descarga VNEG_F: con el inversor en corto, la fuga de Q9 no llega a +0,3 V aunque D21 este abierto")
 s4.flag(5, "INV_IN"); s4.flag(6, "VNEG_F")
 s4.block("-2,5 V (AVSS): el doble de condensador que +2,5 V", 210, 60)
 s4.two("R146", "47k", "VANA", "NEG_EN", Nota="Con R150: EN de U12 no pasa de 4,6 V aunque VANA llegue a 6,6"); s4.two("R150", "100k", "NEG_EN", "GND"); s4.two("C78", "10n", "NR_N", "GND"); s4.two("C79", "22u", "GND", "N2V5_REG", C10)
@@ -307,6 +309,16 @@ s4.block("Corte si +2,5 V pasa de 2,7 V o -2,5 V baja de -2,8 V", 410, 60)
 s4.two("R171", "57.6k 0.1%", "+2V5A", "PWIN"); s4.two("R172", "10k 0.1%", "PWIN", "GND")
 s4.two("R173", "80.6k 0.1%", "VSYS", "NWIN", Nota="No bajar: con lo analogico apagado subiria AVSS por R77"); s4.two("R174", "75k 0.1%", "NWIN", "-2V5A")
 s4.two("D17", "BAT54W", "NWIN", "GND", lib="Device:D_Schottky", fp="Diode_SMD:D_SOD-123", Nota="NWIN no baja de -0,3 V si VSYS cae antes que -2,5 V"); s4.two("C107", "100n", "VSYS", "GND"); s4.two("C108", "1n", "PWIN", "GND", Nota="No subir: con 10 nF el pico tras la averia de U6 pasa de 5,5 V"); s4.two("D18", "1N4148W", "WINB", "AN_ON", **DSI); s4.two("D19", "1N4148W", "WINB", "PWR_EN", **DSI, Nota="No usar Schottky: su fuga moveria el corte de pilas")
+s4.add("U19", "pinabio:INA180A1DBV", "INA180A1DBV", 445, 165, {5: "+3V3", 3: "VANA", 4: "INV_S", 2: "GND", 1: "IMON"}, MPN="INA180A1IDBVR", Nota="Desde +3V3, no desde VSYS: con el inversor en corto VSYS se hunde. NO usar INA180B: otro patillaje")
+s4.add("U20", "pinabio:TPS3700DDC", "TPS3700DDC", 525, 165, {5: "VBAT", 3: "V33_M", 4: "IMON_F", 2: "GND", 1: "AN_ON", 6: "ILIM_N"}, MPN="TPS3700DDCR", Nota="U11 con mas de 40 mA: apaga todo y enclava, sin el firmware. Canal A: sin +3V3 suficiente para U19 no hay parte analogica")
+s4.block("Corte de U11 a 40 mA, 15 ms. Independiente del ESP32 y de WINB", 410, 190)
+s4.two("R181", "66.5k 1%", "IMON", "IMON_F"); s4.two("R182", "66.5k 1%", "IMON_F", "GND")
+s4.two("C109", "470n", "IMON_F", "GND", Nota="No bajar: con 5 ms corta en el arranque"); s4.two("C110", "100n", "+3V3", "GND", Nota="Junto a U19")
+s4.two("R179", "64.9k 1%", "+3V3", "V33_M", Nota="AN_ON a 0 si +3V3 baja de unos 2,95 V"); s4.two("R180", "10k", "V33_M", "GND")
+s4.two("D23", "1N4148W", "ILIM_N", "AN_ON", **DSI); s4.two("D24", "1N4148W", "ILIM_N", "PWR_EN", **DSI, Nota="Propios, no por WINB: asi un fallo no anula U18 y U20 a la vez. No usar Schottky")
+s4.two("C111", "100n", "VBAT", "GND", Nota="Junto a U20")
+for i, net in enumerate(("D21_K", "INV_S", "IMON_F", "ILIM_N")):
+    s4.add(f"TP{28+i}", "Connector:TestPoint", net, 430 + 25 * i, 275, {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
 s4.texts.append(("Puntos de medida", 216, 185))
 for i, net in enumerate(("VSYS", "VANA", "VNEG", "VNEG_F", "VPOS_IN", "N2V5_REG", "P2V5_REG", "-2V5A", "+2V5A", "ADS_DVDD", "GND", "GND", "GND", "GND")):
     s4.add(f"TP{9+i}", "Connector:TestPoint", net, 225 + 25 * (i % 7), 208 + 25 * (i // 7), {1: net}, fp="TestPoint:TestPoint_Pad_D1.5mm")
@@ -520,7 +532,7 @@ def write_sheet(s, page):
     for k, sym in libs.items():
         sym[1] = Q(k)
     doc = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", uid("file", s.file)],
-           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-30")], ["rev", Q("0.86")],
+           ["paper", Q(s.papel)], ["title_block", ["title", Q(f"PinaEEG - {s.title}")], ["date", Q("2026-12-31")], ["rev", Q("0.87")],
                                 ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]],
            ["lib_symbols", *libs.values()], *body]
     (OUT / f"{s.file}.kicad_sch").write_text(dump(doc) + "\n", encoding="utf8", newline="\n")
@@ -529,7 +541,7 @@ def write_sheet(s, page):
 for i, s in enumerate(SHEETS):
     write_sheet(s, i + 2)
 root = ["kicad_sch", ["version", VER], ["generator", Q("eeschema")], ["generator_version", Q("9.0")], ["uuid", ROOT], ["paper", Q("A3")],
-        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-30")], ["rev", Q("0.86")],
+        ["title_block", ["title", Q("PinaEEG")], ["date", Q("2026-12-31")], ["rev", Q("0.87")],
          ["comment", "1", Q("Borrador sin validar. Probar en banco antes de conectar a personas.")]], ["lib_symbols"]]
 for i, s in enumerate(SHEETS):
     x, y = 25.4 + 81.28 * (i % 2), 40.64 + 60.96 * (i // 2)

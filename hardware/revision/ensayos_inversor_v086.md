@@ -141,6 +141,8 @@ Predicción, con ± 2 µA de fuga: sana, 110 a 133; abierta, 18 como máximo; fu
 
 ### Paso 2 (B8): D21
 
+> **Sustituido en la v0.87.** No ejecutar este paso: TP16 llega a +0,1922 V contando todas las filas, y no a +0,160. D21 se comprueba aislado, quitando R178: [respuestas_v087.md](respuestas_v087.md), apartado 6.
+
 El método anterior imponía +0,18 V en TP16. Tenías razón: D6 y R77 pueden pedir hasta 12,3 mA. Con 1 mA, TP16 no llega a la consigna en el 42 % de las combinaciones. Ahora **TP16 no se impone al medir D21**:
 
 1. **Curva de TP16.** TP12 y TP16 a la misma tensión, de 10 en 10 mV hasta +0,16 V. D7 queda sin tensión, y la corriente de TP16 es solo la de D6, R77, R81 y R82. Parar cuando una fuente llegue a su límite.
@@ -201,7 +203,7 @@ Los 10 ms finales de las simulaciones de este apartado son régimen eléctrico, 
 
 ## 7. Sigue abierto
 
-- Corte independiente de U11: propuesto, sin poner en el esquema.
+- Corte independiente de U11: en el esquema desde la [v0.87](respuestas_v087.md), sin medir.
 - Duración de sobrecarga que admite U11, también en el arranque sano.
 - Temperaturas de parada de R73, D20, RX y U14.
 - Validar los umbrales del apartado 5 y fijar el muestreo del 4.

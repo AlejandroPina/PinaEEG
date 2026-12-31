@@ -1,6 +1,6 @@
 # Registro de verificación
 
-Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; esta versión es la de la v0.86. **Nada de la parte B, C o D está hecho: no hay placa ni prototipo.** Los números son criterios propios para banco, no límites de los fabricantes.
+Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; esta versión es la de la v0.87. **Nada de la parte B, C o D está hecho: no hay placa ni prototipo.** Los números son criterios propios para banco, no límites de los fabricantes.
 
 | Estado | Significado |
 |---|---|
@@ -17,7 +17,8 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | A3 | Entrada de U12 por debajo de +0,3 V con el inversor en corto y Q9 sano, aunque D21 esté abierto | Simulado, con R176 |
 | A4 | R73 y R78 soportan U14 a 620 mA | **Condicionado:** solo potencia nominal; falta B7 y la curva de reducción con el cobre final |
 | A5 | R176 entre VNEG_F y masa; ninguna pieza ajena en VNEG, VNEG_Q ni VNEG_F | Automático (nuevo) |
-| A6 | R176 o C77 en corto con el firmware parado | Simulado: **no tolerado**, U11 pasa de 50 mA. Hace falta un [corte independiente](corte_inversor_v086.md), que no está en el esquema |
+| A6 | R176 o C77 en corto con el firmware parado | Simulado: U20 corta en 3 a 16 ms y enclava, desde la [v0.87](respuestas_v087.md). El corte puede tener una avería oculta: B12 |
+| A7 | Corte de U11: conexiones, valores y diodos propios, separados de WINB | Automático (nuevo) |
 
 ## B. Alimentación, en banco y sin electrodos
 
@@ -32,10 +33,11 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | B7a | Temperatura con la avería emulada: R73, D20, U14 y cobre. Primero el cupón; luego la placa completa **sin U11**, de 4,3 a 5,8 V, sin firmware | Ver debajo | **Bloqueado:** igual que B4 |
 | B7b | Lo mismo con INV_IN a masa, sin U11: R73 y U14 | Ver debajo | Pendiente |
 | B7c | Lo mismo con VPOS_IN a masa, sin U11: R78 y U14 | Ver debajo | Pendiente |
-| B8 | **D21 abierto.** Después de B1 y B9. Curva de TP16 y, luego, TP12 a +0,25 V con TP16 suelto. Límite de 1 mA | I(D21) calculada: más de 30 µA, conduce; menos de 12, abierto; resto, no apta. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Candidato, sin validar |
+| B8 | **D21.** Con R178 quitada, fuente flotante de 1 mA entre TP12 (+) y TP28, tope 0,5 V. Después, montar R178 y medir TP28 a masa | De 0,08 a 0,35 V, conduce; en el tope, abierto; menos de 0,05 V, en corto. R178: < 0,1 Ω. [Procedimiento](respuestas_v087.md), apartado 6 | Candidato, sin validar |
 | B9 | **R176 abierta, o R176 o C77 en corto.** Después de B1. TP12 y TP16 a −0,25 V, límite de 1 mA | Absorbe de 100 a 145 µA: compatible con sana. Todo lo demás, no apta. No descarta una fuga de 10 kΩ. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Candidato, sin validar |
-| B10 | **Sobrecarga de U11**, con resistencia de TP12 a masa y el corte independiente ya comprobado: 47 Ω, con el ESP32 **funcionando** y con el ESP32 **bloqueado** y `AN_EN` en alto | El corte independiente actúa en los dos casos y no rearma. Sin él, no se hace | **Bloqueado:** no existe el corte |
+| B10 | **Sobrecarga de U11**, con resistencia de TP12 a masa y el corte independiente ya comprobado: 47 Ω, con el ESP32 **funcionando** y con el ESP32 **bloqueado** y `AN_EN` en alto | El corte independiente actúa en los dos casos y no rearma. Sin él, no se hace | **Bloqueado:** hasta pasar B12 y tener el corte externo de respaldo |
 | B11 | AN_ON durante el reinicio, con perro guardián y al grabar el programa | Bajo por R17 todo el tiempo | Pendiente |
+| B12 | **Corte de U11, con R73 quitada.** Inyectar en TP30 por 10 kΩ; después, 110 Ω y 82 Ω de TP29 a masa; después, +3V3 externa por debajo de 2,87 V | Corta entre 0,396 y 0,404 V; con 110 Ω no; con 82 Ω sí, en unos 31 ms, y no rearma sin SW4; `AN_ON` a 0 sin +3V3. [Procedimiento](respuestas_v087.md), apartado 7 | Pendiente. Repetir en cada placa |
 
 **B7, en los tres casos:** anotar corriente de pico y eficaz, duración, si U14 cicla, y temperatura de la pieza, del cobre y de las vecinas. Fijar antes, con las fichas, la temperatura de parada de cada pieza y parar al alcanzarla. No mantener 10 minutos si se supera.
 

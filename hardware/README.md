@@ -1,6 +1,6 @@
 # Hardware de PinaEEG
 
-Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.86 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
+Proyecto para **KiCad 10**: abrir `PinaEEG.kicad_pro`. **El esquema es la v0.87 y la placa sigue en la v0.2: no se corresponden.** Los Gerbers, la imagen, el presupuesto y el dossier también son de la v0.2. No fabricar.
 
 | Hoja | Contenido |
 |---|---|
@@ -71,7 +71,7 @@ Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py), [v0.82](cal
 - Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
 - **Comprobación de arranque:** a los 100 ms de activar `AN_EN`, leer IO5 (+2,5 V, dividido entre 2: 1,25 V), IO6 (−2,5 V: unos 0,98 V; con 0 V serían 1,98 V) e IO7 (digital del ADS1299, dividido entre 2: 1,25 V). Si alguna falla, bajar `AN_EN` en menos de 200 ms, avisar y no reintentar hasta el siguiente encendido. Vigilarlas también durante la medida.
-- **Perro guardián siempre activo:** con R176 o C77 en corto, el inversor se sobrecarga. El firmware es solo un respaldo: falta un [corte independiente](revision/corte_inversor_v086.md).
+- **Perro guardián siempre activo:** con R176 o C77 en corto, el inversor se sobrecarga. Lo corta U20 por su cuenta ([v0.87](revision/respuestas_v087.md)); el firmware es el respaldo.
 - Después, esperar lo que pide el ADS1299 antes de soltar su reinicio, y solo entonces encender su referencia interna (`PD_REFBUF = 1`): arranca apagada.
 - Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
 - Medir impedancia solo con 6 nA (6 y 24 µA superan el límite de uso normal), y releer el registro para comprobarlo.
@@ -82,7 +82,7 @@ Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py), [v0.82](cal
 
 ## Prueba con fuente externa
 
-Para saber cuánto ruido mete el inversor: retirar R73, R76 y R79, y conectar una fuente silenciosa de ±2,5 V en J6. R73 para el inversor; R76 y R79 separan los reguladores.
+Para saber cuánto ruido mete el inversor: retirar R73, R76 y R79, y conectar una fuente silenciosa de ±2,5 V en J6. R73 separa el inversor; R76 y R79 separan los reguladores.
 
 ## Huellas propias
 
@@ -102,7 +102,7 @@ Comparadas con el plano del fabricante (patillas y medidas de soldadura). `herra
 ## Pendiente antes de fabricar
 
 1. **Revisión por una persona con experiencia en EEG o electrónica médica.**
-2. Rehacer la placa desde el esquema v0.86, tras resolver los [bloqueos](revision/respuestas_v086.md) y el [registro de verificación](revision/registro_verificacion.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
+2. Rehacer la placa desde el esquema v0.87, tras resolver los [bloqueos](revision/respuestas_v087.md) y el [registro de verificación](revision/registro_verificacion.md): masa única, U4 y el inversor lejos de los electrodos, y condensadores pegados a sus patillas.
 3. **Montaje del 36619:** se suelda a mano. Confirmarlo con el montador, igual que SW1, que es de patillas.
 4. Confirmar SW1 en corriente continua.
 5. Taladros bajo U9 y rotación de cada pieza en el visor del montador.
