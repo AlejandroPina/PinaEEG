@@ -46,7 +46,9 @@ RIJ IJ2 IMF 10k
     if fin > 1: t = re.sub(r"^\.tran .*$", f".tran 200u {fin} 0 200u uic", t, flags=re.M)
     open(f, "w", encoding="latin1").write(t); return f
 J = dict(ij="0 0 150m 0 160m 0.6", ijsw="0 1 300m 1 300.1m 0", T=(.04, .09, .14, .29, .39), fin=.4)
-L = [b("s_correcta", ij="0 0 150m 0 160m 0.6", ijsw="0 1 300m 1 300.1m 0", an="0 0 100m 0 100.1m 3.3 400m 3.3 400.1m 0", p33="0 0 50m 0 60m 3.3 450m 3.3 450.1m 0", vbon="0 0.3 500m 0.3 500.1m 1e7", T=(.04, .09, .14, .29, .39, .44, .49, .6), fin=.6)]
+# orden escrito: SJ1 abierto al arrancar, inyeccion de 150 a 300 ms, abierto otra vez, SW4 a 350 ms, carga de 75 ohm a 450 ms, y apagado
+L = [b("s_correcta", ij="0 0 150m 0 160m 0.6 300m 0.6 310m 0", ijsw="0 0 150m 0 150.1m 1 300m 1 300.1m 0", rl="0 0 450m 0 450.01m 0.013333 560m 0.013333 560.1m 0", sw4=" 350m 0 350.1m 1 353m 1 353.1m 0", an="0 0 100m 0 100.1m 3.3 580m 3.3 580.1m 0", p33="0 0 50m 0 60m 3.3 600m 3.3 600.1m 0", vbon="0 0.3 640m 0.3 640.1m 1e7", T=(.04, .09, .14, .29, .34, .44, .55, .59, .7), fin=.7)]
+L += [b("s_inyeccion_conectada_a_0V", ij="0 0 150m 0 160m 0.6", ijsw="0 1 300m 1 300.1m 0", an="0 0 100m 0 100.1m 3.3 400m 3.3 400.1m 0", p33="0 0 50m 0 60m 3.3 450m 3.3 450.1m 0", vbon="0 0.3 500m 0.3 500.1m 1e7", T=(.04, .09, .14, .29, .39, .44, .49, .6), fin=.6)]   # fallo de conexion: SJ1 cerrado con la fuente a 0 V hasta 150 ms
 L += [b("s_solo_3V3_sin_pilas", vbon="0 1e7", T=(.09, .2), an="0 0"), b("s_todo_menos_pilas", vbon="0 1e7", ij="0 0 120m 0.6", T=(.09, .14, .2)), b("s_solo_AN_EN", vbon="0 1e7", p33="0 0", T=(.09, .2))]
 L += [b("s_se_van_las_pilas", vbon="0 0.3 150m 0.3 150.1m 1e7", T=(.14, .16, .4), fin=.4), b("s_se_va_3V3", p33="0 0 50m 0 60m 3.3 150m 3.3 150.1m 0", T=(.14, .16, .4), fin=.4), b("s_3V3_en_su_limite", iu2=.060, T=(.09, .14, .2)), b("s_AN_EN_antes_de_3V3", an="0 0 20m 0 20.1m 3.3", T=(.04, .09, .2)), b("s_inyeccion_antes_de_SW4", ij="0 0.6", T=(.04, .09, .2))]
 E_ = {"d23": "D23", "d24": "D24"}

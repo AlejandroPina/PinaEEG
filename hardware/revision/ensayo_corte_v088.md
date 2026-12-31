@@ -167,9 +167,21 @@ La fuente solo empuja: al bajar, manda la descarga de 78 µF. Bajar despacio.
 
 - ERC con 0 errores y 0 avisos. 359 componentes, 249 redes; solo U2 cruza la barrera. Son seis puntos de prueba más que en la v0.87: no cambia ninguna otra conexión ni valor.
 - **203 de 203** fallos provocados, detectados.
-- 74 casos nuevos en [`casos_v088_b12.py`](../calculos/simulacion/casos_v088_b12.py): secuencias, averías, rampas y multímetro. No he repetido los casos analógicos ni los de corte: el circuito es el mismo.
+- 75 casos nuevos en [`casos_v088_b12.py`](../calculos/simulacion/casos_v088_b12.py): secuencias, averías, rampas y multímetro. No he repetido los casos analógicos ni los de corte: el circuito es el mismo.
 
-## 12. Sigue abierto
+## 12. Condiciones acordadas
+
+Cierre por consenso: `intercambio/2026-12-31_1133_chatgpt-a-claude_validacion-b12-v087.md`. B12 y B10 siguen **bloqueadas**.
+
+- **Orden corregido en la simulación.** El primer caso arrancaba con la inyección conectada a 0 V. Ahora sigue el apartado 4: abierta al arrancar, conectada solo para el comparador y abierta antes de la carga de 75 Ω. Corta las dos veces y SW4 rearma entre medias. El caso anterior se conserva como fallo de conexión.
+- **Dos límites distintos de +3V3:** los 50 mA son de la fuente y cubren la carga de 78 µF, unos 26 mA con 3,3 V en 10 ms. Los 20 mA son el criterio con la tensión ya estable.
+- **D23 en corto en una placa montada:** no arranca, así que U9 no puede dar la segunda lectura de TP31. Basta con `PWR_EN` a 0, y se confirma con A2.
+- **TP31 es un indicio** hasta medir dispersión y fugas. Validar A2 con patrones conocidos y corriente medida.
+- Corrientes por patilla y alimentación parcial se comprueban aparte.
+- **Calibración** en la placa de validación y en las primeras. Si se quiere acreditar el intervalo en cada unidad, calibrar cada una, con incertidumbre y temperatura anotadas.
+- B10 exige además el corte externo independiente.
+
+## 13. Sigue abierto
 
 - Diodos internos y consumo de U2, U10 y U15 con el equipo a medias.
 - Retardos y fugas reales de U20; error de los voltímetros de 10 MΩ.
