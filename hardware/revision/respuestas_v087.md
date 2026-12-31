@@ -24,7 +24,7 @@
 
 **Por qué +3V3.** U4 sale de VPWR, antes de U14, así que no se hunde con VSYS. VBAT no sirve para U19: admite 5,5 V y las pilas dan hasta 5,8. Con U19 a 3,3 V, sus entradas pueden estar a 3,85 V (admiten 26 V sea cual sea su alimentación).
 
-**Si falla +3V3,** U19 deja de medir, pero el canal A apaga lo analógico. Su umbral, 2,87 a 3,02 V, queda por encima de los 2,7 V que necesita U19. No va a `PWR_EN` porque impediría arrancar.
+**Si falla +3V3,** U19 deja de medir, pero el canal A apaga lo analógico. Su umbral, 2,85 a 3,05 V al bajar y 2,91 a 3,08 al subir, queda por encima de los 2,7 V que necesita U19. No va a `PWR_EN` porque impediría arrancar.
 
 ## 3. Umbral
 
@@ -99,11 +99,15 @@ Con R178 quitada, una fuente **flotante** de 1 mA entre TP12 y TP28 solo puede c
 | Menos de 0,05 V | En corto |
 | Resto | No apta |
 
-Después se monta R178 y se mide entre TP28 y masa: menos de 0,1 Ω. Tiene un coste: hay que soldar. R178 abierta equivale a D21 abierta.
+Después se monta R178 y se mide entre TP28 y masa con cuatro hilos: menos de 0,1 Ω. Tiene un coste: hay que soldar. R178 abierta equivale a D21 abierta.
 
 **Probé 1 Ω en R178 para leer la corriente sin desoldar y lo descarté:** sube VNEG_F de 0,317 a 0,325 V con Q9 e inversor en corto, y la señal sería de decenas de microvoltios.
 
+La fuente no puede unir TP28 a masa por ningún instrumento: lectura diferencial y comprobar que circula 1 mA. **Llegar al tope también puede ser un mal contacto:** descartarlo antes de dar D21 por abierto.
+
 ## 7. Cómo probar el corte sin sobrecargar U11
+
+> **Sustituido por [ensayo_corte_v087.md](ensayo_corte_v087.md).** No ejecutar esta lista: con 0,45 V la inyección no llega al umbral, y falta aislar U4.
 
 Sustituye a los 68 Ω en TP12. **Con R73 quitada,** U11 queda separado:
 
@@ -130,6 +134,7 @@ El firmware de prueba no debe apagar antes `AN_EN` por falta de −2,5 V. El cor
 - La recuperación de U19 tras saturar no está modelada; la ficha no da un máximo.
 - **El arranque sano pasa de 50 mA hasta 4,9 ms** (9,2 ms sumando un reencendido). La ficha no da ningún pulso admisible.
 - Q9 en corto junto con V+ y OUT unidos: VNEG_F llega a 0,317 V antes de que nada pueda cortar.
+- **U19 si falla U4:** admite 5,5 V, 6 como máximo absoluto. No se cuenta con que sobreviva.
 - Un corto en `AN_ON` o `PWR_EN`, U5 o U17 en corto: siguen siendo comunes a los dos detectores.
 
 ## 10. Siguen bloqueando la placa
