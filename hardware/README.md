@@ -71,7 +71,7 @@ Detalle y extremos: [`calculos_v081.py`](calculos/calculos_v081.py), [v0.82](cal
 - Cada canal que participe en BIAS debe sumar sus dos entradas (BIAS_SENSP y BIAS_SENSN). Con electrodos muy malos, usar menos canales (ver [`estabilidad_bias.py`](calculos/estabilidad_bias.py)).
 - Apagar `AN_EN` si el ADS1299 deja de responder o los canales se saturan de forma anómala.
 - **Comprobación de arranque:** a los 100 ms de activar `AN_EN`, leer IO5 (+2,5 V, dividido entre 2: 1,25 V), IO6 (−2,5 V: unos 0,98 V; con 0 V serían 1,98 V) e IO7 (digital del ADS1299, dividido entre 2: 1,25 V). Si alguna falla, bajar `AN_EN` en menos de 200 ms, avisar y no reintentar hasta el siguiente encendido. Vigilarlas también durante la medida.
-- **Perro guardián siempre activo:** con R176 o C77 en corto, solo el firmware corta la sobrecarga del inversor ([detalle](revision/ensayos_inversor_v086.md)).
+- **Perro guardián siempre activo:** con R176 o C77 en corto, el inversor se sobrecarga. El firmware es solo un respaldo: falta un [corte independiente](revision/corte_inversor_v086.md).
 - Después, esperar lo que pide el ADS1299 antes de soltar su reinicio, y solo entonces encender su referencia interna (`PD_REFBUF = 1`): arranca apagada.
 - Dejar GPIO1 del ADS1299 quieto durante la medida: puede llegar a la referencia si se monta C89.
 - Medir impedancia solo con 6 nA (6 y 24 µA superan el límite de uso normal), y releer el registro para comprobarlo.

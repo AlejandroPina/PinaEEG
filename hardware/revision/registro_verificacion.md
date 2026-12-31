@@ -17,7 +17,7 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | A3 | Entrada de U12 por debajo de +0,3 V con el inversor en corto y Q9 sano, aunque D21 esté abierto | Simulado, con R176 |
 | A4 | R73 y R78 soportan U14 a 620 mA | **Condicionado:** solo potencia nominal; falta B7 y la curva de reducción con el cobre final |
 | A5 | R176 entre VNEG_F y masa; ninguna pieza ajena en VNEG, VNEG_Q ni VNEG_F | Automático (nuevo) |
-| A6 | R176 o C77 en corto con el firmware parado | Simulado: **no tolerado**, U11 pasa de 50 mA |
+| A6 | R176 o C77 en corto con el firmware parado | Simulado: **no tolerado**, U11 pasa de 50 mA. Hace falta un [corte independiente](corte_inversor_v086.md), que no está en el esquema |
 
 ## B. Alimentación, en banco y sin electrodos
 
@@ -27,14 +27,15 @@ Lo que hay que comprobar antes de confiar en el diseño. Empieza en la v0.85; es
 | B2 | Validar B1 con un puente de 0 Ω y otro de 1 kΩ entre D y S | 0 Ω: unos 99 µA. 1 kΩ: unos 47 µA a 25 °C | Pendiente |
 | B3 | Q9 abierto o sin conducir | Arranque normal: TP12 a menos de 0,1 V de TP11, sin carga | Pendiente |
 | B4 | **Avería del inversor emulada**, en un cupón **sin U11 ni U14**: resistencia de 0 a 22 Ω entre INV_IN y VNEG, a 0, 25 y 50 °C. **Nunca unir OUT y V+ con U11 montado** | TP12 < +0,25 V hasta que se estabilice, 10 minutos como máximo, con corte automático. [procedimiento](ensayos_inversor_v086.md), apartado 3 | **Bloqueado:** faltan el útil y las temperaturas de parada |
-| B5 | Fugas con **piezas sueltas**: Q9 a 0,55 V y U12 con IN a +0,1 V. No se mide en TP11 ni TP12 | Suma < 60 µA contando incertidumbres. Tope del instrumento: indeterminado. [procedimiento](ensayos_inversor_v086.md), apartado 4 | **Bloqueado:** falta el útil |
+| B5 | Fugas con **piezas sueltas**: Q9 a 0,55 V y U12 con IN a +0,1 V. No se mide en TP11 ni TP12 | Suma < 60 µA a cada temperatura, de 0 a 85 °C, contando incertidumbres y sin cancelar signos. Tope del instrumento: indeterminado. [procedimiento](ensayos_inversor_v086.md), apartado 4 | **Bloqueado:** falta el útil |
 | B6 | WINB y R171 abiertos | Detectarlos antes de cada tanda de pruebas | Pendiente |
 | B7a | Temperatura con la avería emulada: R73, D20, U14 y cobre. Primero el cupón; luego la placa completa **sin U11**, de 4,3 a 5,8 V, sin firmware | Ver debajo | **Bloqueado:** igual que B4 |
 | B7b | Lo mismo con INV_IN a masa, sin U11: R73 y U14 | Ver debajo | Pendiente |
 | B7c | Lo mismo con VPOS_IN a masa, sin U11: R78 y U14 | Ver debajo | Pendiente |
-| B8 | **D21 abierto.** Después de B1 y B9. 1 mA hacia TP12 con tope de +0,25 V, y TP16 a +0,18 V | 0,10 a 0,20 V: conduce. Menos: corto. Más, o tope: indeterminado, comparar con el lote. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Pendiente de validar con patrones |
-| B9 | **R176 abierta, o R176 o C77 en corto.** Después de B1. TP12 y TP16 a −0,25 V, límite de 1 mA | 100 a 145 µA: sana. Menos de 40: abierta. Más de 145 o límite: corto o fuga. Entre 40 y 100: no apta. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Pendiente de validar con patrones |
-| B10 | **R176 o C77 en corto en marcha.** Simular −2,5 V ausente en el firmware, sin poner U11 en corto | `AN_EN` abajo en menos de 200 ms, sin reintentos; también con el programa bloqueado (perro guardián) | Pendiente; el corte sin firmware sigue abierto |
+| B8 | **D21 abierto.** Después de B1 y B9. Curva de TP16 y, luego, TP12 a +0,25 V con TP16 suelto. Límite de 1 mA | I(D21) calculada: más de 30 µA, conduce; menos de 12, abierto; resto, no apta. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Candidato, sin validar |
+| B9 | **R176 abierta, o R176 o C77 en corto.** Después de B1. TP12 y TP16 a −0,25 V, límite de 1 mA | Absorbe de 100 a 145 µA: compatible con sana. Todo lo demás, no apta. No descarta una fuga de 10 kΩ. [procedimiento](ensayos_inversor_v086.md), apartado 5 | Candidato, sin validar |
+| B10 | **Sobrecarga de U11**, con resistencia de TP12 a masa y el corte independiente ya comprobado: 47 Ω, con el ESP32 **funcionando** y con el ESP32 **bloqueado** y `AN_EN` en alto | El corte independiente actúa en los dos casos y no rearma. Sin él, no se hace | **Bloqueado:** no existe el corte |
+| B11 | AN_ON durante el reinicio, con perro guardián y al grabar el programa | Bajo por R17 todo el tiempo | Pendiente |
 
 **B7, en los tres casos:** anotar corriente de pico y eficaz, duración, si U14 cicla, y temperatura de la pieza, del cobre y de las vecinas. Fijar antes, con las fichas, la temperatura de parada de cada pieza y parar al alcanzarla. No mantener 10 minutos si se supera.
 

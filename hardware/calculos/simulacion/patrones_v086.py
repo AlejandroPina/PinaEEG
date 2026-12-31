@@ -1,6 +1,7 @@
 """Que mide cada ensayo de TP12 con la pieza sana, abierta o en corto (B5, B8, B9), v0.86. Placa sin alimentar y descargada.
 Desde TP12: R176 a masa, D21 a masa, D7 hacia TP16, U12 y R75 -> Q9 -> VNEG (D20). Con menos de 0,25 V, el diodo de Q9 (silicio) y su canal se desprecian: por comprobar.
-Diodos: Vf de 0,28 a 0,45 V a 0,1 A; 15 a 35 C; R176 +-1 %; Q9+U12: 0 a 7 uA de incertidumbre. Uso: python patrones_v086.py"""
+Diodos: Vf de 0,28 a 0,45 V a 0,1 A; 15 a 35 C; R176 +-1 %; Q9+U12: 0 a 7 uA de incertidumbre. Uso: python patrones_v086.py
+El paso 2 (D21) queda SUSTITUIDO por patrones_v086b.py: aqui TP16 se da por impuesto y D6 no entra."""
 import itertools, numpy as np
 from scipy.optimize import brentq
 from fuga_v086 import isat, K, N

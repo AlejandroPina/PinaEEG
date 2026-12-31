@@ -1,6 +1,6 @@
 # Ensayos de avería del inversor, v0.86
 
-31-12-2026. Responde a `intercambio/2026-12-31_0758_chatgpt-a-claude_ensayos-inversor-v086.md`. Sustituye a los ensayos B4, B5, B7, B8 y B9 anteriores.
+31-12-2026, segunda versión. Responde a los mensajes de las 07:58 y las 08:32 del buzón. Sustituye a los ensayos B4, B5, B7, B8 y B9 anteriores.
 
 **Solo procedimiento y simulación. No hay útil, placa ni medidas, y este documento no autoriza a comprar, montar ni ensayar.** El esquema del equipo no cambia.
 
@@ -26,113 +26,148 @@ Los márgenes de los diodos son hipótesis: 0,28 a 0,45 V a 0,1 A, de 15 a 35 °
 
 ## 3. Útil de emulación (E)
 
-Cupón con las piezas reales del circuito. **U11 no se monta.** U14 tampoco en la primera fase: lo sustituye una fuente con límite ajustable.
+**U11 no se monta en ninguna variante.**
+
+| Variante | Q9 | U12 | U14 | Para qué |
+|---|---|---|---|---|
+| E1 | Sano | Sin montar | Fuente F1 | Primeros pasos y ajuste de la parada |
+| E2 | Sano | Montado, EN en alto, OUT en AVSS con 22 µF, 2,2 kΩ y 5 mA | Fuente F1 | B4 y B7a |
+| E3 | **Puente** | **Sin montar** | Fuente F1 | Ver que el útil detecta la avería |
+| E4, placa completa | Sano | Montado | Real | Corte térmico de U14 y cobre final |
 
 ```text
-F1 3,96 V ──[K1]──┬── VANA ──[R73 4,7]──┬── INV_IN ──[KX]──[RX]──┬── VNEG ──[Q9]──[R75 4,7]──┬── VNEG_F
-límite 0,25/      │                     │                        │   puerta de Q9 a masa     ├─ D21  a masa
-0,41/0,62 A      10u                   C74                       ├─ D20 a masa               ├─ R176 a masa
-                  │                     │                        ├─ C76 a masa               ├─ C77  a masa
-                 masa                  masa                      │                           ├─ D7   a AVSS
-                                                                 │                           └─ U12
-F2 −3,75 V ──[RN 12 Ω]──[KN]─────────────────────────────────────┘        AVSS ── R77 2,2k y 22 µF a masa
+F1 3,96 V ──[K1]──┬── VANA ──[R73 4,7]──┬── INV_IN ──o KX ──[RX]──┬── VNEG ──[Q9]──[R75 4,7]──┬── VNEG_F
+límite 0,25/      │                     │                 \      │   puerta de Q9 a masa     ├─ D21  a masa
+0,41/0,62 A      C73                   C74              conmutador├─ D20 a masa               ├─ R176 a masa
+                  │                     │               único     ├─ C76 a masa               ├─ C77  a masa
+                 masa                  masa               /       │                           ├─ D7   a AVSS
+F2 −3,75 V ──[12 Ω]──────────────────────────────────o KN ────────┘                           └─ U12 (E2)
+
+KD, cerrado en reposo: VANA, INV_IN y VNEG a masa, cada uno por 47 Ω
 ```
 
-- **KN y KX, con enclavamiento:** nunca cerrados a la vez. KN carga VNEG a −3,75 V, como si U11 funcionara; se abre, y KX conecta la avería.
-- **RX:** 0 (solo con KX cerrado antes de dar tensión), 1, 4,7 y 22 Ω. En el paso en caliente, 1 Ω como mínimo: con 0,1 Ω el pico simulado es de unos 50 A, con condensadores ideales. RX, de 5 W.
-- **F1 y F2:** limitadas en corriente. F2 a 0,4 A.
-- **K1 corta F1** por tiempo, por temperatura o si VNEG_F pasa de +0,25 V, sin depender de una persona.
-- **Energía:** registrar tensión y corriente de RX y R73 y calcular la integral. El paso en caliente descarga unos 0,13 mJ desde C74 y C76.
-- **Sondas:** 10 MΩ o más en VNEG_F, porque R176 es de 2,2 kΩ.
+**Seguridad del mando:**
 
-### Resultado simulado del útil
+- **KN y KX son un solo conmutador**, que abre un lado antes de cerrar el otro. Una orden equivocada no puede solaparlos.
+- **Un relé de seguridad en reposo** abre K1 y las dos ramas del conmutador y cierra KD. Se suelta por tiempo, temperatura, tensión, falta de alimentación del mando o seta.
+- **No se rearma solo.** Para volver a empezar: pulsador, y VANA, INV_IN y VNEG por debajo de 50 mV.
+- **Contacto pegado:** antes de cada paso se comprueba la continuidad de los contactos en reposo.
 
-Límite de 0,62 A salvo que se indique; 5 µA de Q9 y 7 µA hacia VNEG_F ([`casos_v086_util.py`](../calculos/simulacion/casos_v086_util.py), 22 casos).
+### Resultado simulado
 
-| Caso | Corriente en RX | RX | R73 | D20 | VNEG máx. | VNEG_F máx. |
-|---|---|---|---|---|---|---|
-| 0,1 Ω, puesta antes, 0 °C | 620 mA | 0,04 W | 1,81 W | 0,25 W | +0,41 V | +0,026 V |
-| 1 Ω, en caliente | 614 mA | 0,38 W | 1,77 W | 0,23 W | +0,41 V | +0,024 V |
-| 4,7 Ω, en caliente | 379 mA | 0,67 W | 0,67 W | 0,13 W | +0,35 V | +0,024 V |
-| 22 Ω, en caliente | 136 mA | 0,41 W | 0,09 W | 0,04 W | +0,31 V | +0,024 V |
-| 0,1 Ω, límite de 0,25 A | 250 mA | 0,01 W | 0,29 W | 0,08 W | +0,64 V | +0,024 V |
-| D20 abierto | 0 | 0 | 0 | 0 | **+3,96 V** | +0,024 V |
-| Q9 en corto, 0 °C | 620 mA | 0,04 W | 1,81 W | 0,25 W | +0,65 V | **+0,322 V** |
+[`casos_v086_util.py`](../calculos/simulacion/casos_v086_util.py): 34 casos, con 14 µF efectivos en AVSS, U12 encendido, resistencia e inductancia parásitas y pasos de 20 ns para los picos. Corrige los 60 µF y la falta de parada de la versión anterior.
 
-El útil distingue las protecciones sanas de Q9 en corto, y lo peor para R73 y D20 es RX cercana a 0. **Q9 en corto no se ensaya con U12 montado:** supera su límite de +0,3 V.
+**Permitidos por el procedimiento:**
+
+| Caso | R73 | RX | VNEG máx. | VNEG_F máx. |
+|---|---|---|---|---|
+| RX = 0, puesta antes, 0,25 / 0,41 / 0,62 A, 0 °C | 0,29 / 0,79 / 1,81 W | ~0 | +0,41 V | +0,026 V |
+| RX = 1 Ω en caliente, ídem | 0,29 / 0,79 / 1,74 W | 0,06 / 0,17 / 0,37 W | +0,46 V | +0,025 V |
+| RX = 4,7 Ω en caliente, 0,41 y 0,62 A | 0,67 W | 0,67 W | +0,34 V | +0,024 V |
+| RX = 22 Ω en caliente | 0,09 W | 0,41 W | +0,31 V | +0,024 V |
+| E3: Q9 puenteado, sin U12, 0 °C | 1,71 W | 0,36 W | +0,40 V | **+0,322 V** |
+| Parada durante la avería | Cae a 0 | Cae a 0 | Vuelve a 0 V | +0,025 V |
+
+**Pulso en RX y KX, con RX = 1 Ω en caliente:**
+
+| | Pico | I²t en 100 µs |
+|---|---|---|
+| Espera de 1 ms, 10 nH / 100 nH / 1 µH | 6,3 / 6,1 / 5,0 A | 0,165 mA²s |
+| Espera de 10 µs | 6,8 A | 0,189 mA²s |
+| Sin U12 (E1) | 6,7 A | 0,186 mA²s |
+| Tres rebotes | 6,1 A | 0,150 mA²s |
+
+RX y KX se eligen por ese pulso, no por sus vatios continuos: 10 A de pico repetitivo como mínimo, con la ficha delante. En RX son unos 0,19 mJ.
+
+**Solo simulados, prohibidos en banco:** RX = 0 en caliente (36 A), Q9 puenteado con U12 montado, solape de KN y KX, y D20 abierto con el útil encendido (VNEG a +3,96 V).
+
+### La parada no protege a U12
+
+Con Q9 en corto, VNEG_F pasa de 0,25 a 0,30 V en **35 a 51 µs**. Un relé tarda milisegundos. El disparo a +0,25 V solo limita la duración: **lo que protege a U12 es no montarlo si Q9 no está comprobado.**
 
 ### Orden
 
-1. Sin alimentar, pasar la verificación del apartado 5 en el cupón.
-2. RX = 22 Ω y F1 a 0,25 A. Bajar RX y subir el límite paso a paso, solo si el paso anterior cumple.
-3. 0, 25 y 50 °C. Cada paso, hasta que se estabilice la temperatura o salte K1; 10 minutos como máximo.
-4. **Criterio:** VNEG_F < +0,25 V, sin que ninguna pieza llegue a su temperatura de parada. Estas temperaturas se fijan antes, con las fichas: sin ellas, no se empieza.
-5. Repetir la verificación del apartado 5 al acabar.
-
-Después, en una placa completa **con U11 sin montar** y RX entre sus patillas 5 y 2, se comprueba lo que el cupón no tiene: U14 real, su corte térmico y el cobre final. B7b (INV_IN a masa) y B7c (VPOS_IN a masa) también se hacen sin U11.
+1. Verificación del apartado 5 y contactos en reposo.
+2. E1 con RX = 22 Ω y F1 a 0,25 A. Probar la parada. Bajar RX y subir el límite de uno en uno.
+3. E3, para ver que se detecta. Después E2, a 0, 25 y 50 °C.
+4. Cada paso, hasta que se estabilice la temperatura; 10 minutos como máximo.
+5. **Criterio:** VNEG_F < +0,25 V y ninguna pieza en su temperatura de parada. Sin esas temperaturas fijadas con las fichas, no se empieza.
+6. Repetir el paso 1.
+7. E4. B7b y B7c, también sin U11.
 
 ### Diferencias con la avería real
 
-- Un LM2664 averiado puede quedarse en una impedancia variable, seguir conmutando o unir otras patillas. RX no lo reproduce.
-- Su calor aparece en su propio encapsulado, no en RX.
-- U14 real puede dar más o menos de los 620 mA de ficha, y cicla al calentarse.
-- **Destruir LM2664 en un útil para ver cómo fallan** sería otro ensayo, con piezas de sacrificio. No lo propongo ahora.
+- Un LM2664 averiado puede quedar en una impedancia variable, seguir conmutando o unir otras patillas.
+- Su calor aparece en su encapsulado, no en RX.
+- U14 real puede dar otra corriente y cicla al calentarse.
 
 ## 4. Fugas con piezas sueltas (F)
 
 | | Q9 | U12 |
 |---|---|---|
 | Montaje | AO3400A solo, puerta y surtidor a 0 V | TPS72325 solo: EN a +2,65 V, OUT a masa por 2,2 kΩ y 22 µF |
-| Se aplica | VDS de 0,1, 0,55 y 1,0 V | IN a 0, +0,1 y +0,2 V |
+| Se aplica | VDS de 0,1, 0,55 y 1,0 V | IN a 0 y +0,1 V; +0,2 V solo si +0,1 sale bien |
 | Límites | Tope de 1,1 V y 1 mA | Tope de **+0,25 V** y 1 mA |
-| Temperatura | 25, 55 y 85 °C en la pieza, estabilizada | 0, 25, 55 y 85 °C |
-| Se mide | Corriente de drenador, con el sentido anotado | Corriente que sale de IN, con el sentido anotado |
+| Temperatura | **0**, 25, 55 y 85 °C en la pieza | 0, 25, 55 y 85 °C |
 
-- Medir antes el útil vacío a cada temperatura y restarlo. Repetir con una resistencia de 100 kΩ conocida.
-- **Criterio propio:** Q9 a 0,55 V más U12 a +0,1 V, sumando las incertidumbres, < 60 µA. Con 2222 Ω dan +0,133 V.
-- Si el instrumento llega al tope o al límite, el resultado es **indeterminado**, nunca «apto».
-- Vale para el lote medido. No sustituye a B1, que mira la pieza montada.
+- **La fuente de IN debe absorber corriente:** U12 la entrega. Una fuente que solo empuja dejaría subir la tensión. Comprobarlo antes con 100 kΩ a +1 V.
+- Signo único: positiva la corriente que **entra en VNEG_F**.
+- Medir el útil vacío a cada temperatura y restarlo.
+- **Criterio propio, a cada temperatura:** (Q9 a 0,55 V + incertidumbre) + (U12 a +0,1 V + incertidumbre) < 60 µA. Cada una se toma en su peor caso, y **si sale negativa se cuenta como 0**: no se cancelan.
+- 60 µA × 2222 Ω = 0,133 V. Vale con D20 sano. Si D20 abre, VDS llega a unos 4 V y este dato no sirve.
+- +0,3 V en IN es máximo absoluto. Con IN positiva, U12 está fuera de regulación: es una avería, no un uso.
+- **Una muestra no aprueba un lote.** El número de piezas y cómo se eligen están por fijar. Mientras tanto, es solo un dato.
+- Tope o límite alcanzado: **indeterminado**.
 
 ## 5. Verificación en la placa (V)
 
-Sin pilas, sin USB y con todo descargado, de 15 a 35 °C. Dos fuentes con medida de corriente y tensión, limitadas a 1 mA.
+**Candidatos, sin validar.** Sin pilas ni USB, todo descargado, de 15 a 35 °C, después de B1. Dos fuentes que empujen y absorban, limitadas a 1 mA, con medida real de tensión y corriente en cada punto. Las masas se conectan primero y se quitan las últimas.
 
-**Paso 1: TP12 y TP16 a −0,25 V.** Los diodos quedan en inversa y D7 no tiene tensión: casi todo lo que pasa es por R176.
+**Regla general:** esperar a que la corriente cambie menos del 1 % en 1 s (AVSS lleva más de 200 µF) y anotar la tensión alcanzada. **Si una fuente no llega a su consigna, no se sube el límite.**
 
-| Corriente de TP12 | Resultado |
+### Paso 1 (B9): TP12 y TP16 a −0,25 V
+
+Corriente **positiva la que absorbe** la fuente de TP12.
+
+| Lectura | Resultado |
 |---|---|
-| 100 a 145 µA | R176 presente. Pasar al paso 2 |
-| Menos de 40 µA | R176 abierta |
-| Más de 145 µA, o límite de 1 mA | Corto o fuga en R176, C77, D21 o U12: no apta |
-| 40 a 100 µA | Indeterminado: no apta |
+| Menos de 40 µA | **Sospecha** de R176 abierta o mal contacto. Repetir el contacto; no apta mientras siga |
+| De 40 a menos de 100 µA | Indeterminado: no apta |
+| De 100 a 145 µA | Compatible con R176 sana. Seguir |
+| Más de 145 µA | Corto o fuga: no apta |
+| Una de las dos no llega a −0,25 V | Corto o indeterminado: no apta |
 
-**Paso 2: 1 mA hacia TP12 con tope de +0,25 V, y TP16 a +0,18 V.** Solo si el paso 1 ha salido bien.
+Predicción, con ± 2 µA de fuga: sana, 110 a 133; abierta, 18 como máximo; fuga de 1 kΩ, 359 a 385. **Con 10 kΩ salen 135 a 158 µA: el paso 1 no certifica que no haya una fuga así.**
 
-| Tensión de TP12 | Resultado |
+### Paso 2 (B8): D21
+
+El método anterior imponía +0,18 V en TP16. Tenías razón: D6 y R77 pueden pedir hasta 12,3 mA. Con 1 mA, TP16 no llega a la consigna en el 42 % de las combinaciones. Ahora **TP16 no se impone al medir D21**:
+
+1. **Curva de TP16.** TP12 y TP16 a la misma tensión, de 10 en 10 mV hasta +0,16 V. D7 queda sin tensión, y la corriente de TP16 es solo la de D6, R77, R81 y R82. Parar cuando una fuente llegue a su límite.
+2. **Medida.** TP12 a +0,25 V con límite de 1 mA; TP16 suelto, solo con un voltímetro de 10 MΩ o más. Anotar las tensiones reales.
+3. **Cálculo.** I(D21) = I(TP12) − V(TP12)/R176 − curva en V(TP16). R176 sale del paso 1. Lo que pasa por D7 es lo que sale por TP16, así que no hace falta conocer ningún diodo.
+
+| I(D21) | Resultado |
 |---|---|
-| 0,10 a 0,20 V, con 1 mA | D21 conduce |
-| Menos de 0,10 V | Corto o fuga: no apta |
-| Más de 0,20 V, o tope alcanzado | **Indeterminado.** Puede ser D21 abierto o un diodo de caída alta |
+| Más de 30 µA | D21 conduce |
+| Menos de 12 µA | D21 abierto |
+| Entre medias, o V(TP16) fuera de la curva | Indeterminado: **no apta** |
 
-El caso indeterminado se compara con un D21 del mismo carrete medido suelto a la misma temperatura. Si tampoco se separa, la placa no se acepta.
+Simulado con D6, D7 y D21 independientes (0,28 a 0,45 V a 0,1 A), 768 combinaciones y errores de medida de 0,3 mV + 0,1 % y 0,2 µA + 0,5 % ([`patrones_v086b.py`](../calculos/simulacion/patrones_v086b.py)):
 
-**Predicción, a falta de validar:**
+| Estado | «Conduce» | «Abierto» | Indeterminado |
+|---|---|---|---|
+| D21 sano | 96,6 % | 0 | 3,4 % |
+| D21 abierto | **0** | 87,5 % | 12,5 % |
 
-| Estado | Paso 1 | Paso 2 |
-|---|---|---|
-| Sano | 105 a 138 µA | 0,11 a 0,25 V |
-| R176 abierta | 0 a 23 µA | No se hace |
-| D21 abierto | 105 a 122 µA | Tope |
-| Fuga de 10 kΩ | 130 a 163 µA: **no siempre se ve** | Igual que sano |
-| Fuga de 1 kΩ | 355 a 388 µA | No se hace |
-| Corto parcial de 47 Ω | Límite de 1 mA | No se hace |
-| Corto | Límite de 1 mA | No se hace |
+- I(D21) sana: 47 µA o más. Abierta: 6 µA o menos.
+- **TP16 llega a +0,160 V**, a 40 mV del máximo del ADS1299. El tope de la fuente en la curva es de +0,17 V, comprobado antes con una carga.
+- Se retira la comparación con un diodo suelto.
+- **Si al validar no se separan,** la salida es un punto de prueba propio para D21, por ejemplo un puente en serie. Sería un cambio de esquema: no lo propongo todavía.
 
-**Validación antes de declarar cobertura:** probar los dos pasos con una placa sana, R176 retirada, D21 retirado, y 10 kΩ, 1 kΩ, 47 Ω y 0 Ω a masa, a 15, 25 y 35 °C. Los umbrales se ajustan con eso.
+**Validación antes de declarar cobertura:** placa sana, R176 retirada, D21 retirado, D6 y D7 cambiados por los de caída más alta y más baja del lote, y 10 kΩ, 1 kΩ, 47 Ω y 0 Ω a masa, a 15, 25 y 35 °C.
 
-**Retorno por R75 y Q9:** en el paso 2, el diodo de Q9 queda en directa hacia VNEG y D20. Con 0,25 V repartidos, un diodo de silicio deja pasar nanoamperios. En el paso 1, Q9 tiene +0,25 V de puerta, por debajo de su umbral mínimo de 0,65 V. En ambos casos **[Medir]**, levantando R75 en la placa de validación. Con Q9 en corto sí habría camino por D20: por eso B1 va primero.
-
-**Límites aplicados:** TP16 a +0,18 V, por debajo de los +0,2 V del ADS1299; TP12 a +0,25 V, por debajo de los +0,3 V de U12. Queda poco margen: usar fuentes con tope comprobado y conectar primero las masas.
+**Retorno por R75 y Q9:** con +0,25 V, el diodo de Q9 deja pasar nanoamperios hacia VNEG y D20. Con −0,25 V, Q9 tiene +0,25 V de puerta, bajo su umbral mínimo de 0,65 V. **[Medir]**, levantando R75 en la placa de validación.
 
 ## 6. R176 o C77 en corto
 
@@ -154,17 +189,20 @@ El caso indeterminado se compara con un D21 del mismo carrete medido suelto a la
 - **Daño secundario:** si U11 acaba uniendo V+ y OUT, se entra en el caso de B4. Q9 sano lo cubre; Q9 en corto, no. No está demostrado que U11 falle así.
 - **Hueco:** un corto parcial de unos 47 Ω que aparezca en marcha supera los 50 mA y no se nota en −2,5 V. El paso 1 lo encuentra solo con el equipo apagado.
 
-**Condiciones nuevas para el firmware**, añadidas a [README](../README.md):
+**Corte independiente.** Hace falta: [comparación y simulación](corte_inversor_v086.md). El firmware queda como respaldo:
 
-1. Si −2,5 V falla en el arranque o durante la medida, `AN_EN` abajo en menos de 200 ms. Deja margen frente al segundo de la ficha.
+1. Si −2,5 V falla, `AN_EN` abajo. **Los 200 ms son un objetivo de firmware, no un tiempo seguro:** la ficha no da ninguno para una sobrecarga parcial.
 2. Un solo intento por encendido.
-3. Perro guardián activo: con el ESP32 en reinicio, R96 apaga lo analógico.
+3. Perro guardián activo. **R96 está en serie; es R17 (100 kΩ) la que baja AN_ON** cuando IO17 queda en alta impedancia. Corrige lo que puse antes.
 
-Un ESP32 bloqueado con `AN_EN` en alto y sin perro guardián deja a U11 sobrecargado sin límite de tiempo. **Queda abierto.** La salida sería un corte por hardware si VNEG_F no baja de unos −2 V a los pocos milisegundos; tampoco vería el caso de 47 Ω. No lo añado sin tu decisión.
+IO17 es entrada sin resistencia interna durante el reinicio y da un nivel bajo de unos 60 µs al encender ([ESP32-S3](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf), tablas 2-1 y 2-2). **[Medir]** AN_ON durante todo el reinicio, también con el perro guardián y al grabar el programa.
+
+Los 10 ms finales de las simulaciones de este apartado son régimen eléctrico, no térmico. Las temperaturas son un cálculo con 210 °C/W.
 
 ## 7. Sigue abierto
 
+- Corte independiente de U11: propuesto, sin poner en el esquema.
+- Duración de sobrecarga que admite U11, también en el arranque sano.
 - Temperaturas de parada de R73, D20, RX y U14.
-- Validar todos los umbrales del apartado 5.
+- Validar los umbrales del apartado 5 y fijar el muestreo del 4.
 - Detección periódica de Q9 en corto.
-- Corte de U11 sobrecargado con el firmware parado.
