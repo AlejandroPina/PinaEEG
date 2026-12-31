@@ -1,0 +1,191 @@
+Ref;Valor;Hoja;Montar
+C1;100n;Fuente;Sí
+C2;100n;Fuente;Sí
+C3;10u;Fuente;Sí
+C4;33u;Fuente;Sí
+C5;33u;Fuente;Sí
+C6;10u 25V;Fuente;Sí
+C7;10u 25V;Fuente;Sí
+C8;10u 25V;Fuente;Sí
+C9;100n;Fuente;Sí
+C10;22u 16V;Fuente;Sí
+C11;22u 16V;Fuente;Sí
+C12;22u 16V;Fuente;Sí
+C13;10u 25V;Fuente;Sí
+C14;4.7u 25V;Fuente;Sí
+C15;2.2u 16V;Fuente;Sí
+D1;Schottky por validar;Fuente;Sí
+F1;1.25A por validar;Fuente;Sí
+J1;4 AA NiMH;Fuente;Sí
+L1;2.2uH;Fuente;Sí
+L2;1.5uH;Fuente;Sí
+Q1;AO3401A;Fuente;Sí
+R1;10k 1%;Fuente;Sí
+R2;10k 1%;Fuente;Sí
+R3;20k 1%;Fuente;Sí
+R4;249k 0.1%;Fuente;Sí
+R5;178k 0.1%;Fuente;Sí
+R6;10k 0.1%;Fuente;Sí
+R7;150k 0.1%;Fuente;Sí
+R8;10k 0.1%;Fuente;Sí
+R9;10k;Fuente;Sí
+R10;130k 0.1%;Fuente;Sí
+R11;20k 0.1%;Fuente;Sí
+R12;10k;Fuente;Sí
+R13;4.7 1%;Fuente;Sí
+R14;4.7k 1%;Fuente;Sí
+SW1;ON OFF;Fuente;Sí
+SW2;START momentáneo;Fuente;Sí
+U1;TPS3700DDC;Fuente;Sí
+U2;TPS62162 DGK;Fuente;Sí
+U3;TPS63070 RNM;Fuente;Sí
+U4;TPS7A2450DBVR;Fuente;Sí
+C16;100n;Electrodos;Sí
+C17;33n;Electrodos;Sí
+C50;15p DNP;Electrodos;DNP
+D2;TPD4E02B04;Electrodos;Sí
+D3;TPD4E02B04;Electrodos;Sí
+D4;TPD4E02B04;Electrodos;Sí
+D5;TPD4E02B04;Electrodos;Sí
+J2;CH1;Electrodos;Sí
+J3;CH2;Electrodos;Sí
+J4;CH3;Electrodos;Sí
+J5;CH4;Electrodos;Sí
+J6;CH5;Electrodos;Sí
+J7;CH6;Electrodos;Sí
+J8;CH7;Electrodos;Sí
+J9;CH8;Electrodos;Sí
+J10;AUX1;Electrodos;Sí
+J11;AUX2;Electrodos;Sí
+J12;AUX3;Electrodos;Sí
+J13;REF;Electrodos;Sí
+J14;BIAS;Electrodos;Sí
+R15;68k;Electrodos;Sí
+R16;68k;Electrodos;Sí
+R17;68k;Electrodos;Sí
+R18;68k;Electrodos;Sí
+R19;68k;Electrodos;Sí
+R20;68k;Electrodos;Sí
+R21;68k;Electrodos;Sí
+R22;68k;Electrodos;Sí
+R23;68k;Electrodos;Sí
+R24;68k;Electrodos;Sí
+R25;68k;Electrodos;Sí
+R26;68k;Electrodos;Sí
+R27;68k;Electrodos;Sí
+R28;68k;Electrodos;Sí
+R29;68k;Electrodos;Sí
+R30;68k;Electrodos;Sí
+R31;68k;Electrodos;Sí
+R32;68k;Electrodos;Sí
+R33;68k;Electrodos;Sí
+R34;68k;Electrodos;Sí
+R35;68k;Electrodos;Sí
+R36;68k;Electrodos;Sí
+R37;68k;Electrodos;Sí
+R38;68k;Electrodos;Sí
+R39;68k;Electrodos;Sí
+R40;68k;Electrodos;Sí
+R41;68k;Electrodos;Sí
+R42;68k;Electrodos;Sí
+R43;68k;Electrodos;Sí
+R44;68k;Electrodos;Sí
+R45;68k;Electrodos;Sí
+R46;68k;Electrodos;Sí
+R47;68k;Electrodos;Sí
+R48;68k;Electrodos;Sí
+R49;68k;Electrodos;Sí
+R50;68k;Electrodos;Sí
+R51;68k;Electrodos;Sí
+R52;68k;Electrodos;Sí
+R53;68k;Electrodos;Sí
+R54;100R;Electrodos;Sí
+R55;1M;Electrodos;Sí
+SW3;REF / AUX;Electrodos;Sí
+SW4;REF / AUX;Electrodos;Sí
+SW5;REF / AUX;Electrodos;Sí
+U5;OPA387 DBV;Electrodos;Sí
+C18;47p C0G;Adquisicion;Sí
+C19;47p C0G;Adquisicion;Sí
+C20;47p C0G;Adquisicion;Sí
+C21;47p C0G;Adquisicion;Sí
+C22;47p C0G;Adquisicion;Sí
+C23;47p C0G;Adquisicion;Sí
+C24;47p C0G;Adquisicion;Sí
+C25;47p C0G;Adquisicion;Sí
+C26;100u;Adquisicion;Sí
+C27;1u;Adquisicion;Sí
+C28;1u;Adquisicion;Sí
+C29;100n;Adquisicion;Sí
+C30;1u;Adquisicion;Sí
+C31;22u ≥10u ef.;Adquisicion;Sí
+C32;1u;Adquisicion;Sí
+C33;1u;Adquisicion;Sí
+C34;1u;Adquisicion;Sí
+C35;1u;Adquisicion;Sí
+C36;1u;Adquisicion;Sí
+C37;1u;Adquisicion;Sí
+C38;1u;Adquisicion;Sí
+C39;1u;Adquisicion;Sí
+C40;10u;Adquisicion;Sí
+C41;100n;Adquisicion;Sí
+C42;10u;Adquisicion;Sí
+C43;100n;Adquisicion;Sí
+C44;10u;Adquisicion;Sí
+C45;100n;Adquisicion;Sí
+R56;10k;Adquisicion;Sí
+R57;10k;Adquisicion;Sí
+R58;10k;Adquisicion;Sí
+R59;10k;Adquisicion;Sí
+R60;10k;Adquisicion;Sí
+U6;ADS1299IPAG;Adquisicion;Sí
+C46;100n;Digital;Sí
+C47;1u;Digital;Sí
+C48;10u;Digital;Sí
+C49;100n;Digital;Sí
+C51;10u;Digital;Opcional SD
+C52;100n;Digital;Opcional SD
+J15;microSD SPI;Digital;Opcional SD
+R61;10k;Digital;Sí
+R62;39k 1%;Digital;Sí
+R63;39k 1%;Digital;Sí
+R64;39k 1%;Digital;Sí
+R65;39k 1%;Digital;Sí
+R66;39k 1%;Digital;Sí
+R67;39k 1%;Digital;Sí
+R68;39k 1%;Digital;Sí
+R69;39k 1%;Digital;Sí
+R70;39k 1%;Digital;Sí
+R71;39k 1%;Digital;Sí
+R72;39k 1%;Digital;Sí
+R73;39k 1%;Digital;Sí
+R74;39k 1%;Digital;Sí
+R75;39k 1%;Digital;Sí
+R76;10k;Digital;Sí
+R77;10k;Digital;Sí
+R78;10k;Digital;Opcional SD
+R79;10k;Digital;Opcional SD
+R80;10k;Digital;Opcional SD
+R81;10k;Digital;Opcional SD
+R82;10k;Digital;Opcional SD
+SW6;RESET;Digital;Sí
+SW7;BOOT;Digital;Sí
+TP1;Banco;Digital;Cobre
+TP2;Banco;Digital;Cobre
+TP3;Banco;Digital;Cobre
+U7;ESP32-S3-WROOM-1-N16R8;Digital;Sí
+U8;SN74LVC244APW;Digital;Sí
+C53;100n;USB;Sí
+C54;100n;USB;Sí
+C55;100n;USB;Sí
+C56;100n;USB;Sí
+D6;USBLC6-2SC6;USB;Sí
+J16;USB-C 16P;USB;Sí
+R83;5.1k 1%;USB;Sí
+R84;5.1k 1%;USB;Sí
+R85;24R 1%;USB;Sí
+R86;24R 1%;USB;Sí
+R87;24R 1%;USB;Sí
+R88;24R 1%;USB;Sí
+R89;100k;USB;Sí
+U9;ADuM4160BRIZ;USB;Sí
