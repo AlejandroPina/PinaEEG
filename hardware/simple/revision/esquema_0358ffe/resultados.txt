@@ -1,0 +1,280 @@
+== Umbrales estáticos
+sano rearme desde apagado 7.473-7.946 V | corte en marcha 4.489-4.728 V
+puente rearme desde apagado 5.584-5.933 V | corte en marcha 3.752-3.950 V
+c57 rearme desde apagado 4.459-4.734 V | corte en marcha 3.223-3.392 V
+VBAT estatica a 4,9 V, 0,55 ohm, 0,52 A en 3V3: 4.649
+== casos.py (arr c49 puente c57 fallo pilas largo; 'pilas' interrumpido en 5,6 V, 6,4 V en pilas64.py)
+arranque 4.7 V, pulsa 1 ms, rebote 10 ms                       enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+arranque 4.7 V, pulsa 12 ms, rebote 10 ms                      enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+arranque 4.7 V, pulsa 42 ms, rebote 10 ms                      enc   1 limpio   1 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.37 ms>5,5 0.0
+arranque 4.7 V, pulsa 297 ms, rebote 10 ms                     enc   1 limpio   1 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.37 ms>5,5 0.0
+arranque 4.8 V, pulsa 1 ms, rebote 10 ms                       enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+arranque 4.8 V, pulsa 12 ms, rebote 10 ms                      enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+arranque 4.8 V, pulsa 42 ms, rebote 10 ms                      enc 192 limpio 192 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 4.8 V, pulsa 297 ms, rebote 10 ms                     enc 192 limpio 192 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 4.9 V, pulsa 1 ms, rebote 10 ms                       enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+arranque 4.9 V, pulsa 12 ms, rebote 10 ms                      enc  50 limpio  50 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.39 ms>5,5 0.0
+arranque 4.9 V, pulsa 42 ms, rebote 10 ms                      enc 398 limpio 398 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 4.9 V, pulsa 297 ms, rebote 10 ms                     enc 398 limpio 398 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.1 V, pulsa 1 ms, rebote 10 ms                       enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+arranque 5.1 V, pulsa 12 ms, rebote 10 ms                      enc 398 limpio 398 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.1 V, pulsa 42 ms, rebote 10 ms                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.1 V, pulsa 297 ms, rebote 10 ms                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.6 V, pulsa 1 ms, rebote 10 ms                       enc 389 limpio 389 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.6 V, pulsa 12 ms, rebote 10 ms                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.6 V, pulsa 42 ms, rebote 10 ms                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 5.6 V, pulsa 297 ms, rebote 10 ms                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 6.4 V, pulsa 1 ms, rebote 10 ms                       enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 6.4 V, pulsa 12 ms, rebote 10 ms                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 6.4 V, pulsa 42 ms, rebote 10 ms                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+arranque 6.4 V, pulsa 297 ms, rebote 10 ms                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.15 radio 0 suelta                                    enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.15 radio 0 retenido                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.15 radio 0.4 suelta                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.15 radio 0.4 retenido                                enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.35 radio 0 suelta                                    enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.35 radio 0 retenido                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.35 radio 0.4 suelta                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.35 radio 0.4 retenido                                enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.55 radio 0 suelta                                    enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.55 radio 0 retenido                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.55 radio 0.4 suelta                                  enc 397 limpio 397 arr 1-1 cortes 0-1 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4,9 V R 0.55 radio 0.4 retenido                                enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+SW2 NO-NC puenteado, 4.9 V, sin averia, desde apagado          enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+idem con C57 ya cargado (regimen)                              enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+idem en marcha, FB abierta                                     enc   0 limpio   0 arr 0-1 cortes 1-2 AV 5.03 VPRE 7.72 ms>5,5 0.0
+SW2 NO-NC puenteado, 5.6 V, sin averia, desde apagado          enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+idem con C57 ya cargado (regimen)                              enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+idem en marcha, FB abierta                                     enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.82 ms>5,5 0.0
+SW2 NO-NC puenteado, 6.0 V, sin averia, desde apagado          enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+idem con C57 ya cargado (regimen)                              enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+idem en marcha, FB abierta                                     enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.82 ms>5,5 0.0
+SW2 NO-NC puenteado, 6.4 V, sin averia, desde apagado          enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+idem con C57 ya cargado (regimen)                              enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+idem en marcha, FB abierta                                     enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.82 ms>5,5 0.0
+C57 en corto, 4.9 V, reposo                                    enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+C57 en corto, 4.9 V, pulsa 40 ms y suelta                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+C57 en corto, 4.9 V, FB abierta, retenido 0,3 s                enc   0 limpio   0 arr 1-3 cortes 1-3 AV 3.47 VPRE 7.32 ms>5,5 0.0
+C57 sano, 4.9 V, FB abierta, retenido 0,3 s                    enc   0 limpio   0 arr 0-3 cortes 0-3 AV 3.47 VPRE 7.32 ms>5,5 0.0
+C57 sano, 4.9 V, FB+U4, retenido 0,3 s                         enc   0 limpio   0 arr 0-8 cortes 0-8 AV 6.23 VPRE 7.34 ms>5,5 7.2
+C57 en corto, 5.6 V, reposo                                    enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+C57 en corto, 5.6 V, pulsa 40 ms y suelta                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+C57 en corto, 5.6 V, FB abierta, retenido 0,3 s                enc   0 limpio   0 arr 1-1 cortes 1-1 AV 3.47 VPRE 7.32 ms>5,5 0.0
+C57 sano, 5.6 V, FB abierta, retenido 0,3 s                    enc   0 limpio   0 arr 1-1 cortes 1-1 AV 3.47 VPRE 7.32 ms>5,5 0.0
+C57 sano, 5.6 V, FB+U4, retenido 0,3 s                         enc   0 limpio   0 arr 5-12 cortes 5-12 AV 6.45 VPRE 7.46 ms>5,5 41.0
+C57 en corto, 6.4 V, reposo                                    enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+C57 en corto, 6.4 V, pulsa 40 ms y suelta                      enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+C57 en corto, 6.4 V, FB abierta, retenido 0,3 s                enc   0 limpio   0 arr 1-1 cortes 1-1 AV 3.47 VPRE 7.32 ms>5,5 0.0
+C57 sano, 6.4 V, FB abierta, retenido 0,3 s                    enc   0 limpio   0 arr 1-1 cortes 1-1 AV 3.47 VPRE 7.32 ms>5,5 0.0
+C57 sano, 6.4 V, FB+U4, retenido 0,3 s                         enc   0 limpio   0 arr 13-24 cortes 13-24 AV 6.50 VPRE 7.48 ms>5,5 93.3
+FB en marcha 4.9 V C1 100 nF                                   enc   0 limpio   0 arr 0-1 cortes 1-2 AV 5.03 VPRE 7.72 ms>5,5 0.0
+U4 en marcha 4.9 V C1 100 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 4.9 V C1 100 nF                                enc   0 limpio   0 arr 0-1 cortes 1-2 AV 6.44 VPRE 7.46 ms>5,5 4.5
+VV en marcha 4.9 V C1 100 nF                                   enc 380 limpio   0 arr 0-0 cortes 0-1 AV 5.00 VPRE 5.40 ms>5,5 0.0
+FB en marcha 4.9 V C1 150 nF                                   enc   0 limpio   0 arr 0-1 cortes 1-2 AV 5.03 VPRE 7.72 ms>5,5 0.0
+U4 en marcha 4.9 V C1 150 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 4.9 V C1 150 nF                                enc   0 limpio   0 arr 0-1 cortes 1-2 AV 6.44 VPRE 7.46 ms>5,5 4.5
+VV en marcha 4.9 V C1 150 nF                                   enc 380 limpio   0 arr 0-0 cortes 0-1 AV 5.00 VPRE 5.40 ms>5,5 0.0
+FB en marcha 4.9 V C1 220 nF                                   enc   0 limpio   0 arr 0-1 cortes 1-2 AV 5.03 VPRE 7.72 ms>5,5 0.0
+U4 en marcha 4.9 V C1 220 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 4.9 V C1 220 nF                                enc   0 limpio   0 arr 0-1 cortes 1-2 AV 6.44 VPRE 7.46 ms>5,5 4.5
+VV en marcha 4.9 V C1 220 nF                                   enc 380 limpio   0 arr 0-0 cortes 0-1 AV 5.00 VPRE 5.40 ms>5,5 0.0
+FB en marcha 5.6 V C1 100 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.72 ms>5,5 0.0
+U4 en marcha 5.6 V C1 100 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 5.6 V C1 100 nF                                enc   0 limpio   0 arr 0-0 cortes 1-1 AV 6.45 VPRE 7.46 ms>5,5 4.5
+VV en marcha 5.6 V C1 100 nF                                   enc 335 limpio   0 arr 0-0 cortes 0-1 AV 5.01 VPRE 5.60 ms>5,5 0.0
+FB en marcha 5.6 V C1 150 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.72 ms>5,5 0.0
+U4 en marcha 5.6 V C1 150 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 5.6 V C1 150 nF                                enc   0 limpio   0 arr 0-0 cortes 1-1 AV 6.45 VPRE 7.46 ms>5,5 4.5
+VV en marcha 5.6 V C1 150 nF                                   enc 335 limpio   0 arr 0-0 cortes 0-1 AV 5.01 VPRE 5.60 ms>5,5 0.0
+FB en marcha 5.6 V C1 220 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.80 ms>5,5 0.0
+U4 en marcha 5.6 V C1 220 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 5.6 V C1 220 nF                                enc   0 limpio   0 arr 0-0 cortes 1-1 AV 6.50 VPRE 7.53 ms>5,5 4.7
+VV en marcha 5.6 V C1 220 nF                                   enc 335 limpio   0 arr 0-0 cortes 0-1 AV 5.01 VPRE 5.60 ms>5,5 0.0
+FB en marcha 6.4 V C1 100 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.72 ms>5,5 0.0
+U4 en marcha 6.4 V C1 100 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 6.4 V C1 100 nF                                enc   0 limpio   0 arr 0-0 cortes 1-1 AV 6.45 VPRE 7.46 ms>5,5 4.5
+VV en marcha 6.4 V C1 100 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.01 VPRE 6.40 ms>5,5 0.0
+FB en marcha 6.4 V C1 150 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.81 ms>5,5 0.0
+U4 en marcha 6.4 V C1 150 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 6.4 V C1 150 nF                                enc   0 limpio   0 arr 0-0 cortes 1-1 AV 6.50 VPRE 7.53 ms>5,5 4.7
+VV en marcha 6.4 V C1 150 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.01 VPRE 6.40 ms>5,5 0.0
+FB en marcha 6.4 V C1 220 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.03 VPRE 7.86 ms>5,5 0.0
+U4 en marcha 6.4 V C1 220 nF                                   enc 400 limpio   0 arr 0-0 cortes 0-0 AV 5.31 VPRE 5.40 ms>5,5 0.0
+FB+U4 en marcha 6.4 V C1 220 nF                                enc   0 limpio   0 arr 0-0 cortes 1-1 AV 6.53 VPRE 7.57 ms>5,5 4.8
+VV en marcha 6.4 V C1 220 nF                                   enc   0 limpio   0 arr 0-0 cortes 1-1 AV 5.01 VPRE 6.40 ms>5,5 0.0
+5.1 V C1 100 nF corte 0.5 ms ciego 0: encendido 360, rearrancan solos 0
+5.1 V C1 100 nF corte 0.5 ms ciego 1: encendido 360, rearrancan solos 0
+5.1 V C1 100 nF corte 1.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 1.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 100 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+5.1 V C1 150 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+5.1 V C1 150 nF corte 1.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 1.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 150 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+5.1 V C1 220 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+5.1 V C1 220 nF corte 1.0 ms ciego 0: encendido 1, rearrancan solos 3
+5.1 V C1 220 nF corte 1.0 ms ciego 1: encendido 1, rearrancan solos 3
+5.1 V C1 220 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.1 V C1 220 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+5.6 V C1 100 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+5.6 V C1 100 nF corte 1.0 ms ciego 0: encendido 0, rearrancan solos 1
+5.6 V C1 100 nF corte 1.0 ms ciego 1: encendido 0, rearrancan solos 1
+5.6 V C1 100 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 100 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+5.6 V C1 150 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+5.6 V C1 150 nF corte 1.0 ms ciego 0: encendido 268, rearrancan solos 313
+5.6 V C1 150 nF corte 1.0 ms ciego 1: encendido 268, rearrancan solos 313
+5.6 V C1 150 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 150 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+5.6 V C1 220 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+5.6 V C1 220 nF corte 1.0 ms ciego 0: encendido 400, rearrancan solos 400
+5.6 V C1 220 nF corte 1.0 ms ciego 1: encendido 400, rearrancan solos 400
+5.6 V C1 220 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+5.6 V C1 220 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+6.4 V C1 100 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+6.4 V C1 100 nF corte 1.0 ms ciego 0: encendido 400, rearrancan solos 0
+6.4 V C1 100 nF corte 1.0 ms ciego 1: encendido 400, rearrancan solos 0
+6.4 V C1 100 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 100 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+6.4 V C1 150 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+6.4 V C1 150 nF corte 1.0 ms ciego 0: encendido 400, rearrancan solos 0
+6.4 V C1 150 nF corte 1.0 ms ciego 1: encendido 400, rearrancan solos 0
+6.4 V C1 150 nF corte 2.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 2.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 150 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 220 nF corte 0.5 ms ciego 0: encendido 400, rearrancan solos 0
+6.4 V C1 220 nF corte 0.5 ms ciego 1: encendido 400, rearrancan solos 0
+6.4 V C1 220 nF corte 1.0 ms ciego 0: encendido 400, rearrancan solos 0
+6.4 V C1 220 nF corte 1.0 ms ciego 1: encendido 400, rearrancan solos 0
+6.4 V C1 220 nF corte 2.0 ms ciego 0: encendido 195, rearrancan solos 212
+6.4 V C1 220 nF corte 2.0 ms ciego 1: encendido 195, rearrancan solos 212
+6.4 V C1 220 nF corte 5.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 220 nF corte 5.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 220 nF corte 20.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 220 nF corte 20.0 ms ciego 1: encendido 0, rearrancan solos 0
+6.4 V C1 220 nF corte 100.0 ms ciego 0: encendido 0, rearrancan solos 0
+6.4 V C1 220 nF corte 100.0 ms ciego 1: encendido 0, rearrancan solos 0
+4.9 V retenido 0,6 s y suelta                                  enc 398 limpio 398 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+4.9 V reintento 0.1 s tras retencion larga                     enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+4.9 V reintento 0.3 s tras retencion larga                     enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+4.9 V reintento 1.0 s tras retencion larga                     enc 398 limpio 398 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+5.1 V retenido 0,6 s y suelta                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+5.1 V reintento 0.1 s tras retencion larga                     enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+5.1 V reintento 0.3 s tras retencion larga                     enc 386 limpio 386 arr 0-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+5.1 V reintento 1.0 s tras retencion larga                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+5.6 V retenido 0,6 s y suelta                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+5.6 V reintento 0.1 s tras retencion larga                     enc   0 limpio   0 arr 0-0 cortes 0-0 AV 0.00 VPRE 0.00 ms>5,5 0.0
+5.6 V reintento 0.3 s tras retencion larga                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+5.6 V reintento 1.0 s tras retencion larga                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+6.4 V retenido 0,6 s y suelta                                  enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+6.4 V reintento 0.1 s tras retencion larga                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+6.4 V reintento 0.3 s tras retencion larga                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+6.4 V reintento 1.0 s tras retencion larga                     enc 400 limpio 400 arr 1-1 cortes 0-0 AV 5.00 VPRE 5.40 ms>5,5 0.0
+== insercion.py
+insercion 4.9 V sana       ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 4.9 V sana       ciego 1: encendidos 0, breves 400, max arr 1, AVDD 4.27, VPRE 5.36, ms>5,5 0.00
+insercion 4.9 V FB abierta ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 4.9 V FB abierta ciego 1: encendidos 0, breves 400, max arr 22, AVDD 4.83, VPRE 11.71, ms>5,5 0.00
+insercion 4.9 V FB+U4      ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 4.9 V FB+U4      ciego 1: encendidos 0, breves 400, max arr 19, AVDD 8.46, VPRE 10.28, ms>5,5 11.58
+insercion 5.6 V sana       ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 5.6 V sana       ciego 1: encendidos 0, breves 400, max arr 1, AVDD 4.28, VPRE 5.36, ms>5,5 0.00
+insercion 5.6 V FB abierta ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 5.6 V FB abierta ciego 1: encendidos 0, breves 400, max arr 11, AVDD 4.83, VPRE 11.74, ms>5,5 0.00
+insercion 5.6 V FB+U4      ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 5.6 V FB+U4      ciego 1: encendidos 0, breves 400, max arr 8, AVDD 8.52, VPRE 10.34, ms>5,5 11.58
+insercion 6.4 V sana       ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 6.4 V sana       ciego 1: encendidos 0, breves 400, max arr 1, AVDD 4.28, VPRE 5.36, ms>5,5 0.00
+insercion 6.4 V FB abierta ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 6.4 V FB abierta ciego 1: encendidos 0, breves 400, max arr 2, AVDD 4.83, VPRE 11.79, ms>5,5 0.00
+insercion 6.4 V FB+U4      ciego 0: encendidos 0, breves 0, max arr 0, AVDD 0.00, VPRE 0.00, ms>5,5 0.00
+insercion 6.4 V FB+U4      ciego 1: encendidos 0, breves 400, max arr 1, AVDD 8.52, VPRE 10.34, ms>5,5 11.58
+== reinsercion.py y pilas64.py
+tras corte, 5.6 V C1 150 nF, sin pilas 450 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 5.6 V C1 150 nF, sin pilas 450 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 400
+tras corte, 5.6 V C1 220 nF, sin pilas 450 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 5.6 V C1 220 nF, sin pilas 450 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 400
+tras corte, 5.6 V C1 150 nF, sin pilas 700 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 5.6 V C1 150 nF, sin pilas 700 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 400
+tras corte, 5.6 V C1 220 nF, sin pilas 700 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 5.6 V C1 220 nF, sin pilas 700 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 400
+tras corte, 6.4 V C1 150 nF, sin pilas 450 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 6.4 V C1 150 nF, sin pilas 450 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 0
+tras corte, 6.4 V C1 220 nF, sin pilas 450 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 6.4 V C1 220 nF, sin pilas 450 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 0
+tras corte, 6.4 V C1 150 nF, sin pilas 700 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 6.4 V C1 150 nF, sin pilas 700 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 400
+tras corte, 6.4 V C1 220 nF, sin pilas 700 ms, salidas abiertas al encender 0: encendidos 0, arranques breves 0
+tras corte, 6.4 V C1 220 nF, sin pilas 700 ms, salidas abiertas al encender 1: encendidos 0, arranques breves 400
+6.4 V C1 100 nF corte 0.5 ms: encendidos 400, rearrancan 0
+6.4 V C1 100 nF corte 1.0 ms: encendidos 400, rearrancan 0
+6.4 V C1 100 nF corte 2.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 100 nF corte 5.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 100 nF corte 20.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 150 nF corte 0.5 ms: encendidos 400, rearrancan 0
+6.4 V C1 150 nF corte 1.0 ms: encendidos 400, rearrancan 0
+6.4 V C1 150 nF corte 2.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 150 nF corte 5.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 150 nF corte 20.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 220 nF corte 0.5 ms: encendidos 400, rearrancan 0
+6.4 V C1 220 nF corte 1.0 ms: encendidos 400, rearrancan 0
+6.4 V C1 220 nF corte 2.0 ms: encendidos 195, rearrancan 212
+6.4 V C1 220 nF corte 5.0 ms: encendidos 0, rearrancan 0
+6.4 V C1 220 nF corte 20.0 ms: encendidos 0, rearrancan 0
