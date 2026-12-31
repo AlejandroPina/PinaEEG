@@ -4,7 +4,7 @@ Complemento de [alimentación](alimentacion.md). Valores iniciales para cargas a
 
 ## Rama digital
 
-[TI TPS62162, pp. 4, 6, 14 y 15](https://www.ti.com/lit/ds/symlink/tps62162.pdf). Candidato reductor fijo de 3,3 V y 1 A. VIN (2) a pilas protegidas tras interruptor, 10 µF local, EN (3) al permiso general de alimentación pendiente de definir. PGND (1) y AGND (4) a masa EEG. FB (5) a AGND. SW (7) a bobina de 2,2 µH, extremo de salida a 3V3 y VOS (6) con pista de medida propia. PG (8) abierto para medida con pull-up externo. PG queda en alta impedancia al apagar y no basta como permiso de arranque.
+[TI TPS62162, pp. 4, 6, 14 y 15](https://www.ti.com/lit/ds/symlink/tps62162.pdf). Candidato reductor fijo de 3,3 V y 1 A. VIN (2) a pilas protegidas tras interruptor, 10 µF local, EN (3) a RUN según [integración](integracion.md). PGND (1) y AGND (4) a masa EEG. FB (5) a AGND. SW (7) a bobina de 2,2 µH, extremo de salida a 3V3 y VOS (6) con pista de medida propia. PG (8) a GPIO21 con 10 kΩ a 3V3. PG queda en alta impedancia al apagar y no basta como permiso de arranque.
 
 Propuesta inicial de capacidad nominal distribuida: 2 × 33 µF en el convertidor, 10 µF en ESP32, 10 µF en DVDD, 10 µF en microSD opcional, más desacoplos cerámicos de 100 nF. Comprobar capacidad efectiva, saturación y trazado. La tabla 2 cubre 2,2 µH con 100 µF nominales. Ensayar el cambio de carga de 400 mA con y sin SD. Si el regulador tarda 10 µs en responder, 47 µF efectivos pierden 85 mV por carga y 82 µF pierden 49 mV, sin ESR ni inductancia. Hipótesis de cálculo.
 
@@ -18,7 +18,7 @@ Autonomía exploratoria con cuatro AA de 2 Ah, 1,2 V por celda y 80 % de energí
 
 [ADS1299 pp. 10, 20, 36, 50 y 70](https://www.ti.com/lit/ds/symlink/ads1299.pdf). A 3,3 V el nivel alto mínimo publicado por Espressif a 25 °C es 2,64 V, justo el mínimo de entrada del ADS. Conservar [SN74LVC244A pp. 6–7](https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf) a 3,3 V para SCLK, DIN, CS, START, RESET y PWDN. Con carga estática ≤100 µA por salida y hasta 85 °C da como mínimo 3,1 V a 3,3 V. Margen de 460 mV. Entradas de búfer sin utilizar a masa, salidas libres. DOUT y DRDY directos al ESP32, margen alto de 495 mV a tensión nominal con la carga de ficha de 500 µA. Comprobar temporización y rebotes.
 
-Unir ambos OE activos en bajo, con 10 kΩ a 3V3 y control por GPIO. Proponer 100 kΩ a masa en cada una de las seis entradas del ADS tras el búfer. Con salidas desconectadas se pretende mantener PWDN y RESET bajos. Verificar fugas y resistencia interna de cada pin. Configurar primero GPIO, habilitar salidas con señales bajas, esperar alimentaciones estables, salir de apagado, cumplir tPOR y VCAP1 y emitir RESET según figura 76. Pendiente verificar estados durante caída de pilas, reinicio del ESP y pérdida de una rama. El búfer por sí solo no detecta esas averías.
+Unir ambos OE activos en bajo, con 10 kΩ a 3V3 y control por GPIO. Proponer 39 kΩ al 1 % a masa en cada una de las seis entradas del ADS tras el búfer. Con salidas desconectadas se pretende mantener PWDN y RESET bajos. Verificar fugas y resistencia interna de cada pin. Configurar primero GPIO, habilitar salidas con señales bajas, esperar alimentaciones estables, salir de apagado, cumplir tPOR y VCAP1 y emitir RESET según figura 76. Pendiente verificar estados durante caída de pilas, reinicio del ESP y pérdida de una rama. El búfer por sí solo no detecta esas averías.
 
 ## Ocho canales y tres pares configurables
 
@@ -27,7 +27,7 @@ La figura 18 del ADS muestra que SRB2 cierra una conexión entre INxP y el bus c
 - CH1–CH8 protegidos a IN1N–IN8N. REF protegida a REF_LOCAL. IN4P–IN8P unidos a REF_LOCAL.
 - IN1P–IN3P al común de cada selector. Una posición conecta REF_LOCAL y la otra el electrodo auxiliar protegido correspondiente. Mantener SRB1 y los ocho bits SRB2 desactivados. MUX normal. Reservar 47 pF C0G entre P y N junto a cada canal para probar respuesta y acoplamiento por REF.
 - El dato bruto es P menos N. Invertir en software para presentar CH menos REF o CH menos auxiliar. Registrar posiciones en los metadatos de adquisición. Con tres pares activos quedan cinco canales de referencia común.
-- BIASREF interno próximo a 2,5 V. BIASOUT a su propia cadena de protección. El lazo BIAS y el efecto de la referencia compartida en el rechazo de red siguen pendientes de modelar.
+- BIASREF interno próximo a 2,5 V. BIASOUT a su propia cadena de protección. El [modelo de referencia y BIAS](referencia.md) define la primera propuesta de lazo.
 
 ## Corriente y ruido
 

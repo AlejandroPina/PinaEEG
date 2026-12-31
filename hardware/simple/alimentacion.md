@@ -29,7 +29,7 @@ Con 4,7 Ω a cada lado del inversor y corrientes de entrada y salida supuestas i
 | GND 4 y PGND 10 | Masa local del EEG. Reducir el área del lazo de potencia. |
 | VOUT 7 y 8 | Red 5V_RAW. 3 × 22 µF más 10 µF local, nominales de partida. |
 | FB 5 | Directo a 5V_RAW antes del filtro, toma alejada del nodo de conmutación. |
-| EN 14 y PG 2 | Control de arranque pendiente. PG es drenador abierto. Prever acceso de medida. |
+| EN 14 y PG 2 | EN a RUN. PG a GPIO14 con 10 kΩ a 3V3 según [integración](integracion.md). |
 | 5V_RAW a AVDD | 4,7 Ω al 1 % en serie. Objetivo de 22 µF efectivos totales después de la resistencia contando desacoplos. |
 | ADS1299 | AVDD1 en estrella con AVDD y AVSS1 con AVSS. AVSS, VREFN y DGND a 0 V local. 10 µF y 100 nF locales por alimentación según TI, p. 70. BIASREF interno al punto medio, aproximadamente 2,5 V. |
 

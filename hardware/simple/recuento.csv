@@ -1,0 +1,53 @@
+bloque;cantidad;partida
+Pilas;1;Conector polarizado
+Pilas;1;Fusible por dimensionar
+Pilas;1;Interruptor general
+Pilas;1;START SPDT momentáneo con retorno NC
+Pilas;1;AO3401A
+Pilas;1;TPS3700DDC
+Pilas;4;Divisor más realimentación y pull-up de RUN
+Pilas;1;100nF supervisor
+Digital;1;TPS62162
+Digital;1;Bobina 2.2uH
+Digital;3;10uF entrada y 2x33uF salida
+Digital;1;Pull-up PG
+Analogica;1;TPS630701
+Analogica;1;Bobina 1.5uH
+Analogica;8;3 entrada y 4 salida más VAUX
+Analogica;1;Pull-up PG
+Analogica;1;Filtro 4.7 ohm
+Analogica;1;Descarga 10k en 5V_RAW
+ESP;1;WROOM-1-N16R8
+ESP;2;10uF y 100nF
+ESP;3;RC CHIP_PU y resistencia BOOT
+ESP;2;Pulsadores
+SPI;1;SN74LVC244A
+SPI;1;100nF
+SPI;1;Pull-up OE
+SPI;6;Pull-down 39k 1% en salidas
+SPI;6;Pull-down 39k 1% en entradas del búfer
+SPI;2;Pull-down 39k DOUT y DRDY
+ADS;1;ADS1299
+ADS;8;1uF en seis AVDD incluida AVDD1 y dos DVDD
+ADS;6;10uF y 100nF por AVDD AVDD1 DVDD
+ADS;5;VCAP1 a VCAP4
+ADS;1;VREFP mínimo efectivo 10uF
+ADS;5;CLKSEL y cuatro GPIO
+Entradas;13;Touchproof
+Entradas;39;68k 0.1%
+Entradas;4;TPD4E02B04 candidatos
+Entradas;8;47pF C0G
+Entradas;3;Selectores SPDT
+Entradas;1;OPA387
+Entradas;2;100nF y 100 ohm
+Entradas;2;1M y 33nF para BIAS
+USB;1;USB-C
+USB;1;ADuM4160
+USB;1;USBLC6-2
+USB;2;Rd 5.1k
+USB;4;24 ohm
+USB;4;100nF VBUS1 VDD1 VBUS2 VDD2
+USB;1;100k en PIN
+SD;1;Lector
+SD;5;10k en CMD DAT0 DAT1 DAT2 DAT3
+SD;2;10uF y 100nF

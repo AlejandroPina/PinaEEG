@@ -21,3 +21,7 @@ Rama de exploración. El esquema, la placa y las salidas heredadas de main perte
 Cada canal bipolar mide entre sus dos electrodos y ocupa uno de los ocho convertidores. No se presupone que los canales bipolares sean adicionales. La elección final entre dos y tres queda abierta.
 
 Comparar alternativas por número de piezas montadas, coste, consumo, calidad de señal y respuesta ante fallos. Documentar la función de cada protección antes de sustituirla o eliminarla. Ninguna arquitectura queda validada por este documento.
+
+## Revisión actual para banco
+
+Se desarrollan tres pares configurables. Para las decisiones más recientes consultar [integración y fallos](integracion.md), [asignación completa del módulo](esp32.csv) y [recuento provisional](recuento.csv). Los detalles de cada bloque están en [alimentación](alimentacion.md), [interfaces](interfaces.md) y [referencia y BIAS](referencia.md). La propuesta activa de REF utiliza el seguidor descrito en referencia.md. Ejecutar `python3 hardware/simple/comprobar.py` para comprobar los CSV y los cálculos de corte.
