@@ -1,0 +1,41 @@
+ENBW sinc3: {250: 68.8, 500: 137.5, 1000: 275.0}
+
+uV RMS, 1-70 Hz, 250 SPS. Columnas: solo resistencias / total
+3x68k (actual)     bipolar 0.604/0.617  comun 0.604/0.629  comun con 2 electrodos REF 0.523/0.544
+3x47k              bipolar 0.502/0.517  comun 0.502/0.526  comun con 2 electrodos REF 0.435/0.458
+3x40,2k            bipolar 0.464/0.481  comun 0.464/0.489  comun con 2 electrodos REF 0.402/0.427
+3x30k              bipolar 0.401/0.420  comun 0.401/0.427  comun con 2 electrodos REF 0.347/0.375
+3x68k, C 47 nF     bipolar 0.545/0.559  comun 0.545/0.569  comun con 2 electrodos REF 0.472/0.494
+3x68k, C 100 nF    bipolar 0.484/0.500  comun 0.484/0.510  comun con 2 electrodos REF 0.419/0.444
+3x68k, C 220 nF    bipolar 0.425/0.443  comun 0.425/0.452  comun con 2 electrodos REF 0.368/0.395
+
+Total canal comun por tasa, banda 1-70: {'3x68k (actual)': [0.629, 0.687, 0.703], '3x47k': [0.526, 0.575, 0.588], '3x40,2k': [0.489, 0.534, 0.547], '3x30k': [0.427, 0.467, 0.478], '3x68k, C 47 nF': [0.569, 0.614, 0.626], '3x68k, C 100 nF': [0.51, 0.545, 0.555], '3x68k, C 220 nF': [0.452, 0.484, 0.493]}
+
+Total canal comun 250 SPS por banda (4-8, 8-12, 12-15, 20-30, 35-45, sin filtrar 0-125)
+3x68k (actual)     [0.17, 0.169, 0.146, 0.257, 0.237, 0.707]
+3x47k              [0.142, 0.142, 0.122, 0.215, 0.199, 0.592]
+3x40,2k            [0.132, 0.132, 0.113, 0.2, 0.185, 0.55]
+3x30k              [0.116, 0.115, 0.099, 0.174, 0.161, 0.481]
+3x68k, C 47 nF     [0.169, 0.167, 0.142, 0.24, 0.206, 0.618]
+3x68k, C 100 nF    [0.167, 0.161, 0.134, 0.209, 0.172, 0.553]
+3x68k, C 220 nF    [0.156, 0.142, 0.113, 0.174, 0.151, 0.497]
+
+uA en continua por un electrodo. A: una entrada a V, BIAS a masa. B: chip averiado, un electrodo a V y 12 a masa.
+C: B mas un tramo (o su C) en corto. D: protector ESD a masa y 12 cadenas a V. E: D con retorno ideal
+3x68k (actual)   5.25 V  A  12.9 B  23.8 C  34.3 D  34.3 E  38.6
+3x68k (actual)    5.4 V  A  13.2 B  24.5 C  35.3 D  35.3 E  39.7
+3x68k (actual)    6.4 V  A  15.7 B  29.0 C  41.9 D  41.9 E  47.1
+3x47k            5.25 V  A  18.6 B  34.4 C  49.7 D  49.7 E  55.9
+3x47k             5.4 V  A  19.2 B  35.4 C  51.1 D  51.1 E  57.5
+3x47k             6.4 V  A  22.7 B  41.9 C  60.6 D  60.6 E  68.2
+3x40,2k          5.25 V  A  21.8 B  40.2 C  58.1 D  58.1 E  65.4
+3x40,2k           5.4 V  A  22.4 B  41.4 C  59.8 D  59.8 E  67.2
+3x40,2k           6.4 V  A  26.6 B  49.0 C  70.8 D  70.8 E  79.7
+3x30k            5.25 V  A  29.2 B  53.9 C  77.9 D  77.9 E  87.6
+3x30k             5.4 V  A  30.0 B  55.4 C  80.1 D  80.1 E  90.1
+3x30k             6.4 V  A  35.6 B  65.7 C  94.9 D  94.9 E 106.8
+
+Escalon con C: pico (C en corto instantaneo, caso B): {5.25: 71.3, 6.4: 87.0} uA
+C 47 nF: tau 3.2 ms; |Z| a 31,2 Hz con C +-10%: 172.3-180.8 kohm
+C 100 nF: tau 6.8 ms; |Z| a 31,2 Hz con C +-10%: 127.9-140.7 kohm
+C 220 nF: tau 15.0 ms; |Z| a 31,2 Hz con C +-10%: 88.7-96.3 kohm
