@@ -1,0 +1,38 @@
+250 SPS 1-70 Hz uV RMS: bipolar 0.617  OPA387 0.629  OPA376 0.628  solo OPA376 0.120  0,5-70: 0.633
+   por banda OPA387/OPA376: {(1, 4): (0.148, 0.159), (4, 8): (0.17, 0.173), (8, 12): (0.169, 0.17), (12, 15): (0.146, 0.146), (20, 30): (0.257, 0.255)}
+500 SPS 1-70 Hz uV RMS: bipolar 0.674  OPA387 0.687  OPA376 0.685  solo OPA376 0.125  0,5-70: 0.689
+1000 SPS 1-70 Hz uV RMS: bipolar 0.690  OPA387 0.703  OPA376 0.701  solo OPA376 0.127  0,5-70: 0.705
+Rechazo de modo comun a 50 Hz antes de BIAS, dB. 300 sorteos, contactos 5-50k. min/p5/p50, canales con referencia comun
+  8   OPA387 3 pF          [48.4, 51.7, 58.6]
+  8   OPA376 13 pF         [49.8, 54.3, 63.5]
+  8   OPA376 + C50 15 pF   [49.5, 53.3, 62.2]
+  5+3 OPA387 3 pF          [49.4, 51.8, 58.6]
+  5+3 OPA376 13 pF         [51.1, 54.3, 63.5]
+  5+3 OPA376 + C50 15 pF   [49.5, 53.3, 62.1]
+Lazo BIAS, 33 nF, mascara CH5-8, 60 sorteos: margen minimo (grados) y reduccion a 50 Hz (dB)
+  8     3 pF  margen 55.6  reduccion 10.5..10.9
+  8    13 pF  margen 55.5  reduccion 10.5..10.9
+  8    28 pF  margen 55.3  reduccion 10.5..10.9
+  5+3   3 pF  margen 55.2  reduccion 10.5..10.9
+  5+3  13 pF  margen 55.1  reduccion 10.5..10.9
+  5+3  28 pF  margen 54.9  reduccion 10.5..10.9
+Ajuste del segundo polo con la figura 16 (sin Rs): sobreimpulso % leido 100 pF 22, 200 pF 34, 500 pF 50
+  fija p2 20.0 MHz [21.2, 33.1, 50.1]
+  fig21 p2 30.0 MHz [19.7, 33.7, 55.3]
+Margen de fase / pico dB. CL = carga total en REF_LOCAL. Peor de GBW x0,7-1,3, Zo x0,6-1,5
+  R54     0 Zo fija   {'150p': '37/4.0', '300p': '27/6.6', '600p': '19/9.7', '1n': '14/12.3', '2n': '9/16.5', '5n': '3/25.9'}
+  R54     0 Zo fig21  {'150p': '35/4.4', '300p': '23/8.1', '600p': '11/14.3', '1n': '3/25.3', '2n': '-7/42.4', '5n': '-25/18.0'}
+  R54    22 Zo fija   {'150p': '39/3.5', '300p': '32/5.2', '600p': '27/6.7', '1n': '25/7.3', '2n': '25/7.4', '5n': '25/7.6'}
+  R54    22 Zo fig21  {'150p': '38/3.8', '300p': '28/6.4', '600p': '20/9.3', '1n': '15/11.5', '2n': '7/18.0', '5n': '0/47.0'}
+  R54    47 Zo fija   {'150p': '42/3.0', '300p': '37/4.1', '600p': '35/4.6', '1n': '36/4.6', '2n': '37/4.5', '5n': '44/3.8'}
+  R54    47 Zo fig21  {'150p': '40/3.2', '300p': '33/5.0', '600p': '29/6.3', '1n': '25/7.4', '2n': '22/9.0', '5n': '24/8.7'}
+  R54   100 Zo fija   {'150p': '46/2.2', '300p': '45/2.6', '600p': '49/2.5', '1n': '50/2.4', '2n': '56/2.2', '5n': '67/1.6'}
+  R54   100 Zo fig21  {'150p': '46/2.4', '300p': '43/3.2', '600p': '41/3.6', '1n': '41/4.0', '2n': '44/4.0', '5n': '53/3.3'}
+  R54   220 Zo fija   {'150p': '55/1.3', '300p': '59/1.3', '600p': '63/1.1', '1n': '68/1.1', '2n': '74/0.9', '5n': '77/0.6'}
+  R54   220 Zo fig21  {'150p': '55/1.4', '300p': '56/1.6', '600p': '58/1.7', '1n': '62/1.7', '2n': '66/1.6', '5n': '71/1.2'}
+13 cadenas (8 CH, 3 AUX, REF, BIAS). k a V y el resto a masa, cuerpo equipotencial. uA total / por contacto del lado pequeno
+  12 cadenas 5.25 V: maximo 77.3 con 6/6, 12.9 por contacto; 1/11: 23.6
+  12 cadenas 6.4 V: maximo 94.2 con 6/6, 15.7 por contacto; 1/11: 28.8
+  13 cadenas 5.25 V: maximo 83.2 con 7/6, 13.9 por contacto; 1/12: 23.8
+  13 cadenas 6.4 V: maximo 101.5 con 7/6, 16.9 por contacto; 1/12: 29.0
+Retorno ideal: 3 tramos 6,4 V 31.4; 2 tramos 47.1; 1 tramo 94.2; 3 tramos 12 V 58.9
