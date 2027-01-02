@@ -52,9 +52,9 @@ for state in ("pulso inicial", "marcha", "rearme", "alternativa NA retenido"):
     if state=="rearme":
         assert min(values)>6.4
 print("Descarga C57 tau máxima supuesta (s)",249000*1.001*470e-9*1.2)
-adc = [6.4*18*b/(33*a+18*b) for a,b in product(tol,tol)]
+adc = [6.4*6.2*b/(33*a+6.2*b) for a,b in product(tol,tol)]
 report("ADC a 6.4 V",adc)
-print("Tau ADC ms",33*18/51*.1)
+print("Tau ADC ms",33*6.2/39.2*.1)
 raw = [v*(1+113000*a/(20000*b))+113000*a*i
        for v,a,b,i in product((.792,.808),tol,tol,(-100e-9,100e-9))]
 report("VPRE",raw)

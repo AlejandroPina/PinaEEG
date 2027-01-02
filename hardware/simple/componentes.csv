@@ -35,7 +35,7 @@ R12;10k;Fuente;Sí
 R13;4.7 1%;Fuente;Sí
 R14;4.7k 1%;Fuente;Sí
 SW1;ON OFF;Fuente;Sí
-SW2;START SPDT;Fuente;Sí
+SW2;START SPDT BBM;Fuente;Sí
 U1;TPS3700DDC;Fuente;Sí
 U2;TPS62162DSGR;Fuente;Sí
 U3;TPS63070 RNM;Fuente;Sí
@@ -196,4 +196,17 @@ Q3;2N7002BK;Digital;Sí
 R90;47k;Digital;Sí
 R91;47k;Digital;Sí
 R92;33k 0.1%;Digital;Sí
-R93;18k 0.1%;Digital;Sí
+R93;6.2k 0.1%;Digital;Sí
+JP1;Abierto;Fuente;Cobre
+JP2;Abierto;Fuente;Cobre
+JP3;Abierto;Digital;Cobre
+TP4;UV;Fuente;Cobre
+TP5;RUN;Fuente;Cobre
+TP6;VPRE;Fuente;Cobre
+TP7;VIN_LDO;Fuente;Cobre
+TP8;AVDD;Fuente;Cobre
+TP9;3V3;Fuente;Cobre
+TP10;GND_EEG;Fuente;Cobre
+TP11;AVDD_ADS;Fuente;Cobre
+TP12;DVDD_ADS;Fuente;Cobre
+TP13;GND_EEG;Fuente;Cobre

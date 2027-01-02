@@ -10,7 +10,7 @@ pad;gpio;uso;detalle
 9;16;SD_MOSI;CMD opcional
 10;17;SD_SCLK;CLK opcional
 11;18;SD_MISO;DAT0 opcional
-12;8;ADS_OE_N;Ambos OE del 244 con 10k a 3V3
+12;8;OE_MCU_N;JP3 hacia ambos OE del 244 con 10k a 3V3 del lado U8
 13;19;USB_DM;ADuM4160 pin 11 mediante 24 ohm
 14;20;USB_DP;ADuM4160 pin 10 mediante 24 ohm
 15;3;NC;Arranque
@@ -37,6 +37,6 @@ pad;gpio;uso;detalle
 36;44;UART_RX;Pad de banco
 37;43;UART_TX;Pad de banco
 38;2;BAT_EN;Habilita Q3 en alto
-39;1;BAT_ADC;ADC1_CH0 divisor 33k y 18k
+39;1;BAT_ADC;ADC1_CH0 divisor 33k y 6.2k con ATTEN1
 40;;GND_EEG;Masa
 41;;GND_EEG;Pad expuesto

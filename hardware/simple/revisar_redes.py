@@ -13,7 +13,7 @@ for net in doc.findall("nets/net"):
         assert pin not in nets, pin
         nets[pin] = net.get("name")
         groups[nets[pin]].add(pin)
-assert len(nets)==608 and len(components)==198
+assert len(nets)==624 and len(components)==211
 assert all(len(pins)>1 or name.startswith("unconnected") for name,pins in groups.items())
 def group(pin):
     return groups[nets[pin]]
@@ -41,7 +41,7 @@ same("Q2.1","Q3.3","R90.2")
 same("Q2.3","R92.1")
 same("U7.39","R92.2","R93.1","C58.1")
 same("R93.2","C58.2","Q3.2","R91.2","J1.2")
-for ref,value in {"C1":"150n","R2":"240k 0.1%","R3":"249k 0.1%","R4":"259k 0.1%","R7":"130k 0.1%","R10":"113k 0.1%","U2":"TPS62162DSGR","C57":"470n"}.items():
+for ref,value in {"R93":"6.2k 0.1%","C1":"150n","R2":"240k 0.1%","R3":"249k 0.1%","R4":"259k 0.1%","R7":"130k 0.1%","R10":"113k 0.1%","U2":"TPS62162DSGR","C57":"470n"}.items():
     assert components[ref].findtext("value")==value,ref
 with (Path(__file__).parent/"componentes.csv").open() as f:
     rows=list(csv.DictReader(f,delimiter=";"))
@@ -68,11 +68,24 @@ same("U6.63","R55.1","C17.1")
 for gpio,entry,exit_pin,ads in [(20,2,18,40),(19,4,16,34),(18,6,14,39),(7,8,12,38),(5,11,9,36),(6,13,7,35)]:
     same(f"U7.{gpio}",f"U8.{entry}")
     same(f"U8.{exit_pin}",f"U6.{ads}")
-same("U7.12","U8.1","U8.19")
+# Las dos caras de cada puente deben quedar en redes distintas.
+assert len({nets[f"JP{i}.{j}"] for i in range(1,4) for j in (1,2)})==6
+for i in range(1,4):
+    assert components[f"JP{i}"].findtext("footprint")=="Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+for i in range(1,14):
+    assert components[f"TP{i}"].findtext("footprint")=="TestPoint:TestPoint_Pad_D1.0mm"
+for i,pin in enumerate(["U1.3","U1.1","U3.7","U4.1","U4.5","U2.6","J1.2","U5.5","U6.48","J1.2"],4):
+    same(f"TP{i}.1",pin)
+assert group("JP3.1")=={"JP3.1","U7.12"}
+assert group("JP3.2")=={"JP3.2","R61.1","U8.1","U8.19"}
+assert components["R61"].findtext("value")=="10k"
+assert group("JP1.1")==set("JP1.1 U4.5 C15.1 D1.2 R14.1 TP8.1".split())
+assert group("JP1.2")==set("JP1.2 U5.5 TP11.1 U6.19 U6.21 U6.22 U6.54 U6.56 U6.59".split()) | {f"C{i}.1" for i in (16,32,33,34,35,36,37,40,41,42,43)}
+assert group("JP2.2")==set("JP2.2 R60.2 TP12.1 U6.48 U6.50 C38.1 C39.1 C44.1 C45.1".split())
 same("U7.21","U6.43")
 same("U7.4","U6.47")
-same("U4.5","U5.5",*[f"U6.{i}" for i in (19,21,22,54,56,59)])
-same("L1.2","U6.48","U6.50","U7.2","U8.20","U9.14","U9.16")
+same("JP1.2","U5.5",*[f"U6.{i}" for i in (19,21,22,54,56,59)])
+same("L1.2","JP2.1","C4.1","C5.1","R61.2","U7.2","U8.20","U9.14","U9.16")
 same("J16.A6","J16.B6","D6.1","D6.6","R85.1")
 same("J16.A7","J16.B7","D6.3","D6.4","R86.1")
 for i,pin in enumerate([7,6,10,11]):
@@ -90,6 +103,6 @@ with (Path(__file__).parent/"esp32.csv").open() as f:
     for row in csv.DictReader(f,delimiter=";"):
         actual=name("U7."+row["pad"])
         assert actual==row["uso"] or (row["uso"]=="NC" and actual.startswith("unconnected")), row
-assembled=[ref for ref,c in components.items() if not ref.startswith("TP") and c.find("property[@name='dnp']") is None]
+assembled=[ref for ref,c in components.items() if not ref.startswith(("TP","JP")) and c.find("property[@name='dnp']") is None]
 assert len(assembled)==194
 print(len(components),"símbolos,",len(nets),"patillas,",len(groups),"redes incluyendo NC,",len(assembled),"piezas.")

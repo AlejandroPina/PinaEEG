@@ -30,7 +30,7 @@ Se desarrollan tres pares configurables. Abrir [Fuente.kicad_pro](fuente/Fuente.
 
 [PDF de cinco hojas](Esquema.pdf) · [Presupuesto y supuestos](presupuesto.md) · [BOM de revisión](componentes.csv)
 
-El proyecto fuente/Fuente.kicad_pro contiene la raíz de alimentación y cuatro hojas dependientes. Descargar el directorio fuente entero. Se han usado símbolos locales, con varios pines pasivos y sin asignación definitiva de huellas. Los numerales de contactos de interruptores, conectores, diodo de protección y portapilas son funcionales hasta elegir las referencias. Los conectores USB-C y microSD siguen las convenciones de los símbolos genéricos de KiCad 10. C50 se deja sin montar. TP1–TP3 son accesos de cobre para banco. El fichero de componentes no sirve todavía para encargar montaje.
+El proyecto fuente/Fuente.kicad_pro contiene la raíz de alimentación y cuatro hojas dependientes. Descargar el directorio fuente entero. Se han usado símbolos locales, con varios pines pasivos y sin asignación definitiva de huellas. Los numerales de contactos de interruptores, conectores, diodo de protección y portapilas son funcionales hasta elegir las referencias. Los conectores USB-C y microSD siguen las convenciones de los símbolos genéricos de KiCad 10. C50 se deja sin montar. TP1–TP13 y JP1–JP3 son cobre de banco. Instalar las bibliotecas estándar TestPoint y Jumper para el ERC. Los tres puentes se reciben abiertos. Ver [ensayo de inserción](integracion.md#ensayo-de-inserción). El fichero de componentes no sirve todavía para encargar montaje.
 
 Comprobación reproducible desde hardware/simple con KiCad 10.0.8 y Python 3:
 
@@ -42,6 +42,6 @@ python3 comprobar.py
 python3 arranque.py  # requiere NumPy
 ```
 
-El ERC de esta revisión dio cero errores y avisos. Se contaron 198 símbolos, 608 patillas y 194 piezas con tarjeta opcional (lector y pasivos). El script verifica topología, entradas, señales SPI, asignación del módulo y separación de redes USB. No verifica la barrera física, la resistencia de aislamiento, la respuesta dinámica ni la seguridad del equipo. Revisar la colocación de la red de referencia y la capacidad efectiva de VREFP antes de congelar valores. Las pruebas quedan limitadas a cargas artificiales.
+El ERC de esta revisión dio cero errores y avisos. Se contaron 211 símbolos, 624 patillas y 194 piezas con tarjeta opcional (lector y pasivos). El script verifica topología, entradas, señales SPI, asignación del módulo y separación de redes USB. No verifica la barrera física, la resistencia de aislamiento, la respuesta dinámica ni la seguridad del equipo. Revisar la colocación de la red de referencia y la capacidad efectiva de VREFP antes de congelar valores. Las pruebas quedan limitadas a cargas artificiales.
 
 Contrastes de patillas: [ADS1299 pp. 6–7](https://www.ti.com/lit/ds/symlink/ads1299.pdf), [OPA387 tabla 5-1](https://www.ti.com/lit/ds/symlink/opa387.pdf), [TPD4E02B04 p. 3](https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf), [SN74LVC244A p. 3](https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf), [ESP32-S3-WROOM-1 pp. 11–12](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), [ADuM4160 p. 9](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM4160.pdf) y [USBLC6-2 p. 1](https://www.st.com/resource/en/datasheet/usblc6-2.pdf).
