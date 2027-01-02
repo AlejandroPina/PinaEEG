@@ -1,0 +1,13 @@
+Redes de U5/U6 que tocan otros integrados o elementos activos:
+  ADS_DRDY ['R75.1', 'U6.47', 'U7.4'] {'R75': '39k 1%'}
+  ADS_MISO ['R74.1', 'U6.43', 'U7.21'] {'R74': '39k 1%'}
+  AVDD_ADS ['C16.1', 'C32.1', 'C33.1', 'C34.1', 'C35.1', 'C36.1', 'C37.1', 'C40.1', 'C41.1', 'C42.1', 'C43.1', 'JP1.2', 'TP11.1', 'U5.5', 'U6.19', 'U6.21', 'U6.22', 'U6.54', 'U6.56', 'U6.59'] {}
+  CS_N ['R70.1', 'U6.39', 'U8.14'] {'R70': '39k 1%'}
+  DIN ['R69.1', 'U6.34', 'U8.16'] {'R69': '39k 1%'}
+  DVDD_ADS ['C38.1', 'C39.1', 'C44.1', 'C45.1', 'JP2.2', 'R60.2', 'TP12.1', 'U6.48', 'U6.50'] {'R60': '10k'}
+  PWDN_N ['R73.1', 'U6.35', 'U8.7'] {'R73': '39k 1%'}
+  RESET_N ['R72.1', 'U6.36', 'U8.9'] {'R72': '39k 1%'}
+  SCLK ['R68.1', 'U6.40', 'U8.18'] {'R68': '39k 1%'}
+  START_ADC ['R71.1', 'U6.38', 'U8.12'] {'R71': '39k 1%'}
+Redes ADS alcanzables desde railes vivos por pasivos: []
+R60 /Adquisicion/CLKSEL ['R60.1', 'U6.52']
